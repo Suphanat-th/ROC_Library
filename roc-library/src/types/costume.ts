@@ -45,6 +45,15 @@ export interface CostumeItem {
   footprint?: { key: string; info: FootprintInfo };
   /** The item has no picture to wear, only an effect (some Costumes are). */
   noSprite?: boolean;
+  /** A Custom Costume (see GLOSSARY): its pictures are the design's, in `cc/<key>/` of the costume files, not the game's. */
+  custom?: { key: string };
+  /** The inventory icon of an item that is not in the game's icon picture: a file under the costume files. */
+  iconUrl?: string;
+}
+
+/** public/assets/json/CostumeCustom.json: the Custom Costumes, kept apart so a new extract of the game does not wipe them. */
+export interface CostumeCustomFile {
+  items: CostumeItem[];
 }
 
 /** A Footprint item the game gives as an enchant for a Costume garment; walking leaves its steps on the ground. */

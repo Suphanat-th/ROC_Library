@@ -45,7 +45,7 @@ const secretAccessKey = dryRun ? "" : env("R2_SECRET_ACCESS_KEY")
 const bucket = dryRun ? "" : env("R2_BUCKET")
 const host = `${accountId}.r2.cloudflarestorage.com`
 
-const TYPES = { ".tga": "image/x-tga", ".bmp": "image/bmp", ".str": "text/plain", ".png": "image/png" }
+const TYPES = { ".tga": "image/x-tga", ".bmp": "image/bmp", ".str": "text/plain", ".png": "image/png", ".wav": "audio/wav", ".webp": "image/webp", ".json": "application/json" }
 /** A day in the browser; the Cache rule of the Asset host keeps files longer at Cloudflare. */
 const CACHE_CONTROL = "public, max-age=86400"
 
@@ -110,7 +110,8 @@ async function put(key, body, hash) {
   throw new Error(`${key}: ${lastError?.message ?? lastError}`)
 }
 
-const keys = listFiles(SOURCE).filter((key) => key.startsWith(only))
+// The pieces scripts/make-custom-costume.py joins into manifest.json are not needed by the page.
+const keys = listFiles(SOURCE).filter((key) => key.startsWith(only) && !/\/view_[a-z]+\.json$/.test(key))
 const queue = []
 let unchanged = 0
 for (const key of keys) {

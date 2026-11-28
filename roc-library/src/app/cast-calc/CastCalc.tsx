@@ -2,7 +2,11 @@
 
 import { Hourglass } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import NoviceSwing from "./components/NoviceSwing";
 import { calcCast, MAX_ASPD, VCT_STAT_CAP, type CastInput, type CastResult } from "@/utils/castCalc";
+
+/** The damage every use of the skill does on this page: a fixed example, not any skill's real damage. */
+const SAMPLE_DAMAGE = 999_999;
 
 const fmt = (value: number, digits = 2) =>
   new Intl.NumberFormat("th-TH", {
@@ -271,7 +275,8 @@ export default function CastCalc() {
     const startedAt = performance.now();
     let frame = 0;
     const step = (now: number) => {
-      setTick(((now - startedAt) / 1000) % r.reuse);
+      // The first frame can carry a time a hair before startedAt, so the second is never allowed below 0.
+      setTick(Math.max(((now - startedAt) / 1000) % r.reuse, 0));
       frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
@@ -371,12 +376,20 @@ export default function CastCalc() {
           <BarLabels segs={segs} cd={cd} r={r} />
         </div>
 
+        {/* The Novice acts out the bar: casts, then swings at the speed ASPD allows */}
+        <NoviceSwing elapsed={elapsed} castEnd={r.castEnd} swing={r.aspdDelay} cycle={r.reuse} damage={SAMPLE_DAMAGE} />
+
         {/* How many times a second the same skill can be used over and over, and what a maxed ASPD would change */}
         <div className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-base-300 pt-3">
           <p>
             <span className="text-sm opacity-70">ออกสกิลได้ </span>
             <span className="font-mono text-2xl font-bold text-primary sm:text-3xl">{fmt(r.castsPerSecond)}</span>
             <span className="text-sm opacity-70"> ครั้ง/วินาที (ASPD {fmt(input.aspd, 0)})</span>
+          </p>
+          <p className="text-sm opacity-80">
+            ดาเมจต่อวินาที ≈ {SAMPLE_DAMAGE.toLocaleString("en-US")} × {fmt(r.castsPerSecond)} ={" "}
+            <span className="font-mono font-bold text-primary">{fmt(SAMPLE_DAMAGE * r.castsPerSecond, 0)}</span>{" "}
+            <span className="opacity-70">(ค่าเฉลี่ยจากดาเมจตัวอย่าง)</span>
           </p>
           <p className="text-sm opacity-80">
             {rMax.castsPerSecond - r.castsPerSecond > 0.005

@@ -108,6 +108,10 @@ _Avoid_: Watermark, sponsor
 A garment costume such as a cape or wings, worn on the back. It moves frame for frame with the body, and the game's own table decides when it is drawn behind the body (mostly when the character faces the viewer) and when in front.
 _Avoid_: Cape (for the whole kind), wing sprite
 
+**Custom Costume**:
+A costume the game does not have, made from a designer's own artwork (such as Chizendaisu.Mb, a death-cross worn in the Garment place) and shown in the Costume simulator beside the game's own. It has no game item number and no game files; its pictures come from the design, and its animation plays on its own clock instead of following the body's frames. It is previewed locally before it goes to the Asset host.
+_Avoid_: Fake item, mod
+
 **Hat effect**:
 A looping light effect (an STR file) that a costume item plays around its wearer, such as Whisper's Blessing's ghosts or a magic circle under the feet. Some play behind the character, others over it. It adds light onto the scene, so the Costume preview shows it on a dark stage, at the character's in-game size even when the effect spreads past the window.
 _Avoid_: Aura (only some are auras), particle, STR
@@ -251,6 +255,10 @@ _Avoid_: Cast gauge, cast timeline
 **Cast rate**:
 How many times a second a player can use the same skill over and over, shown in the Cast calculator under the Cast bar next to what a maxed ASPD (193) would give. It is one divided by the seconds until the same skill can be used again; when nothing but ASPD sets that time (no Fixed cast or VCT, and no Global CD or Skill CD longer than the ASPD wait) it is the attacks per second of the ASPD calculator (ASPD 190 is 5 a second, 193 is 7). In the Cast calculator a "Hit" means one use of the skill, not one instance of damage from a skill that strikes several times.
 _Avoid_: Hit rate, DPS, Hit (alone)
+
+**Novice swing**:
+The small scene under the Cast bar's labels in the Cast calculator: a bare-handed male Novice in his default look, drawn from the same game sprites as the Costume simulator, hitting a Poring that stands facing him. He casts (the game's casting motion) while Fixed cast and VCT run, makes one swing when the cast ends, and stands for the rest of the wait and Skill CD; when nothing but ASPD sets the time he swings again and again. The swing is stretched over the time ASPD gives one attack ((200 − ASPD) / 50 seconds, the same estimate as the wait). When a swing lands the Poring flinches, a damage number floats up and fades above it, and the game's bare-handed hit sound plays. The damage is a fixed example, 999,999, the same for every skill, and a Poring has no HP here: it never dies. The sound can be switched off (the choice is kept on the device), and a browser may keep it silent until the player has touched the page once. If the sprites do not load the scene is hidden; if only the Poring is missing the rest still plays. He keeps moving when the device asks for less motion, and is not one of the Costume simulator's three Poses.
+_Avoid_: Attack pose, animation (alone), DPS (for the damage per second line, which is only the example damage times the Cast rate)
 
 **Main job**:
 The first job of a line (Novice, Swordman, Acolyte, Magician, Merchant, Archer, Thief, Taekwon, Ninja, Gunslinger), used in the ASPD calculator to narrow the list of jobs to that line.

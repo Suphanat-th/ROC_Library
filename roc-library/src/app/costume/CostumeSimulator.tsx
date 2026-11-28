@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, ImagePlus, Loader2, RotateCcw, Search, Sparkles, X } from "lucide-react";
-import { CostumeGender, CostumeIndex, CostumeItem, CostumeJob } from "@/types/costume";
+import { CostumeCustomFile, CostumeGender, CostumeIndex, CostumeItem, CostumeJob } from "@/types/costume";
 import JobPicker from "./JobPicker";
 import SpriteThumb from "./SpriteThumb";
 
@@ -10,6 +10,7 @@ type IconSheet = CostumeIndex["icons"];
 import { Bounds, Character, loadSpriteFiles, measureCharacter } from "@/utils/spriteComposer";
 import { createStrRenderer, measureStr, StrEffect, StrRenderer } from "@/utils/strEffect";
 import { costumeFileUrl } from "@/utils/costumePack";
+import { customFileUrl } from "@/utils/customCostume";
 import { loadCostumeEffect, loadCostumeFootprint } from "@/utils/costumeEffects";
 import {
   exportCostumeGif,
@@ -211,7 +212,9 @@ function ItemIcon({ item, sheet, size = 32 }: { item?: CostumeItem; sheet: IconS
       style={{
         width: size + 2,
         height: size + 2,
-        ...(cell === undefined
+        ...(item?.iconUrl
+          ? { backgroundImage: `url(${customFileUrl(item.iconUrl)})`, backgroundSize: "100% 100%", backgroundRepeat: "no-repeat", imageRendering: "pixelated" }
+          : cell === undefined
           ? {}
           : {
               backgroundImage: `url(${sheet.url})`,
@@ -500,6 +503,11 @@ function ItemGrid({
                     on ? "border-primary bg-primary/10" : "border-transparent hover:border-base-300 hover:bg-base-200"
                   }`}
                 >
+                  {item.custom && (
+                    <span title="Custom Costume: ชุดที่ไม่มีในเกม ออกแบบมาเอง" className="absolute left-1 top-1 rounded bg-secondary px-1 text-[10px] font-bold leading-4 text-secondary-content">
+                      C
+                    </span>
+                  )}
                   {(item.effects?.length || item.footprint || item.effectUnsupported) && (
                     <span
                       title={item.effects?.length || item.footprint ? "มีเอฟเฟกต์ (/effect)" : "มีเอฟเฟกต์ แต่หน้านี้ยังแสดงไม่ได้"}
@@ -629,9 +637,13 @@ export default function CostumeSimulator() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    fetch("/assets/json/CostumeIndex.json")
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
-      .then(setIndex)
+    const read = (url: string) => fetch(url).then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))));
+    // The Custom Costumes are a file of their own; a page without it still works.
+    Promise.all([
+      read("/assets/json/CostumeIndex.json") as Promise<CostumeIndex>,
+      (read("/assets/json/CostumeCustom.json") as Promise<CostumeCustomFile>).catch((): CostumeCustomFile => ({ items: [] })),
+    ])
+      .then(([base, custom]) => setIndex({ ...base, items: [...base.items, ...custom.items] }))
       .catch(() => setFailed(true));
   }, []);
 

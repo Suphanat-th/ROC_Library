@@ -19,6 +19,11 @@ export type Gear =
   | { kind: "robe"; asset: SpriteAsset; behind: Record<string, number[]> }
   /** An effect made of a sprite and its animation, drawn at the feet, on its own clock. */
   | { kind: "effect"; asset: SpriteAsset; behind: boolean }
+  /**
+   * A Custom Costume (see GLOSSARY): one action per pose and direction, each running on its own clock whatever the body
+   * does, drawn behind the body where a Robe is and in front where it faces away.
+   */
+  | { kind: "costume"; asset: SpriteAsset }
 
 export interface Character {
   body: SpriteAsset
@@ -275,6 +280,15 @@ function placeParts(character: Character, moment: Moment): Part[] {
       continue
     }
 
+    if (gear.kind === "costume") {
+      const run = gear.asset.act.actions[action]
+      if (!run?.frames.length) continue
+      const part = { asset: gear.asset, action, frame: Math.floor(moment.elapsed / Math.max(run.delay, 1)) % run.frames.length, x: 0, y: 0 }
+      // Like a Robe: behind the body but where the character faces away (directions 3, 4 and 5), where it hangs in front.
+      ;([3, 4, 5].includes(action % 8) ? inFront : behind).push(part)
+      continue
+    }
+
     if (gear.kind === "effect") {
       const run = gear.asset.act.actions[0]
       if (!run?.frames.length) continue
@@ -348,8 +362,8 @@ export function measureCharacter(
     // A headgear on its own clock may run longer than the body's frames.
     let ownClock: ActAction | undefined
     for (const gear of wornOf(character)) {
-      if (gear.kind !== "headgear") continue
-      const clock = gear.asset.act.actions[gearActionFor(gear.asset, action)]
+      if (gear.kind !== "headgear" && gear.kind !== "costume") continue
+      const clock = gear.asset.act.actions[gear.kind === "costume" ? action : gearActionFor(gear.asset, action)]
       if (clock && clock.frames.length > (ownClock?.frames.length ?? 0)) ownClock = clock
     }
     const steps = Math.max(bodyFrames, ownClock?.frames.length ?? 0)
@@ -417,6 +431,11 @@ export function gearLoopMs(character: Character, action: number) {
   const { body } = character
   let longest = 0
   for (const gear of wornOf(character)) {
+    if (gear.kind === "costume") {
+      const run = gear.asset.act.actions[action]
+      if (run) longest = Math.max(longest, run.frames.length * run.delay)
+      continue
+    }
     if (gear.kind !== "headgear") continue
     const { frames, delay } = gear.asset.act.actions[gearActionFor(gear.asset, action)]
     let loop = 0

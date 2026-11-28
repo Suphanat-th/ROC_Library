@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "id": 9000001,
+      "name": "Chizendaisu.Mb",
+      "kind": "robe",
+      "slots": ["garment"],
+      "key": "chizendaisu_mb",
+      "genders": ["m", "f"],
+      "custom": { "key": "chizendaisu_mb" },
+      "iconUrl": "cc/chizendaisu_mb/icon.png"
+    }
+  ]
+}

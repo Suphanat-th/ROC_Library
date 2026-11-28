@@ -2,6 +2,7 @@ import { Gear, SpriteAsset } from "@/utils/spriteComposer";
 import { parseACT } from "@/utils/actParser";
 import { parseSPR } from "@/utils/sprParser";
 import { packFileNames, readPackFile } from "@/utils/costumePack";
+import { loadCustomCostume } from "@/utils/customCostume";
 import { CostumeGender, CostumeItem } from "@/types/costume";
 
 const assets = new Map<string, Promise<SpriteAsset | undefined>>();
@@ -39,6 +40,9 @@ export const loadBody = (gender: CostumeGender, name: string, colour: number, ou
 export const loadHead = (gender: CostumeGender, style: number, colour: number) =>
   loadAsset(`head_${gender}.rcp`, `${style}.spr`, `${style}.act`, `${style}_${colour}.pal`);
 
+/** A monster's sprite out of mob.rcp (made by scripts/extract-cast.mjs), e.g. "poring". */
+export const loadMob = (name: string) => loadAsset("mob.rcp", `${name}.spr`, `${name}.act`);
+
 /**
  * Where a Robe is drawn behind the body: every frame, in every direction but the three that face away from the
  * viewer (3, 4 and 5), where it hangs in front. The rule the Costume simulators of other players use as well.
@@ -62,6 +66,8 @@ export async function loadWorn(
     const asset = await loadAsset(`hg/${item.key}_${gender}.rcp`, "a.spr", "a.act");
     return asset && { kind: "headgear", asset };
   }
+  // A Custom Costume is one design for every job.
+  if (item.custom) return { kind: "costume", asset: await loadCustomCostume(item.custom.key) };
   // A Robe has an animation file for each job; its picture is the job's own file, or one shared by every job.
   const pack = `rb/${item.key}_${gender}.rcp`;
   const names = await packFileNames(pack);
