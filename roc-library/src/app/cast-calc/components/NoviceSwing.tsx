@@ -2,13 +2,16 @@
 
 import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Bounds, Character, drawCharacter, drawSpriteAction, measureCharacter, measureSprite, SpriteAsset } from "@/utils/spriteComposer";
+import { Bounds, Character, drawCharacter, drawSpriteAction, Gear, measureCharacter, measureSprite, SpriteAsset } from "@/utils/spriteComposer";
 import { loadBody, loadHead, loadMob } from "@/utils/costumeCharacter";
+import { loadCustomCostume } from "@/utils/customCostume";
 import { costumeFileUrl } from "@/utils/costumePack";
 
-/* A bare-handed male Novice in his default look, hitting a Poring, drawn from the game's own sprites (the same
-   packs as the Costume simulator). An ACT holds 8 directions for each motion: action = motion × 8 + direction. */
+/* A bare-handed male Novice wearing the Custom Costume Chizendaisu.Mb, hitting a Poring, drawn from the game's own
+   sprites (the same packs as the Costume simulator). An ACT holds 8 directions for each motion: action = motion × 8 +
+   direction. The costume has only Idle, Walk and Sit, so it plays its Idle while he casts and swings. */
 const BODY_NAME = "초보자_남";
+const COSTUME = "chizendaisu_mb";
 const HAIRSTYLE = 1;
 const STAND = 0;
 const ATTACK = 5;
@@ -24,7 +27,7 @@ const poring = (motion: number) => motion * 8 + PORING_FACING;
 
 /** The size the picture is drawn at before the page scales it down, in pixels. */
 const WIDTH = 640;
-const HEIGHT = 320;
+const HEIGHT = 560;
 /** How far the Poring stands from the Novice, in sprite pixels. */
 const GAP = 58;
 /** A Poring's size when its sprite did not come, so the numbers still know where to float. */
@@ -54,7 +57,7 @@ function layout(character: Character, mob: SpriteAsset | undefined): Loaded {
 
   const width = GAP + pb.maxX - nb.minX;
   // Room above the Poring for the damage numbers, and a little ground below.
-  const scale = Math.min((WIDTH * 0.92) / width, (HEIGHT * 0.74) / (nb.maxY - nb.minY || 1));
+  const scale = Math.min((WIDTH * 0.92) / width, (HEIGHT * 0.92) / (nb.maxY - nb.minY || 1));
   const x = WIDTH / 2 - ((nb.minX + GAP + pb.maxX) / 2) * scale;
   const y = HEIGHT - 16 - nb.maxY * scale;
   return { character, poring: mob, scale, novice: { x, y }, mob: { x: x + GAP * scale, y, top: y + pb.minY * scale } };
@@ -93,11 +96,18 @@ export default function NoviceSwing({
   useEffect(() => {
     let cancelled = false;
     // The Poring is a nicety: without it the Novice still swings and the numbers still float.
-    Promise.all([loadBody("m", BODY_NAME, 0), loadHead("m", HAIRSTYLE, 0), loadMob("poring").catch(() => undefined)])
-      .then(([body, head, mob]) => {
+    Promise.all([
+      loadBody("m", BODY_NAME, 0),
+      loadHead("m", HAIRSTYLE, 0),
+      loadMob("poring").catch(() => undefined),
+      loadCustomCostume(COSTUME).catch(() => undefined),
+    ])
+      .then(([body, head, mob, costume]) => {
         if (cancelled) return;
         if (!body || !head) return setFailed(true);
-        setLoaded(layout({ body, head }, mob));
+        // The Custom Costume is a nicety too: without it he is bare, as before.
+        const extras: Gear[] = costume ? [{ kind: "costume", asset: costume }] : [];
+        setLoaded(layout({ body, head, extras }, mob));
       })
       .catch(() => {
         if (!cancelled) setFailed(true);
@@ -157,7 +167,8 @@ export default function NoviceSwing({
     else if (motion === ATTACK) bodyFrame = Math.floor(((t - castEnd) / Math.max(swing, 0.001)) * frames);
     // Never a frame the motion does not have, whatever the time says.
     bodyFrame = Math.min(Math.max(bodyFrame, 0), frames - 1);
-    drawCharacter(layers.current.novice.getContext("2d")!, character, { action, bodyFrame, elapsed: t * 1000 }, loaded.novice.x, loaded.novice.y, scale);
+    // The costume runs on a clock of its own, not the bar's, so it does not jump back when the bar starts a new round.
+    drawCharacter(layers.current.novice.getContext("2d")!, character, { action, bodyFrame, elapsed: performance.now() }, loaded.novice.x, loaded.novice.y, scale);
 
     // How long ago the last swing landed (a swing from the loop before still counts at the start of this one).
     const age = elapsed !== null && cycle > 0 ? within(t - hitAt, cycle) : Infinity;
@@ -215,11 +226,11 @@ export default function NoviceSwing({
         height={HEIGHT}
         role="img"
         aria-label="Novice ร่ายแล้วตี Poring ตามหลอด"
-        className="h-28 w-56 sm:h-40 sm:w-80"
+        className="h-[15.75rem] w-72 sm:h-[26.25rem] sm:w-[30rem]"
       />
       <figcaption className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs opacity-80">
         <span>
-          Novice มือเปล่า · ร่ายระหว่าง FCT/VCT แล้วตี 1 ครั้งใช้เวลา {swing.toFixed(2)} วิ ตาม ASPD (ค่าประมาณ) · ดาเมจตัวอย่าง{" "}
+          Novice ใส่ Chizendaisu.Mb · มือเปล่า · ร่ายระหว่าง FCT/VCT แล้วตี 1 ครั้งใช้เวลา {swing.toFixed(2)} วิ ตาม ASPD (ค่าประมาณ) · ดาเมจตัวอย่าง{" "}
           {damage.toLocaleString("en-US")}
         </span>
         <button
