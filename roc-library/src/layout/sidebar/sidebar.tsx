@@ -22,6 +22,8 @@ interface FileTreeItem {
   icon?: SidebarIconName;
   tone?: Tone;
   href?: string;
+  /** Other addresses that open the same page (/skill opens the page of /status). */
+  alsoAt?: string[];
   link_target?: boolean | null;
   /** Listed only while a Member is signed in on this device. */
   membersOnly?: boolean;
@@ -67,6 +69,16 @@ const fileTree: FileTreeItem[] = [
     type: "file",
     icon: "hourglass",
     href: "/cast-calc",
+    membersOnly: true,
+  },
+  {
+    id: "status-sim",
+    tone: "info",
+    name: "Simulator Status & Skill ROC",
+    type: "file",
+    icon: "muad",
+    href: "/status",
+    alsoAt: ["/skill"],
     membersOnly: true,
   },
   {
@@ -312,6 +324,7 @@ const toolDesc: Record<string, string> = {
   "patch-convert": "แปลงข้อมูลแพตช์ (สำหรับ Member)",
   costume: "ลองแต่งตัวละคร อาชีพ ผม สี และ Costume (สำหรับ Member)",
   "cast-calc": "คำนวณเวลาร่ายสกิล Fixed cast / VCT / Delay (สำหรับ Member)",
+  "status-sim": "จำลองการอัพสเตตัสและสกิลของทุกอาชีพ (สำหรับ Member)",
   lab: "รหัสเข้าห้องแล็บกลางประจำวัน",
   monster: "มอนสเตอร์ EXP/JOB x3 ของรอบนี้",
   endlesstower: "ข้อมูล Endless Tower",
@@ -388,7 +401,7 @@ function MenuTile({
 }) {
   const { pendingHref, startNavigation } = useLoading();
   const pathname = usePathname();
-  const isActive = item.href === pathname;
+  const isActive = item.href === pathname || (!!pathname && !!item.alsoAt?.includes(pathname));
   const isPending = item.href === pendingHref;
   const lit = isActive || isPending;
 

@@ -2,19 +2,54 @@
 
 import { useRef, useState } from "react";
 import { ChevronRight, X } from "lucide-react";
-import { CostumeGender, CostumeJob, CostumeTier } from "@/types/costume";
+import { BodyNames, CostumeGender } from "@/types/costume";
 import SpriteThumb from "./SpriteThumb";
 
 /** The main jobs (the first job of each line), in the order the game lists them. Each job of the index names its own. */
 export const MAIN_JOBS = ["Novice", "Swordman", "Acolyte", "Magician", "Merchant", "Archer", "Thief", "Taekwon", "Ninja", "Gunslinger"];
 
-const TIER_LABEL: Record<CostumeTier, string> = {
+/** What the chooser needs of a job; the Costume simulator's own jobs fit it, and so do the Status & Skill simulator's. */
+export interface PickerJob {
+  id: string;
+  label: string;
+  tier: string;
+  family?: string;
+  genders: CostumeGender[];
+  body: BodyNames;
+}
+
+const TIER_LABEL: Record<string, string> = {
   class12: "Class 1-2",
   high: "High / Awakened",
   extended: "Extended",
 };
 
-const bodyOf = (job: CostumeJob, gender: CostumeGender) => job.body[gender] ?? job.body[gender === "m" ? "f" : "m"];
+/** The edge of a job's card by tier when the jobs are drawn as paths, so an Awakened job stands out from the High Class job of the same name. */
+const TIER_EDGE: Record<string, string> = {
+  awakened: "border-accent/70",
+};
+
+/** A job and the jobs it grows into (Swordman → Knight → Lord Knight). */
+export interface LineageNode {
+  id: string;
+  children: LineageNode[];
+}
+
+const leavesOf = (node: LineageNode): number => (node.children.length ? node.children.reduce((sum, child) => sum + leavesOf(child), 0) : 1);
+const depthOf = (node: LineageNode): number => 1 + Math.max(0, ...node.children.map(depthOf));
+
+/** Where each job of a tree sits on the grid: its column (depth), first row and how many rows it spans. */
+function placeTree(node: LineageNode, depth = 0, row = 0, out: { id: string; depth: number; row: number; span: number }[] = []) {
+  out.push({ id: node.id, depth, row, span: leavesOf(node) });
+  let at = row;
+  for (const child of node.children) {
+    placeTree(child, depth + 1, at, out);
+    at += leavesOf(child);
+  }
+  return out;
+}
+
+const bodyOf = (job: PickerJob, gender: CostumeGender) => job.body[gender] ?? job.body[gender === "m" ? "f" : "m"];
 
 /**
  * Chooses a job: a button showing the job now chosen opens a window with the main jobs on the left (each with a
@@ -26,11 +61,23 @@ export default function JobPicker({
   gender,
   value,
   onChange,
+  tierLabels = TIER_LABEL,
+  lineage,
+  lineageNote,
+  lineOf,
 }: {
-  jobs: CostumeJob[];
+  jobs: PickerJob[];
   gender: CostumeGender;
   value: string;
   onChange: (id: string) => void;
+  /** The words under a job's name, by tier. */
+  tierLabels?: Record<string, string>;
+  /** When given, the jobs of a main job are drawn as the paths that lead to them, left to right, instead of one grid. */
+  lineage?: (family: string) => LineageNode[];
+  /** A note under the paths of a main job. */
+  lineageNote?: string;
+  /** The path that leads to a job (such as "Swordman → Knight"), shown on its card instead of the tier. */
+  lineOf?: (jobId: string) => string | undefined;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
@@ -38,7 +85,7 @@ export default function JobPicker({
   const [family, setFamily] = useState(current?.family ?? MAIN_JOBS[0]);
 
   const linesOf = (name: string) => jobs.filter((job) => job.family === name);
-  const picture = (job: CostumeJob, size: number) => {
+  const picture = (job: PickerJob, size: number) => {
     const body = bodyOf(job, gender);
     return body ? <SpriteThumb gender={job.body[gender] ? gender : gender === "m" ? "f" : "m"} bodyName={body} size={size} /> : null;
   };
@@ -58,7 +105,7 @@ export default function JobPicker({
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-field bg-base-200">{current && picture(current, 48)}</span>
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-sm font-bold">{current?.label ?? "เลือกอาชีพ"}</span>
-          <span className="block text-xs text-base-content/60">{current ? `${current.family} · ${TIER_LABEL[current.tier]}` : ""}</span>
+          <span className="block text-xs text-base-content/60">{current ? (lineOf?.(current.id) ?? `${current.family} · ${tierLabels[current.tier]}`) : ""}</span>
         </span>
         <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-base-content/60" />
       </button>
@@ -100,34 +147,76 @@ export default function JobPicker({
                 })}
               </div>
 
-              {/* The jobs of the main job picked. */}
-              <div role="tabpanel" className="grid content-start gap-2 sm:grid-cols-[repeat(auto-fill,minmax(8rem,1fr))]">
-                {linesOf(family).map((job) => {
-                  const playable = job.genders.includes(gender);
-                  return (
-                    <button
-                      key={job.id}
-                      type="button"
-                      disabled={!playable}
-                      aria-pressed={job.id === value}
-                      onClick={() => {
-                        onChange(job.id);
-                        dialogRef.current?.close();
-                      }}
-                      className={`flex items-center gap-3 rounded-box border-2 p-2 text-left transition-colors disabled:opacity-40 sm:flex-col sm:text-center ${
-                        job.id === value ? "border-primary bg-primary/10" : "border-base-300 hover:border-primary/50"
-                      }`}
-                    >
-                      <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-field bg-base-200">{picture(job, 72)}</span>
-                      <span className="min-w-0 leading-tight">
-                        <span className="block text-sm font-bold">{job.label}</span>
-                        <span className="block text-[11px] text-base-content/60">
-                          {playable ? TIER_LABEL[job.tier] : job.genders[0] === "m" ? "เฉพาะชาย" : "เฉพาะหญิง"}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
+              {/* The jobs of the main job picked: drawn as paths when the page gives them, else one grid. */}
+              <div role="tabpanel" className="grid min-w-0 content-start gap-4">
+                {lineage ? (
+                  <>
+                    {lineage(family).map((tree) => {
+                      const placed = placeTree(tree);
+                      const columns = depthOf(tree);
+                      const rows = leavesOf(tree);
+                      return (
+                        <div key={tree.id} className="overflow-x-auto rounded-box border border-base-300 bg-base-200/40 p-3 pb-4">
+                          <div className="grid items-stretch gap-x-8 gap-y-2" style={{ gridTemplateColumns: `repeat(${columns}, minmax(6.25rem, 1fr))`, gridTemplateRows: `repeat(${rows}, auto)` }}>
+                            {placed.map(({ id, depth, row, span }) => {
+                              const job = jobs.find((entry) => entry.id === id);
+                              if (!job) return null;
+                              return (
+                                <div key={id} className="relative flex" style={{ gridColumn: depth + 1, gridRow: `${row + 1} / span ${span}` }}>
+                                  {depth > 0 && <ChevronRight aria-hidden="true" className="absolute -left-7 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" />}
+                                  <button
+                                    type="button"
+                                    aria-pressed={job.id === value}
+                                    onClick={() => {
+                                      onChange(job.id);
+                                      dialogRef.current?.close();
+                                    }}
+                                    className={`my-auto flex w-full flex-col items-center gap-1 rounded-box border-2 p-2 text-center transition-colors ${
+                                      job.id === value ? "border-primary bg-primary/10" : `${TIER_EDGE[job.tier] ?? "border-base-300"} bg-base-100 hover:border-primary/50`
+                                    }`}
+                                  >
+                                    <span className="flex h-16 w-16 items-center justify-center rounded-field bg-base-200">{picture(job, 60)}</span>
+                                    <span className="text-sm font-bold leading-tight">{job.label}</span>
+                                  </button>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                    {lineageNote && <p className="text-[11px] text-base-content/60">{lineageNote}</p>}
+                  </>
+                ) : (
+                  <div className="grid gap-2 sm:grid-cols-[repeat(auto-fill,minmax(8rem,1fr))]">
+                    {linesOf(family).map((job) => {
+                      const playable = job.genders.includes(gender);
+                      return (
+                        <button
+                          key={job.id}
+                          type="button"
+                          disabled={!playable}
+                          aria-pressed={job.id === value}
+                          onClick={() => {
+                            onChange(job.id);
+                            dialogRef.current?.close();
+                          }}
+                          className={`flex items-center gap-3 rounded-box border-2 p-2 text-left transition-colors disabled:opacity-40 sm:flex-col sm:text-center ${
+                            job.id === value ? "border-primary bg-primary/10" : "border-base-300 hover:border-primary/50"
+                          }`}
+                        >
+                          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-field bg-base-200">{picture(job, 72)}</span>
+                          <span className="min-w-0 leading-tight">
+                            <span className="block text-sm font-bold">{job.label}</span>
+                            <span className="block text-[11px] text-base-content/60">
+                              {playable ? tierLabels[job.tier] : job.genders[0] === "m" ? "เฉพาะชาย" : "เฉพาะหญิง"}
+                            </span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           )}

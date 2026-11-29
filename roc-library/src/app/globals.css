@@ -298,8 +298,9 @@ body {
   }
 }
 
-/* ASPD calculator: form panels drawn as HUD frames (faint grid, corner brackets, a glow when in use) */
-.aspd-hud {
+/* ASPD calculator and Status & Skill simulator: panels drawn as HUD frames (faint grid, corner brackets, a glow when in use) */
+.aspd-hud,
+.sim-hud {
   position: relative;
   border: 1px solid color-mix(in oklab, var(--color-primary) 28%, transparent);
   border-radius: 1rem;
@@ -312,13 +313,17 @@ body {
 }
 
 .aspd-hud:hover,
-.aspd-hud:focus-within {
+.aspd-hud:focus-within,
+.sim-hud:hover,
+.sim-hud:focus-within {
   border-color: color-mix(in oklab, var(--color-primary) 65%, transparent);
   box-shadow: 0 0 24px color-mix(in oklab, var(--color-primary) 22%, transparent);
 }
 
 .aspd-hud::before,
-.aspd-hud::after {
+.aspd-hud::after,
+.sim-hud::before,
+.sim-hud::after {
   content: "";
   position: absolute;
   width: 20px;
@@ -327,7 +332,8 @@ body {
   pointer-events: none;
 }
 
-.aspd-hud::before {
+.aspd-hud::before,
+.sim-hud::before {
   top: -1px;
   left: -1px;
   border-right: 0;
@@ -335,7 +341,8 @@ body {
   border-top-left-radius: 1rem;
 }
 
-.aspd-hud::after {
+.aspd-hud::after,
+.sim-hud::after {
   right: -1px;
   bottom: -1px;
   border-top: 0;
@@ -343,8 +350,9 @@ body {
   border-bottom-right-radius: 1rem;
 }
 
-/* ASPD calculator: the readout is a dark glowing screen in both themes */
-.aspd-screen {
+/* ASPD calculator and Status & Skill simulator: the readout is a dark glowing screen in both themes */
+.aspd-screen,
+.sim-screen {
   position: relative;
   overflow: hidden;
   border: 1px solid rgb(56 189 248 / 0.5);
@@ -363,7 +371,8 @@ body {
   box-shadow: 0 0 34px rgb(251 191 36 / 0.4), inset 0 0 44px rgb(251 191 36 / 0.1);
 }
 
-.aspd-digits {
+.aspd-digits,
+.sim-digits {
   text-shadow: 0 0 20px rgb(56 189 248 / 0.75);
 }
 

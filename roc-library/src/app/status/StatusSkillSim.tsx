@@ -1,0 +1,238 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { RotateCcw } from "lucide-react";
+import { SIM_AWAKEN_NOTE, SIM_JOBS, SIM_JOB_BY_ID, SIM_TIER_LABEL, jobLine, lineageOf, stagesOf } from "@/data/simJobs";
+import type { CostumeIndex } from "@/types/costume";
+import { SkillLevels, fitSkillLevels, fitStats, skillPoints, skillPointsSpent, statusPointsAt, totalSpent } from "@/utils/statusSim";
+import JobPicker, { PickerJob } from "../costume/JobPicker";
+import NumberBox from "./NumberBox";
+import SkillTreePanel from "./SkillTreePanel";
+import StatusPanel from "./StatusPanel";
+import { useSkillTree } from "./useSkillTree";
+
+export type SimPart = "status" | "skill";
+
+const DEFAULT_JOB = "knight";
+const ONES = [1, 1, 1, 1, 1, 1];
+
+/** The pictures of the jobs come from the Costume simulator's index; without it the chooser still works, only without pictures. */
+function usePickerJobs(): PickerJob[] {
+  const [index, setIndex] = useState<CostumeIndex | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/assets/json/CostumeIndex.json")
+      .then((res) => (res.ok ? (res.json() as Promise<CostumeIndex>) : null))
+      .then((file) => !cancelled && setIndex(file))
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return SIM_JOBS.map((job) => {
+    const bodyName = index?.jobs.find((entry) => entry.id === job.costume)?.body[job.gender];
+    // Every job is offered to both genders of the chooser; the one body it has stands for it.
+    return { id: job.id, label: job.label, tier: job.tier, family: job.family, genders: ["m", "f"], body: bodyName ? { [job.gender]: bodyName } : {} };
+  });
+}
+
+/**
+ * One of the two readouts under the job bar: a glowing screen with the points still free in a part. It is also the
+ * tab that opens that part, so the budget of both parts is always in view.
+ */
+function Readout({
+  part,
+  active,
+  title,
+  caption,
+  left,
+  spent,
+  total,
+  onPick,
+}: {
+  part: SimPart;
+  active: boolean;
+  title: string;
+  caption: string;
+  left: number;
+  spent: number;
+  total: number;
+  onPick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="tab"
+      id={`tab-${part}`}
+      aria-selected={active}
+      aria-controls={`panel-${part}`}
+      onClick={onPick}
+      className={`sim-screen group flex min-h-24 flex-col justify-between gap-1 p-3 text-left transition-[opacity,box-shadow,transform] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-4 ${
+        active ? "ring-2 ring-primary ring-offset-2 ring-offset-base-200" : "opacity-70 hover:opacity-100"
+      }`}
+    >
+      <span className="hud-mono flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-300">
+        <span>{title}</span>
+        <span className="text-sky-200/70 normal-case tracking-normal">{caption}</span>
+      </span>
+      <span className="flex items-end justify-between gap-2">
+        <span className="sim-digits hud-mono text-4xl font-bold leading-none tabular-nums sm:text-5xl" aria-label={`แต้มที่เหลือ ${left}`}>
+          {left.toLocaleString()}
+        </span>
+        <span className="hud-mono pb-0.5 text-right text-[11px] leading-tight text-sky-200/80">
+          ใช้แล้ว {spent.toLocaleString()}
+          <br />/ {total.toLocaleString()}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+/**
+ * The Status & Skill simulator: pick a job and its Base and Job level, then spend status points (Status part) and skill
+ * points (Skill tree part). Nothing is saved: the page starts again when it is opened.
+ */
+export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }) {
+  const [part, setPartState] = useState<SimPart>(initialPart);
+  const [jobId, setJobId] = useState(DEFAULT_JOB);
+  const job = SIM_JOB_BY_ID.get(jobId) ?? SIM_JOB_BY_ID.get(DEFAULT_JOB)!;
+  const [baseLevel, setBaseLevel] = useState(job.baseCap);
+  const [jobLevel, setJobLevel] = useState(job.jobCap);
+  const [stats, setStats] = useState<number[]>(ONES);
+  const [skills, setSkills] = useState<SkillLevels>({});
+
+  const tree = useSkillTree();
+  const pickerJobs = usePickerJobs();
+
+  /** Both addresses open the same page: moving between the parts changes the address without leaving it. */
+  const setPart = (next: SimPart) => {
+    setPartState(next);
+    window.history.replaceState(null, "", `/${next}`);
+  };
+
+  const changeJob = (id: string) => {
+    const next = SIM_JOB_BY_ID.get(id);
+    if (!next || next.id === jobId) return;
+    // A newly chosen job starts at its highest Base and Job level.
+    const base = next.baseCap;
+    const level = next.jobCap;
+    setJobId(id);
+    setBaseLevel(base);
+    setJobLevel(level);
+    setStats(fitStats(stats, base));
+    if (tree) {
+      const fitted = fitSkillLevels(tree, next, skills);
+      setSkills(skillPointsSpent(tree, fitted) > skillPoints(next, level) ? {} : fitted);
+    }
+  };
+
+  const changeBase = (value: number) => {
+    setBaseLevel(value);
+    setStats(fitStats(stats, value));
+  };
+
+  const changeJobLevel = (value: number) => {
+    setJobLevel(value);
+    if (tree && skillPointsSpent(tree, skills) > skillPoints(job, value)) setSkills({});
+  };
+
+  const reset = () => {
+    setBaseLevel(job.baseCap);
+    setJobLevel(job.jobCap);
+    setStats(ONES);
+    setSkills({});
+  };
+
+  const statusTotal = statusPointsAt(baseLevel);
+  const statusSpent = totalSpent(stats);
+  const skillTotal = skillPoints(job, jobLevel);
+  const skillSpent = tree ? skillPointsSpent(tree, skills) : 0;
+
+  return (
+    <main className="mx-auto flex max-w-6xl flex-col gap-4 p-3 sm:p-5">
+      <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+        <div>
+          <p className="hud-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Members · Simulator</p>
+          <h1 className="text-2xl font-black leading-tight sm:text-3xl">Status &amp; Skill ROC</h1>
+        </div>
+        <p className="max-w-md text-xs text-base-content/70 sm:text-right">
+          จำลองการอัพสเตตัสและสกิลของ Class 1-2, High Class, Extended และ Awakened ค่าที่กรอกไม่ถูกบันทึก ปิดหน้าแล้วเริ่มใหม่
+        </p>
+      </header>
+
+      <section aria-label="อาชีพและเลเวล" className="sim-hud grid gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-end sm:p-4">
+        <div>
+          <span className="hud-mono mb-1 block text-[11px] font-semibold uppercase tracking-wider text-base-content/60">อาชีพ</span>
+          <JobPicker
+            jobs={pickerJobs}
+            gender="m"
+            value={job.id}
+            onChange={changeJob}
+            tierLabels={SIM_TIER_LABEL}
+            lineage={lineageOf}
+            lineageNote={SIM_AWAKEN_NOTE}
+            lineOf={(id) => {
+              const entry = SIM_JOB_BY_ID.get(id);
+              return entry ? jobLine(entry) : undefined;
+            }}
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:contents">
+          <label className="grid gap-1">
+            <span className="hud-mono text-[11px] font-semibold uppercase tracking-wider text-base-content/60">
+              Base Lv <span className="font-normal normal-case text-base-content/50">/ {job.baseCap}</span>
+            </span>
+            <NumberBox value={baseLevel} min={1} max={job.baseCap} onCommit={changeBase} label="Base level" className="w-full sm:w-24" />
+          </label>
+          <label className="grid gap-1">
+            <span className="hud-mono text-[11px] font-semibold uppercase tracking-wider text-base-content/60">
+              Job Lv <span className="font-normal normal-case text-base-content/50">/ {job.jobCap}</span>
+            </span>
+            <NumberBox value={jobLevel} min={1} max={job.jobCap} onCommit={changeJobLevel} label="Job level" className="w-full sm:w-24" />
+          </label>
+        </div>
+        <button type="button" className="btn btn-outline min-h-11" onClick={reset} title="คืนเลเวลเป็นค่าสูงสุดและเอาแต้มทั้งหมดออก">
+          <RotateCcw aria-hidden="true" className="h-4 w-4" />
+          เริ่มใหม่
+        </button>
+      </section>
+
+      <div role="tablist" aria-label="ส่วนของหน้า" className="grid grid-cols-2 gap-3">
+        <Readout
+          part="status"
+          active={part === "status"}
+          title="Status"
+          caption="แต้มสเตตัส"
+          left={statusTotal - statusSpent}
+          spent={statusSpent}
+          total={statusTotal}
+          onPick={() => setPart("status")}
+        />
+        <Readout
+          part="skill"
+          active={part === "skill"}
+          title="Skill tree"
+          caption="แต้มสกิล"
+          left={skillTotal - skillSpent}
+          spent={skillSpent}
+          total={skillTotal}
+          onPick={() => setPart("skill")}
+        />
+      </div>
+
+      <div role="tabpanel" id={`panel-${part}`} aria-labelledby={`tab-${part}`}>
+        {part === "status" && <StatusPanel job={job} baseLevel={baseLevel} jobLevel={jobLevel} stats={stats} onChange={setStats} />}
+
+        {part === "skill" &&
+          (tree ? (
+            <SkillTreePanel key={job.id} tree={tree} job={job} levels={skills} total={skillTotal} stages={stagesOf(job, jobLevel)} onChange={setSkills} />
+          ) : tree === false ? (
+            <p className="text-error">โหลดข้อมูลสกิลไม่สำเร็จ (public/assets/json/SkillTree.json) รัน scripts/extract-skill-tree.mjs ก่อน</p>
+          ) : (
+            <div className="sim-hud min-h-48 animate-pulse" aria-busy="true" />
+          ))}
+      </div>
+    </main>
+  );
+}

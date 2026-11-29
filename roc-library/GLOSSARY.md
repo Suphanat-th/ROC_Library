@@ -272,6 +272,46 @@ _Avoid_: Job tier, class group
 How much ASPD one job gains or loses for holding one kind of weapon, as the game's own table lists it for that job. Mostly a loss, sometimes a gain (a Book for an Awakened High Priest is +1). A shield has its own number per job. An Awakened Assassin Cross has a separate, heavier number for a weapon in the left hand; the other Awakened jobs hold only a shield or nothing there.
 _Avoid_: Weapon penalty, weapon delay
 
+**Status & Skill simulator**:
+The Tool shown to players as "Simulator Status & Skill ROC", one page with two parts, a Status part (spending status points on STR, AGI, VIT, INT, DEX and LUK; for now it shows no numbers worked out from them, such as HP or ATK) and a Skill tree part (spending skill points). It has two entrances, /status and /skill: both open the same page, the first on the Status part and the second on the Skill tree part, and what the player has entered is kept when moving between them. The player picks any job of the four Class tiers (Class 1-2, High Class, Extended, Awakened), with the same job chooser as the Costume simulator, which draws each main job's jobs as the paths that lead to them (Swordman → Knight → Lord Knight → Awakened Lord Knight); a newly chosen job starts at its highest Base and Job level. It leaves out equipment, buffs, a target monster and damage, and it does not save or share a build for now. Class 3 jobs and Summoner, which the game's files hold, are left out because ROC does not have them. For now only a signed-in Member can open it, like the Costume simulator and the Cast calculator.
+_Avoid_: Build calculator, ro-calc, Stat calculator
+
+**Level cap**:
+The highest Base level and Job level a job can reach, which the Status & Skill simulator takes from the job's group: Class 1-2 99 / 50, High Class 99 / 70, Super Novice 99 / 99, Expanded Super Novice 120 / 70, Kagerou, Oboro and Rebellion 120 / 60, Awakened 120 / 75. The numbers are the owner's, checked against the game, and may differ from other servers' (the same job can have a higher cap elsewhere).
+_Avoid_: Max level (alone)
+
+**Status point**:
+What a player spends in the Status & Skill simulator to raise STR, AGI, VIT, INT, DEX or LUK. A character has 48 at Base level 1 and gains more with every Base level, by the table of the server software the game is built on (1,273 in all at Base level 99). Raising a stat costs more the higher it already is: 2 points while it is 1 to 10, 3 while it is 11 to 20, and so on, a point more for each ten. A stat's most is 99, and 130 from Base level 100 (only the jobs whose Base level cap is 120 get that far). Past 99 each further point costs more: 16 for the stats 100 to 104, 20 for 105 to 109, and so on, 4 more for each five. That price table is the server software's, not yet checked in the game.
+_Avoid_: Stat point, AP
+
+**Job bonus**:
+The free +1 to a stat (STR, AGI and so on) that a job gives at certain Job levels, shown beside that stat in the Status & Skill simulator. An Awakened job uses the table of the High Class job it grows from.
+_Avoid_: Class bonus
+
+**Skill point**:
+What a player spends in the Skill tree. One is gained for each Job level above 1, in every job along the line: a Novice gets 9, so the totals are carried over, such as 107 for a Class 2 job at Job level 50, 127 for a High Class job at 70 and 201 for an Awakened job at 75 (the last is worked out the same way and not yet checked in the game).
+_Avoid_: SP (that is the game's Spell Point), job point
+
+**Class stage**:
+One class of the line that leads to a job, with the skill points that class gives, as the Skill tree sets them side by side, each named for its job: Novice (9 points), Archer (49), Hunter (49), or for a trans line Archer (49) and Sniper (69), and for an awakened line Archer (49) and Awakened Sniper (143). A Sniper and an Awakened Sniper are different jobs: they differ in how many points they have and in how high some skills go (Bowling Bash stops at Lv 10 for a Knight or Lord Knight and reaches Lv 15 for an Awakened Lord Knight). A High Class job fills its Class 2 job's tab and its own from one budget (69), and an Awakened job adds its points to that (69 + 74 = 143); each stage is one board in the Skill tree: a single grid holding all the skills of its job and the jobs it includes (a Hunter's board shows Hunter only, a Sniper's shows Hunter and Sniper together as one set of skills, an Awakened Sniper's adds the Awakened skills). Where a board holds several jobs, each skill carries a colour mark for the job it comes from, and a key above the grid names each job with the points put in and how many skills and levels it has to offer; every skill stays at the place the game gives it (seven cells to a row; the game puts a trans or awakened job's skills in the empty cells of its Class 2 job's grid, so the jobs of a board never clash). The game makes a player use all of a class's points before changing job; the Skill tree does not lock the next stage, it warns that the earlier one is unfinished.
+_Avoid_: Tier (that is the Class tier), step, C1 / C2 (not used on the page)
+
+**Raise with needs**:
+What a click on a skill's "+" does in the Skill tree when the skill needs other skills first: it raises each of them (and what they need) to the level asked for and then the skill itself, in one step, taking the points of the whole chain, and says which skills it raised. When the points left do not cover the chain, or a needed skill is not in the job's line, it does nothing and says why. A skill from a quest in the chain is switched on free.
+_Avoid_: Auto-learn, auto prerequisite
+
+**Quest skill**:
+A skill the game gives for completing a quest, not for a skill point (First Aid, Trick Dead, Charge Attack, Holy Light and others; the game's own description says "Complete quest"). In the Skill tree it costs no point and is switched on or off as learned, and once on it counts as a need of the skills that ask for it.
+_Avoid_: Platinum skill (only some of them are), free skill
+
+**Skill tree**:
+The skills of the job the player has picked, with each skill's own maximum level, the skills it needs first and the points put into it, as the game's own files list them. For a job of Class 1-2 or High Class it is the tree of that job; for an Awakened job it is the whole line, Class 1, Class 2 and High Class together, with the Awakened maximum levels and the Awakened skill Full Throttle added.
+_Avoid_: Skill list, skill build
+
+**Awakened job**:
+One of the twelve jobs of the Awakened tier (Lord Knight, Paladin, High Priest, Champion, High Wizard, Professor, Whitesmith, Creator, Sniper, Clown / Gypsy, Assassin Cross, Stalker), named "Awakened" and the High Class job's name, such as Awakened Sniper (the Status & Skill simulator lists Clown and Gypsy apart, since their skills differ). Its skills are all those of its Class 1, Class 2 and High Class jobs, with higher maximum levels for some, plus Full Throttle. The game's files also hold two further Awakened stages with still higher levels; the Tool shows only the first until the game has the others.
+_Avoid_: Trans (alone), Awake (alone), Third job
+
 **Map viewer**:
 The shared view that shows one game map's terrain in 3D, which the player can rotate, tilt and zoom with mouse or fingers. Each map gets its own page that opens the same Map viewer. It can colour the ground by height or light, and can overlay which cells are walkable. It shows the ground and the still objects placed on it, such as buildings, walls and trees, in the real-surface mode; the black map shows the ground only. It is lit the way the map's file says (colour and direction of the light), so a night map looks dark; a switch brings back an even bright light. Water, effects, sounds and animation are not shown.
 _Avoid_: Map page, 3D map
