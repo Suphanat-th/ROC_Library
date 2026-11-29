@@ -30,6 +30,8 @@ from psd_tools.constants import Tag
 from psd_tools.psd.descriptor import Descriptor
 from psd_tools.psd.parse_limits import ParseLimits
 
+from costume_haze import HAZE_CUT, cut_haze
+
 if len(sys.argv) < 3:
     sys.exit(__doc__)
 PSD_PATH, KEY = sys.argv[1], sys.argv[2]
@@ -220,7 +222,8 @@ for view, spec in VIEWS.items():
         origin_x = feet_x - left / scale
         origin_y = feet_y - up / scale
         crop = picture.crop((int(round(origin_x)), int(round(origin_y)), int(round(origin_x + width / scale)), int(round(origin_y + height / scale))))
-        cells.append(premultiplied_resize(crop, (width, height)))
+        # The faint violet cloud the glows leave around the costume goes (see costume_haze.py).
+        cells.append(cut_haze(premultiplied_resize(crop, (width, height))))
 
     rows = -(-FRAMES // COLUMNS)
     sheet = Image.new("RGBA", (COLUMNS * width, rows * height), (0, 0, 0, 0))
@@ -233,7 +236,7 @@ for view, spec in VIEWS.items():
     print(view, "cell", width, "x", height, "feet at", left, up, flush=True)
 
 # The manifest holds every view found on disk, so views made by separate runs end up in one file.
-manifest = {"key": KEY, "frameMs": FRAME_MS, "columns": COLUMNS, "views": {}}
+manifest = {"key": KEY, "frameMs": FRAME_MS, "columns": COLUMNS, "hazeCut": HAZE_CUT, "views": {}}
 for view in VIEWS:
     fragment_path = os.path.join(OUT, f"view_{view}.json")
     if os.path.exists(fragment_path):

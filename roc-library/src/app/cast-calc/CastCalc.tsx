@@ -18,8 +18,12 @@ type FieldDef = {
   key: keyof CastInput;
   label: string;
   hint: string;
+  /** What the number is counted in, written after the box: "วิ", "%", "แต้ม" (or the top of its range). */
+  unit: string;
   step: string;
   max?: number;
+  /** DEX and INT: the number in front and the number behind sit side by side; every other reduction has a line of its own. */
+  pair?: boolean;
 };
 
 type GroupId = "fix" | "vct" | "wait" | "cd";
@@ -48,45 +52,45 @@ const GROUPS: GroupDef[] = [
     id: "fix",
     title: "FCT",
     note: "Fixed cast: สถิติลดไม่ได้",
-    base: { key: "fixedCast", label: "FCT", hint: "Fixed cast (วินาที)", step: "0.1" },
+    base: { key: "fixedCast", label: "FCT", hint: "Fixed cast ของสกิล", unit: "วิ", step: "0.1" },
     fields: [
-      { key: "fixedReductionSeconds", label: "ลด FCT (วินาที)", hint: "ลบก่อน รวมกันได้", step: "0.1" },
-      { key: "fixedReduction", label: "ลด FCT (%)", hint: "ใส่ค่าสูงสุดตัวเดียว ไม่รวมกัน", step: "1", max: 100 },
+      { key: "fixedReductionSeconds", label: "ลด FCT แบบวินาที", hint: "ลบก่อน รวมกันได้", unit: "วิ", step: "0.1" },
+      { key: "fixedReduction", label: "ลด FCT แบบ %", hint: "ใส่ค่าสูงสุดตัวเดียว ไม่รวมกัน", unit: "%", step: "1", max: 100 },
     ],
   },
   {
     id: "vct",
     title: "VCT",
     note: "DEX/INT กรอกตามหน้าต่างสเตตัส: ตัวเลขหน้า + ตัวเลขหลัง",
-    base: { key: "baseVct", label: "VCT", hint: "Base VCT (วินาที)", step: "0.1" },
+    base: { key: "baseVct", label: "VCT", hint: "Base VCT ของสกิล", unit: "วิ", step: "0.1" },
     fields: [
-      { key: "dex", label: "DEX หน้า", hint: "ตัวเลขหน้า +", step: "1" },
-      { key: "dexBonus", label: "DEX หลัง", hint: "ตัวเลขหลัง +", step: "1" },
-      { key: "int", label: "INT หน้า", hint: "ตัวเลขหน้า +", step: "1" },
-      { key: "intBonus", label: "INT หลัง", hint: "ตัวเลขหลัง +", step: "1" },
-      { key: "vctReductionSeconds", label: "ลด VCT (วินาที)", hint: "ลบก่อน รวมกันได้", step: "0.1" },
-      { key: "gearVctReduction", label: "ลด VCT (เกียร์)", hint: "% (รวมของในกลุ่มนี้)", step: "1", max: 100 },
-      { key: "skillVctReduction", label: "ลด VCT (สกิล)", hint: "% (รวมของในกลุ่มนี้)", step: "1", max: 100 },
+      { key: "dex", pair: true, label: "DEX หน้า", hint: "ตัวเลขหน้า +", unit: "แต้ม", step: "1" },
+      { key: "dexBonus", pair: true, label: "DEX หลัง", hint: "ตัวเลขหลัง +", unit: "แต้ม", step: "1" },
+      { key: "int", pair: true, label: "INT หน้า", hint: "ตัวเลขหน้า +", unit: "แต้ม", step: "1" },
+      { key: "intBonus", pair: true, label: "INT หลัง", hint: "ตัวเลขหลัง +", unit: "แต้ม", step: "1" },
+      { key: "vctReductionSeconds", label: "ลด VCT แบบวินาที", hint: "ลบก่อน รวมกันได้", unit: "วิ", step: "0.1" },
+      { key: "gearVctReduction", label: "ลด VCT จากเกียร์", hint: "รวมของในกลุ่มนี้", unit: "%", step: "1", max: 100 },
+      { key: "skillVctReduction", label: "ลด VCT จากสกิล", hint: "รวมของในกลุ่มนี้", unit: "%", step: "1", max: 100 },
     ],
   },
   {
     id: "wait",
     title: "Global CD",
     note: "รอหลังร่ายเสร็จ: Global CD หรือ ASPD ตัวที่นานกว่า ใช้สกิลไหนไม่ได้",
-    base: { key: "globalCd", label: "Global CD", hint: "ของสกิล (วินาที)", step: "0.1" },
+    base: { key: "globalCd", label: "Global CD", hint: "ของสกิล", unit: "วิ", step: "0.1" },
     fields: [
-      { key: "globalCdReduction", label: "ลด Global CD (%)", hint: "รวมของที่ลด", step: "1", max: 100 },
-      { key: "aspd", label: "ASPD", hint: `สูงสุด ${MAX_ASPD}`, step: "1", max: MAX_ASPD },
+      { key: "globalCdReduction", label: "ลด Global CD แบบ %", hint: "รวมของที่ลด", unit: "%", step: "1", max: 100 },
+      { key: "aspd", label: "ASPD", hint: `สูงสุด ${MAX_ASPD}`, unit: `/ ${MAX_ASPD}`, step: "1", max: MAX_ASPD },
     ],
   },
   {
     id: "cd",
     title: "Skill CD",
     note: "เริ่มนับพร้อม Global CD ใช้สกิลอื่นได้ แต่สกิลเดิมต้องรอ",
-    base: { key: "skillCd", label: "Skill CD", hint: "ของสกิล (วินาที)", step: "0.1" },
+    base: { key: "skillCd", label: "Skill CD", hint: "ของสกิล", unit: "วิ", step: "0.1" },
     fields: [
-      { key: "skillCdReductionSeconds", label: "ลด Skill CD (วินาที)", hint: "ลบก่อน", step: "0.1" },
-      { key: "skillCdReduction", label: "ลด Skill CD (%)", hint: "คูณทีหลัง", step: "1", max: 100 },
+      { key: "skillCdReductionSeconds", label: "ลด Skill CD แบบวินาที", hint: "ลบก่อน", unit: "วิ", step: "0.1" },
+      { key: "skillCdReduction", label: "ลด Skill CD แบบ %", hint: "คูณทีหลัง", unit: "%", step: "1", max: 100 },
     ],
   },
 ];
@@ -377,7 +381,7 @@ export default function CastCalc() {
         </div>
 
         {/* The Novice acts out the bar: casts, then swings at the speed ASPD allows */}
-        <NoviceSwing elapsed={elapsed} castEnd={r.castEnd} swing={r.aspdDelay} cycle={r.reuse} damage={SAMPLE_DAMAGE} />
+        <NoviceSwing elapsed={elapsed} fct={r.fixed} castEnd={r.castEnd} swing={r.aspdDelay} cycle={r.reuse} damage={SAMPLE_DAMAGE} />
 
         {/* How many times a second the same skill can be used over and over, and what a maxed ASPD would change */}
         <div className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-base-300 pt-3">
@@ -427,7 +431,45 @@ export default function CastCalc() {
   );
 }
 
-/* One labelled number field; the dot, when given, is the colour of the part of the bar it feeds. */
+/* The number box with its unit after it, so a player reads "VCT [ 20 ] %" and cannot mistake seconds for per cent.
+   Every unit is dressed the same, whatever it counts: the words say which it is, not how loud the box is. */
+function UnitInput({
+  field,
+  raw,
+  onChange,
+  onNormalize,
+}: {
+  field: FieldDef;
+  raw: Record<keyof CastInput, string>;
+  onChange: (key: keyof CastInput, text: string) => void;
+  onNormalize: (field: FieldDef) => void;
+}) {
+  return (
+    <span className="input input-bordered w-full items-stretch gap-0 overflow-hidden pr-0 font-mono text-base">
+      <input
+        type="number"
+        inputMode="decimal"
+        min="0"
+        max={field.max}
+        step={field.step}
+        value={raw[field.key]}
+        onChange={(e) => onChange(field.key, e.target.value)}
+        onFocus={(e) => e.currentTarget.select()}
+        onBlur={() => onNormalize(field)}
+        aria-label={`${field.label} (${field.unit})`}
+        className="min-w-0 grow scroll-mt-40"
+      />
+      <span
+        aria-hidden="true"
+        className="flex min-w-14 shrink-0 items-center justify-center border-l border-base-300 bg-base-200 px-3 font-sans text-base font-bold text-base-content"
+      >
+        {field.unit}
+      </span>
+    </span>
+  );
+}
+
+/* One labelled number field, name over box; the dot, when given, is the colour of the part of the bar it feeds. */
 function FieldInput({
   field,
   tone,
@@ -442,24 +484,39 @@ function FieldInput({
   onNormalize: (field: FieldDef) => void;
 }) {
   return (
-    <label className="block">
+    <label className="flex flex-col justify-end">
       <span className="flex items-center gap-1.5 text-sm font-semibold">
         {tone && <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${TONE[tone].bar}`} />}
         {field.label}
       </span>
-      <span className="block text-xs opacity-60">{field.hint}</span>
-      <input
-        type="number"
-        inputMode="decimal"
-        min="0"
-        max={field.max}
-        step={field.step}
-        value={raw[field.key]}
-        onChange={(e) => onChange(field.key, e.target.value)}
-        onFocus={(e) => e.currentTarget.select()}
-        onBlur={() => onNormalize(field)}
-        className="input input-bordered mt-1 w-full scroll-mt-40 font-mono"
-      />
+      <span className="mb-1 block text-xs opacity-75">{field.hint}</span>
+      <UnitInput field={field} raw={raw} onChange={onChange} onNormalize={onNormalize} />
+    </label>
+  );
+}
+
+/* A reduction on a line of its own: its name and what it does, then the box with its unit (beside the name when the row is wide, under it when narrow). */
+function FieldRow({
+  field,
+  raw,
+  onChange,
+  onNormalize,
+}: {
+  field: FieldDef;
+  raw: Record<keyof CastInput, string>;
+  onChange: (key: keyof CastInput, text: string) => void;
+  onNormalize: (field: FieldDef) => void;
+}) {
+  return (
+    <label className="@container block py-2.5 first:pt-0 last:pb-0">
+      {/* The name stays on one line. Where the row is wide the box sits beside it; in a narrow column (four groups across) the box goes under it and takes the full width. */}
+      <span className="grid items-center gap-x-3 gap-y-1.5 @md:grid-cols-[minmax(0,1fr)_13rem]">
+        <span className="min-w-0">
+          <span className="block whitespace-nowrap text-sm font-semibold sm:text-base">{field.label}</span>
+          <span className="block text-xs opacity-75">{field.hint}</span>
+        </span>
+        <UnitInput field={field} raw={raw} onChange={onChange} onNormalize={onNormalize} />
+      </span>
     </label>
   );
 }
@@ -507,6 +564,13 @@ function GroupCard({
 }) {
   const tone = TONE[group.id];
   const { value, steps, shortfall } = summaryOf(group.id, r, input);
+  // Each reduction has a line to itself; the number in front and the number behind of DEX / INT share one.
+  const lines: (FieldDef | FieldDef[])[] = [];
+  for (const f of group.fields) {
+    const last = lines[lines.length - 1];
+    if (f.pair && Array.isArray(last)) last.push(f);
+    else lines.push(f.pair ? [f] : f);
+  }
 
   return (
     <section className="rounded-box border border-base-300 bg-base-100 p-4 sm:p-5">
@@ -523,10 +587,18 @@ function GroupCard({
         </p>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-4">
-        {group.fields.map((f) => (
-          <FieldInput key={f.key} field={f} raw={raw} onChange={onChange} onNormalize={onNormalize} />
-        ))}
+      <div className="mt-3 divide-y divide-base-300">
+        {lines.map((line) =>
+          Array.isArray(line) ? (
+            <div key={line[0].key} className="grid grid-cols-2 gap-x-3 gap-y-3 py-2.5 first:pt-0 last:pb-0 sm:gap-x-4">
+              {line.map((f) => (
+                <FieldInput key={f.key} field={f} raw={raw} onChange={onChange} onNormalize={onNormalize} />
+              ))}
+            </div>
+          ) : (
+            <FieldRow key={line.key} field={line} raw={raw} onChange={onChange} onNormalize={onNormalize} />
+          ),
+        )}
       </div>
 
       <div className="mt-4 space-y-1.5 border-t border-base-300 pt-3 text-sm">

@@ -44,6 +44,8 @@ interface Loaded {
   scale: number;
   novice: { x: number; y: number };
   mob: { x: number; y: number; top: number };
+  /** The middle of his head and the top of it, where the Cast gauge hangs. */
+  head: { x: number; top: number };
 }
 
 const union = (all: Bounds | null, b: Bounds | null): Bounds | null =>
@@ -60,7 +62,16 @@ function layout(character: Character, mob: SpriteAsset | undefined): Loaded {
   const scale = Math.min((WIDTH * 0.92) / width, (HEIGHT * 0.92) / (nb.maxY - nb.minY || 1));
   const x = WIDTH / 2 - ((nb.minX + GAP + pb.maxX) / 2) * scale;
   const y = HEIGHT - 16 - nb.maxY * scale;
-  return { character, poring: mob, scale, novice: { x, y }, mob: { x: x + GAP * scale, y, top: y + pb.minY * scale } };
+  // The gauge goes over the head itself, not over what he wears: a costume can stand far higher.
+  const hb = measureCharacter({ body: character.body, head: character.head }, [STAND, CAST].map(novice)) ?? nb;
+  return {
+    character,
+    poring: mob,
+    scale,
+    novice: { x, y },
+    mob: { x: x + GAP * scale, y, top: y + pb.minY * scale },
+    head: { x: x + ((hb.minX + hb.maxX) / 2) * scale, top: y + hb.minY * scale },
+  };
 }
 
 /** `value` brought into 0 up to (not including) `cycle`: a time can run a hair below 0 or past the loop. */
@@ -74,12 +85,15 @@ const within = (value: number, cycle: number) => (((value % cycle) + cycle) % cy
  */
 export default function NoviceSwing({
   elapsed,
+  fct,
   castEnd,
   swing,
   cycle,
   damage,
 }: {
   elapsed: number | null;
+  /** Seconds of Fixed cast; the rest of the cast, up to `castEnd`, is VCT. */
+  fct: number;
   castEnd: number;
   swing: number;
   cycle: number;
@@ -191,6 +205,42 @@ export default function NoviceSwing({
     ctx.drawImage(layers.current.mob, 0, 0);
     ctx.drawImage(layers.current.novice, 0, 0);
 
+    // The Cast gauge over his head while the cast runs, as the game hangs one over a character that casts: the phase
+    // (FCT, then VCT) over a bar that fills across the whole cast, each phase in its colour from the Cast bar.
+    if (elapsed !== null && castEnd > 0 && t < castEnd) {
+      const css = getComputedStyle(document.documentElement);
+      const fctColour = css.getPropertyValue("--color-warning").trim() || "#f59e0b";
+      const vctColour = css.getPropertyValue("--color-primary").trim() || "#0284c7";
+      const width = Math.max(64 * scale, 110);
+      const height = Math.max(6 * scale, 10);
+      const left = loaded.head.x - width / 2;
+      const top = loaded.head.top - 14 - height;
+      const split = (Math.min(Math.max(fct, 0), castEnd) / castEnd) * width;
+      const filled = (t / castEnd) * width;
+      ctx.save();
+      ctx.fillStyle = "rgba(0, 0, 0, 0.85)";
+      ctx.fillRect(left - 2, top - 2, width + 4, height + 4);
+      ctx.fillStyle = "#3a3f47";
+      ctx.fillRect(left, top, width, height);
+      ctx.fillStyle = fctColour;
+      ctx.fillRect(left, top, Math.min(filled, split), height);
+      if (filled > split) {
+        ctx.fillStyle = vctColour;
+        ctx.fillRect(left + split, top, filled - split, height);
+      }
+      ctx.font = `700 ${Math.round(Math.max(18, scale * 9))}px ${getComputedStyle(document.body).fontFamily}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.85)";
+      ctx.fillStyle = "#ffffff";
+      const label = t < fct ? "FCT" : "VCT";
+      ctx.strokeText(label, loaded.head.x, top - 6);
+      ctx.fillText(label, loaded.head.x, top - 6);
+      ctx.restore();
+    }
+
     // Damage numbers: one for the last swing, and for earlier ones that still float when swings come faster than they fade.
     if (Number.isFinite(age)) {
       const text = damage.toLocaleString("en-US");
@@ -213,7 +263,7 @@ export default function NoviceSwing({
       }
       ctx.restore();
     }
-  }, [loaded, elapsed, castEnd, swing, cycle, hitAt, damage]);
+  }, [loaded, elapsed, fct, castEnd, swing, cycle, hitAt, damage]);
 
   // The sprites did not come (no Asset host, offline): leave no empty box, the rest of the page works without him.
   if (failed) return null;
@@ -226,7 +276,7 @@ export default function NoviceSwing({
         height={HEIGHT}
         role="img"
         aria-label="Novice ร่ายแล้วตี Poring ตามหลอด"
-        className="h-[15.75rem] w-72 sm:h-[26.25rem] sm:w-[30rem]"
+        className="h-63 w-72 sm:h-105 sm:w-120"
       />
       <figcaption className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs opacity-80">
         <span>
