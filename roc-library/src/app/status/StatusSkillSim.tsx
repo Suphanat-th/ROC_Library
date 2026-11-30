@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, ChevronRight, Network, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { Check, ChevronRight, ImageDown, LoaderCircle, Network, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { SIM_AWAKEN_NOTE, SIM_JOBS, SIM_JOB_BY_ID, SIM_TIER_LABEL, jobLine, lineageOf, stagesOf } from "@/data/simJobs";
+import { STAT_NAMES } from "@/data/statusSimData";
 import type { CostumeIndex } from "@/types/costume";
-import { SkillLevels, fitSkillLevels, fitStats, overBudget, skillPoints, skillPointsSpent, statusPointsAt, totalSpent } from "@/utils/statusSim";
+import { SkillLevels, fitSkillLevels, fitStats, maxLevelFor, overBudget, skillPoints, skillPointsSpent, slotsOf, stageSpent, statCapAt, statusPointsAt, totalSpent } from "@/utils/statusSim";
 import JobPicker, { PickerJob } from "../costume/JobPicker";
 import NumberBox from "./NumberBox";
 import SkillTreePanel from "./SkillTreePanel";
 import StatusPanel from "./StatusPanel";
+import { renderBuildImage } from "./buildImage";
 import { useSkillTree } from "./useSkillTree";
 
 export type SimPart = "status" | "skill";
@@ -17,7 +19,7 @@ const DEFAULT_JOB = "knight";
 const ONES = [1, 1, 1, 1, 1, 1];
 
 /** The pictures of the jobs come from the Costume simulator's index; without it the chooser still works, only without pictures. */
-function usePickerJobs(): PickerJob[] {
+function usePickerData(): { jobs: PickerJob[]; index: CostumeIndex | null } {
   const [index, setIndex] = useState<CostumeIndex | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -30,12 +32,16 @@ function usePickerJobs(): PickerJob[] {
     };
   }, []);
 
-  return SIM_JOBS.map((job) => {
+  const jobs = SIM_JOBS.map((job): PickerJob => {
     const bodyName = index?.jobs.find((entry) => entry.id === job.costume)?.body[job.gender];
     // Every job is offered to both genders of the chooser; the one body it has stands for it.
     return { id: job.id, label: job.label, tier: job.tier, family: job.family, genders: ["m", "f"], body: bodyName ? { [job.gender]: bodyName } : {} };
   });
+  return { jobs, index };
 }
+
+/** The colour of each stat in the Build image: the dark-mode tokens of globals.css (the picture is always dark). */
+const STAT_IMAGE_COLOUR = ["#f87171", "#38bdf8", "#facc15", "#a78bfa", "#4ade80", "#fb923c"];
 
 /**
  * One of the two buttons under the job bar, each a glowing screen with the points still free in a part. It is the tab that
@@ -125,7 +131,8 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
   const [skills, setSkills] = useState<SkillLevels>({});
 
   const tree = useSkillTree();
-  const pickerJobs = usePickerJobs();
+  const { jobs: pickerJobs, index: costumeIndex } = usePickerData();
+  const [imageState, setImageState] = useState<"idle" | "busy" | "error">("idle");
 
   /** Both addresses open the same page: moving between the parts changes the address without leaving it. */
   const setPart = (next: SimPart) => {
@@ -157,6 +164,54 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
   const changeJobLevel = (value: number) => {
     setJobLevel(value);
     if (tree && (skillPointsSpent(tree, skills) > skillPoints(job, value) || overBudget(tree, stagesOf(job, value), skills))) setSkills({});
+  };
+
+  /** Saves the whole simulator, as it stands, as one picture (see GLOSSARY, Build image). */
+  const saveImage = async () => {
+    if (!tree) return;
+    setImageState("busy");
+    try {
+      const stages = stagesOf(job, jobLevel).map((stage) => ({
+        label: stage.label,
+        used: stageSpent(tree, stage, skills),
+        budget: stage.budget,
+        skills: stage.tabs
+          .flatMap((jt) => slotsOf(tree, jt))
+          .map(([, id]) => ({ id, info: tree.skills[id], level: skills[id] ?? 0 }))
+          .filter((entry) => entry.info && entry.level > 0)
+          .map((entry) => ({ name: entry.info.n, level: entry.level, max: maxLevelFor(entry.info, job.jt), icon: entry.info.i, quest: !!entry.info.q })),
+      }));
+      const bodyName = costumeIndex?.jobs.find((entry) => entry.id === job.costume)?.body[job.gender];
+      const blob = await renderBuildImage({
+        jobName: job.label,
+        jobLine: jobLine(job),
+        baseLevel,
+        jobLevel,
+        stats: STAT_NAMES.map((name, index) => ({ name, value: stats[index], colour: STAT_IMAGE_COLOUR[index] })),
+        statCap: statCapAt(baseLevel),
+        statusUsed: statusSpent,
+        statusTotal,
+        skillUsed: skillSpent,
+        skillTotal,
+        stages,
+        icons: tree.icons,
+        portrait: bodyName ? { gender: job.gender, bodyName } : undefined,
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.download = `${job.label.replace(/\s+/g, "_")}_Base${baseLevel}_Job${jobLevel}.png`;
+      link.href = url;
+      link.rel = "noopener";
+      link.style.display = "none";
+      // Android Chrome ignores a click on a link that is not in the page.
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      setImageState("idle");
+    } catch {
+      setImageState("error");
+    }
   };
 
   const reset = () => {
@@ -214,10 +269,27 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
             <NumberBox value={jobLevel} min={1} max={job.jobCap} onCommit={changeJobLevel} label="Job level" className="w-full sm:w-24" />
           </label>
         </div>
-        <button type="button" className="btn btn-outline min-h-11" onClick={reset} title="คืนเลเวลเป็นค่าสูงสุดและเอาแต้มทั้งหมดออก">
-          <RotateCcw aria-hidden="true" className="h-4 w-4" />
-          เริ่มใหม่
-        </button>
+        <div className="flex gap-2">
+          <button type="button" className="btn btn-outline min-h-11 flex-1 sm:flex-none" onClick={reset} title="คืนเลเวลเป็นค่าสูงสุดและเอาแต้มทั้งหมดออก">
+            <RotateCcw aria-hidden="true" className="h-4 w-4" />
+            เริ่มใหม่
+          </button>
+          <button
+            type="button"
+            className="btn btn-primary min-h-11 flex-1 sm:flex-none"
+            onClick={saveImage}
+            disabled={!tree || imageState === "busy"}
+            title="บันทึกภาพรวมของ Simulator เป็นรูป PNG"
+          >
+            {imageState === "busy" ? <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" /> : <ImageDown aria-hidden="true" className="h-4 w-4" />}
+            {imageState === "busy" ? "กำลังสร้างรูป…" : "บันทึกเป็นรูป"}
+          </button>
+        </div>
+        {imageState === "error" && (
+          <p role="alert" className="text-sm text-error sm:col-span-full">
+            สร้างรูปไม่สำเร็จ ลองอีกครั้ง
+          </p>
+        )}
       </section>
 
       <div role="tablist" aria-label="เลือกส่วนของ Simulator" className="grid gap-3 sm:grid-cols-2">
