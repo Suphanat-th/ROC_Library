@@ -67,7 +67,7 @@ export async function loadWorn(
     return asset && { kind: "headgear", asset };
   }
   // A Custom Costume is one design for every job.
-  if (item.custom) return { kind: "costume", asset: await loadCustomCostume(item.custom.key) };
+  if (item.custom) return { kind: "costume", asset: await loadCustomCostume(item.custom.key, item.custom.version) };
   // A Robe has an animation file for each job; its picture is the job's own file, or one shared by every job.
   const pack = `rb/${item.key}_${gender}.rcp`;
   const names = await packFileNames(pack);

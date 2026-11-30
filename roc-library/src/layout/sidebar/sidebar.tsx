@@ -72,16 +72,6 @@ const fileTree: FileTreeItem[] = [
     membersOnly: true,
   },
   {
-    id: "status-sim",
-    tone: "info",
-    name: "Simulator Status & Skill ROC",
-    type: "file",
-    icon: "muad",
-    href: "/status",
-    alsoAt: ["/skill"],
-    membersOnly: true,
-  },
-  {
     id: "features",
     tone: "primary",
     name: "Features",
@@ -222,6 +212,16 @@ const fileTree: FileTreeItem[] = [
     icon: "scroll",
     href: "/random-scroll",
   },
+  {
+    // Open to everyone, so it sits in "More" (not "Member").
+    id: "status-sim",
+    tone: "info",
+    name: "Simulator Status & Skill ROC",
+    type: "file",
+    icon: "muad",
+    href: "/status",
+    alsoAt: ["/skill"],
+  },
   // {
   //   id: "atkcalc",
   //   name: "ATK Calculator",
@@ -324,7 +324,7 @@ const toolDesc: Record<string, string> = {
   "patch-convert": "แปลงข้อมูลแพตช์ (สำหรับ Member)",
   costume: "ลองแต่งตัวละคร อาชีพ ผม สี และ Costume (สำหรับ Member)",
   "cast-calc": "คำนวณเวลาร่ายสกิล Fixed cast / VCT / Delay (สำหรับ Member)",
-  "status-sim": "จำลองการอัพสเตตัสและสกิลของทุกอาชีพ (สำหรับ Member)",
+  "status-sim": "จำลองการอัพสเตตัสและสกิลของทุกอาชีพ",
   lab: "รหัสเข้าห้องแล็บกลางประจำวัน",
   monster: "มอนสเตอร์ EXP/JOB x3 ของรอบนี้",
   endlesstower: "ข้อมูล Endless Tower",

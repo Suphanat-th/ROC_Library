@@ -1,6 +1,6 @@
-import StatusSkillGate from "../status/StatusSkillGate";
+import StatusSkillSim from "../status/StatusSkillSim";
 
 // The same page as /status, opened on the Skill tree part.
 export default function SkillPage() {
-  return <StatusSkillGate part="skill" />;
+  return <StatusSkillSim initialPart="skill" />;
 }

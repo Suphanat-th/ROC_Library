@@ -29,6 +29,9 @@ interface Manifest {
  */
 export const customFileUrl = (path: string) => (process.env.NODE_ENV === "production" ? costumeFileUrl(path) : `/assets/costume/${path}`);
 
+/** The same, with the costume's version, so a design that was made again is fetched afresh instead of from the Asset host's cache. */
+const versionedUrl = (path: string, version?: number) => customFileUrl(version ? `${path}?v=${version}` : path);
+
 /** The part of the clock the frames are counted in: every frame lasts a whole number of these, in milliseconds. */
 const TICK_MS = 10;
 
@@ -50,8 +53,8 @@ const DIRECTION_VIEW: { view: string; mirror: boolean }[] = [
 
 const cache = new Map<string, Promise<SpriteAsset>>();
 
-async function loadView(key: string, view: View, columns: number, count: number): Promise<SPRFrame[]> {
-  const res = await fetch(customFileUrl(`cc/${key}/${view.file}`));
+async function loadView(key: string, view: View, columns: number, count: number, version?: number): Promise<SPRFrame[]> {
+  const res = await fetch(versionedUrl(`cc/${key}/${view.file}`, version));
   if (!res.ok) throw new Error(`${res.status} ${view.file}`);
   const bitmap = await createImageBitmap(await res.blob());
   const canvas = document.createElement("canvas");
@@ -66,14 +69,14 @@ async function loadView(key: string, view: View, columns: number, count: number)
   });
 }
 
-async function build(key: string): Promise<SpriteAsset> {
-  const res = await fetch(customFileUrl(`cc/${key}/manifest.json`));
+async function build(key: string, version?: number): Promise<SpriteAsset> {
+  const res = await fetch(versionedUrl(`cc/${key}/manifest.json`, version));
   if (!res.ok) throw new Error(`${res.status} manifest`);
   const manifest = (await res.json()) as Manifest;
   const count = manifest.frameMs.length;
 
   const names = Object.keys(manifest.views);
-  const pictures = await Promise.all(names.map((name) => loadView(key, manifest.views[name], manifest.columns, count)));
+  const pictures = await Promise.all(names.map((name) => loadView(key, manifest.views[name], manifest.columns, count, version)));
   const frames = pictures.flat();
   const firstOf = (name: string) => names.indexOf(name) * count;
 
@@ -106,14 +109,15 @@ async function build(key: string): Promise<SpriteAsset> {
   return { spr: { palette: new Uint8Array(1024), frames, indexedCount: 0 }, act: { actions } };
 }
 
-/** The sprite of a Custom Costume, loaded once. */
-export function loadCustomCostume(key: string): Promise<SpriteAsset> {
-  let found = cache.get(key);
+/** The sprite of a Custom Costume, loaded once. `version` goes up whenever its pictures are made again. */
+export function loadCustomCostume(key: string, version?: number): Promise<SpriteAsset> {
+  const id = `${key}|${version ?? ""}`;
+  let found = cache.get(id);
   if (!found) {
-    found = build(key);
+    found = build(key, version);
     // A failed load is tried again next time rather than remembered.
-    found.catch(() => cache.delete(key));
-    cache.set(key, found);
+    found.catch(() => cache.delete(id));
+    cache.set(id, found);
   }
   return found;
 }

@@ -7,7 +7,7 @@
       "slots": ["garment"],
       "key": "chizendaisu_mb",
       "genders": ["m", "f"],
-      "custom": { "key": "chizendaisu_mb" },
+      "custom": { "key": "chizendaisu_mb", "version": 2 },
       "iconUrl": "cc/chizendaisu_mb/cover.png"
     }
   ]

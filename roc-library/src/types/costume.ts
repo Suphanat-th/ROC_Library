@@ -46,7 +46,7 @@ export interface CostumeItem {
   /** The item has no picture to wear, only an effect (some Costumes are). */
   noSprite?: boolean;
   /** A Custom Costume (see GLOSSARY): its pictures are the design's, in `cc/<key>/` of the costume files, not the game's. */
-  custom?: { key: string };
+  custom?: { key: string; version?: number };
   /** The inventory icon of an item that is not in the game's icon picture: a file under the costume files. */
   iconUrl?: string;
 }
