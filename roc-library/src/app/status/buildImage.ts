@@ -10,6 +10,8 @@ export interface BuildImageSkill {
   max: number;
   /** Where its icon sits in the icon picture. */
   icon?: number;
+  /** Its place in the game's skill window (seven cells to a row). */
+  slot: number;
   quest: boolean;
 }
 
@@ -290,9 +292,7 @@ export async function renderBuildImage(data: BuildImageData): Promise<Blob> {
       text("ยังไม่ได้ใส่แต้มสกิล", WIDTH / 2, y + 52, 26, MUTED, { align: "center" });
       y += 84 + 24;
     }
-    const cols = 6;
     const sGap = 12;
-    const sW = (WIDTH - PAD * 2 - sGap * (cols - 1)) / cols;
     const sH = 104;
     for (const stage of shown) {
       text(stage.label, PAD, y + 28, 28, TEXT, { bold: true });
@@ -300,9 +300,17 @@ export async function renderBuildImage(data: BuildImageData): Promise<Blob> {
       ctx.fillStyle = "rgba(56,189,248,0.25)";
       ctx.fillRect(PAD, y + 40, WIDTH - PAD * 2, 2);
       y += 58;
-      stage.skills.forEach((skill, index) => {
-        const x = PAD + (index % cols) * (sW + sGap);
-        const ty = y + Math.floor(index / cols) * (sH + sGap);
+
+      // The skills are set out as the game's skill window sets them (seven cells to a row), only those with points, with the
+      // rows and the columns nobody uses left out so the board stays close together.
+      const columnsUsed = [...new Set(stage.skills.map((skill) => skill.slot % 7))].sort((a, b) => a - b);
+      const rowsUsed = [...new Set(stage.skills.map((skill) => Math.floor(skill.slot / 7)))].sort((a, b) => a - b);
+      const sW = Math.min(160, (WIDTH - PAD * 2 - sGap * (columnsUsed.length - 1)) / columnsUsed.length);
+      const boardW = columnsUsed.length * sW + (columnsUsed.length - 1) * sGap;
+      const left = PAD + (WIDTH - PAD * 2 - boardW) / 2;
+      stage.skills.forEach((skill) => {
+        const x = left + columnsUsed.indexOf(skill.slot % 7) * (sW + sGap);
+        const ty = y + rowsUsed.indexOf(Math.floor(skill.slot / 7)) * (sH + sGap);
         const full = !skill.quest && skill.level >= skill.max;
         panel(x, ty, sW, sH, 14, PANEL, full ? "rgba(74,222,128,0.6)" : "rgba(56,189,248,0.3)");
         panel(x + 10, ty + 10, 44, 44, 10, PANEL_DEEP);
@@ -324,7 +332,7 @@ export async function renderBuildImage(data: BuildImageData): Promise<Blob> {
         const lines = wrap(ctx, skill.name, sW - 20, 2);
         lines.forEach((line, row) => text(line, x + 10, ty + 76 + row * 18, 15, TEXT));
       });
-      y += Math.ceil(stage.skills.length / cols) * (sH + sGap) + 10;
+      y += rowsUsed.length * (sH + sGap) + 10;
     }
 
     // Foot: the dog logo and the address.

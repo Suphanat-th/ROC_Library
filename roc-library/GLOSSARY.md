@@ -289,7 +289,7 @@ The Tool shown to players as "Simulator Status & Skill ROC", one page with two p
 _Avoid_: Build calculator, ro-calc, Stat calculator
 
 **Build image**:
-The picture the "บันทึกเป็นรูป" button of the Status & Skill simulator saves: one dark HUD card, the same whichever Theme mode the player has, that sums up the whole simulator as it stands, from either part. It holds the logo and the tool's name, the job (its picture, name, the path to it, Base and Job level), the six stats as the player gave them (the Job bonus is left out) with the status points used and left, the skill points used and left, each class stage with the skills that have points (icon, level out of the highest, quest skills switched on marked) and, at the foot, the dog Logo mark and the site's address. It is a PNG 1080 wide, drawn at twice that for sharpness, named after the job and levels without spaces (such as Sniper_Base99_Job70.png), and only downloaded, not shared or copied.
+The picture the "บันทึกเป็นรูป" button of the Status & Skill simulator saves: one dark HUD card, the same whichever Theme mode the player has, that sums up the whole simulator as it stands, from either part. It holds the logo and the tool's name, the job (its picture, name, the path to it, Base and Job level), the six stats as the player gave them (the Job bonus is left out) with the status points used and left, the skill points used and left, each class stage with the skills that have points set out as the game's skill window sets them (its own places, seven cells to a row, only the skills with points, empty rows and columns left out; icon, level out of the highest, quest skills switched on marked) and, at the foot, the dog Logo mark and the site's address. It is a PNG 1080 wide, drawn at twice that for sharpness, named after the job and levels without spaces (such as Sniper_Base99_Job70.png), and only downloaded, not shared or copied.
 _Avoid_: Screenshot, export card
 
 **Level cap**:
@@ -313,7 +313,7 @@ One class of the line that leads to a job, with the skill points that class give
 _Avoid_: Tier (that is the Class tier), step, C1 / C2 (not used on the page)
 
 **Raise with needs**:
-What a click on a skill's "+" does in the Skill tree when the skill needs other skills first: it raises each of them (and what they need) to the level asked for and then the skill itself, in one step, taking the points of the whole chain, and says which skills it raised. When the points left do not cover the chain, or a needed skill is not in the job's line, it does nothing and says why. A skill from a quest in the chain is switched on free.
+What a click on a skill's "+" does in the Skill tree when the skill needs other skills first: it raises each of them (and what they need) to the level asked for and then the skill itself, in one step, taking the points of the whole chain, and says which skills it raised. When the points left do not cover the chain, or a needed skill is not in the job's line, it does nothing and says why. The "max" button goes as high as the points left and the class's own points allow (the skills it needs included): with 6 points left it raises the skill by the levels 6 points buy, and only says it cannot when not even one more level fits. A skill from a quest in the chain is switched on free.
 _Avoid_: Auto-learn, auto prerequisite
 
 **Quest skill**:

@@ -126,6 +126,18 @@ export default function SkillTreePanel({
   /** The skills the job has, in every tab of its line. */
   const available = new Set(job.tabs.flatMap((jt) => slotsOf(tree, jt).map(([, id]) => id)));
 
+  /** What raising a skill to `target` (one more level when none is given) would take, or why it cannot be done. */
+  const attempt = (id: number, target?: number) => {
+    // The needs of the skill are raised first, with the points the whole chain takes.
+    const plan = planRaise(tree, id, job.jt, levels, available, target);
+    if ("error" in plan) return { error: plan.error };
+    if (plan.cost > left) return { error: `ต้องใช้ ${plan.cost} แต้ม (รวมสกิลที่ต้องมีก่อน) แต่เหลือ ${left}` };
+    // The classes come in order: a class's points are used up before the next one's skills can take any.
+    const blocked = checkStages(tree, job.jt, stages, levels, plan.levels);
+    if (blocked) return { error: blocked };
+    return { plan };
+  };
+
   const change = (id: number, delta: 1 | -1 | "max") => {
     if (delta === -1) {
       const now = levels[id] ?? 0;
@@ -141,31 +153,38 @@ export default function SkillTreePanel({
       onChange(next);
       return;
     }
-    // A click on a skill whose needs are not met raises those first, with the points the whole chain takes; "max" goes
-    // straight to the skill's highest level the same way, when the points left cover all of it.
+
     const skill = tree.skills[id];
-    const plan = planRaise(tree, id, job.jt, levels, available, delta === "max" && skill ? maxLevelFor(skill, job.jt) : undefined);
-    if ("error" in plan) {
-      setNotice({ tone: "error", text: plan.error });
+    const top = skill ? maxLevelFor(skill, job.jt) : (levels[id] ?? 0) + 1;
+    // "+" is one level more; "max" goes as high as it can: the highest level that the points left (and the points of the
+    // class) cover, the skills it needs included, down to one level more when that is all they cover.
+    let result: ReturnType<typeof attempt> = { error: "" };
+    let reached = (levels[id] ?? 0) + 1;
+    if (delta === "max") {
+      for (let target = top; target > (levels[id] ?? 0); target--) {
+        result = attempt(id, target);
+        if (result.plan) {
+          reached = target;
+          break;
+        }
+      }
+    } else {
+      result = attempt(id);
+    }
+    const plan = result.plan;
+    if (!plan) {
+      setNotice({ tone: "error", text: result.error ?? "" });
       return;
     }
-    if (plan.cost > left) {
-      setNotice({ tone: "error", text: `ต้องใช้ ${plan.cost} แต้ม (รวมสกิลที่ต้องมีก่อน) แต่เหลือ ${left}` });
-      return;
-    }
-    // The classes come in order: a class's points are used up before the next one's skills can take any.
-    const blocked = checkStages(tree, job.jt, stages, levels, plan.levels);
-    if (blocked) {
-      setNotice({ tone: "error", text: blocked });
-      return;
-    }
+
     onChange(plan.levels);
     const extra = plan.steps.filter((step) => step.id !== id);
+    const short = delta === "max" && reached < top ? ` (ใช้แต้มที่เหลือได้เท่านี้ จากสูงสุด Lv ${top})` : "";
     setNotice(
       extra.length
-        ? { tone: "info", text: `เพิ่มสกิลที่ต้องมีก่อนให้: ${extra.map((step) => `${tree.skills[step.id]?.n} Lv ${step.from}→${step.to}`).join(", ")} (ใช้ ${plan.cost} แต้ม)` }
+        ? { tone: "info", text: `เพิ่มสกิลที่ต้องมีก่อนให้: ${extra.map((step) => `${tree.skills[step.id]?.n} Lv ${step.from}→${step.to}`).join(", ")} (ใช้ ${plan.cost} แต้ม)${short}` }
         : delta === "max"
-          ? { tone: "info", text: `${skill?.n} ขึ้นเป็น Lv ${maxLevelFor(skill, job.jt)} (ใช้ ${plan.cost} แต้ม)` }
+          ? { tone: "info", text: `${skill?.n} ขึ้นเป็น Lv ${reached} (ใช้ ${plan.cost} แต้ม)${short}` }
           : null,
     );
   };
@@ -219,7 +238,7 @@ export default function SkillTreePanel({
       <button
         type="button"
         aria-label={`${skill.n} ขึ้นเลเวลสูงสุด`}
-        title="ขึ้น Lv สูงสุด (รวมสกิลที่ต้องมีก่อน) ถ้าแต้มพอ"
+        title="ขึ้น Lv สูงสุด (รวมสกิลที่ต้องมีก่อน) ถ้าแต้มไม่พอ จะขึ้นเท่าที่แต้มที่เหลือไหว"
         disabled={level >= max}
         onClick={() => change(id, "max")}
         className={maxOnOwnRow ? "btn btn-outline btn-xs min-h-7 w-16 gap-0.5 px-1 text-[10px]" : `btn btn-square btn-sm btn-outline ${size}`}

@@ -177,9 +177,9 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
         budget: stage.budget,
         skills: stage.tabs
           .flatMap((jt) => slotsOf(tree, jt))
-          .map(([, id]) => ({ id, info: tree.skills[id], level: skills[id] ?? 0 }))
+          .map(([slot, id]) => ({ slot, id, info: tree.skills[id], level: skills[id] ?? 0 }))
           .filter((entry) => entry.info && entry.level > 0)
-          .map((entry) => ({ name: entry.info.n, level: entry.level, max: maxLevelFor(entry.info, job.jt), icon: entry.info.i, quest: !!entry.info.q })),
+          .map((entry) => ({ slot: entry.slot, name: entry.info.n, level: entry.level, max: maxLevelFor(entry.info, job.jt), icon: entry.info.i, quest: !!entry.info.q })),
       }));
       const bodyName = costumeIndex?.jobs.find((entry) => entry.id === job.costume)?.body[job.gender];
       const blob = await renderBuildImage({
