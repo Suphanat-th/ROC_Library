@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Check, ChevronRight, Network, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { SIM_AWAKEN_NOTE, SIM_JOBS, SIM_JOB_BY_ID, SIM_TIER_LABEL, jobLine, lineageOf, stagesOf } from "@/data/simJobs";
 import type { CostumeIndex } from "@/types/costume";
-import { SkillLevels, fitSkillLevels, fitStats, skillPoints, skillPointsSpent, statusPointsAt, totalSpent } from "@/utils/statusSim";
+import { SkillLevels, fitSkillLevels, fitStats, overBudget, skillPoints, skillPointsSpent, statusPointsAt, totalSpent } from "@/utils/statusSim";
 import JobPicker, { PickerJob } from "../costume/JobPicker";
 import NumberBox from "./NumberBox";
 import SkillTreePanel from "./SkillTreePanel";
@@ -38,8 +38,9 @@ function usePickerJobs(): PickerJob[] {
 }
 
 /**
- * One of the two readouts under the job bar: a glowing screen with the points still free in a part. It is also the
- * tab that opens that part, so the budget of both parts is always in view.
+ * One of the two buttons under the job bar, each a glowing screen with the points still free in a part. It is the tab that
+ * opens that part, so it looks like a button (an icon, the part's name, a cue that says "open" or "now showing") and the
+ * budget of both parts is always in view.
  */
 function Readout({
   part,
@@ -60,6 +61,7 @@ function Readout({
   total: number;
   onPick: () => void;
 }) {
+  const Icon = part === "status" ? SlidersHorizontal : Network;
   return (
     <button
       type="button"
@@ -68,22 +70,42 @@ function Readout({
       aria-selected={active}
       aria-controls={`panel-${part}`}
       onClick={onPick}
-      className={`sim-screen group flex min-h-24 flex-col justify-between gap-1 p-3 text-left transition-[opacity,box-shadow,transform] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-4 ${
-        active ? "ring-2 ring-primary ring-offset-2 ring-offset-base-200" : "opacity-70 hover:opacity-100"
+      className={`sim-screen group flex min-w-0 cursor-pointer items-center gap-3 p-3 text-left transition-[opacity,box-shadow,transform] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.99] sm:p-4 ${
+        active ? "ring-2 ring-primary ring-offset-2 ring-offset-base-200" : "opacity-80 hover:-translate-y-0.5 hover:opacity-100"
       }`}
     >
-      <span className="hud-mono flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-300">
-        <span>{title}</span>
-        <span className="text-sky-200/70 normal-case tracking-normal">{caption}</span>
+      <span
+        aria-hidden="true"
+        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-field border text-sky-100 ${active ? "border-sky-300 bg-sky-400/30" : "border-sky-300/40 bg-sky-400/10"}`}
+      >
+        <Icon className="h-6 w-6" />
       </span>
-      <span className="flex items-end justify-between gap-2">
-        <span className="sim-digits hud-mono text-4xl font-bold leading-none tabular-nums sm:text-5xl" aria-label={`แต้มที่เหลือ ${left}`}>
+      <span className="min-w-0 flex-1 leading-tight">
+        <span className="block text-base font-black text-sky-50 sm:text-lg">{title}</span>
+        <span className="hud-mono block text-[11px] text-sky-200/75">
+          {caption} · ใช้แล้ว {spent.toLocaleString()} / {total.toLocaleString()}
+        </span>
+        <span
+          className={`hud-mono mt-1.5 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+            active ? "bg-primary text-primary-content" : "bg-sky-400/20 text-sky-100 group-hover:bg-sky-400/35"
+          }`}
+        >
+          {active ? (
+            <>
+              <Check aria-hidden="true" className="h-3 w-3" /> กำลังดูอยู่
+            </>
+          ) : (
+            <>
+              แตะเพื่อเปิด <ChevronRight aria-hidden="true" className="h-3 w-3" />
+            </>
+          )}
+        </span>
+      </span>
+      <span className="shrink-0 text-right leading-none">
+        <span className="sim-digits hud-mono block text-3xl font-bold tabular-nums sm:text-4xl" aria-label={`แต้มที่เหลือ ${left}`}>
           {left.toLocaleString()}
         </span>
-        <span className="hud-mono pb-0.5 text-right text-[11px] leading-tight text-sky-200/80">
-          ใช้แล้ว {spent.toLocaleString()}
-          <br />/ {total.toLocaleString()}
-        </span>
+        <span className="hud-mono mt-1 block text-[10px] text-sky-200/70">แต้มที่เหลือ</span>
       </span>
     </button>
   );
@@ -134,7 +156,7 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
 
   const changeJobLevel = (value: number) => {
     setJobLevel(value);
-    if (tree && skillPointsSpent(tree, skills) > skillPoints(job, value)) setSkills({});
+    if (tree && (skillPointsSpent(tree, skills) > skillPoints(job, value) || overBudget(tree, stagesOf(job, value), skills))) setSkills({});
   };
 
   const reset = () => {
@@ -150,21 +172,21 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
   const skillSpent = tree ? skillPointsSpent(tree, skills) : 0;
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-4 p-3 sm:p-5">
+    <main className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-4 p-3 sm:p-5">
       <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
         <div>
           <p className="hud-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Members · Simulator</p>
           <h1 className="text-2xl font-black leading-tight sm:text-3xl">Status &amp; Skill ROC</h1>
         </div>
-        <p className="max-w-md text-xs text-base-content/70 sm:text-right">
+        <p className="hidden max-w-md text-xs text-base-content/70 sm:block sm:text-right">
           จำลองการอัพสเตตัสและสกิลของ Class 1-2, High Class, Extended และ Awakened ค่าที่กรอกไม่ถูกบันทึก ปิดหน้าแล้วเริ่มใหม่
         </p>
       </header>
 
       <section aria-label="อาชีพและเลเวล" className="sim-hud grid gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-end sm:p-4">
         <div>
-          <span className="hud-mono mb-1 block text-[11px] font-semibold uppercase tracking-wider text-base-content/60">อาชีพ</span>
           <JobPicker
+            featured
             jobs={pickerJobs}
             gender="m"
             value={job.id}
@@ -198,12 +220,12 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
         </button>
       </section>
 
-      <div role="tablist" aria-label="ส่วนของหน้า" className="grid grid-cols-2 gap-3">
+      <div role="tablist" aria-label="เลือกส่วนของ Simulator" className="grid gap-3 sm:grid-cols-2">
         <Readout
           part="status"
           active={part === "status"}
-          title="Status"
-          caption="แต้มสเตตัส"
+          title="Simulator Status"
+          caption="แจกสเตตัส"
           left={statusTotal - statusSpent}
           spent={statusSpent}
           total={statusTotal}
@@ -212,8 +234,8 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
         <Readout
           part="skill"
           active={part === "skill"}
-          title="Skill tree"
-          caption="แต้มสกิล"
+          title="Simulator Skill Tree"
+          caption="แจกสกิล"
           left={skillTotal - skillSpent}
           spent={skillSpent}
           total={skillTotal}

@@ -1,19 +1,34 @@
 "use client";
 
-import { useState } from "react";
-import { Check, ChevronRight, Lock, Minus, Plus, RotateCcw, ScrollText, Sparkles, TriangleAlert } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Check, ChevronRight, ChevronsUp, Lock, Minus, Plus, RotateCcw, ScrollText, Sparkles } from "lucide-react";
 import { SimJob, SkillStage, TAB_LABEL } from "@/data/simJobs";
 import type { SkillInfo, SkillTreeFile } from "@/types/skillTree";
-import { SkillLevels, canLower, maxLevelFor, needsFor, needsMet, planRaise, skillPointsSpent, slotsOf } from "@/utils/statusSim";
+import { SkillLevels, canLower, checkStages, maxLevelFor, needsFor, needsMet, planRaise, skillPointsSpent, slotsOf, stageNeed, stageSpent as spentIn } from "@/utils/statusSim";
 import { useSkillDescriptions } from "./useSkillTree";
 
 const COLUMNS = 7;
 /* A cell is wider than its two buttons side by side, so the buttons of neighbouring skills never touch. */
-const CELL_W = 96;
-const CELL_H = 142;
+const CELL_W = 108;
+const CELL_H = 196;
+/* On a phone the same board is drawn with a narrower cell, and the columns no skill uses are left out, so most boards
+   fit across the screen and the rest scroll sideways. */
+const NARROW_W = 96;
+const NARROW_H = 188;
+/* Each skill is a card (icon, name, its buttons) set in its cell with this much room around it: the space between two
+   cards is the gap, so a skill's buttons never touch the next skill's icon or buttons. */
+const GAP = 16;
+const NARROW_GAP = 12;
+
+const NARROW_QUERY = "(max-width: 639px)";
+const watchNarrow = (notify: () => void) => {
+  const query = window.matchMedia(NARROW_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+/** Whether the screen is a phone's width. */
+const useNarrow = () => useSyncExternalStore(watchNarrow, () => window.matchMedia(NARROW_QUERY).matches, () => false);
 const ICON = 36;
-/** Where the middle of an icon sits below the top of its cell. */
-const ICON_MIDDLE = 32;
 
 function SkillIcon({ tree, skill, size = ICON, dim = false }: { tree: SkillTreeFile; skill: SkillInfo; size?: number; dim?: boolean }) {
   const { url, size: source, columns } = tree.icons;
@@ -54,6 +69,14 @@ const FRAME: Record<State, string> = {
   maxed: "border-success bg-success/10",
 };
 
+/** The card a skill sits in, by state (the icon inside keeps its own frame). */
+const CARD: Record<State, string> = {
+  locked: "border-base-300/60 bg-base-100/60",
+  open: "border-base-300 bg-base-100/90",
+  started: "border-primary/50 bg-base-100/95",
+  maxed: "border-success/60 bg-base-100/95",
+};
+
 /** What stops a locked skill: its needs that are not met yet, in words. */
 function missing(tree: SkillTreeFile, skill: SkillInfo, jt: number, levels: SkillLevels) {
   return needsFor(skill, jt)
@@ -87,28 +110,41 @@ export default function SkillTreePanel({
   /** What the last click did beyond the skill itself, or why it did nothing. */
   const [notice, setNotice] = useState<{ tone: "info" | "error"; text: string } | null>(null);
   const descriptions = useSkillDescriptions(picked !== null);
+  const narrow = useNarrow();
+  const detailsRef = useRef<HTMLElement>(null);
+
+  // On a phone the details sit under a tall board: bring them into view when a skill is picked.
+  useEffect(() => {
+    if (narrow && picked !== null) detailsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [narrow, picked]);
 
   const spent = skillPointsSpent(tree, levels);
   const left = total - spent;
   const here = Math.min(stageIndex, stages.length - 1);
   const shown = stages[here]?.tabs ?? [];
-  const place = (slot: number) => ({ left: (slot % COLUMNS) * CELL_W, top: Math.floor(slot / COLUMNS) * CELL_H });
 
   /** The skills the job has, in every tab of its line. */
   const available = new Set(job.tabs.flatMap((jt) => slotsOf(tree, jt).map(([, id]) => id)));
 
-  const change = (id: number, delta: 1 | -1) => {
-    if (delta < 0) {
+  const change = (id: number, delta: 1 | -1 | "max") => {
+    if (delta === -1) {
       const now = levels[id] ?? 0;
       const next = { ...levels };
       if (now <= 1) delete next[id];
       else next[id] = now - 1;
+      const blocked = checkStages(tree, job.jt, stages, levels, next);
+      if (blocked) {
+        setNotice({ tone: "error", text: blocked });
+        return;
+      }
       setNotice(null);
       onChange(next);
       return;
     }
-    // A click on a skill whose needs are not met raises those first, with the points the whole chain takes.
-    const plan = planRaise(tree, id, job.jt, levels, available);
+    // A click on a skill whose needs are not met raises those first, with the points the whole chain takes; "max" goes
+    // straight to the skill's highest level the same way, when the points left cover all of it.
+    const skill = tree.skills[id];
+    const plan = planRaise(tree, id, job.jt, levels, available, delta === "max" && skill ? maxLevelFor(skill, job.jt) : undefined);
     if ("error" in plan) {
       setNotice({ tone: "error", text: plan.error });
       return;
@@ -117,12 +153,20 @@ export default function SkillTreePanel({
       setNotice({ tone: "error", text: `ต้องใช้ ${plan.cost} แต้ม (รวมสกิลที่ต้องมีก่อน) แต่เหลือ ${left}` });
       return;
     }
+    // The classes come in order: a class's points are used up before the next one's skills can take any.
+    const blocked = checkStages(tree, job.jt, stages, levels, plan.levels);
+    if (blocked) {
+      setNotice({ tone: "error", text: blocked });
+      return;
+    }
     onChange(plan.levels);
     const extra = plan.steps.filter((step) => step.id !== id);
     setNotice(
       extra.length
         ? { tone: "info", text: `เพิ่มสกิลที่ต้องมีก่อนให้: ${extra.map((step) => `${tree.skills[step.id]?.n} Lv ${step.from}→${step.to}`).join(", ")} (ใช้ ${plan.cost} แต้ม)` }
-        : null,
+        : delta === "max"
+          ? { tone: "info", text: `${skill?.n} ขึ้นเป็น Lv ${maxLevelFor(skill, job.jt)} (ใช้ ${plan.cost} แต้ม)` }
+          : null,
     );
   };
 
@@ -135,16 +179,22 @@ export default function SkillTreePanel({
   };
 
   /** Points put into a stage's tabs (a skill from a quest costs none). */
-  const stageSpent = (stage: SkillStage) => stage.tabs.reduce((sum, jt) => sum + tabPoints(jt), 0);
-  /** Classes before the one on screen that have points left over: in the game they must be used up before changing job. */
-  const unfinished = stages.slice(0, Math.max(here, 0)).filter((stage) => stageSpent(stage) < stage.budget);
+  const stageSpent = (stage: SkillStage) => spentIn(tree, stage, levels);
+  /** How many points each class must use before the next one opens. */
+  const need = stages.map((stage) => stageNeed(tree, stage, job.jt));
+  /** Classes before the one on screen that are not used up: its skills stay locked until they are. */
+  const unfinished = stages.map((stage, index) => ({ stage, index })).slice(0, Math.max(here, 0)).filter(({ stage, index }) => stageSpent(stage) < need[index]);
+  /** Whether a class is locked: some class before it is not used up. */
+  const lockedStage = (index: number) => stages.slice(0, index).some((stage, i) => stageSpent(stage) < need[i]);
 
 
   /** The controls of one skill: a +/− pair, or one switch for a skill the game gives for a quest. */
   const stepper = (id: number, skill: SkillInfo, compact: boolean) => {
+    // In a card the two buttons (32px each, 4px apart) sit on one row and Max on a row of its own under them.
+    const maxOnOwnRow = compact;
     const level = levels[id] ?? 0;
     const max = maxLevelFor(skill, job.jt);
-    const size = compact ? "min-h-9 min-w-9" : "min-h-11 min-w-11";
+    const size = compact ? "min-h-8 min-w-8" : "min-h-11 min-w-11";
 
     if (skill.q) {
       const on = level > 0;
@@ -157,46 +207,66 @@ export default function SkillTreePanel({
           disabled={!can}
           onClick={() => change(id, on ? -1 : 1)}
           title="สกิลนี้ได้จากการทำเควส ไม่ใช้แต้มสกิล"
-          className={`btn btn-sm gap-1 ${compact ? "min-h-9 px-2 text-[11px]" : "min-h-11"} ${on ? "btn-success" : "btn-outline"}`}
+          className={`btn btn-sm gap-1 ${compact ? "min-h-8 px-2 text-[11px]" : "min-h-11"} ${on ? "btn-success" : "btn-outline"}`}
         >
           <ScrollText aria-hidden="true" className="h-3.5 w-3.5" />
-          {on ? "เรียนแล้ว" : "เควส"}
+          {compact ? (on ? "✓ เควส" : "เควส") : on ? "เรียนแล้ว" : "เควส"}
         </button>
       );
     }
 
+    const maxButton = (
+      <button
+        type="button"
+        aria-label={`${skill.n} ขึ้นเลเวลสูงสุด`}
+        title="ขึ้น Lv สูงสุด (รวมสกิลที่ต้องมีก่อน) ถ้าแต้มพอ"
+        disabled={level >= max}
+        onClick={() => change(id, "max")}
+        className={maxOnOwnRow ? "btn btn-outline btn-xs min-h-7 w-16 gap-0.5 px-1 text-[10px]" : `btn btn-square btn-sm btn-outline ${size}`}
+      >
+        <ChevronsUp aria-hidden="true" className={maxOnOwnRow ? "h-3 w-3" : "h-3.5 w-3.5"} />
+        {maxOnOwnRow && "MAX"}
+      </button>
+    );
+
     return (
-      <div className="flex items-center gap-1.5">
-        <button
-          type="button"
-          aria-label={`ลด ${skill.n}`}
-          disabled={!canLower(tree, id, job.jt, levels)}
-          onClick={() => change(id, -1)}
-          className={`btn btn-square btn-sm ${size}`}
-        >
-          <Minus aria-hidden="true" className="h-3.5 w-3.5" />
-        </button>
-        {!compact && (
-          <span className={`hud-mono w-11 text-center text-sm font-bold tabular-nums ${level >= max ? "text-success" : level > 0 ? "text-primary" : "text-base-content/60"}`}>
-            {level}/{max}
-          </span>
-        )}
-        <button
-          type="button"
-          aria-label={`เพิ่ม ${skill.n}`}
-          disabled={level >= max}
-          onClick={() => change(id, 1)}
-          className={`btn btn-square btn-sm btn-primary ${size}`}
-        >
-          <Plus aria-hidden="true" className="h-3.5 w-3.5" />
-        </button>
+      <div className={maxOnOwnRow ? "flex flex-col items-center gap-1" : "flex items-center gap-1"}>
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-label={`ลด ${skill.n}`}
+            disabled={!canLower(tree, id, job.jt, levels)}
+            onClick={() => change(id, -1)}
+            className={`btn btn-square btn-sm ${size}`}
+          >
+            <Minus aria-hidden="true" className="h-3.5 w-3.5" />
+          </button>
+          {!compact && (
+            <span className={`hud-mono w-11 text-center text-sm font-bold tabular-nums ${level >= max ? "text-success" : level > 0 ? "text-primary" : "text-base-content/60"}`}>
+              {level}/{max}
+            </span>
+          )}
+          <button
+            type="button"
+            aria-label={`เพิ่ม ${skill.n}`}
+            disabled={level >= max}
+            onClick={() => change(id, 1)}
+            className={`btn btn-square btn-sm btn-primary ${size}`}
+          >
+            <Plus aria-hidden="true" className="h-3.5 w-3.5" />
+          </button>
+          {!maxOnOwnRow && maxButton}
+        </div>
+        {maxOnOwnRow && maxButton}
       </div>
     );
   };
 
   const detail = (id: number) => {
     const skill = tree.skills[id];
-    return skill ? <SkillDetail tree={tree} id={id} skill={skill} job={job} levels={levels} lines={descriptions?.[id]} loading={descriptions === null} /> : null;
+    return skill ? (
+      <SkillDetail tree={tree} id={id} skill={skill} job={job} levels={levels} lines={descriptions?.[id]} loading={descriptions === null} controls={stepper(id, skill, false)} />
+    ) : null;
   };
 
   /**
@@ -209,6 +279,17 @@ export default function SkillTreePanel({
     const slots: [number, number][] = jts.flatMap((jt) => slotsOf(tree, jt));
     const source = new Map(jts.flatMap((jt, index) => slotsOf(tree, jt).map(([, id]) => [id, index] as const)));
     const rows = Math.max(...slots.map(([slot]) => Math.floor(slot / COLUMNS)), 0) + 1;
+    const cellW = narrow ? NARROW_W : CELL_W;
+    const cellH = narrow ? NARROW_H : CELL_H;
+    const gap = narrow ? NARROW_GAP : GAP;
+    /** Where the middle of an icon sits below the top of its cell: half the gap, the card's padding, the icon's margin and half the icon. */
+    const iconMiddle = gap / 2 + 6 + 8 + 26;
+    const usedColumns = [...new Set(slots.map(([slot]) => slot % COLUMNS))].sort((a, b) => a - b);
+    const columns = narrow ? Math.max(usedColumns.length, 1) : COLUMNS;
+    const place = (slot: number) => ({
+      left: (narrow ? usedColumns.indexOf(slot % COLUMNS) : slot % COLUMNS) * cellW,
+      top: Math.floor(slot / COLUMNS) * cellH,
+    });
     const slotOfSkill = new Map(slots.map(([slot, id]) => [id, slot]));
     const pickedSkill = picked === null ? undefined : tree.skills[picked];
     /** The picked skill, what it needs and what needs it: lit in the grid so the links can be followed without lines. */
@@ -241,51 +322,11 @@ export default function SkillTreePanel({
           </ul>
         )}
 
-        {/* A phone gets a list, which is easier to read and to tap than a seven-column grid. */}
-        <ul className="grid gap-2 sm:hidden">
-          {slots.map(([, id]) => {
-            const skill = tree.skills[id];
-            if (!skill) return null;
-            const level = levels[id] ?? 0;
-            const max = maxLevelFor(skill, job.jt);
-            const open = needsMet(tree, skill, job.jt, levels);
-            const state = stateOf(level, max, open);
-            return (
-              <li key={id} className={`rounded-box border-2 p-2 ${FRAME[state]}`}>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setPicked(picked === id ? null : id)}
-                    aria-expanded={picked === id}
-                    className="flex min-h-11 min-w-0 flex-1 items-center gap-2.5 text-left"
-                  >
-                    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-field bg-base-100">
-                      <SkillIcon tree={tree} skill={skill} dim={state === "locked"} />
-                      {state === "locked" && <Lock aria-hidden="true" className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-base-100 p-0.5 text-base-content/70" />}
-                    </span>
-                    <span className="min-w-0 leading-tight">
-                      <span className="flex items-center gap-1.5 truncate text-sm font-bold">
-                        {merged && <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${dot(id)}`} />}
-                        {skill.n}
-                      </span>
-                      <span className="block truncate text-[11px] text-base-content/60">
-                        {state === "locked" ? `ต้องมี ${missing(tree, skill, job.jt, levels)}` : skill.q ? "ได้จากเควส ไม่ใช้แต้ม" : skill.aw && skill.aw > max ? `สูงสุด ${max} · Awakened ได้ถึง ${skill.aw}` : `เลเวลสูงสุด ${max}`}
-                      </span>
-                    </span>
-                  </button>
-                  {stepper(id, skill, false)}
-                </div>
-                {picked === id && <div className="mt-2 border-t border-base-300 pt-2">{detail(id)}</div>}
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="hidden min-w-0 sm:block">
+        <div className="min-w-0">
           <div className="overflow-x-auto rounded-box border border-base-300 bg-base-200/50 p-2">
-            <div className="relative mx-auto" style={{ width: COLUMNS * CELL_W, height: rows * CELL_H }}>
+            <div className="relative mx-auto" style={{ width: columns * cellW, height: rows * cellH }}>
               {/* Lines from a skill to the skills in this tab that need it. */}
-              <svg aria-hidden="true" className="absolute inset-0" width={COLUMNS * CELL_W} height={rows * CELL_H}>
+              <svg aria-hidden="true" className="absolute inset-0" width={columns * cellW} height={rows * cellH}>
                 {slots.flatMap(([slot, id]) => {
                   const skill = tree.skills[id];
                   if (!skill) return [];
@@ -298,10 +339,10 @@ export default function SkillTreePanel({
                     return (
                       <line
                         key={`${needId}-${id}`}
-                        x1={a.left + CELL_W / 2}
-                        y1={a.top + ICON_MIDDLE}
-                        x2={b.left + CELL_W / 2}
-                        y2={b.top + ICON_MIDDLE}
+                        x1={a.left + cellW / 2}
+                        y1={a.top + iconMiddle}
+                        x2={b.left + cellW / 2}
+                        y2={b.top + iconMiddle}
                         stroke="currentColor"
                         strokeWidth={met ? 3 : 2}
                         strokeDasharray={met ? undefined : "4 4"}
@@ -321,33 +362,40 @@ export default function SkillTreePanel({
                 const state = stateOf(level, max, open);
                 const { left: x, top: y } = place(slot);
                 return (
-                  <div key={id} className="absolute flex flex-col items-center" style={{ left: x, top: y, width: CELL_W, height: CELL_H }}>
-                    {merged && <span aria-hidden="true" className={`absolute left-1/2 top-0 h-1 w-8 -translate-x-1/2 rounded-full ${dot(id)}`} />}
-                    <button
-                      type="button"
-                      onClick={() => setPicked(id)}
-                      aria-label={`${skill.n} ดูรายละเอียด`}
-                      aria-pressed={picked === id}
-                      title={state === "locked" ? `ต้องมี ${missing(tree, skill, job.jt, levels)}` : skill.aw && skill.aw > max ? `${skill.n} · สูงสุด ${max} (Awakened ได้ถึง ${skill.aw})` : skill.n}
-                      className={`relative mt-1.5 flex h-[3.2rem] w-[3.2rem] items-center justify-center rounded-field border-2 transition-[border-color,box-shadow] ${FRAME[state]} ${
-                        picked === id ? "ring-2 ring-primary ring-offset-2 ring-offset-base-200" : related.has(id) ? "ring-2 ring-accent ring-offset-2 ring-offset-base-200" : ""
-                      } ${state === "started" || state === "maxed" ? "shadow-[0_0_14px_color-mix(in_oklab,var(--color-primary)_35%,transparent)]" : ""}`}
+                  <div key={id} className="absolute" style={{ left: x, top: y, width: cellW, height: cellH }}>
+                    <div
+                      className={`absolute flex flex-col items-center rounded-box border p-1.5 backdrop-blur-[1px] ${CARD[state]} ${
+                        picked === id ? "ring-2 ring-primary" : related.has(id) ? "ring-2 ring-accent" : ""
+                      }`}
+                      style={{ inset: gap / 2 }}
                     >
-                      <SkillIcon tree={tree} skill={skill} dim={state === "locked"} />
-                      {state === "locked" && <Lock aria-hidden="true" className="absolute -right-1.5 -top-1.5 h-4 w-4 rounded-full bg-base-100 p-0.5 text-base-content/70" />}
-                      {skill.aw && skill.aw > max && (
-                        <Sparkles aria-hidden="true" className="absolute -left-1.5 -top-1.5 h-4 w-4 rounded-full bg-accent p-0.5 text-accent-content" />
-                      )}
-                      <span
-                        className={`hud-mono absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border px-1.5 text-[10px] font-bold leading-4 ${
-                          state === "maxed" ? "border-success bg-success text-success-content" : level > 0 ? "border-primary bg-primary text-primary-content" : "border-base-300 bg-base-100 text-base-content/60"
+                      {merged && <span aria-hidden="true" className={`absolute left-1/2 top-0 h-1 w-8 -translate-x-1/2 rounded-b-full ${dot(id)}`} />}
+                      <button
+                        type="button"
+                        onClick={() => setPicked(id)}
+                        aria-label={`${skill.n} ดูรายละเอียด`}
+                        aria-pressed={picked === id}
+                        title={state === "locked" ? `ต้องมี ${missing(tree, skill, job.jt, levels)}` : skill.aw && skill.aw > max ? `${skill.n} · สูงสุด ${max} (Awakened ได้ถึง ${skill.aw})` : skill.n}
+                        className={`relative mt-2 flex h-[3.2rem] w-[3.2rem] shrink-0 items-center justify-center rounded-field border-2 transition-[border-color,box-shadow] ${FRAME[state]} ${
+                          state === "started" || state === "maxed" ? "shadow-[0_0_14px_color-mix(in_oklab,var(--color-primary)_35%,transparent)]" : ""
                         }`}
                       >
-                        {skill.q ? (level > 0 ? "Q ✓" : "Q") : `${level}/${max}`}
-                      </span>
-                    </button>
-                    <span className="mt-3.5 line-clamp-2 w-full px-1 text-center text-[11px] leading-tight">{skill.n}</span>
-                    <div className="mt-auto pb-1">{stepper(id, skill, true)}</div>
+                        <SkillIcon tree={tree} skill={skill} dim={state === "locked"} />
+                        {state === "locked" && <Lock aria-hidden="true" className="absolute -right-1.5 -top-1.5 h-4 w-4 rounded-full bg-base-100 p-0.5 text-base-content/70" />}
+                        {skill.aw && skill.aw > max && (
+                          <Sparkles aria-hidden="true" className="absolute -left-1.5 -top-1.5 h-4 w-4 rounded-full bg-accent p-0.5 text-accent-content" />
+                        )}
+                        <span
+                          className={`hud-mono absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border px-1.5 text-[10px] font-bold leading-4 ${
+                            state === "maxed" ? "border-success bg-success text-success-content" : level > 0 ? "border-primary bg-primary text-primary-content" : "border-base-300 bg-base-100 text-base-content/60"
+                          }`}
+                        >
+                          {skill.q ? (level > 0 ? "Q ✓" : "Q") : `${level}/${max}`}
+                        </span>
+                      </button>
+                      <span className="mt-4 line-clamp-2 w-full px-0.5 text-center text-[10px] leading-tight sm:text-[11px]">{skill.n}</span>
+                      <div className="mt-auto">{stepper(id, skill, true)}</div>
+                    </div>
                   </div>
                 );
               })}
@@ -360,7 +408,7 @@ export default function SkillTreePanel({
   };
 
   return (
-    <section aria-label="Skill tree" className="sim-hud p-3 sm:p-5">
+    <section aria-label="Skill tree" className="sim-hud min-w-0 p-3 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-lg font-bold">แจกสกิล</h2>
@@ -375,8 +423,9 @@ export default function SkillTreePanel({
       <div role="tablist" aria-label="คลาสของสายอาชีพ" className="-mx-1 mt-3 flex items-stretch gap-1 overflow-x-auto px-1 pb-1">
         {stages.map((stage, index) => {
           const used = stageSpent(stage);
-          const done = used >= stage.budget;
+          const done = used >= need[index];
           const on = index === here;
+          const locked = lockedStage(index);
           return (
             <div key={`${stage.label}-${index}`} className="flex shrink-0 items-stretch gap-1">
               {index > 0 && <ChevronRight aria-hidden="true" className="my-auto h-4 w-4 shrink-0 text-base-content/40" />}
@@ -392,7 +441,10 @@ export default function SkillTreePanel({
                   on ? "border-primary bg-primary text-primary-content" : "border-base-300 bg-base-100 hover:border-primary/50"
                 }`}
               >
-                <span className="text-sm font-bold leading-tight">{stage.label}</span>
+                <span className="flex items-center gap-1 text-sm font-bold leading-tight">
+                  {locked && <Lock aria-label="ล็อก ใช้แต้มคลาสก่อนหน้าให้ครบก่อน" className="h-3.5 w-3.5 shrink-0" />}
+                  {stage.label}
+                </span>
                 <span className={`hud-mono flex items-center gap-1 text-[11px] tabular-nums ${on ? "text-primary-content/90" : used > stage.budget ? "text-error" : done ? "text-success" : "text-base-content/60"}`}>
                   {used}/{stage.budget} แต้ม
                   {done && used <= stage.budget && <Check aria-hidden="true" className="h-3 w-3" />}
@@ -405,16 +457,16 @@ export default function SkillTreePanel({
 
       {unfinished.length > 0 && (
         <p role="status" className="mt-2 flex items-start gap-2 rounded-field border border-warning/60 bg-warning/10 px-3 py-2 text-sm">
-          <TriangleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
+          <Lock aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
           <span>
-            ยังใช้แต้มของ{" "}
-            {unfinished.map((stage, index) => (
+            <b>{stages[here]?.label}</b> ยังล็อกอยู่ ต้องใช้แต้มของ{" "}
+            {unfinished.map(({ stage, index }, position) => (
               <span key={stage.label}>
-                {index > 0 && ", "}
-                <b>{stage.label}</b> (เหลือ {stage.budget - stageSpent(stage)})
+                {position > 0 && ", "}
+                <b>{stage.label}</b> ให้ครบก่อน (เหลือ {need[index] - stageSpent(stage)})
               </span>
             ))}{" "}
-            ไม่ครบ ในเกมต้องใช้แต้มของคลาสเดิมให้หมดก่อนเปลี่ยนอาชีพ แต่ใส่แต้มที่คลาสนี้ไว้ก่อนได้
+            จึงจะใส่แต้มที่คลาสนี้ได้ ตามที่เกมกำหนด
           </span>
         </p>
       )}
@@ -431,10 +483,10 @@ export default function SkillTreePanel({
         </p>
       )}
 
-      <div className="mt-3 grid gap-4 lg:grid-cols-[auto_minmax(0,1fr)]">
+      <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[auto_minmax(0,1fr)]">
         <div className="min-w-0">{renderBoard(shown)}</div>
 
-        <aside aria-live="polite" className="hidden min-w-0 self-start rounded-box border border-base-300 bg-base-100/80 p-3 sm:block lg:sticky lg:top-20">
+        <aside ref={detailsRef} aria-live="polite" className="min-w-0 scroll-mt-16 self-start rounded-box border border-base-300 bg-base-100/80 p-3 xl:sticky xl:top-20">
           {picked !== null && tree.skills[picked] ? detail(picked) : <p className="text-sm text-base-content/60">เลือกสกิลจากแผนผังเพื่อดูคำอธิบาย เลเวลสูงสุด SP และสกิลที่ต้องมีก่อน</p>}
         </aside>
       </div>
@@ -484,6 +536,7 @@ function SkillDetail({
   levels,
   lines,
   loading,
+  controls,
 }: {
   tree: SkillTreeFile;
   id: number;
@@ -492,6 +545,8 @@ function SkillDetail({
   levels: SkillLevels;
   lines?: string[];
   loading: boolean;
+  /** The +/− (and Max) of the skill, so it can be raised from its own details. */
+  controls: React.ReactNode;
 }) {
   const max = maxLevelFor(skill, job.jt);
   const level = levels[id] ?? 0;
@@ -510,6 +565,11 @@ function SkillDetail({
             {skill.q ? "ได้จากเควส ไม่ใช้แต้ม" : `Lv ${level}/${max}`} · {skill.k}
           </p>
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 rounded-field bg-base-200/60 p-2">
+        <span className="hud-mono text-[11px] font-semibold uppercase tracking-wider text-base-content/60">ใส่แต้ม</span>
+        {controls}
       </div>
 
       {!skill.q && skill.aw && (

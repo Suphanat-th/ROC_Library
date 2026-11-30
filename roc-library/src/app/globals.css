@@ -82,6 +82,26 @@ body {
   transition-delay: 0s;
 }
 
+/* Status & Skill simulator: one colour per stat, a notch deeper in light mode (text on white) and brighter in dark mode
+   (glow on navy): STR red, AGI sky, VIT yellow, INT violet, DEX green, LUK orange. */
+:root {
+  --stat-str: #dc2626;
+  --stat-agi: #0369a1;
+  --stat-vit: #ca8a04;
+  --stat-int: #7c3aed;
+  --stat-dex: #15803d;
+  --stat-luk: #ea580c;
+}
+
+[data-theme=roc-dark] {
+  --stat-str: #f87171;
+  --stat-agi: #38bdf8;
+  --stat-vit: #facc15;
+  --stat-int: #a78bfa;
+  --stat-dex: #4ade80;
+  --stat-luk: #fb923c;
+}
+
 /* Sidebar section hues. Blue is the brand colour itself; the rest are picked to sit beside it, a notch deeper in
    light mode (text contrast on white) and brighter in dark mode (glow on navy). */
 :root {

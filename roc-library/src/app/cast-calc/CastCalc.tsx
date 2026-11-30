@@ -381,7 +381,7 @@ export default function CastCalc() {
         </div>
 
         {/* The Novice acts out the bar: casts, then swings at the speed ASPD allows */}
-        <NoviceSwing elapsed={elapsed} fct={r.fixed} castEnd={r.castEnd} swing={r.aspdDelay} cycle={r.reuse} damage={SAMPLE_DAMAGE} />
+        <NoviceSwing elapsed={elapsed} fct={r.fixed} castEnd={r.castEnd} wait={r.wait} skillCd={r.skillCd} swing={r.aspdDelay} cycle={r.reuse} damage={SAMPLE_DAMAGE} />
 
         {/* How many times a second the same skill can be used over and over, and what a maxed ASPD would change */}
         <div className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-base-300 pt-3">

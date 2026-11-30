@@ -36,6 +36,13 @@ const PORING_BOUNDS: Bounds = { minX: -18, minY: -36, maxX: 18, maxY: 0 };
 const NUMBER_LIFE = 0.9;
 const NUMBER_RISE = 80;
 const HIT_VOLUME = 0.4;
+/** The game's skill icons (the Skill simulator's sheet): 24-pixel tiles, 32 to a row. The two are samples, not named skills. */
+const ICONS_URL = "/assets/images/skill/icons.png";
+const ICON_SIZE = 24;
+const ICON_COLUMNS = 32;
+/** An icon for a skill other than the one cast (it waits on Global CD only), and one for the skill cast itself. */
+const ICON_OTHER = 3;
+const ICON_THIS = 1;
 const SOUND_KEY = "roc-cast-sound";
 
 interface Loaded {
@@ -87,6 +94,8 @@ export default function NoviceSwing({
   elapsed,
   fct,
   castEnd,
+  wait,
+  skillCd,
   swing,
   cycle,
   damage,
@@ -95,6 +104,9 @@ export default function NoviceSwing({
   /** Seconds of Fixed cast; the rest of the cast, up to `castEnd`, is VCT. */
   fct: number;
   castEnd: number;
+  /** Seconds after the cast that nothing else can be used (Global CD or ASPD), and that the same skill must wait (Skill CD). */
+  wait: number;
+  skillCd: number;
   swing: number;
   cycle: number;
   damage: number;
@@ -103,6 +115,8 @@ export default function NoviceSwing({
   const layers = useRef<{ novice: HTMLCanvasElement; mob: HTMLCanvasElement } | null>(null);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [failed, setFailed] = useState(false);
+  // The skill icons for the Skill slots; without them a slot is a plain dark disc.
+  const [icons, setIcons] = useState<HTMLImageElement | null>(null);
   const [soundOn, setSoundOn] = useState(true);
   const audio = useRef<HTMLAudioElement | null>(null);
   const before = useRef<number | null>(null);
@@ -129,6 +143,12 @@ export default function NoviceSwing({
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  useEffect(() => {
+    const image = new Image();
+    image.onload = () => setIcons(image);
+    image.src = ICONS_URL;
   }, []);
 
   // The sound switch is remembered on this device.
@@ -241,6 +261,70 @@ export default function NoviceSwing({
       ctx.restore();
     }
 
+    // Once the cast is over, two Skill slots hang over his head as the game's hotbar shows a skill that waits: its icon
+    // with a dark Cooldown sweep that clears clockwise from the top, and the seconds left in the middle. Global CD
+    // holds every skill (the first slot, a skill other than the one cast), Skill CD only the one cast (the second).
+    if (elapsed !== null && t >= castEnd) {
+      const css = getComputedStyle(document.documentElement);
+      const since = t - castEnd;
+      const slots = [
+        { name: "Global CD", seconds: wait, icon: ICON_OTHER, colour: css.getPropertyValue("--color-success").trim() || "#16a34a" },
+        { name: "Skill CD", seconds: skillCd, icon: ICON_THIS, colour: css.getPropertyValue("--color-error").trim() || "#dc2626" },
+      ].filter((slot) => slot.seconds > 0 && since < slot.seconds);
+      const size = Math.max(34 * scale, 60);
+      const gap = size * 0.55;
+      const labelSize = Math.round(Math.max(16, scale * 8));
+      const first = loaded.head.x - (slots.length * size + (slots.length - 1) * gap) / 2 + size / 2;
+      const centreY = loaded.head.top - 12 - labelSize - 6 - size / 2;
+      const font = getComputedStyle(document.body).fontFamily;
+      slots.forEach((slot, i) => {
+        const cx = first + i * (size + gap);
+        const lit = Math.min(Math.max(since / slot.seconds, 0), 1);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, centreY, size / 2, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = "#1c2433";
+        ctx.fillRect(cx - size / 2, centreY - size / 2, size, size);
+        if (icons) {
+          ctx.imageSmoothingEnabled = false;
+          const column = slot.icon % ICON_COLUMNS;
+          const row = Math.floor(slot.icon / ICON_COLUMNS);
+          ctx.drawImage(icons, column * ICON_SIZE, row * ICON_SIZE, ICON_SIZE, ICON_SIZE, cx - size / 2, centreY - size / 2, size, size);
+        }
+        // The dark part is what is still to wait: it runs from where the lit part ends round to the top again.
+        ctx.fillStyle = "rgba(0, 0, 0, 0.66)";
+        ctx.beginPath();
+        ctx.moveTo(cx, centreY);
+        ctx.arc(cx, centreY, size, -Math.PI / 2 + lit * Math.PI * 2, Math.PI * 1.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.lineWidth = Math.max(3, size * 0.07);
+        ctx.strokeStyle = slot.colour;
+        ctx.beginPath();
+        ctx.arc(cx, centreY, size / 2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.9)";
+        ctx.fillStyle = "#ffffff";
+        ctx.lineWidth = 5;
+        ctx.textBaseline = "middle";
+        ctx.font = `700 ${Math.round(size * 0.36)}px ${font}`;
+        const left = (slot.seconds - since).toFixed(1);
+        ctx.strokeText(left, cx, centreY);
+        ctx.fillText(left, cx, centreY);
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `700 ${labelSize}px ${font}`;
+        ctx.strokeText(slot.name, cx, centreY + size / 2 + labelSize + 4);
+        ctx.fillText(slot.name, cx, centreY + size / 2 + labelSize + 4);
+        ctx.restore();
+      });
+    }
+
     // Damage numbers: one for the last swing, and for earlier ones that still float when swings come faster than they fade.
     if (Number.isFinite(age)) {
       const text = damage.toLocaleString("en-US");
@@ -263,7 +347,7 @@ export default function NoviceSwing({
       }
       ctx.restore();
     }
-  }, [loaded, elapsed, fct, castEnd, swing, cycle, hitAt, damage]);
+  }, [loaded, icons, elapsed, fct, castEnd, wait, skillCd, swing, cycle, hitAt, damage]);
 
   // The sprites did not come (no Asset host, offline): leave no empty box, the rest of the page works without him.
   if (failed) return null;

@@ -1,5 +1,5 @@
 import { JOB_BONUS, STATUS_POINTS } from "@/data/statusSimData";
-import { SIM_JOB_BY_ID, SimJob } from "@/data/simJobs";
+import { SIM_JOB_BY_ID, SimJob, SkillStage } from "@/data/simJobs";
 import type { SkillInfo, SkillTreeFile } from "@/types/skillTree";
 
 export const STAT_COUNT = 6;
@@ -81,11 +81,11 @@ export type RaisePlan =
   | { error: string };
 
 /**
- * Plans one more level for a skill and raises every skill it needs (and what those need) to the level asked for, so a
+ * Plans one more level for a skill (or `target`, such as its highest level) and raises every skill it needs (and what those need) to the level asked for, so a
  * click on a skill whose needs are not met takes the points to get there. `available` holds the skills the job has.
  * `cost` is the skill points it takes, a skill from a quest costing none; nothing is changed when there is an `error`.
  */
-export function planRaise(tree: SkillTreeFile, id: number, jt: number, levels: SkillLevels, available: ReadonlySet<number>): RaisePlan {
+export function planRaise(tree: SkillTreeFile, id: number, jt: number, levels: SkillLevels, available: ReadonlySet<number>, target?: number): RaisePlan {
   const next: SkillLevels = { ...levels };
   const steps = new Map<number, { from: number; to: number }>();
   let cost = 0;
@@ -115,7 +115,7 @@ export function planRaise(tree: SkillTreeFile, id: number, jt: number, levels: S
     steps.set(target, { from: steps.get(target)?.from ?? have, to: want });
   };
 
-  visit(id, (levels[id] ?? 0) + 1, []);
+  visit(id, target ?? (levels[id] ?? 0) + 1, []);
   if (error) return { error };
   return { levels: next, steps: [...steps].map(([stepId, step]) => ({ id: stepId, ...step })), cost };
 }
@@ -137,3 +137,53 @@ export function fitSkillLevels(tree: SkillTreeFile, job: SimJob, levels: SkillLe
   }
   return next;
 }
+
+/** Skill points put into the tabs of a stage (a skill from a quest costs none). */
+export const stageSpent = (tree: SkillTreeFile, stage: SkillStage, levels: SkillLevels) =>
+  stage.tabs.reduce((sum, jt) => sum + slotsOf(tree, jt).reduce((inner, [, id]) => inner + (tree.skills[id]?.q ? 0 : (levels[id] ?? 0)), 0), 0);
+
+/**
+ * How many points a stage must use before the next one opens: what the class gives, or less when its skills cannot take
+ * that many (a class whose skills add up to fewer levels than its points is "full" when it has them all).
+ */
+export function stageNeed(tree: SkillTreeFile, stage: SkillStage, jt: number) {
+  const room = stage.tabs.reduce(
+    (sum, tab) => sum + slotsOf(tree, tab).reduce((inner, [, id]) => inner + (tree.skills[id] && !tree.skills[id].q ? maxLevelFor(tree.skills[id], jt) : 0), 0),
+    0,
+  );
+  return Math.min(stage.budget, room);
+}
+
+/**
+ * The game gives a class's skill points to that class and makes a player use them all before the next class. This checks a
+ * change of skill levels against that: a message saying why it must not happen, or `null` when it may.
+ * - a stage may not take more than its own points;
+ * - a stage that gains points needs every stage before it used up (counted after the change, so one click that fills an
+ *   earlier class with the skills it needs first is fine);
+ * - a stage that loses points may not fall short while a later stage holds points.
+ */
+export function checkStages(tree: SkillTreeFile, jt: number, stages: SkillStage[], before: SkillLevels, after: SkillLevels): string | null {
+  const need = stages.map((stage) => stageNeed(tree, stage, jt));
+  const was = stages.map((stage) => stageSpent(tree, stage, before));
+  const now = stages.map((stage) => stageSpent(tree, stage, after));
+
+  for (let j = 0; j < stages.length; j++) {
+    if (now[j] > stages[j].budget) return `${stages[j].label} ใช้แต้มได้ไม่เกิน ${stages[j].budget} (แต้มของคลาสนี้)`;
+  }
+  for (let j = 0; j < stages.length; j++) {
+    if (now[j] <= was[j]) continue;
+    for (let i = 0; i < j; i++) {
+      if (now[i] < need[i]) return `ต้องใช้แต้มของ ${stages[i].label} ให้ครบ ${need[i]} ก่อน (เหลือ ${need[i] - now[i]}) จึงจะใส่แต้ม ${stages[j].label} ได้`;
+    }
+  }
+  for (let j = 0; j < stages.length; j++) {
+    if (now[j] >= was[j] || now[j] >= need[j]) continue;
+    for (let k = j + 1; k < stages.length; k++) {
+      if (now[k] > 0) return `ลดแต้มของ ${stages[j].label} ไม่ได้ เพราะ ${stages[k].label} ใช้แต้มไปแล้ว (เอาแต้มของ ${stages[k].label} ออกก่อน)`;
+    }
+  }
+  return null;
+}
+
+/** Whether any stage holds more points than its class gives (after a Job level was lowered, for one). */
+export const overBudget = (tree: SkillTreeFile, stages: SkillStage[], levels: SkillLevels) => stages.some((stage) => stageSpent(tree, stage, levels) > stage.budget);

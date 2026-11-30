@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Download, ImagePlus, Loader2, RotateCcw, Search, Sparkles, X } from "lucide-react";
 import { CostumeCustomFile, CostumeGender, CostumeIndex, CostumeItem, CostumeJob } from "@/types/costume";
 import JobPicker from "./JobPicker";
+import { pickerJobsFrom } from "./pickerJobs";
+import { SIM_AWAKEN_NOTE, SIM_JOBS, SIM_JOB_BY_ID, SIM_TIER_LABEL, jobLine, lineageOf } from "@/data/simJobs";
 import SpriteThumb from "./SpriteThumb";
 
 type IconSheet = CostumeIndex["icons"];
@@ -540,7 +542,9 @@ export default function CostumeSimulator() {
   const [failed, setFailed] = useState(false);
 
   const [gender, setGender] = useState<CostumeGender>("m");
-  const [jobId, setJobId] = useState("novice");
+  // The job picked in the chooser (the Status & Skill simulator's list, which has Awakened jobs); the Costume job whose body is drawn follows from it.
+  const [pickedJob, setPickedJob] = useState("novice");
+  const jobId = SIM_JOB_BY_ID.get(pickedJob)?.costume ?? "novice";
   const [mounted, setMounted] = useState(false);
   const [style, setStyle] = useState(1);
   const [hairColour, setHairColour] = useState(0);
@@ -941,10 +945,27 @@ export default function CostumeSimulator() {
   // A job only one gender can play gives way to Novice when the other gender is chosen.
   const changeGender = (next: CostumeGender) => {
     setGender(next);
-    if (!job?.genders.includes(next)) {
-      setJobId("novice");
+    const picked = SIM_JOB_BY_ID.get(pickedJob);
+    // Bard and Dancer (Clown and Gypsy) are one Costume job told apart by gender: the other gender's job takes over.
+    const sibling = picked && SIM_JOBS.find((entry) => entry.costume === picked.costume && entry.tier === picked.tier && entry.gender === next && entry.id !== picked.id);
+    if (sibling) {
+      setPickedJob(sibling.id);
+    } else if (!job?.genders.includes(next)) {
+      setPickedJob("novice");
       setMounted(false);
     }
+  };
+  // Choosing Dancer (or Gypsy, Oboro…) also sets the gender that job is played with.
+  const pickJob = (id: string) => {
+    const picked = SIM_JOB_BY_ID.get(id);
+    const costumeJob = index?.jobs.find((entry) => entry.id === picked?.costume);
+    if (picked && costumeJob) {
+      const splits = SIM_JOBS.some((entry) => entry.costume === picked.costume && entry.tier === picked.tier && entry.gender !== picked.gender);
+      if (splits) setGender(picked.gender);
+      else if (!costumeJob.genders.includes(gender)) setGender(costumeJob.genders[0]);
+    }
+    setPickedJob(id);
+    setMounted(false);
   };
   const turn = (step: number) => setDirection((d) => (d + step + DIRECTIONS.length) % DIRECTIONS.length);
   const wornCount = new Set(Object.values(picks).filter((id) => id !== null)).size;
@@ -1404,12 +1425,17 @@ export default function CostumeSimulator() {
 
                   <Field label="อาชีพ">
                     <JobPicker
-                      jobs={index.jobs}
+                      featured
+                      jobs={pickerJobsFrom(index)}
                       gender={gender}
-                      value={jobId}
-                      onChange={(id) => {
-                        setJobId(id);
-                        setMounted(false);
+                      value={pickedJob}
+                      onChange={pickJob}
+                      tierLabels={SIM_TIER_LABEL}
+                      lineage={lineageOf}
+                      lineageNote={SIM_AWAKEN_NOTE}
+                      lineOf={(id) => {
+                        const entry = SIM_JOB_BY_ID.get(id);
+                        return entry ? jobLine(entry) : undefined;
                       }}
                     />
                   </Field>

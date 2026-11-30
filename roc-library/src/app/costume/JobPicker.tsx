@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ChevronRight, X } from "lucide-react";
+import { ChevronRight, ChevronsUpDown, X } from "lucide-react";
 import { BodyNames, CostumeGender } from "@/types/costume";
 import SpriteThumb from "./SpriteThumb";
 
@@ -65,6 +65,7 @@ export default function JobPicker({
   lineage,
   lineageNote,
   lineOf,
+  featured = false,
 }: {
   jobs: PickerJob[];
   gender: CostumeGender;
@@ -76,6 +77,8 @@ export default function JobPicker({
   lineage?: (family: string) => LineageNode[];
   /** A note under the paths of a main job. */
   lineageNote?: string;
+  /** Draws the button that opens the chooser large, with the job's picture and a "change" cue, for a page whose first act is choosing a job. */
+  featured?: boolean;
   /** The path that leads to a job (such as "Swordman → Knight"), shown on its card instead of the tier. */
   lineOf?: (jobId: string) => string | undefined;
 }) {
@@ -100,14 +103,26 @@ export default function JobPicker({
           dialogRef.current?.showModal();
         }}
         aria-haspopup="dialog"
-        className="flex min-h-14 w-full items-center gap-3 rounded-field border border-base-300 bg-base-100 px-3 text-left hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-primary"
+        className={
+          featured
+            ? "group flex min-h-20 w-full cursor-pointer items-center gap-3 rounded-box border-2 border-primary/70 bg-gradient-to-r from-primary/15 via-base-100 to-base-100 px-3 py-2 text-left shadow-[0_0_24px_color-mix(in_oklab,var(--color-primary)_28%,transparent)] transition-[border-color,box-shadow] hover:border-primary hover:shadow-[0_0_32px_color-mix(in_oklab,var(--color-primary)_40%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            : "flex min-h-14 w-full items-center gap-3 rounded-field border border-base-300 bg-base-100 px-3 text-left hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-primary"
+        }
       >
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-field bg-base-200">{current && picture(current, 48)}</span>
+        <span className={`flex shrink-0 items-center justify-center rounded-field bg-base-200 ${featured ? "h-16 w-16" : "h-12 w-12"}`}>{current && picture(current, featured ? 60 : 48)}</span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-sm font-bold">{current?.label ?? "เลือกอาชีพ"}</span>
+          {featured && <span className="hud-mono block text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">อาชีพที่เลือก</span>}
+          <span className={`block truncate font-bold ${featured ? "text-lg font-black sm:text-xl" : "text-sm"}`}>{current?.label ?? "เลือกอาชีพ"}</span>
           <span className="block text-xs text-base-content/60">{current ? (lineOf?.(current.id) ?? `${current.family} · ${tierLabels[current.tier]}`) : ""}</span>
         </span>
-        <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-base-content/60" />
+        {featured ? (
+          <span className="flex shrink-0 items-center gap-1 rounded-full bg-primary px-3 py-2 text-xs font-bold text-primary-content group-hover:brightness-110">
+            <ChevronsUpDown aria-hidden="true" className="h-4 w-4" />
+            <span className="hidden min-[400px]:inline">เปลี่ยน</span>
+          </span>
+        ) : (
+          <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-base-content/60" />
+        )}
       </button>
 
       <dialog ref={dialogRef} onClose={() => setOpen(false)} aria-label="เลือกอาชีพ" className="modal">
