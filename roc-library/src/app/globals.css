@@ -102,22 +102,43 @@ body {
   --stat-luk: #fb923c;
 }
 
-/* Sidebar section hues. Blue is the brand colour itself; the rest are picked to sit beside it, a notch deeper in
-   light mode (text contrast on white) and brighter in dark mode (glow on navy). */
+/* Sidebar Tool hues: every Tool in the Sidebar has its own colour (`hue` in sidebar.tsx), so a player can find a
+   Tool by colour as well as by name. Blue is the brand colour itself. The twelve Tool hues (blue, cyan, teal, green,
+   lime, amber, orange, red, pink, fuchsia, violet, indigo) are spread round the wheel and kept vivid, so two of them
+   are never mistaken for each other at a glance; light mode is a notch deeper (contrast on white), dark mode brighter
+   (glow on navy). `sky`, `yellow` and `rose` are not Tool hues: they colour parts inside icons (SidebarIcon.tsx). */
 :root {
   --sec-blue: var(--color-primary);
+  --sec-cyan: #0891b2;
+  --sec-teal: #0d9488;
+  --sec-green: #16a34a;
+  --sec-lime: #65a30d;
+  --sec-amber: #d97706;
+  --sec-orange: #ea580c;
+  --sec-red: #dc2626;
+  --sec-pink: #db2777;
+  --sec-fuchsia: #c026d3;
   --sec-violet: #7c3aed;
-  --sec-green: #15803d;
-  --sec-amber: #b45309;
-  --sec-orange: #c2410c;
+  --sec-indigo: #3730a3;
+  --sec-sky: #0284c7;
+  --sec-yellow: #eab308;
   --sec-rose: #be123c;
 }
 
 [data-theme=roc-dark] {
-  --sec-violet: #a78bfa;
+  --sec-cyan: #22d3ee;
+  --sec-teal: #2dd4bf;
   --sec-green: #4ade80;
+  --sec-lime: #a3e635;
   --sec-amber: #fbbf24;
   --sec-orange: #fb923c;
+  --sec-red: #f87171;
+  --sec-pink: #f472b6;
+  --sec-fuchsia: #e879f9;
+  --sec-violet: #a78bfa;
+  --sec-indigo: #6366f1;
+  --sec-sky: #38bdf8;
+  --sec-yellow: #facc15;
   --sec-rose: #fb7185;
 }
 
@@ -152,6 +173,11 @@ body {
   to { transform: translateY(100vh); }
 }
 
+/* Sidebar icon lines glow in their own colour (currentColor), as a HUD overlay would */
+.hud-glow {
+  filter: drop-shadow(0 0 2px color-mix(in oklab, currentColor 75%, transparent));
+}
+
 .hud-mono {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
@@ -171,7 +197,9 @@ body {
 .hud-item {
   position: relative;
   overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--color-primary) 20%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 45%, transparent);
+  /* The Tool's own colour washes the cell from the icon side, so the colour reads before the name does */
+  background-image: linear-gradient(100deg, color-mix(in oklab, var(--color-primary) 24%, transparent), color-mix(in oklab, var(--color-primary) 4%, transparent) 70%);
   transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s, color 0.2s, transform 0.2s;
 }
 

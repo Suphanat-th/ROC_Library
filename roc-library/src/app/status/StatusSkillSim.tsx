@@ -228,61 +228,55 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
 
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-4 p-3 sm:p-5">
-      <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
-        <div>
-          <p className="hud-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Members · Simulator</p>
-          <h1 className="text-2xl font-black leading-tight sm:text-3xl">Status &amp; Skill ROC</h1>
-        </div>
-        <p className="hidden max-w-md text-xs text-base-content/70 sm:block sm:text-right">
-          จำลองการอัพสเตตัสและสกิลของ Class 1-2, High Class, Extended และ Awakened ค่าที่กรอกไม่ถูกบันทึก ปิดหน้าแล้วเริ่มใหม่
+      <header className="grid gap-1">
+        <p className="hud-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">Ragnarok Online Classic · Simulator</p>
+        <h1 className="text-2xl font-black leading-tight sm:text-3xl">Status &amp; Skill ROC</h1>
+        <p className="hidden text-sm text-base-content/70 sm:block">
+          จำลองการอัพสเตตัสและสกิลของทุกสายอาชีพ · ค่าที่กรอกไม่ถูกบันทึก ปิดหน้าแล้วเริ่มใหม่
         </p>
       </header>
 
-      <section aria-label="อาชีพและเลเวล" className="sim-hud grid gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-end sm:p-4">
-        <div>
-          <JobPicker
-            featured
-            jobs={pickerJobs}
-            gender="m"
-            value={job.id}
-            onChange={changeJob}
-            tierLabels={SIM_TIER_LABEL}
-            lineage={lineageOf}
-            lineageNote={SIM_AWAKEN_NOTE}
-            lineOf={(id) => {
-              const entry = SIM_JOB_BY_ID.get(id);
-              return entry ? jobLine(entry) : undefined;
-            }}
-          />
+      <section aria-label="อาชีพและเลเวล" className="sim-hud grid gap-3 p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-stretch sm:p-4">
+        <div className="grid min-w-0 [&>button]:h-full">
+          <div className="contents">
+            <JobPicker
+              featured
+              jobs={pickerJobs}
+              gender="m"
+              value={job.id}
+              onChange={changeJob}
+              tierLabels={SIM_TIER_LABEL}
+              lineage={lineageOf}
+              lineageNote={SIM_AWAKEN_NOTE}
+              lineOf={(id) => {
+                const entry = SIM_JOB_BY_ID.get(id);
+                return entry ? jobLine(entry) : undefined;
+              }}
+            />
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:contents">
-          <label className="grid gap-1">
+        <div className="grid grid-cols-2 gap-3">
+          <label className="grid content-between gap-1.5 rounded-box border border-primary/25 bg-base-200/40 p-2.5">
             <span className="hud-mono text-[11px] font-semibold uppercase tracking-wider text-base-content/60">
               Base Lv <span className="font-normal normal-case text-base-content/50">/ {job.baseCap}</span>
             </span>
-            <NumberBox value={baseLevel} min={1} max={job.baseCap} onCommit={changeBase} label="Base level" className="w-full sm:w-24" />
+            <NumberBox large value={baseLevel} min={1} max={job.baseCap} onCommit={changeBase} label="Base level" className="w-full sm:w-24" />
           </label>
-          <label className="grid gap-1">
+          <label className="grid content-between gap-1.5 rounded-box border border-primary/25 bg-base-200/40 p-2.5">
             <span className="hud-mono text-[11px] font-semibold uppercase tracking-wider text-base-content/60">
               Job Lv <span className="font-normal normal-case text-base-content/50">/ {job.jobCap}</span>
             </span>
-            <NumberBox value={jobLevel} min={1} max={job.jobCap} onCommit={changeJobLevel} label="Job level" className="w-full sm:w-24" />
+            <NumberBox large value={jobLevel} min={1} max={job.jobCap} onCommit={changeJobLevel} label="Job level" className="w-full sm:w-24" />
           </label>
         </div>
-        <div className="flex gap-2">
-          <button type="button" className="btn btn-outline min-h-11 flex-1 sm:flex-none" onClick={reset} title="คืนเลเวลเป็นค่าสูงสุดและเอาแต้มทั้งหมดออก">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-1 sm:content-stretch">
+          <button type="button" className="btn btn-primary min-h-11 sm:flex-1" onClick={saveImage} disabled={!tree || imageState === "busy"} title="บันทึกภาพรวมของ Simulator เป็นรูป PNG">
+            {imageState === "busy" ? <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" /> : <ImageDown aria-hidden="true" className="h-4 w-4" />}
+            {imageState === "busy" ? "กำลังสร้างรูป…" : "Export Image"}
+          </button>
+          <button type="button" className="btn btn-ghost min-h-11 border border-base-content/20 sm:flex-1" onClick={reset} title="คืนเลเวลเป็นค่าสูงสุดและเอาแต้มทั้งหมดออก">
             <RotateCcw aria-hidden="true" className="h-4 w-4" />
             เริ่มใหม่
-          </button>
-          <button
-            type="button"
-            className="btn btn-primary min-h-11 flex-1 sm:flex-none"
-            onClick={saveImage}
-            disabled={!tree || imageState === "busy"}
-            title="บันทึกภาพรวมของ Simulator เป็นรูป PNG"
-          >
-            {imageState === "busy" ? <LoaderCircle aria-hidden="true" className="h-4 w-4 animate-spin" /> : <ImageDown aria-hidden="true" className="h-4 w-4" />}
-            {imageState === "busy" ? "กำลังสร้างรูป…" : "บันทึกเป็นรูป"}
           </button>
         </div>
         {imageState === "error" && (

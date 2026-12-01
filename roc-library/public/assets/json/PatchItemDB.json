@@ -1,357 +1,193 @@
 {
-    "18833": {
-        "unidentifiedDisplayName": "Headband",
-        "unidentifiedResourceName": "머리띠",
+    "592": {
+        "unidentifiedDisplayName": "Jam Pancake",
+        "unidentifiedResourceName": "딸기잼팬케이크",
         "unidentifiedDescriptionName": [
-            "ไอเทมปริศนา สามารถตรวจสอบได้ด้วยไอเทม [Magnifier]"
+            "เค้กแยมสตรอเบอรี่ มันจะดูน่ากินกว่านี้ถ้าสตรอเบอรี่สุขงอม",
+            "^000088รักษาสถานะผิดปกติทั้งหมด, ^000088เพิ่ม HP และ SP",
+            "(^ff0000ไอเท็มดังกล่าวจะถูกลบหลังจบกิจกรรม) ",
+            "^ffffff_",
+            "น้ำหนัก : 1"
         ],
-        "identifiedDisplayName": "5th Anniversary Marin Crown",
-        "identifiedResourceName": "마린의관",
+        "identifiedDisplayName": "Jam Pancake",
+        "identifiedResourceName": "딸기잼팬케이크",
         "identifiedDescriptionName": [
-            "^ff0000ไอเท็มชิ้นนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ที่คาดผมที่ถูกสร้างขึ้นมาใหม่ด้วยดีไซน์ที่ผสมผสานกันระหว่างมงกุฏดอกไม้กับ Marin",
-            "เพิ่มความเร็วเคลื่อนที่",
-            "เมื่อทำการโจมตีทางกายภาพ มีโอกาส 10% ที่ Cold Bolt Lv.10 จะทำงานโดยอัตโนมัติ",
-            "เมื่อทำการโจมตีทางกายภาพ มีโอกาส 10% ที่ Lightening Bolt Lv.10 จะทำงานโดยอัตโนมัติ",
-            "",
-            "เมื่ออัพเกรดถึงขั้น 4 ฟื้นฟู HP +555, SP +55 ทุกๆ 15 วินาที",
-            "เมื่ออัพเกรดถึงขั้น 5 All Status + 5",
-            "เมื่ออัพเกรดถึงขั้น 6 สามารถใช้สกิล Greed Lv.1 ได้",
-            "เมื่ออัพเกรดถึงขั้น 7 ATK + 55, MATK + 55",
-            "",
-            "ความสามารถพิเศษในช่วงเวลากิจกรรม",
-            "เมื่อสังหารมอนสเตอร์มีโอกาสเล็กน้อยได้รับ Aquamarine",
-            "จะถูกลบออกจากเกมในวันที่ 13 มกราคม 2570 หลังปิดปรับปรุงเซิฟเวอร์",
-            "^ff0000ไม่แสดงผลในพื้นที่ GvG และ PvP",
-            "ประเภท : Headgear พลังป้องกัน : 3",
-            "ตำแหน่ง : Upper  น้ำหนัก : 10",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพ : ทุกอาชีพ"
-        ],
-        "slotCount": 1,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "20102": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Horse King",
-        "identifiedResourceName": "마왕",
-        "identifiedDescriptionName": [
-            "หน้ากากรูปม้า แม้จะรู้สึกว่ามันเท่ แต่พอใส่แล้วก็ค่อนข้างจะอึดอัดไปสักหน่อย",
-            "^b4b4b4สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 9 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Upper-Middle-Lower น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 1189,
-        "costume": true,
-        "patchType": "modified"
-    },
-    "20591": {
-        "unidentifiedDisplayName": "Garment",
-        "unidentifiedResourceName": "머플러",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Bow on Back",
-        "identifiedResourceName": "Bow_On_the_Back",
-        "identifiedDescriptionName": [
-            "เครื่องประดับธนูใช้สะพายหลัง",
-            "เมื่อสวมใส่จะให้ความรู้สึกไม่ว่าใครก็สามารถเป็นนักธนูได้",
-            "^b4b4b4สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 9 ได้",
-            "ประเภท: Costume พลังป้องกัน: 0",
-            "ตำแหน่ง: Garment น้ำหนัก : 0",
-            "เลเวลที่ต้องการ: 1",
-            "อาชีพที่ใส่ได้: ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 68,
-        "costume": true,
-        "patchType": "modified"
-    },
-    "21206": {
-        "unidentifiedDisplayName": "Hat",
-        "unidentifiedResourceName": "햇",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ."
-        ],
-        "identifiedDisplayName": "Costume Nut Cracker",
-        "identifiedResourceName": "Nut_Cracker",
-        "identifiedDescriptionName": [
-            "หน้ากากที่ทำจากขนของ Nut Cracker",
-            "แก้มทั้งสองข้างมีถั่วใส่อยู่ให้แก้มป่อง",
-            "ถึงจะมีตำหนิตรงกลิ่นสาปสัตว์ แต่ก็นุ่มนิ่มและอุ่น เหมาะที่จะใช้ในหน้าหนาว",
-            "^b4b4b4สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 10 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Middle/Lower น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 1991,
-        "costume": true,
-        "patchType": "modified"
-    },
-    "25138": {
-        "unidentifiedDisplayName": "Shrink Effect (Middle)",
-        "unidentifiedResourceName": "블루크리스탈조각",
-        "unidentifiedDescriptionName": [
-            "Enchant Slot ช่องที่ 4 ของอุปกรณ์ Costume Middle เพื่อติดตั้งเอฟเฟกต์",
-            "^ff0000Shrink",
-            "จะไม่แสดงผลใน GVG และ PvP",
-            "^ff0000เป็นเพียงการปรับเปลี่ยนรูปลักษณ์ภายนอกให้เล็กลง แต่ขนาดเอฟเฟกต์หรือรถเข็นจะไม่ถูกเปลี่ยนแปลง",
-            "^ffffff<NAVI>^4D4DFF[Gurgio Gurma]<INFO>mal_in01,24,121,0,100,0,0</INFO></NAVI>"
-        ],
-        "identifiedDisplayName": "Shrink Effect (Middle)",
-        "identifiedResourceName": "블루크리스탈조각",
-        "identifiedDescriptionName": [
-            "Enchant Slot ช่องที่ 4 ของอุปกรณ์ Costume Middle เพื่อติดตั้งเอฟเฟกต์",
-            "^ff0000Shrink",
-            "จะไม่แสดงผลใน GVG และ PvP",
-            "^ff0000เป็นเพียงการปรับเปลี่ยนรูปลักษณ์ภายนอกให้เล็กลง แต่ขนาดเอฟเฟกต์หรือรถเข็นจะไม่ถูกเปลี่ยนแปลง",
-            "^ffffff<NAVI>^4D4DFF[Gurgio Gurma]<INFO>mal_in01,24,121,0,100,0,0</INFO></NAVI>",
-            "น้ำหนัก : 10"
+            "เค้กแยมสตรอเบอรี่ มันจะดูน่ากินกว่านี้ถ้าสตรอเบอรี่สุขงอม",
+            "^000088รักษาสถานะผิดปกติทั้งหมด, ^000088เพิ่ม HP และ SP",
+            "(^ff0000ไอเท็มดังกล่าวจะถูกลบหลังจบกิจกรรม) ",
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,
         "patchType": "modified"
     },
-    "25205": {
-        "unidentifiedDisplayName": "Shrink Effect (Lower)",
-        "unidentifiedResourceName": "블루크리스탈조각",
+    "108238": {
+        "unidentifiedDisplayName": "Transformer (Marin)",
+        "unidentifiedResourceName": "Marin_Pattern_Hat",
         "unidentifiedDescriptionName": [
-            "Lower Enchant ที่ Slot ช่องที่ 4 ของอุปกรณ์ Costume แล้วติดตั้งเอฟเฟกต์เข้าไป",
-            "^ff0000Shrink",
-            "ไม่แสดงผลใน GVG และ PvP",
-            "^ff0000เป็นเพียงการปรับเปลี่ยนรูปลักษณ์ภายนอกให้เล็กลง แต่ขนาดเอฟเฟกต์หรือรถเข็นจะไม่ถูกเปลี่ยนแปลง",
-            "^ffffff<NAVI>^4D4DFF[Aver De Dosh]<INFO>mal_in01,22,113,0,100,0,0</INFO></NAVI>"
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ม้วนกระดาษเวทย์มนตร์ ที่ทำให้คุณเปลี่ยนร่างเป็น Marin ได้เป็นเวลา 1 นาที",
+            "",
+            "ระยะเวลา Buff 30 นาที",
+            "เพิ่มความเร็วการเคลื่อนที่สูงสุด",
+            "เมื่อเลเวลสูงกว่า 99 เพิ่มค่าประสบการณ์ 50%",
+            "เมื่อเลเวลต่ำกว่า 100 เพิ่มค่าประสบการณ์ 150%",
+            "",
+            "^ff0000คำเตือน! การเปลี่ยนร่างจะถูกยกเลิกโดยทันที หากตัวละครตาย",
+            "(ไอเท็มชิ้นนี้จะถูกลบหลังสิ้นสุดระยะเวลากิจกรรม)"
         ],
-        "identifiedDisplayName": "Shrink Effect (Lower)",
-        "identifiedResourceName": "블루크리스탈조각",
+        "identifiedDisplayName": "Transformer (Marin)",
+        "identifiedResourceName": "Marin_Pattern_Hat",
         "identifiedDescriptionName": [
-            "Lower Enchant ที่ Slot ช่องที่ 4 ของอุปกรณ์ Costume แล้วติดตั้งเอฟเฟกต์เข้าไป",
-            "^ff0000Shrink",
-            "ไม่แสดงผลใน GVG และ PvP",
-            "^ff0000เป็นเพียงการปรับเปลี่ยนรูปลักษณ์ภายนอกให้เล็กลง แต่ขนาดเอฟเฟกต์หรือรถเข็นจะไม่ถูกเปลี่ยนแปลง",
-            "^ffffff<NAVI>^4D4DFF[Aver De Dosh]<INFO>mal_in01,22,113,0,100,0,0</INFO></NAVI>",
-            "น้ำหนัก : 10"
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ม้วนกระดาษเวทย์มนตร์ ที่ทำให้คุณเปลี่ยนร่างเป็น Marin ได้เป็นเวลา 1 นาที",
+            "",
+            "ระยะเวลา Buff 30 นาที",
+            "เพิ่มความเร็วการเคลื่อนที่สูงสุด",
+            "เมื่อเลเวลสูงกว่า 99 เพิ่มค่าประสบการณ์ 50%",
+            "เมื่อเลเวลต่ำกว่า 100 เพิ่มค่าประสบการณ์ 150%",
+            "",
+            "^ff0000คำเตือน! การเปลี่ยนร่างจะถูกยกเลิกโดยทันที หากตัวละครตาย",
+            "(ไอเท็มชิ้นนี้จะถูกลบหลังสิ้นสุดระยะเวลากิจกรรม)",
+            "",
+            "น้ำหนัก : 0"
         ],
         "slotCount": 0,
         "ClassNum": 0,
         "costume": false,
         "patchType": "modified"
     },
-    "29144": {
-        "unidentifiedDisplayName": "Shrink Effect",
-        "unidentifiedResourceName": "블루크리스탈조각",
+    "108760": {
+        "unidentifiedDisplayName": "Record Select Album",
+        "unidentifiedResourceName": "Record_Album_TW",
         "unidentifiedDescriptionName": [
-            "Shrink Effect",
-            "จะไม่แสดงผลใน GVG และ PvP",
-            "^ff0000เป็นเพียงการปรับเปลี่ยนรูปลักษณ์ภายนอกให้เล็กลง แต่ขนาดเอฟเฟกต์หรือรถเข็นจะไม่ถูกเปลี่ยนแปลง"
-        ],
-        "identifiedDisplayName": "Shrink Effect",
-        "identifiedResourceName": "블루크리스탈조각",
-        "identifiedDescriptionName": [
-            "Shrink Effect",
-            "จะไม่แสดงผลใน GVG และ PvP",
-            "^ff0000เป็นเพียงการปรับเปลี่ยนรูปลักษณ์ภายนอกให้เล็กลง แต่ขนาดเอฟเฟกต์หรือรถเข็นจะไม่ถูกเปลี่ยนแปลง"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "31028": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Black Cat Hoodie",
-        "identifiedResourceName": "C검은고양이후드",
-        "identifiedDescriptionName": [
-            "ฮู้ดสีดำสุดน่ารักที่มีหูแมวนุ่มนิ่มติดอยู่ ",
-            "^b4b4b4สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box12 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง: Upper Middle น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 1481,
-        "costume": true,
-        "patchType": "modified"
-    },
-    "31252": {
-        "unidentifiedDisplayName": "Hat",
-        "unidentifiedResourceName": "햇",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume White Cat Ears Hat",
-        "identifiedResourceName": "Cat_Ear_Hat_White",
-        "identifiedDescriptionName": [
-            "หมวกที่มีหูแมวสีขาวติดอยู่ ",
-            "เป็นดีไซน์ที่เหมาะสำหรับคนที่อยากใส่ทั้งหมวก ทั้งหูแมวสีขาว",
-            "^b4b4b4สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 12 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Upper น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 1638,
-        "costume": true,
-        "patchType": "modified"
-    },
-    "31473": {
-        "unidentifiedDisplayName": "Helm",
-        "unidentifiedResourceName": "리본",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Tipsy",
-        "identifiedResourceName": "Tipsy",
-        "identifiedDescriptionName": [
-            "แก้มสีแดงระเรื่อที่ให้ความรู้สึกว่ากำลังเมาแล้วนิดๆ ",
-            "^b4b4b4สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box11 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง: Lower น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 1724,
-        "costume": true,
-        "patchType": "modified"
-    },
-    "108676": {
-        "unidentifiedDisplayName": "Let's Get Rich Minimi Selection Box",
-        "unidentifiedResourceName": "모범생선물상자",
-        "unidentifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "กล่องที่เมื่อเปิดออกสามารถเลือกรับไอเทมด้านล่างได้ 1 ชิ้น",
-            "Costume Riko Minimi",
-            "Costume Vera Minimi",
+            "บันทึกของนักผจญภัยที่ไปสำรวจพื้นที่ Tomb Of Honor",
+            "ผู้เล่นสามารถทำการเลือก Record ได้ 1 ชิ้น จากรายการดังนี้",
             "",
-            "^ff0000เมื่อเปิดไอเท็มนี้แล้วจะไม่สามารถยกเลิกได้"
+            "[ไอเท็มที่สามารถเลือกรับได้]",
+            "Record of Swordsman",
+            "Record of Thief",
+            "Record of Mage",
+            "Record of Archer",
+            "Record of Merchant",
+            "Record of Acolyte",
+            "Record of Swordsman 2",
+            "Record of Thief 2",
+            "Record of Mage 2",
+            "Record of Archer 2",
+            "Record of Merchant 2",
+            "Record of Acolyte 2"
         ],
-        "identifiedDisplayName": "Let's Get Rich Minimi Selection Box",
-        "identifiedResourceName": "모범생선물상자",
+        "identifiedDisplayName": "Record Select Album",
+        "identifiedResourceName": "Record_Album_TW",
         "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "กล่องที่เมื่อเปิดออกสามารถเลือกรับไอเทมด้านล่างได้ 1 ชิ้น",
-            "Costume Riko Minimi",
-            "Costume Vera Minimi",
+            "บันทึกของนักผจญภัยที่ไปสำรวจพื้นที่ Tomb Of Honor",
+            "ผู้เล่นสามารถทำการเลือก Record ได้ 1 ชิ้น จากรายการดังนี้",
             "",
-            "^ff0000เมื่อเปิดไอเท็มนี้แล้วจะไม่สามารถยกเลิกได้",
-            "",
-            "น้ำหนัก : 0"
+            "[ไอเท็มที่สามารถเลือกรับได้]",
+            "Record of Swordsman",
+            "Record of Thief",
+            "Record of Mage",
+            "Record of Archer",
+            "Record of Merchant",
+            "Record of Acolyte",
+            "Record of Swordsman 2",
+            "Record of Thief 2",
+            "Record of Mage 2",
+            "Record of Archer 2",
+            "Record of Merchant 2",
+            "Record of Acolyte 2",
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,
         "costume": false,
         "patchType": "new"
     },
-    "108677": {
-        "unidentifiedDisplayName": "LINE LET'S GET RICH Package I",
-        "unidentifiedResourceName": "금보물상자",
+    "108761": {
+        "unidentifiedDisplayName": "[NFS] Record Select Album",
+        "unidentifiedResourceName": "Record_Album_TW",
         "unidentifiedDescriptionName": [
             "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "Line Let's Get Rich Collaboration Box",
+            "บันทึกของนักผจญภัยที่ไปสำรวจพื้นที่ Tomb Of Honor",
+            "ผู้เล่นสามารถทำการเลือก Record ได้ 1 ชิ้น จากรายการดังนี้",
             "",
-            "[ไอเท็มที่ได้รับ]",
-            "[NFS] Enriched Elunium 1 ea",
-            "[NFS] Enriched Oridecon 1 ea",
-            "VIP Black Coin 500 ea",
-            "Lets Get Rich Minimi Selection Box 1 ea",
-            "",
-            "^ff0000เมื่อเปิดไอเท็มนี้แล้วจะไม่สามารถยกเลิกได้"
+            "[ไอเท็มที่สามารถเลือกรับได้]",
+            "[NFS] Record of Swordsman",
+            "[NFS] Record of Thief",
+            "[NFS] Record of Mage",
+            "[NFS] Record of Archer",
+            "[NFS] Record of Merchant",
+            "[NFS] Record of Acolyte",
+            "[NFS] Record of Swordsman 2",
+            "[NFS] Record of Thief 2",
+            "[NFS] Record of Mage 2",
+            "[NFS] Record of Archer 2",
+            "[NFS] Record of Merchant 2",
+            "[NFS] Record of Acolyte 2"
         ],
-        "identifiedDisplayName": "LINE LET'S GET RICH Package I",
-        "identifiedResourceName": "금보물상자",
+        "identifiedDisplayName": "[NFS] Record Select Album",
+        "identifiedResourceName": "Record_Album_TW",
         "identifiedDescriptionName": [
             "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "Line Let&#39;s Get Rich Collaboration Box",
             "",
-            "[ไอเท็มที่ได้รับ]",
-            "[NFS] Enriched Elunium 1 ea",
-            "[NFS] Enriched Oridecon 1 ea",
-            "VIP Black Coin 500 ea",
-            "Lets Get Rich Minimi Selection Box 1 ea",
+            "บันทึกของนักผจญภัยที่ไปสำรวจพื้นที่ Tomb Of Honor",
+            "ผู้เล่นสามารถทำการเลือก Record ได้ 1 ชิ้น จากรายการดังนี้",
             "",
-            "^ff0000เมื่อเปิดไอเท็มนี้แล้วจะไม่สามารถยกเลิกได้",
-            "",
-            "น้ำหนัก : 0"
+            "[ไอเท็มที่สามารถเลือกรับได้]",
+            "[NFS] Record of Swordsman",
+            "[NFS] Record of Thief",
+            "[NFS] Record of Mage",
+            "[NFS] Record of Archer",
+            "[NFS] Record of Merchant",
+            "[NFS] Record of Acolyte",
+            "[NFS] Record of Swordsman 2",
+            "[NFS] Record of Thief 2",
+            "[NFS] Record of Mage 2",
+            "[NFS] Record of Archer 2",
+            "[NFS] Record of Merchant 2",
+            "[NFS] Record of Acolyte 2",
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,
         "costume": false,
         "patchType": "new"
     },
-    "108678": {
-        "unidentifiedDisplayName": "LINE LET'S GET RICH Package II",
-        "unidentifiedResourceName": "금보물상자",
+    "108762": {
+        "unidentifiedDisplayName": "Glacier Record Scroll",
+        "unidentifiedResourceName": "Ice_Stone_4th",
         "unidentifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "Line Let's Get Rich Collaboration Box",
+            "ม้วนคัมภีร์แห่งธารน้ำแข็งที่ผนึกพลังแห่งความหนาวเหน็บเอาไว้ ภายในบรรจุสุดยอดกาชาตลอดปี 2026",
             "",
-            "[ไอเท็มที่ได้รับ]",
-            "[NFS] Enriched Elunium 1 ea",
-            "[NFS] Enriched Oridecon 1 ea",
-            "VIP Black Coin 500 ea",
-            "Lets Get Rich Minimi Selection Box 1 ea",
-            "",
-            "^ff0000เมื่อเปิดไอเท็มนี้แล้วจะไม่สามารถยกเลิกได้"
+            "^ff0000(หากเปิดใช้งานหลังปิดปรับปรุงเซิร์ฟเวอร์ประจำสัปดาห์วันที่ 13 มกราคม 2570 จะไม่ได้รับ Glacier Record Coin)"
         ],
-        "identifiedDisplayName": "LINE LET'S GET RICH Package II",
-        "identifiedResourceName": "금보물상자",
+        "identifiedDisplayName": "Glacier Record Scroll",
+        "identifiedResourceName": "Ice_Stone_4th",
         "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "Line Let&#39;s Get Rich Collaboration Box",
+            "ม้วนคัมภีร์แห่งธารน้ำแข็งที่ผนึกพลังแห่งความหนาวเหน็บเอาไว้ ภายในบรรจุสุดยอดกาชาตลอดปี 2026",
             "",
-            "[ไอเท็มที่ได้รับ]",
-            "[NFS] Enriched Elunium 1 ea",
-            "[NFS] Enriched Oridecon 1 ea",
-            "VIP Black Coin 300 ea",
-            "Lets Get Rich Dice Selection Box 1 ea",
+            "^ff0000(หากเปิดใช้งานหลังปิดปรับปรุงเซิร์ฟเวอร์ประจำสัปดาห์วันที่ 13 มกราคม 2570 จะไม่ได้รับ Glacier Record Coin)",
             "",
-            "^ff0000เมื่อเปิดไอเท็มนี้แล้วจะไม่สามารถยกเลิกได้",
-            "",
-            "น้ำหนัก : 0"
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,
         "costume": false,
         "patchType": "new"
     },
-    "108679": {
-        "unidentifiedDisplayName": "Let's Get Rich Dice Selection Box",
-        "unidentifiedResourceName": "모범생선물상자",
+    "108767": {
+        "unidentifiedDisplayName": "Bossnia Card Box 2",
+        "unidentifiedResourceName": "2019_SStarR_Tbox",
         "unidentifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "กล่องที่เมื่อเปิดออกสามารถเลือกรับไอเทมด้านล่างได้ 1 ชิ้น",
-            "Costume Cold Rose Dice",
-            "Dice Footprints (Garment)",
-            "",
-            "^ff0000เมื่อเปิดไอเท็มนี้แล้วจะไม่สามารถยกเลิกได้"
+            "กล่องสุ่มสำหรับกิจกรรม Bossnia เท่านั้น เมื่อทำการเปิดสุ่ม มีโอกาสได้รับ MVP Card"
         ],
-        "identifiedDisplayName": "Let's Get Rich Dice Selection Box",
-        "identifiedResourceName": "모범생선물상자",
+        "identifiedDisplayName": "Bossnia Card Box 2",
+        "identifiedResourceName": "2019_SStarR_Tbox",
         "identifiedDescriptionName": [
             "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "กล่องที่เมื่อเปิดออกสามารถเลือกรับไอเทมด้านล่างได้ 1 ชิ้น",
-            "Costume Cold Rose Dice",
-            "Dice Footprints (Garment)",
-            "",
-            "^ff0000เมื่อเปิดไอเท็มนี้แล้วจะไม่สามารถยกเลิกได้",
-            "",
-            "น้ำหนัก : 0"
+            "กล่องสุ่มสำหรับกิจกรรม Bossnia เท่านั้น เมื่อทำการเปิดสุ่ม มีโอกาสได้รับ MVP Card",
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,
@@ -373,7 +209,7 @@
         "identifiedDescriptionName": [
             "ทุก ๆ 10 ผลรวมของ Base STR และ DEX, ATK + 5.",
             "ทุก ๆ 10 ผลรวมของ Base  INT และ VIT , MATK +5",
-            "ลดดาเมจจากธาตุ Neutral 20%",
+            "ลดดาเมจจากธาตุ Neutral 20 %",
             "ได้รับดาเมจจากธาตุอื่นๆเพิ่มขึ้น 20 %",
             "",
             "ประเภท : Card",
@@ -383,259 +219,122 @@
         "slotCount": 0,
         "ClassNum": 0,
         "costume": false,
-        "patchType": "new"
+        "patchType": "modified"
     },
-    "301066": {
-        "unidentifiedDisplayName": "Awaken Vera Card",
-        "unidentifiedResourceName": "이름없는카드",
-        "unidentifiedDescriptionName": [
-            "ทุก ๆ 10 ผลรวมของ Base AGI และ LUK, Cri DMG + 1%.",
-            "ทุก ๆ 10 ผลรวมของ Base  DEX และ INT , MATK +5",
-            "ลดความรุนแรงจากการโจมตีระยะไกลลง 10%",
-            "และลดการโจมตีจากNeutral ธาตุลง 10%."
-        ],
-        "identifiedDisplayName": "Awaken Vera Card",
-        "identifiedResourceName": "이름없는카드",
-        "identifiedDescriptionName": [
-            "ทุก ๆ 10 ผลรวมของ Base AGI และ LUK, Cri DMG + 1%.",
-            "ทุก ๆ 10 ผลรวมของ Base  DEX และ INT , MATK +5",
-            "ลดความรุนแรงจากการโจมตีระยะไกลลง 10%",
-            "และลดการโจมตีจากNeutral ธาตุลง 10%.",
-            "",
-            "ประเภท : Card",
-            "ใช้กับ : Garment",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "315944": {
-        "unidentifiedDisplayName": "Dice Footprints",
-        "unidentifiedResourceName": "발자국이펙트",
-        "unidentifiedDescriptionName": [
-            "มอบเอฟเฟกต์เมื่อ Enchant ช่องที่ 4 ของ Costume ประเภท Garment",
-            "Dice Footprints",
-            "",
-            "น้ำหนัก : 10"
-        ],
-        "identifiedDisplayName": "Dice Footprints",
-        "identifiedResourceName": "발자국이펙트",
-        "identifiedDescriptionName": [
-            "มอบเอฟเฟกต์เมื่อ Enchant ช่องที่ 4 ของ Costume ประเภท Garment",
-            "Dice Footprints",
-            "",
-            "น้ำหนัก : 10"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "410490": {
-        "unidentifiedDisplayName": "Ribbon",
-        "unidentifiedResourceName": "리본",
+    "400357": {
+        "unidentifiedDisplayName": "Helm",
+        "unidentifiedResourceName": "헬름",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Costume Avenger",
-        "identifiedResourceName": "C_Avenger",
+        "identifiedDisplayName": "Costume Dragonhelm Gold",
+        "identifiedResourceName": "용투구_금",
         "identifiedDescriptionName": [
-            "ภาพลักษณ์สุดท้ายของมนุษย์ผู้หมกมุ่นอยู่กับการแก้แค้น",
-            "ที่ปิดตาและคอนแทคเลนส์",
-            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box11 ได้",
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "หมวกมังกรทอง จัดทำขึ้นเป็นพิเศษเนื่องในโอกาสเฉลิมฉลองครบรอบ 5 ปี Ragnarok Online Classic",
+            "เล่าขานกันว่า ผู้ที่ได้ครอบครองหมวกใบนี้คือผู้ที่ได้รับการยอมรับในฐานะนักล่ามังกรอย่างแท้จริง",
+            "",
+            "[ความสามารถพิเศษในช่วงเวลากิจกรรม]",
+            "เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อ [Event] Hydrolancer 100%",
+            "ลด Damage ทางกายภาพ/เวทมนตร์ที่ได้รับจาก [Event] Hydrolancer 20%",
+            "^ff0000(ความสามารถของไอเท็มชิ้นนี้จะถูกลบหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570)",
             "",
             "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Middle น้ำหนัก : 0",
+            "ตำแหน่ง : Upper น้ำหนัก : 0",
             "เลเวลที่ต้องการ : 1",
             "อาชีพที่ใส่ได้ : ทุกอาชีพ"
         ],
         "slotCount": 0,
-        "ClassNum": 2156,
-        "costume": true,
-        "patchType": "modified"
-    },
-    "410776": {
-        "unidentifiedDisplayName": "Ribbon",
-        "unidentifiedResourceName": "리본",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Riko Minimi",
-        "identifiedResourceName": "C_CLB_Riko",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ATK/MATK + 15,",
-            "เพิ่มโอกาสดรอปไอเทมเมื่อกำจัดมอนสเตอร์ 3%,",
-            "All Status + 3",
-            "",
-            "(ความสามารถพิเศษของไอเทมจะถูกลบออกหลังปิดปรับปรุงเซิฟเวอร์ในวันที่ 13 มกราคม 2570)",
-            "",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Middle น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ต้องการ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 2951,
+        "ClassNum": 452,
         "costume": true,
         "patchType": "new"
     },
-    "410777": {
-        "unidentifiedDisplayName": "Ribbon",
-        "unidentifiedResourceName": "리본",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Vera Minimi",
-        "identifiedResourceName": "C_CLB_Vera",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ATK/MATK + 15,",
-            "เพิ่มค่าประสบการณ์ที่ได้รับเมื่อกำจัดมอนสเตอร์ 5%.,",
-            "All Status + 3",
-            "",
-            "(ความสามารถพิเศษของไอเทมจะถูกลบออกหลังปิดปรับปรุงเซิฟเวอร์ในวันที่ 13 มกราคม 2570)",
-            "",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Middle น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ต้องการ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 2952,
-        "costume": true,
-        "patchType": "new"
-    },
-    "420628": {
+    "401319": {
         "unidentifiedDisplayName": "Cap",
         "unidentifiedResourceName": "캡",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Costume Durumagi",
-        "identifiedResourceName": "Durumagi",
+        "identifiedDisplayName": "Costume Dark Night Rune Helm",
+        "identifiedResourceName": "Viva_Adul_Hat_RA",
         "identifiedDescriptionName": [
-            "ผ้าคลุมศีรษะที่ใช้ปิดบังใบหน้าในอดีต",
-            "ถูกดัดแปลงให้สั้นลงเพื่อความคล่องตัวในการเคลื่อนไหว",
+            "รูนเฮล์มสีดำสนิท ที่ถูกโอบล้อมไปด้วยกลิ่นอายแห่งจอมมาร",
             "",
-            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box14 ได้",
+            "^CC3D3D[ความสามารถช่วงเวลากิจกรรม].",
+            "เพิ่มพลังโจมตี Monster เผ่า Demon และ Undead แรงขึ้น 10%,",
+            "ค่าประสบการณ์จากการกำจัด Monster เผ่า Demon และ Undead +10%",
+            "^ff0000(ความสามารถของไอเท็มชิ้นนี้จะถูกลบหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 27 มกราคม 2570)",
+            "",
             "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Lower น้ำหนัก : 0",
+            "ประเภท : Upper น้ำหนัก : 0",
             "เลเวลที่ต้องการ : 1",
             "อาชีพที่ใส่ได้ : ทุกอาชีพ"
         ],
         "slotCount": 0,
-        "ClassNum": 1936,
-        "costume": true,
-        "patchType": "modified"
-    },
-    "421062": {
-        "unidentifiedDisplayName": "Ribbon",
-        "unidentifiedResourceName": "리본",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Cold Rose Dice",
-        "identifiedResourceName": "C_CLB_Dice_Rose",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "เมื่อโจมตีทางกายภาพ/เวทมนตร์ มีโอกาส 50% ที่จะได้รับสถานะเพิ่มความเร็วเคลื่อนที่สูงสุดเป็นระยะเวลา 10 วินาที",
-            "",
-            "เมื่อสวมใส่ร่วมกับ Costume Riko Minimi, เพิ่มอัตราดรอปไอเทมขึ้นอีก 5%",
-            "เมื่อสวมใส่ร่วมกับ Costume Vera Minimi, เพิ่มค่าประสบการณ์ที่ได้รับเมื่อกำจัดมอนสเตอร์ 10%",
-            "",
-            "(ความสามารถพิเศษของไอเทมจะถูกลบออกหลังปิดปรับปรุงเซิฟเวอร์ในวันที่ 13 มกราคม 2570)",
-            "",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Lower น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ต้องการ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 2953,
+        "ClassNum": 2174,
         "costume": true,
         "patchType": "new"
     },
-    "590000": {
-        "unidentifiedDisplayName": "Mace",
-        "unidentifiedResourceName": "클럽",
+    "1000896": {
+        "unidentifiedDisplayName": "Glacier Record Coin",
+        "unidentifiedResourceName": "금화",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Boosting Mace",
-        "identifiedResourceName": "발키리해머",
+        "identifiedDisplayName": "Glacier Record Coin",
+        "identifiedResourceName": "금화",
         "identifiedDescriptionName": [
-            "กระบองสุดพิเศษที่เตรียมไว้เพื่อทำให้นักผจญภัยพัฒนาไปอย่างรวดเร็ว",
-            "",
-            "MATK + 160, ไม่สามารถทำลายได้",
-            "เพิ่ม Damage ทางเวทมนตร์ธาตุ Holy 3%, ATK +3%",
-            "ทุก ๆ การอัพเกรด 1 ขั้น ATK + 2, MATK + 2",
-            "ทุก ๆ Base Lv. 15, ATK +3, MATK +3 (ใช้งานสูงสุดถึง Lv.120)",
-            "เมื่ออัพเกรดถึงขั้น 7 ทุก ๆ การเรียนรู้สกิล Meditation 1 เลเวล เพิ่ม Damage ทางเวทมนตร์ธาตุ Holy ขึ้นอีก 1%",
-            "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูทุกขนาด 10%",
-            "",
-            "เมื่อสวมใส่ร่วมกับ Defunct Booster (Robe/Muffler/Shoes/Earring),",
-            "MATK +20, เพิ่ม Damage สกิล Holy Light 30%,",
-            "ทุก ๆ Base Lv. 15 เพิ่ม Damage สกิล Magnus Exorcismus 1% (ใช้งานสูงสุดถึง Lv.120),",
-            "เมื่อใช้ Magnificat เพิ่ม Damage สกิล Magnus Exorcismus ขึ้นอีก 20% เป็นเวลา 60 วินาที",
-            "",
-            "เมื่อสวมใส่ร่วมกับ Range Booster (Suit/Manteau/Boots/Brooch),",
-            "ASPD +2, Critical Damage +10%,",
-            "ทุก ๆ Base Lv. 15 เพิ่ม Damage สกิล Holy Cross 2% (ใช้งานสูงสุดถึง Lv.120),",
-            "เมื่อทำการโจมตีกายภาพมีโอกาสร่าย Holy Cross ขึ้นอีก 15%",
-            "ประเภท: Mace พลังโจมตี: 160",
-            "น้ำหนัก: 0",
-            "เลเวลของอาวุธ: 4",
-            "เลเวลที่ต้องการ: 100",
-            "อาชีพที่ใส่ได้: Awakened Acolyte Class"
-        ],
-        "slotCount": 2,
-        "ClassNum": 8,
-        "costume": false,
-        "patchType": "modified"
-    },
-    "1003382": {
-        "unidentifiedDisplayName": "Dice Footprints (Garment)",
-        "unidentifiedResourceName": "발자국이펙트",
-        "unidentifiedDescriptionName": [
-            "มอบเอฟเฟกต์เมื่อ Enchant ช่องที่ 4 ของ Costume ประเภท Garment",
-            "Dice Footprints"
-        ],
-        "identifiedDisplayName": "Dice Footprints (Garment)",
-        "identifiedResourceName": "발자국이펙트",
-        "identifiedDescriptionName": [
-            "มอบเอฟเฟกต์เมื่อ Enchant ช่องที่ 4 ของ Costume ประเภท Garment",
-            "Dice Footprints",
-            "",
-            "น้ำหนัก : 10"
+            "^ff0000ไอเท็มชิ้นนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "เหรียญสีทองแวววาวระยิบระยับ",
+            "ลองเอาไปหยอดที่ [Guarantee Gacha] พิกัดแผนที่กิจกรรมกันเถอะ",
+            "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 13 มกราคม 2569)",
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,
         "costume": false,
-        "patchType": "new"
+        "patchType": "modified"
     },
-    "1003383": {
-        "unidentifiedDisplayName": "Marbles Coin",
-        "unidentifiedResourceName": "MD_Geffen_Amet3",
+    "1002510": {
+        "unidentifiedDisplayName": "OOC Gold Bar",
+        "unidentifiedResourceName": "Heros_Gold_Bar",
+        "unidentifiedDescriptionName": [
+            "แร่สีทองที่ดูเหมือนมีมูลค่าได้รับจากการเข้าร่วมโปรโมชั่นพิเศษจาก OneOne เท่านั้น",
+            "สามารถสะสมเพื่อแลกรับไอเทมต่าง ๆ ได้ที่ NPC ที่อยู่ที่เมือง Prontera ใน Rune Midgarts (prontera 154  187)"
+        ],
+        "identifiedDisplayName": "OOC Gold Bar",
+        "identifiedResourceName": "Heros_Gold_Bar",
+        "identifiedDescriptionName": [
+            "แร่สีทองที่ดูเหมือนมีมูลค่าได้รับจากการเข้าร่วมโปรโมชั่นพิเศษจาก OneOne เท่านั้น",
+            "สามารถสะสมเพื่อแลกรับไอเทมต่าง ๆ ได้ที่ NPC ที่อยู่ที่เมือง Prontera ใน Rune Midgarts (prontera 154  187)",
+            "^ff0000ไอเทมนี้จะถูกลบออกวันที่ 6 มกราคม 2570",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "modified"
+    },
+    "1003395": {
+        "unidentifiedDisplayName": "5th Anniv Ring Enchant Ticket",
+        "unidentifiedResourceName": "G방어구교환티켓",
         "unidentifiedDescriptionName": [
             "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ว่ากันว่าเหรียญนี้มีเสียงหัวเราะของหนูยิ้มบรรจุอยู่ภายใน!",
-            "มันไม่ใช่แค่เหรียญธรรมดา แต่คือเครื่องรางดึงดูดโชคลาภที่เหล่าผู้ชนะสะสมไว้เพื่อพิสูจน์ความเป็นที่หนึ่งในกระดานเศรษฐี",
-            "ใครที่มีมันครอบครองมากพอ หนูยิ้มจะยอมเปิดคลังสมบัติลับส่วนตัวให้ชม",
-            "(ไอเท็มนี้จะถูกลบออกหลังสิ้นสุดระยะเวลากิจกรรม)"
+            "5th Anniv Ring Enchant Ticket ที่ถูกทำขึ้นเพื่อฉลองครบรอบ 5 ปี Ragnarok Online Classic",
+            "ใช้สำหรับป้องกันการลดระดับการ Enchant แหวนครบรอบ 5 ปี 1 ครั้ง ต่อการใช้ 1 ใบ",
+            "",
+            "^ff0000(ไอเท็มดังกล่าวจะถูกลบหลังจากปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570)"
         ],
-        "identifiedDisplayName": "Marbles Coin",
-        "identifiedResourceName": "MD_Geffen_Amet3",
+        "identifiedDisplayName": "5th Anniv Ring Enchant Ticket",
+        "identifiedResourceName": "G방어구교환티켓",
         "identifiedDescriptionName": [
             "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ว่ากันว่าเหรียญนี้มีเสียงหัวเราะของหนูยิ้มบรรจุอยู่ภายใน!",
-            "มันไม่ใช่แค่เหรียญธรรมดา แต่คือเครื่องรางดึงดูดโชคลาภที่เหล่าผู้ชนะสะสมไว้เพื่อพิสูจน์ความเป็นที่หนึ่งในกระดานเศรษฐี",
-            "ใครที่มีมันครอบครองมากพอ หนูยิ้มจะยอมเปิดคลังสมบัติลับส่วนตัวให้ชม",
-            "(ไอเท็มนี้จะถูกลบออกหลังสิ้นสุดระยะเวลากิจกรรม)",
+            "5th Anniv Ring Enchant Ticket ที่ถูกทำขึ้นเพื่อฉลองครบรอบ 5 ปี Ragnarok Online Classic",
+            "ใช้สำหรับป้องกันการลดระดับการ Enchant แหวนครบรอบ 5 ปี 1 ครั้ง ต่อการใช้ 1 ใบ",
             "",
-            "น้ำหนัก : 0"
+            "^ff0000(ไอเท็มดังกล่าวจะถูกลบหลังจากปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570)",
+            "",
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,

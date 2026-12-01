@@ -14,6 +14,7 @@ export default function NumberBox({
   onCommit,
   label,
   className = "w-20",
+  large = false,
 }: {
   value: number;
   min: number;
@@ -21,6 +22,8 @@ export default function NumberBox({
   onCommit: (value: number) => void;
   label: string;
   className?: string;
+  /** A taller box with bigger digits, for a level that stands on its own. */
+  large?: boolean;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
 
@@ -45,7 +48,7 @@ export default function NumberBox({
         if (event.key === "Enter") event.currentTarget.blur();
         if (event.key === "Escape") setDraft(null);
       }}
-      className={`input input-bordered h-11 text-center text-lg font-bold tabular-nums ${className}`}
+      className={`input input-bordered text-center font-bold tabular-nums ${large ? "h-14 text-3xl font-black" : "h-11 text-lg"} ${className}`}
     />
   );
 }

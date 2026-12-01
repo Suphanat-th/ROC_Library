@@ -49,7 +49,7 @@ const fileTree: FileTreeItem[] = [
     tone: "info",
     name: "Patch Convert",
     type: "file",
-    icon: "scroll",
+    icon: "package",
     href: "/patch-convert",
     membersOnly: true,
   },
@@ -58,7 +58,7 @@ const fileTree: FileTreeItem[] = [
     tone: "info",
     name: "Simulator Costume ROC",
     type: "file",
-    icon: "scroll",
+    icon: "shirt",
     href: "/costume",
     membersOnly: true,
   },
@@ -67,7 +67,7 @@ const fileTree: FileTreeItem[] = [
     tone: "info",
     name: "Cast Calculator",
     type: "file",
-    icon: "hourglass",
+    icon: "cast",
     href: "/cast-calc",
     membersOnly: true,
   },
@@ -218,7 +218,7 @@ const fileTree: FileTreeItem[] = [
     tone: "info",
     name: "Simulator Status & Skill ROC",
     type: "file",
-    icon: "muad",
+    icon: "stats",
     href: "/status",
     alsoAt: ["/skill"],
   },
@@ -304,16 +304,42 @@ const fileTree: FileTreeItem[] = [
 
 type Tone = "primary" | "info" | "success" | "accent" | "error";
 
-/* Each section has its own hue (tokens --sec-* in globals.css, tuned for light and dark). Inside a section
-   --color-primary is pointed at that hue, so its number, rule, icon sockets, glow and corner ticks all follow it. */
-function hueOf(id: string) {
-  if (id === "member") return "amber";
-  if (id === "features") return "violet";
-  if (id === "dungeon") return "green";
-  if (id.startsWith("group-")) return "rose";
-  if (id.startsWith("loose-")) return "orange";
-  return "blue";
-}
+/* Each Tool has its own hue (tokens --sec-* in globals.css, tuned for light and dark), so a player can find it by
+   colour as well as by name. On the Tool's tile --color-primary is pointed at that hue, so its edge, icon socket,
+   icon, glow and corner tick all follow it. Twelve hues spread round the colour wheel (no two of them close, so
+   there is no sky/cyan/teal or red/rose/pink trio to blur together) for 20 Tools. The hues are dealt out in the
+   order the menu draws its tiles, so Tools that sit side by side or one above the other never share a hue, and a
+   hue repeats only in a different section with a different icon. The sections themselves stay neutral so their
+   colour doesn't compete with the Tools'. */
+type Hue = "blue" | "cyan" | "teal" | "green" | "lime" | "amber" | "orange" | "red" | "pink" | "fuchsia" | "violet" | "indigo";
+
+const toolHue: Record<string, Hue> = {
+  home: "blue",
+  // Member
+  "patch-convert": "violet",
+  costume: "pink",
+  "cast-calc": "cyan",
+  // Features
+  lab: "green",
+  monster: "orange",
+  endlesstower: "indigo",
+  mvp: "red",
+  aspd: "amber",
+  // Dungeon
+  facewormnest: "lime",
+  toyfactory: "fuchsia",
+  jittlebug: "teal",
+  // More
+  muad: "blue",
+  "5thAnvs": "fuchsia",
+  calcbp: "lime",
+  randomscroll: "teal",
+  "status-sim": "violet",
+  // Community
+  donate: "red",
+  "say-something": "green",
+  "skin-game": "orange",
+};
 
 
 /* One line under each Tool's name, so a player can tell what a tile does before opening it. */
@@ -420,18 +446,12 @@ function MenuTile({
       rel={item.link_target ? "noopener noreferrer" : undefined}
       aria-current={isActive ? "page" : undefined}
       data-tool=""
-      style={{ "--i": index } as React.CSSProperties}
+      style={{ "--i": index, "--color-primary": `var(--sec-${toolHue[item.id] ?? "blue"})` } as React.CSSProperties}
       className={`hud-item hud-in group relative flex items-center gap-3.5 rounded-box border-primary/20 bg-base-100/75 p-3 backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-primary ${
         lit ? "hud-item-active bg-primary/10" : ""
       } ${first ? "hud-item-first" : ""}`}
     >
-      <span
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-field border ${
-          lit ? "border-primary/60 bg-primary/15" : "border-primary/35 bg-primary/10 group-hover:border-primary/60"
-        }`}
-      >
-        {item.icon && <SidebarIcon name={item.icon} active={lit} className="h-7 w-7" />}
-      </span>
+      {item.icon && <SidebarIcon name={item.icon} active={lit} />}
       <span className="min-w-0 flex-1">
         <span className={`block truncate text-[0.95rem] font-semibold ${lit ? "text-primary" : "text-base-content group-hover:text-primary"}`}>
           {item.name}
@@ -582,19 +602,17 @@ export default function SidebarPage() {
               <section
                 key={section.id}
                 aria-label={section.name}
-                style={{ "--color-primary": `var(--sec-${hueOf(section.id)})` } as React.CSSProperties}
                 className="grid items-start gap-3 lg:grid-cols-[11rem_1fr] lg:gap-6"
               >
                 {/* Section rail: number, name, count */}
                 <h2
-                  className="hud-in flex items-baseline gap-3 lg:flex-col lg:gap-1 lg:border-t-2 lg:border-primary/40 lg:pt-3"
+                  className="hud-in flex items-baseline gap-3 lg:flex-col lg:gap-1 lg:border-t-2 lg:border-base-content/25 lg:pt-3"
                   style={{ "--i": line++ } as React.CSSProperties}
                 >
-                  <span className="hud-mono text-3xl font-semibold leading-none text-primary sm:text-4xl">
+                  <span className="hud-mono text-3xl font-semibold leading-none text-base-content/70 sm:text-4xl">
                     {String(section.number).padStart(2, "0")}
                   </span>
-                  <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-widest">
-                    <span aria-hidden="true" className={`h-2 w-2 rounded-full shadow-[0_0_8px_currentColor] bg-primary`} />
+                  <span className="text-sm font-semibold uppercase tracking-widest">
                     {section.name}
                   </span>
                   <span className="hud-mono text-[0.65rem] tracking-wider text-base-content/50">{section.items.length} {section.items.length === 1 ? "MENU" : "MENUS"}</span>
