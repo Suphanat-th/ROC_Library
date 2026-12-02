@@ -138,6 +138,12 @@ const drawings = {
     details: "M12 7.2l4.6 8.4H7.4ZM12 1.2V3M12 21v1.8M1.2 12H3M21 12h1.8",
     hot: [{ d: "M12 3a9 9 0 0 1 8.46 5.92", hue: "yellow" }],
   },
+  /* Monster database: a book of monsters, a lens lit over its page */
+  bestiary: {
+    body: "M5 3.5h11.5a1.5 1.5 0 0 1 1.5 1.5v5.5M5 3.5A1.5 1.5 0 0 0 3.5 5v13.5A1.5 1.5 0 0 0 5 20h6",
+    details: "M7.5 8h7M7.5 11.5h4M5 20.5h6",
+    hot: [{ d: "M16 12.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM18.6 18.1 21.5 21", hue: "orange" }],
+  },
   /* Costume simulator: a shirt, with a scan line passing over it */
   shirt: {
     body: "M8.5 3.5 3 6.5l2 4.2 2.5-1.2v11h9v-11l2.5 1.2 2-4.2-5.5-3L12 6.5Z",

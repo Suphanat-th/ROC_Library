@@ -49,6 +49,9 @@ environment/license_private.key
 # Costume simulator packs (made by scripts/extract-costume.mjs; they go to the Asset host)
 /public/assets/costume/
 
+# Monster sprites copied from the game by ImportMonsters.bat for local testing (they go to the Asset host later)
+/public/assets/monster/
+
 # marker left by scripts/prepare-static.mjs (Cloudflare build only)
 /.static-export
 /.wrangler/

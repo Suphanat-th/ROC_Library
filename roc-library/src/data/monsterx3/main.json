@@ -1,282 +1,282 @@
 {
   "title": "Triple Experience Mons",
-  "source": "https://roc.gnjoy.in.th/event/triple-experience-mons-november-2026/",
+  "source": "https://roc.gnjoy.in.th/event/triple-experience-mons-december-2026/",
   "multiplier": 3,
-  "from": "2026-11-04T12:00:00+07:00",
-  "to": "2026-12-02T05:59:59+07:00",
+  "from": "2026-12-02T12:00:00+07:00",
+  "to": "2027-01-06T05:59:59+07:00",
   "monsters": [
     {
-      "id": 1367,
-      "name": "Blazer",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 3173,
-      "job": 1871
+      "id": 1686,
+      "name": "Orc Baby",
+      "group": "Orc Family",
+      "exp": 315,
+      "job": 354
     },
     {
-      "id": 1383,
-      "name": "Explosion",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 2404,
-      "job": 1642
+      "id": 1023,
+      "name": "Orc Warrior",
+      "group": "Orc Family",
+      "exp": 408,
+      "job": 160
     },
     {
-      "id": 1072,
-      "name": "Kaho",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 3990,
-      "job": 450
+      "id": 1273,
+      "name": "Orc Lady",
+      "group": "Orc Family",
+      "exp": 644,
+      "job": 407
     },
     {
-      "id": 1387,
-      "name": "Gig",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 3934,
-      "job": 2039
+      "id": 1189,
+      "name": "Orc Archer",
+      "group": "Orc Family",
+      "exp": 1729,
+      "job": 1787
     },
     {
-      "id": 1384,
-      "name": "Deleter (Sky)",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 3403,
-      "job": 2066
+      "id": 1213,
+      "name": "High Orc",
+      "group": "Orc Family",
+      "exp": 3619,
+      "job": 1639
     },
     {
-      "id": 1385,
-      "name": "Deleter (Earth)",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 3403,
-      "job": 2066
+      "id": 1153,
+      "name": "Orc Zombie",
+      "group": "Orc Family",
+      "exp": 196,
+      "job": 120
     },
     {
-      "id": 1382,
-      "name": "Diabolic",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 3662,
-      "job": 2223
+      "id": 1152,
+      "name": "Orc Skeleton",
+      "group": "Orc Family",
+      "exp": 315,
+      "job": 194
     },
     {
-      "id": 1381,
-      "name": "Grizzly",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 3340,
-      "job": 2012
+      "id": 1864,
+      "name": "Zombie Slaughter",
+      "group": "Nameless Island & Abbey Dungeon",
+      "exp": 12000,
+      "job": 8500
     },
     {
-      "id": 1366,
-      "name": "Lava Golem",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 6470,
-      "job": 3879
+      "id": 1865,
+      "name": "Ragged Zombie",
+      "group": "Nameless Island & Abbey Dungeon",
+      "exp": 8500,
+      "job": 5500
     },
     {
-      "id": 1379,
-      "name": "Nightmare Terror",
-      "group": "Nogg Road 1F - 2F",
-      "exp": 6683,
-      "job": 4359
+      "id": 1866,
+      "name": "Hellhound",
+      "group": "Nameless Island & Abbey Dungeon",
+      "exp": 4000,
+      "job": 3000
     },
     {
-      "id": 1721,
-      "name": "Dragon Egg",
-      "group": "Abyss Lake Underground 1F, 2F, 3F",
-      "exp": 6740,
-      "job": 0
+      "id": 1867,
+      "name": "Banshee",
+      "group": "Nameless Island & Abbey Dungeon",
+      "exp": 17000,
+      "job": 12000
     },
     {
-      "id": 1699,
-      "name": "Ancient Mimic",
-      "group": "Abyss Lake Underground 1F, 2F, 3F",
-      "exp": 2950,
-      "job": 2650
+      "id": 1869,
+      "name": "Flame Skull",
+      "group": "Nameless Island & Abbey Dungeon",
+      "exp": 3000,
+      "job": 2600
     },
     {
-      "id": 1714,
-      "name": "Ferus (Red)",
-      "group": "Abyss Lake Underground 1F, 2F, 3F",
-      "exp": 6750,
-      "job": 2230
+      "id": 1036,
+      "name": "Ghoul",
+      "group": "Nameless Island & Abbey Dungeon",
+      "exp": 1088,
+      "job": 622
     },
     {
-      "id": 1717,
-      "name": "Ferus (Green)",
-      "group": "Abyss Lake Underground 1F, 2F, 3F",
-      "exp": 8093,
-      "job": 8952
+      "id": 1870,
+      "name": "Necromancer",
+      "group": "Nameless Island & Abbey Dungeon",
+      "exp": 45000,
+      "job": 35000
     },
     {
-      "id": 1713,
-      "name": "Acidus (Gold)",
-      "group": "Abyss Lake Underground 1F, 2F, 3F",
-      "exp": 14392,
-      "job": 4203
+      "id": 1676,
+      "name": "Venatu 1",
+      "group": "Juperos",
+      "exp": 4000,
+      "job": 2000
     },
     {
-      "id": 1716,
-      "name": "Acidus (Blue)",
-      "group": "Abyss Lake Underground 1F, 2F, 3F",
-      "exp": 28043,
-      "job": 8023
+      "id": 1677,
+      "name": "Venatu 2",
+      "group": "Juperos",
+      "exp": 4000,
+      "job": 2000
     },
     {
-      "id": 1715,
-      "name": "Novus (Red)",
-      "group": "Abyss Lake Underground 1F, 2F, 3F",
-      "exp": 1320,
-      "job": 1002
+      "id": 1678,
+      "name": "Venatu 3",
+      "group": "Juperos",
+      "exp": 4500,
+      "job": 2000
     },
     {
-      "id": 1718,
-      "name": "Novus (Yellow)",
-      "group": "Abyss Lake Underground 1F, 2F, 3F",
-      "exp": 1411,
-      "job": 1100
+      "id": 1679,
+      "name": "Venatu 4",
+      "group": "Juperos",
+      "exp": 4000,
+      "job": 2000
     },
     {
-      "id": 3020,
-      "name": "Fire Condor",
-      "group": "Flame Basin",
-      "exp": 7021,
-      "job": 7481
+      "id": 1670,
+      "name": "Dimik 1",
+      "group": "Juperos",
+      "exp": 6400,
+      "job": 3500
     },
     {
-      "id": 3021,
-      "name": "Fire Sandman",
-      "group": "Flame Basin",
-      "exp": 7207,
-      "job": 7734
+      "id": 1671,
+      "name": "Dimik 2",
+      "group": "Juperos",
+      "exp": 8000,
+      "job": 5000
     },
     {
-      "id": 3022,
-      "name": "Fire Frilldora",
-      "group": "Flame Basin",
-      "exp": 7807,
-      "job": 8199
+      "id": 1672,
+      "name": "Dimik 3",
+      "group": "Juperos",
+      "exp": 5900,
+      "job": 2800
     },
     {
-      "id": 3023,
-      "name": "Fire Golem",
-      "group": "Flame Basin",
-      "exp": 8912,
-      "job": 9464
+      "id": 1673,
+      "name": "Dimik 4",
+      "group": "Juperos",
+      "exp": 5800,
+      "job": 4500
     },
     {
-      "id": 1995,
-      "name": "Pinguicula",
-      "group": "Splendide Field (New World)",
-      "exp": 5840,
-      "job": 5324
+      "id": 1365,
+      "name": "Apocalypse",
+      "group": "Juperos",
+      "exp": 6540,
+      "job": 4935
     },
     {
-      "id": 1994,
-      "name": "Luciola Vespa",
-      "group": "Splendide Field (New World)",
-      "exp": 5892,
-      "job": 3612
+      "id": 1668,
+      "name": "Archdam",
+      "group": "Juperos",
+      "exp": 8000,
+      "job": 5000
     },
     {
-      "id": 2015,
-      "name": "Dark Pinguicula",
-      "group": "Splendide Field (New World)",
-      "exp": 5460,
-      "job": 4838
+      "id": 1988,
+      "name": "Nepenthes",
+      "group": "Manuk Field (New World)",
+      "exp": 12938,
+      "job": 6468
     },
     {
-      "id": 1993,
-      "name": "Naga",
-      "group": "Splendide Field (New World)",
-      "exp": 7652,
-      "job": 4424
-    },
-    {
-      "id": 1992,
-      "name": "Cornus",
-      "group": "Splendide Field (New World)",
-      "exp": 16224,
-      "job": 8008
+      "id": 1989,
+      "name": "Hillslion",
+      "group": "Manuk Field (New World)",
+      "exp": 9455,
+      "job": 4245
     },
     {
       "id": 1999,
       "name": "Centipede Larva",
-      "group": "El Dicastes (New World)",
+      "group": "Manuk Field (New World)",
       "exp": 9520,
       "job": 5008
     },
     {
-      "id": 1986,
-      "name": "Tatacho",
-      "group": "El Dicastes (New World)",
-      "exp": 12225,
-      "job": 7730
-    },
-    {
-      "id": 2092,
-      "name": "Dolomedes",
-      "group": "El Dicastes (New World)",
-      "exp": 16755,
-      "job": 12885
-    },
-    {
-      "id": 2024,
-      "name": "Bradium Golem",
-      "group": "El Dicastes (New World)",
-      "exp": 21295,
-      "job": 8988
-    },
-    {
       "id": 1987,
       "name": "Centipede",
-      "group": "El Dicastes (New World)",
+      "group": "Manuk Field (New World)",
       "exp": 10400,
       "job": 6778
     },
     {
-      "id": 2221,
-      "name": "Randel Lawrence",
-      "group": "Bio Laboratory 4F",
-      "exp": 130000,
-      "job": 150000
+      "id": 2024,
+      "name": "Bradium Golem",
+      "group": "Manuk Field (New World)",
+      "exp": 21295,
+      "job": 8988
     },
     {
-      "id": 2222,
-      "name": "Flamel Emure",
-      "group": "Bio Laboratory 4F",
-      "exp": 130000,
-      "job": 150000
+      "id": 1986,
+      "name": "Tatacho",
+      "group": "Manuk Field (New World)",
+      "exp": 12225,
+      "job": 7730
     },
     {
-      "id": 2223,
-      "name": "Celia Alde",
-      "group": "Bio Laboratory 4F",
-      "exp": 130000,
-      "job": 150000
+      "id": 2478,
+      "name": "Rideword (Nightmare)",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 6825,
+      "job": 10296
     },
     {
-      "id": 2224,
-      "name": "Chen Liu",
-      "group": "Bio Laboratory 4F",
-      "exp": 130000,
-      "job": 150000
+      "id": 2479,
+      "name": "Mimic (Nightmare)",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 1799,
+      "job": 1530
     },
     {
-      "id": 2225,
-      "name": "Gertie",
-      "group": "Bio Laboratory 4F",
-      "exp": 130000,
-      "job": 150000
+      "id": 2919,
+      "name": "Neo Punk",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 15272,
+      "job": 17208
     },
     {
-      "id": 2226,
-      "name": "Alphoccio",
-      "group": "Bio Laboratory 4F",
-      "exp": 130000,
-      "job": 150000
+      "id": 2916,
+      "name": "Big Ben",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 19362,
+      "job": 18214
     },
     {
-      "id": 2227,
-      "name": "Trentini",
-      "group": "Bio Laboratory 4F",
-      "exp": 130000,
-      "job": 150000
+      "id": 2920,
+      "name": "Arc Elder",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 23624,
+      "job": 45585
+    },
+    {
+      "id": 2923,
+      "name": "Owl Marquis",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 56542,
+      "job": 35896
+    },
+    {
+      "id": 2921,
+      "name": "Owl Viscount",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 23624,
+      "job": 30705
+    },
+    {
+      "id": 2917,
+      "name": "Big Bell",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 19534,
+      "job": 21990
+    },
+    {
+      "id": 2918,
+      "name": "Timekeeper",
+      "group": "Clock Tower of Twisted Time",
+      "exp": 20535,
+      "job": 23059
     }
   ]
 }

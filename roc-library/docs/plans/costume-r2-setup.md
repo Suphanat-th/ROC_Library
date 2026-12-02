@@ -46,7 +46,7 @@ R2_BUCKET=roc-assets
 ```bash
 cd roc-library
 npx dotenv -e environment/.env.local -- node scripts/upload-costume.mjs --dry-run   # ดูก่อนว่าจะส่งอะไร
-npx dotenv -e environment/.env.local -- node scripts/upload-costume.mjs             # ส่งจริง (ราว 3,500 ไฟล์ / 517 MB)
+npx dotenv -e environment/.env.local -- node scripts/upload-costume.mjs             # ส่งจริง (ราว 3,500 ไฟล์ / 498 MB)
 ```
 - ส่งเฉพาะไฟล์ที่เปลี่ยน (จำไว้ใน `dev-data/costume/uploaded.json`) หยุดกลางทาง (Ctrl+C) แล้วรันซ้ำได้
 - `--only hg/` ส่งเฉพาะโฟลเดอร์; `--force` ส่งทั้งหมดใหม่

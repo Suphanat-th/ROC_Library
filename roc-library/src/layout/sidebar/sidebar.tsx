@@ -72,6 +72,15 @@ const fileTree: FileTreeItem[] = [
     membersOnly: true,
   },
   {
+    id: "monsters",
+    tone: "info",
+    name: "Monsters",
+    type: "file",
+    icon: "bestiary",
+    href: "/monsters",
+    membersOnly: true,
+  },
+  {
     id: "features",
     tone: "primary",
     name: "Features",
@@ -319,6 +328,7 @@ const toolHue: Record<string, Hue> = {
   "patch-convert": "violet",
   costume: "pink",
   "cast-calc": "cyan",
+  monsters: "orange",
   // Features
   lab: "green",
   monster: "orange",
@@ -350,6 +360,7 @@ const toolDesc: Record<string, string> = {
   "patch-convert": "แปลงข้อมูลแพตช์ (สำหรับ Member)",
   costume: "ลองแต่งตัวละคร อาชีพ ผม สี และ Costume (สำหรับ Member)",
   "cast-calc": "คำนวณเวลาร่ายสกิล Fixed cast / VCT / Delay (สำหรับ Member)",
+  monsters: "มอนสเตอร์ทั้งหมดตามตารางของเกม พร้อมภาพ Sprite (สำหรับ Member)",
   "status-sim": "จำลองการอัพสเตตัสและสกิลของทุกอาชีพ",
   lab: "รหัสเข้าห้องแล็บกลางประจำวัน",
   monster: "มอนสเตอร์ EXP/JOB x3 ของรอบนี้",

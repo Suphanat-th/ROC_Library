@@ -36,6 +36,8 @@ const PORING_BOUNDS: Bounds = { minX: -18, minY: -36, maxX: 18, maxY: 0 };
 const NUMBER_LIFE = 0.9;
 const NUMBER_RISE = 80;
 const HIT_VOLUME = 0.4;
+/** The fastest the hit sound repeats, in milliseconds. */
+const SOUND_GAP_MS = 80;
 /** The game's skill icons (the Skill simulator's sheet): 24-pixel tiles, 32 to a row. The two are samples, not named skills. */
 const ICONS_URL = "/assets/images/skill/icons.png";
 const ICON_SIZE = 24;
@@ -120,6 +122,7 @@ export default function NoviceSwing({
   const [soundOn, setSoundOn] = useState(true);
   const audio = useRef<HTMLAudioElement | null>(null);
   const before = useRef<number | null>(null);
+  const lastSound = useRef(-Infinity);
 
   useEffect(() => {
     let cancelled = false;
@@ -172,6 +175,10 @@ export default function NoviceSwing({
     if (!soundOn || elapsed === null || previous === null || cycle <= 0) return;
     const passed = previous <= elapsed ? previous < hitAt && hitAt <= elapsed : hitAt > previous || hitAt <= elapsed;
     if (!passed) return;
+    // Swings that come faster than this would only blur into one buzz; the damage numbers still show every one.
+    const now = performance.now();
+    if (now - lastSound.current < SOUND_GAP_MS) return;
+    lastSound.current = now;
     audio.current ??= new Audio(costumeFileUrl("sfx/hit_fist1.wav"));
     const sound = audio.current.cloneNode() as HTMLAudioElement;
     sound.volume = HIT_VOLUME;

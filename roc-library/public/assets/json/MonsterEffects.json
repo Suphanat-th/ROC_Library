@@ -1,0 +1,22 @@
+{
+ "EF_RED_WAVE1": {
+  "key": "red_wave",
+  "file": "ef_mon_explodngwave.str"
+ },
+ "EF_RED_WAVE2": {
+  "key": "red_wave",
+  "file": "ef_mon_explodngwave2.str"
+ },
+ "EF_RED_WAVE3": {
+  "key": "red_wave",
+  "file": "ef_mon_explodngwave3.str"
+ },
+ "EF_STRANGELIGHTS": {
+  "key": "strangelights",
+  "file": "strangelights.str"
+ },
+ "EF_WL_TELEKINESIS_INTENSE": {
+  "key": "wl_telekinesis_intense",
+  "file": "wl_telekinesis_intense.str"
+ }
+}
