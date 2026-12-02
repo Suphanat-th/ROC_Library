@@ -4,12 +4,15 @@ import { Check } from "lucide-react";
 import { PageSkeleton } from "@/components/Loader";
 import {
   ANNIVERSARY_SERVERS,
-  REWARD_TYPES,
-  rewardTypeOf,
+  REWARD_GROUPS,
+  exchangeTotals,
+  rewardGroupId,
   useAnniversaryRewards,
 } from "@/services/anniversary/anniversaryService";
 import type { AnniversaryServer } from "@/types/anniversary";
 import ItemCard from "../../patch-convert/ItemCard";
+import BatchNotice from "./BatchNotice";
+import ExchangeDiagram from "./ExchangeDiagram";
 import ExchangeNotes from "./ExchangeNotes";
 import RewardSection from "./RewardSection";
 import SectionHeading from "./SectionHeading";
@@ -25,7 +28,7 @@ export default function AnniversaryRewards({ index }: { index: string }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [picked, setPicked] = useState<ReadonlyMap<string, number>>(new Map());
-  const { items, loading, error } = useAnniversaryRewards(server);
+  const { items, batchOf, loading, error } = useAnniversaryRewards(server);
   const imageDir = ANNIVERSARY_SERVERS.find((s) => s.id === server)!.imageDir;
   const imageSrc = (id: string) => `/assets/images/anvs/${imageDir}/${id}.bmp`;
   const entries = Object.entries(items);
@@ -44,11 +47,13 @@ export default function AnniversaryRewards({ index }: { index: string }) {
       else next.delete(id);
       return next;
     });
-  const pickedTotal = [...picked.values()].reduce((sum, n) => sum + n, 0);
+  const totals = exchangeTotals(picked, batchOf);
 
-  const groups = REWARD_TYPES.map((type) => ({
+  const groups = REWARD_GROUPS.map((type) => ({
     type,
-    rewards: entries.filter(([, item]) => rewardTypeOf(item) === type.id),
+    rewards: entries.filter(
+      ([id, item]) => batchOf[id] === type.batch && rewardGroupId(type.batch, id, item) === type.id,
+    ),
   })).filter((g) => g.rewards.length > 0);
 
   return (
@@ -60,6 +65,7 @@ export default function AnniversaryRewards({ index }: { index: string }) {
       <SectionHeading index={index} title="Rewards" id="rewards-title" />
 
       <div className="space-y-6 rounded-3xl bg-(--anv-orange)/10 p-4 sm:p-6">
+      <ExchangeDiagram />
       <ExchangeNotes />
 
       <div className="space-y-2">
@@ -109,23 +115,27 @@ export default function AnniversaryRewards({ index }: { index: string }) {
       {!loading && (
         <div key={server} className="anvs-fade space-y-8">
           {groups.map(({ type, rewards }, i) => (
-            <RewardSection
-              key={`${server}-${type.id}`}
-              index={String(i + 1).padStart(2, "0")}
-              title={type.name}
-              rewards={rewards}
-              imageSrc={imageSrc}
-              picked={picked}
-              onPick={pick}
-              onOpen={setOpenId}
-            />
+            <div key={`${server}-${type.id}`} className="space-y-8">
+              {type.batch !== groups[i - 1]?.type.batch && <BatchNotice batch={type.batch} />}
+              <RewardSection
+                index={String(i + 1).padStart(2, "0")}
+                title={type.name}
+                rewards={rewards}
+                imageSrc={imageSrc}
+                picked={picked}
+                onPick={pick}
+                onOpen={setOpenId}
+              />
+            </div>
           ))}
         </div>
       )}
 
       <SelectionSummary
         kinds={picked.size}
-        count={pickedTotal}
+        count={totals.pieces}
+        tickets={totals.tickets}
+        zeny={totals.zeny}
         onOpen={() => setSummaryOpen(true)}
         onClear={() => setPicked(new Map())}
       />
@@ -133,6 +143,7 @@ export default function AnniversaryRewards({ index }: { index: string }) {
       {summaryOpen && (
         <SummaryModal
           items={items}
+          batchOf={batchOf}
           picked={picked}
           imageSrc={imageSrc}
           onClear={() => setPicked(new Map())}

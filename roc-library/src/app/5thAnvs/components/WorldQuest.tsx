@@ -76,6 +76,7 @@ function FlowArrow() {
  * The World Quest as two steps. Step 1, Dragon Cataclysm: take the quest, hunt, get the
  * rewards. Step 2, World Event: hand the finished quests in and the whole server climbs a
  * ladder of goals. The requirements come first, once, instead of as separate bars.
+ * Step 3, the Side Quests, stands apart: personal quests that are not handed in to the count.
  */
 export default function WorldQuest({ group }: { group: RecurringQuestGroup }) {
   const [hunt, event] = group.quests;
@@ -216,6 +217,49 @@ export default function WorldQuest({ group }: { group: RecurringQuestGroup }) {
           </div>
         ))}
       </section>
+
+      {group.sideQuests && group.sideQuests.length > 0 && (
+        <section aria-label="Side Quest" className="space-y-4 border-t-2 border-base-content/10 pt-8">
+          <StepTitle n="3" title="Side Quest" subtitle="เควสส่วนตัว · ไม่นับยอดของเซิร์ฟเวอร์" />
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            {group.sideQuests.map((side) => (
+              <div key={side.title} className="space-y-3 rounded-2xl border-2 border-base-300 p-3">
+                <p className="text-sm font-black uppercase tracking-widest text-(--anv-orange)">
+                  {side.title}
+                  {side.giver && <span className="ml-2 normal-case tracking-normal text-base-content/70">{side.giver} มอบเควส</span>}
+                </p>
+                {side.conditions && (
+                  <ul className="space-y-1">
+                    {side.conditions.map((c) => (
+                      <li key={c} className="flex items-start gap-2 rounded-xl bg-base-200 px-3 py-2 text-sm font-bold">
+                        <Lock aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-base-content/60" />
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <ul className="space-y-2">
+                  {side.tasks.map((task) => (
+                    <QuestTaskRow key={task.label} task={task} largeMonster />
+                  ))}
+                </ul>
+                <RewardBox title="รางวัลที่ได้รับ" tasks={side.rewards} />
+                <p className="flex items-center gap-2 rounded-full bg-(--anv-cream)/40 px-3 py-1 text-sm font-bold">
+                  <Clock aria-hidden className="h-4 w-4 shrink-0" />
+                  {side.cooldown}
+                </p>
+                {side.notes && (
+                  <ul className="space-y-1 text-sm text-base-content/70">
+                    {side.notes.map((n) => (
+                      <li key={n}>{n}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

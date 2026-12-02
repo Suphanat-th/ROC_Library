@@ -116,7 +116,7 @@ export default function WorldFruitPlan({ index }: { index: string }) {
                   <span className="ml-1 font-bold">วัน</span>
                 </p>
                 <p className="min-w-0 text-sm leading-snug">
-                  <span className="font-bold">② ทำ Daily + Weekly + Dragon ให้ได้อีก {fmt(s.rest)}</span>
+                  <span className="font-bold">② ทำเควสทำซ้ำ + Side Quest ให้ได้อีก {fmt(s.rest)}</span>
                   <span className="block text-base-content/70">
                     ถ้ามี World Event ด้วย ≈ {days(s.rest, ownPerWeek + eventPerWeek)} วัน
                   </span>
@@ -175,7 +175,7 @@ export default function WorldFruitPlan({ index }: { index: string }) {
             </li>
           ))}
           <li className="flex items-center justify-between gap-4 py-3 font-black">
-            <span>รวม Daily + Weekly + Dragon</span>
+            <span>รวมที่ทำเองได้ (ไม่รวม World Event)</span>
             <span className="text-xl">
               {fmt(ownPerWeek)} <span className="text-xs font-bold text-base-content/70">ชิ้น/สัปดาห์</span>
             </span>

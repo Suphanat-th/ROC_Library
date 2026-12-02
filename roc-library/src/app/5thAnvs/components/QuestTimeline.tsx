@@ -7,9 +7,6 @@ import JumpLink from "./JumpLink";
 
 const ART = "/assets/images/anvs";
 const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
-/** Thai weekday letters from Monday, so Fri, Sat and Sun sit together; the Dragon Cataclysm runs on Fri, Sat and Sun. */
-const WEEK = ["จ", "อ", "พ", "พฤ", "ศ", "ส", "อา"];
-const DRAGON_DAYS = new Set(["ศ", "ส", "อา"]);
 
 /** One box of the flow: a big step label, a picture, a title and a few lines. */
 function StepCard({
@@ -201,23 +198,12 @@ export default function QuestTimeline() {
             }
           >
             <span className="flex flex-wrap items-center gap-1.5">
-              <Loop>ทำได้เฉพาะ ศ · ส · อา</Loop>
+              <Loop>ทำได้ทุกวัน · CD 4 วัน</Loop>
+              <ResetAt />
             </span>
             <Needs chapter={5} />
-            <span className="flex gap-1" role="img" aria-label="วันที่ทำได้: ศุกร์ เสาร์ อาทิตย์">
-              {WEEK.map((d) => (
-                <span
-                  key={d}
-                  aria-hidden
-                  className={`flex h-7 min-w-7 items-center justify-center rounded-full px-1 text-xs font-black ${
-                    DRAGON_DAYS.has(d)
-                      ? "bg-(--anv-orange) text-(--anv-ink)"
-                      : "bg-base-200 text-base-content/40"
-                  }`}
-                >
-                  {d}
-                </span>
-              ))}
+            <span className="block text-sm text-base-content/70">
+              เช่น ทำวันจันทร์ ทำได้อีกวันศุกร์ตอน 04:00
             </span>
           </StepCard>
           </div>

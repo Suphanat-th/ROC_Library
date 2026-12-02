@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
-import { STORY_GUIDE } from "@/data/anniversary5thGuide";
+import { PART2_UPDATE, STORY_GUIDE } from "@/data/anniversary5thGuide";
 import { CoordinateText } from "./CoordinateLink";
 import SectionHeading from "./SectionHeading";
 import SourceRef from "./SourceRef";
@@ -39,6 +39,29 @@ export default function StoryGuide({ index }: { index: string }) {
             </li>
           ))}
         </ul>
+      </div>
+
+      <div className="space-y-3 rounded-xl border-2 border-(--anv-orange)/40 p-4">
+        <h3 className="flex flex-wrap items-baseline gap-x-3 font-black">
+          <span className="rounded-full bg-(--anv-orange) px-3 py-0.5 text-sm text-(--anv-ink)">Part 2</span>
+          อัปเดตกลางกิจกรรม
+          <span className="text-sm font-bold text-base-content/70">{PART2_UPDATE.period}</span>
+        </h3>
+        <div className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+          {PART2_UPDATE.groups.map((group) => (
+            <div key={group.title} className="space-y-1">
+              <h4 className="text-sm font-black text-(--anv-orange)">{group.title}</h4>
+              <ul className="space-y-1">
+                {group.lines.map((line) => (
+                  <li key={line} className="list-inside list-disc text-sm leading-snug marker:text-(--anv-orange)">
+                    <CoordinateText text={line} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <SourceRef href="https://roc.gnjoy.in.th/event/5th-anniversary-event-part-2/" title="5th Anniversary Event Part 2" />
       </div>
 
       <div className="grid gap-x-10 gap-y-8 lg:grid-cols-2 lg:items-start">

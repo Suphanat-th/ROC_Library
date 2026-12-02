@@ -1,0 +1,939 @@
+{
+    "470181": {
+        "unidentifiedDisplayName": "Sandals",
+        "unidentifiedResourceName": "샌들",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Ancient Hero Boots",
+        "identifiedResourceName": "ShoesOfGuardsman",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "รองเท้าบูทที่ว่ากันว่าเหล่าวีรบุรุษในยุคโบราณเคยใช้สวมใส่",
+            "ซึ่งดูเหมือนว่ามันจะกลมกลืนไปกับอาวุธของพวกเขา",
+            "MHP +500, MSP +50",
+            "ทุก ๆ การอัพเกรด 3 ขั้น MHP +2%, MSP +1%",
+            "เมื่ออัพเกรดถึงขั้น 9 ลดระยะเวลาร่ายแบบคงที่ 0.3 วินาที",
+            "เมื่ออัพเกรดถึงขั้น 12 ลดระยะเวลาร่ายแบบคงที่ลงอีก 0.2 วินาที",
+            "เมื่ออัพเกรดถึงขั้น 14 ลด Delay หลังใช้สกิล 5%",
+            "ประเภท : Shoes  พลังป้องกัน : 15",
+            "น้ำหนัก : 60",
+            "เลเวลที่ต้องการ : 98",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "18201": {
+        "unidentifiedDisplayName": "Bow",
+        "unidentifiedResourceName": "보우",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Scarlet Dragon Leather Bow",
+        "identifiedResourceName": "아크오스다이모니쿠스",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ธนูที่ทำขึ้นโดยติดหนังของมังกรเพลิงซ้อนกับคันธนูอันทรงพลัง",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น ลด Delay หลังใช้สกิล 4%",
+            "เมื่ออัพเกรดตั้งแต่ 9 ขึ้นไป เพิ่ม Damage สกิล Focused Arrow Strike 35%",
+            "เมื่ออัพเกรดถึงขั้น 11, ลด VCT ของสกิล Focused Arrow Strike 100%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots และทำการโจมตีทางกายภาพ",
+            "มีโอกาสที่จะ DEX +20 และลด Delay หลังใช้สกิล 20% เป็นเวลา 7 วินาที",
+            "ประเภท : Bow พลังโจมตี : 170",
+            "น้ำหนัก : 80",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Sniper"
+        ],
+        "slotCount": 2,
+        "ClassNum": 11,
+        "costume": false
+    },
+    "18202": {
+        "unidentifiedDisplayName": "Bow",
+        "unidentifiedResourceName": "보우",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Narcissus Bow",
+        "identifiedResourceName": "Neev_Bow_Of_Rogue",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "คันธนูของนักรบผู้กล้าหาญในการต่อสู้สมัยอดีตกาล",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุกๆ การอัพเกรด 3 ขั้น เพิ่มดาเมจ Blitz Beat 50%",
+            "เมื่อค่าอัพเกรดถึงขั้น 9, เพิ่ม Damage สกิล Falcon Assault 20%",
+            "เมื่อค่าอัพเกรดถึงขั้น 11, มีโอกาสที่จะทำให้ติดสถานะ [Coma 0.1%]",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสที่ DEX +20, เพิ่มพลังโจมตีอาวุธประเภท Bow 20% เป็นเวลา 7 วินาที",
+            "ประเภท : Bow พลังโจมตี : 180",
+            "น้ำหนัก : 100",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Sniper"
+        ],
+        "slotCount": 2,
+        "ClassNum": 73,
+        "costume": false
+    },
+    "700057": {
+        "unidentifiedDisplayName": "Bow",
+        "unidentifiedResourceName": "보우",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS]Royal Bow",
+        "identifiedResourceName": "왕가의활",
+        "identifiedDescriptionName": [
+            "คันธนูเก่าแก่ที่ใช้สืบต่อกันมาในราชวงศ์ที่ถูกลืม",
+            "ถึงจะดูเก่าแต่ก็มีพลังเวทอัดแน่นอยู่ภายใน ดูเหมือนจะตอบรับกันกับ Ancient Hero Boots",
+            "ทุกๆ การอัพเกรด 2 ขั้น ATK+ 10.",
+            "ทุกๆ การอัพเกรด 3 ขั้น เพิ่ม Damage ของสกิล [Double Strafe] 12%",
+            "เมื่ออัพเกรดถึงขั้น 9 ขี้นไป เพิ่ม ASPD 10%",
+            "เมื่ออัพเกรดถึงขั้น 11 ขึ้นไป เพิ่มพลังโจมตีทางกายภาพระยะไกล 5%",
+            "เมื่อสวมใส่ร่วมกันกับ Ancient Hero Boots เมื่อทำการโจมตีทางกายภาพระยะไกลจะมีโอกาส (3%) ที่จะเพิ่ม DEX + 20,และพลังโจมตีของธนู 20% ในระยะเวลา 7 วินาที",
+            "ประเภท : Bow พลังโจมตี : 180",
+            "น้ำหนัก : 100",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Sniper / Stalker"
+        ],
+        "slotCount": 2,
+        "ClassNum": 11
+    },
+    "500073": {
+        "unidentifiedDisplayName": "Dagger",
+        "unidentifiedResourceName": "나이프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Fatalist",
+        "identifiedResourceName": "Taurus_Sword_J",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ดาบของนักเดินทางโบราณเหมาะสำหรับการแทง",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots ",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10 ",
+            "ทุก ๆ การอัพเกรด 3 ขั้น ASPD +2% ",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage สกิล Shadow Slash 20%",
+            "เมื่ออัพเกรดถึงขั้น 11 ลด Delay หลังใช้สกิล 7% ",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสที่ STR +20, ATK +15% เป็นเวลา 7 วินาที ",
+            "ประเภท : Dagger พลังโจมตี : 165",
+            "น้ำหนัก : 90",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Stalker Cls"
+        ],
+        "slotCount": 2,
+        "ClassNum": 1,
+        "costume": false
+    },
+    "28786": {
+        "unidentifiedDisplayName": "Dagger",
+        "unidentifiedResourceName": "나이프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Madogum",
+        "identifiedResourceName": "어느마법사의마도검",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "มีดสั้นที่ว่ากันว่าจอมเวทผู้ปรารถนาจะเป็นนักดาบเวทเคยใช้",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุกๆ การอัพเกรด 3 เพิ่ม Damage สกิล Raid 20%",
+            "เมื่ออัพเกรดถึงขั้น 9 ยกเลิกโทษของ Penalty ขนาดอาวุธ",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่มความเสียหายกับศัตรูทุกขนาด 10%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots หรือ [NFS] Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสที่ STR +20, ATK +15% เป็นเวลา 7 วินาที",
+            "ประเภท : Dagger พลังโจมตี : 195",
+            "น้ำหนัก : 80",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Stalker"
+        ],
+        "slotCount": 2,
+        "ClassNum": 31,
+        "costume": false
+    },
+    "610088": {
+        "unidentifiedDisplayName": "Jur",
+        "unidentifiedResourceName": "쥬르",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Shiver Katar",
+        "identifiedResourceName": "전율의카타르",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "Katar ที่ว่ากันว่านักลอบสังหารอันเลื่องชื่อในอดีตใช้ มีพลังการทำลายล้างสูง",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK + 10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Critical Damage 10%",
+            "เมื่ออัพเกรดถึงขั้น 7 เพิ่ม Critical Damage 15%",
+            "เมื่ออัพเกรดถึงขั้น 9 ได้รับ HP 1% ของดาเมจที่ทำได้",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่มพลังโจมตีทางกายภาพระยะใกล้ 20%",
+            "เมื่อโจมตีทางกายภาพในระหว่างที่สวมใส่ร่วมกับ Ancient Hero Boots มีโอกาสที่ LUK +20, Critical Damage + 10% เป็นระยะเวลา 7 วินาที",
+            "ประเภท : Katar พลังโจมตี : 185",
+            "น้ำหนัก : 120",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Assassin Cross"
+        ],
+        "slotCount": 2,
+        "ClassNum": 16,
+        "costume": false
+    },
+    "21065": {
+        "unidentifiedDisplayName": "Two-Handed Sword",
+        "unidentifiedResourceName": "바스타드소드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS]Oriental Sword",
+        "identifiedResourceName": "오니마루",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนได้",
+            "ดาบโบราณที่ว่ากันว่าสามารถกำจัดได้แม้กระทั่งดวงวิญญาณอันชั่วร้ายจากประเทศฝั่งตะวันออก",
+            "ดูมีความกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ทุกๆ การอัพเกรด 2 ขั้น CRI + 10",
+            "ทุกๆ การอัพเกรด 3 ขั้น เพิ่ม Critical Damage 20% ",
+            "เมื่ออัพเกรดถึงขั้น 9 และโจมตีทางกายภาพระยะใกล้ มีโอกาส 10% ที่จะร่ายสกิล Soul Destroyer Lv.10",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่มความเสียหายกับศัตรูทุกขนาด 10%",
+            "เมื่อโจมตีทางกายภาพระหว่างสวมใส่ร่วมกับ Ancient Hero Boots มีโอกาสที่ STR + 20, ATK + 15% เป็นเวลา 7 วินาที",
+            "ประเภท : Two-Handed Sword พลังโจมตี : 180",
+            "น้ำหนัก : 100",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Lord Knight"
+        ],
+        "slotCount": 2,
+        "ClassNum": 3
+    },
+    "21066": {
+        "unidentifiedDisplayName": "Two-Handed Sword",
+        "unidentifiedResourceName": "바스타드소드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS]Dragonic Slayer",
+        "identifiedResourceName": "헤타이로이의검",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนได้",
+            "ดาบขนาดใหญ่ที่เล่าขานกันว่าผู้ปราบมังกรในอดีตเคยใช้",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Bowling Bash 20%",
+            "เมื่ออัพเกรดถึงขั้น 9 ลดระยะเวลาในการร่ายสกิลลง 20%",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม MHP/MSP +15%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสที่ STR + 20 และเพิ่ม Damage ทางกายภาพระยะใกล้ 10% เป็นเวลา 7 วินาที",
+            "ประเภท : Two-Handed Sword พลังโจมตี : 250",
+            "น้ำหนัก : 100",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Lord Knight"
+        ],
+        "slotCount": 2,
+        "ClassNum": 3,
+        "costume": false
+    },
+    "630063": {
+        "unidentifiedDisplayName": "[NFS] Polearm Halberd",
+        "unidentifiedResourceName": "Ein_BHSPEAR",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Polearm Halberd",
+        "identifiedResourceName": "Ein_BHSPEAR",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "อาวุธที่ได้รับการขัดเกลาจากภูมิภาคอื่นสู่สไตล์ Einbroch",
+            "ถือได้ว่ามีความทนทานและพลังทำลายล้างสูง",
+            "",
+            "เมื่อเรียนรู้สกิล Clashing Spiral หรือ Demon Bane Lv.5, ATK + 40",
+            "ทุก ๆ 10 BaseLV เพิ่ม Damage สกิล Brandish Spear และ Holy Cross 3%",
+            "เมื่ออัพเกรดถึงขั้น 7, ASPD + 1, ลด Damage ที่ได้รับจากมอนสเตอร์ทุกขนาด 10%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage สกิล Brandish Spear และ Holy Cross 30%",
+            "เมื่ออัพเกรดถึงขั้น 11 จะสามารถใช้งานสกิล Spear Quicken Level 10 ได้",
+            "ประเภท : Two-handed Spear พลังโจมตี : 200",
+            "น้ำหนัก : 300",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 74",
+            "อาชีพที่ใส่ได้ : High Swordman Class"
+        ],
+        "slotCount": 2,
+        "ClassNum": 52,
+        "costume": false
+    },
+    "26025": {
+        "unidentifiedDisplayName": "Lance",
+        "unidentifiedResourceName": "랜스",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Aquatic Spear",
+        "identifiedResourceName": "운디네의창",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "หอกที่ทำให้นึกถึงเกลียวคลื่นที่โหมกระหน่ำแต่งดงาม",
+            "ว่ากันว่าเป็นอาวุธที่ได้รับพรจากจิตวิญญาณแห่งน้ำ ซึ่งวีรบุรุษในยุคโบราณเคยใช้",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "",
+            "ทุกๆ การอัพเกรด 2 ขั้น ATK + 10",
+            "ทุกๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Holy Cross 20%",
+            "เมื่ออัพเกรดถึงขั้น 7 ATK + 30 เพิ่มเติม",
+            "เมื่ออัพเกรดถึงขั้น 9 ASPD + 20% เพิ่มเติม",
+            "เมื่ออัพเกรดถึงขั้น 11 เมื่อโจมตีทางกายภาพระยะใกล้ มีโอกาสที่จะทำให้คู่ต่อสู้ติดสถานะ Crystalisation",
+            "เมื่อโจมตีทางกายภาพในระหว่างที่สวมใส่ Ancient Hero Boots จะมีโอกาสที่ STR +20, ATK + 15% เป็นเวลา 7 วินาที",
+            "ประเภท : Two-Handed Spear พลังโจมตี : 180",
+            "น้ำหนัก : 120",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : High Swordman Class"
+        ],
+        "slotCount": 2,
+        "ClassNum": 4,
+        "costume": false
+    },
+    "500061": {
+        "unidentifiedDisplayName": "One-Handed Sword",
+        "unidentifiedResourceName": "바스타드소드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Light Blade",
+        "identifiedResourceName": "세이브더킹",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ดาบประกายแสงที่เล่าขานกันว่านักรบผู้กล้าหาญเคยใช้",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "MATK + 170",
+            "ทุก ๆ การอัพเกรด 2 ขั้น MATK + 10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล [Gloria Domini], [Grand Cross] 5%",
+            "เมื่ออัพเกรดตั้งแต่ 9 ขึ้นไป ลดระยะเวลาร่ายแบบแปรผัน 10%",
+            "เมื่ออัพเกรดตั้งแต่ 11 ขึ้นไป เพิ่ม Damage ทางเวทมนตร์ธาตุ Holy 15%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots มีโอกาสที่ INT +20, MATK +15% เป็นเวลา 7 วินาที",
+            "ประเภท : Sword พลังโจมตี : 130",
+            "น้ำหนัก : 100",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Paladin Cls"
+        ],
+        "slotCount": 2,
+        "ClassNum": 42,
+        "costume": false
+    },
+    "590094": {
+        "unidentifiedDisplayName": "Mace",
+        "unidentifiedResourceName": "메이스",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Meteor Striker",
+        "identifiedResourceName": "메테오스트라이크",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "ค้อนที่ทำจากแร่หายากที่ค้นพบจากอุกกาบาตชิ้นหนึ่ง",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ไม่สามารถทำลายได้",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK + 10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Cart Termination 30%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage สกิล Cart Termination 20%",
+            "เมื่ออัพเกรดถึงขั้น 11 เมื่อใช้สกิล Cart Termination มีโอกาส 10% ที่จะสร้างความเสียหายเพิ่มเติมด้วย Cart Revolution",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อทำการโจมตีทางกายภาพ/เวทมนตร์ มีโอกาสที่ STR + 20, ATK + 15% เป็นระยะเวลา 7 วินาที",
+            "ประเภท : Mace พลังโจมตี : 300",
+            "น้ำหนัก : 300",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Whitesmith"
+        ],
+        "slotCount": 2,
+        "ClassNum": 8,
+        "costume": false
+    },
+    "620063": {
+        "unidentifiedDisplayName": "Axe",
+        "unidentifiedResourceName": "액스",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Avenger",
+        "identifiedResourceName": "어벤저투핸드액스",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ขวานสองมือที่ถูกเล่าขานกันมาว่าช่างตีเหล็กที่มีฝีมือทำมันขึ้นมาเพื่อล้างแค้น",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "",
+            "สามารถใช้งาน Double Attack Lv.5 ได้",
+            "ไม่สามารถทำลายได้",
+            "ทุก ๆ การอัพเกรด 2 ขั้น มีโอกาส 3% ที่จะร่ายสกิล Pulse Strike ใส่ศัตรูโดยรอบ",
+            "ทุก ๆ การอัพเกรด 3 ขั้น ATK + 30",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่มพลังโจมตีทางกายภาพระยะใกล้ 20%",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิกเฉยต่อพลังป้องกันทางกายภาพของมอนสเตอร์ทั่วไป 30%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots หากทำการโจมตีทางกายภาพ มีโอกาส STR +20, ATK +15% เป็นเวลา 7 วินาที",
+            "ประเภท : Two-Handed Axe พลังโจมตี : 270",
+            "น้ำหนัก : 600",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Whitesmith"
+        ],
+        "slotCount": 2,
+        "ClassNum": 7,
+        "costume": false
+    },
+    "500122": {
+        "unidentifiedDisplayName": "Bastard Sword",
+        "unidentifiedResourceName": "바스타드소드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Red Lotus Sword",
+        "identifiedResourceName": "홍련의검",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "เมื่อดึงออกจากฝักดาบ จะมีเปลวไฟสีน้ำเงินลุกขึ้นมา",
+            "ดูมีความกลมกลืนเข้ากับ Ancient Hero Boots",
+            "",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Demonstration 30%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage สกิล Demonstration 20%",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่มพลังโจมตีระยะไกล 20%",
+            "เมื่อโจมตีทางกายภาพในระหว่างที่สวมใส่ร่วมกับ Ancient Hero Boots",
+            "มีโอกาสที่ DEX +20, พลังโจมตีทางกายภาพระยะไกล 20% เป็นระยะเวลา 7 วินาที",
+            "ประเภท : Sword พลังโจมตี : 180",
+            "น้ำหนัก : 80",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Creator"
+        ],
+        "slotCount": 2,
+        "ClassNum": 42,
+        "costume": false
+    },
+    "550234": {
+        "unidentifiedDisplayName": "Staff",
+        "unidentifiedResourceName": "롯드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Blue Crystal Staff",
+        "identifiedResourceName": "미라쥬스태프",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ไม้คทาที่เปี่ยมไปด้วยพลังแห่งเยือกแข็ง ถูกใช้โดยจอมเวทย์ในอดีตกาล",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ไม่สามารถทำลายได้",
+            "MATK + 200",
+            "ทุก ๆ การอัพเกรด 2 ขั้น MATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage ทางเวทมนตร์ธาตุ Water 10%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage สกิล Storm Gust 20%",
+            "เมื่ออัพเกรดถึงขั้น 11 ไม่สนต่อพลังป้องกันทางเวทย์และทางกายภาพของศัตรูทั่วไป 50%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางเวทมนตร์ มีโอกาสที่ INT +20, MATK +15% เป็นเวลา 7 วินาที",
+            "",
+            "ประเภท : Two-Handed Staff พลังโจมตี : 100",
+            "น้ำหนัก : 80",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : High Wizard"
+        ],
+        "slotCount": 2,
+        "ClassNum": 69,
+        "costume": false
+    },
+    "26180": {
+        "unidentifiedDisplayName": "Rod",
+        "unidentifiedResourceName": "롯드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Chilling Cane",
+        "identifiedResourceName": "일벽장",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ไม้คทาสีน้ำเงินที่เล่ากันว่าผู้กล้าในอดีตเคยใช้",
+            "พลังเวทย์ที่ซ่อนอยู่ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ไม่สามารถทำลายได้",
+            "MATK +150",
+            "ทุก ๆ การอัพเกรด 2 ขั้น MATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage ทางเวทมนตร์ธาตุ Water 10%",
+            "เมื่ออัพเกรดถึงขั้น 9  สามารถใช้สกิล Water Ball Lv.5 ได้",
+            "เมื่ออัพเกรดถึงขั้น 11  ไม่สนต่อพลังป้องกันทางเวทย์และทางกายภาพของศัตรูทั่วไป 50%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางเวทมนตร์ มีโอกาสที่ INT +20, MATK +15% เป็นเวลา 7 วินาที",
+            "ประเภท : One-Handed Staff พลังโจมตี : 40",
+            "น้ำหนัก : 50",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Professor"
+        ],
+        "slotCount": 2,
+        "ClassNum": 10,
+        "costume": false
+    },
+    "26178": {
+        "unidentifiedDisplayName": "Rod",
+        "unidentifiedResourceName": "롯드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Shadow Staff",
+        "identifiedResourceName": "쉐도우스태프",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "คทาเก่าแก่ที่กล่าวกันว่าฮีโร่โบราณได้เคยใช้",
+            "ถึงจะดูเก่าแต่พลังเวทที่หลับใหลอยู่ภายในดูจะเข้ากันกับ Ancient Hero Boots",
+            "MATK +155",
+            "ไม่สามารถทำลายได้",
+            "ทุก ๆ การอัพเกรด 2 ขั้น MATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล [Earth Spike,Heaven&#39;s Drive] 20%",
+            "เมื่ออัพเกรดถึงขั้น 9 ลด Variable Cast Time 10%",
+            "เมื่ออัพเกรดถึงขั้น 11 เมื่อใช้ Heaven&#39;s Drive มีโอกาส 30% ที่จะร่าย Heaven&#39;s Drive ใส่บริเวณผู้ใช้อีก 1 ครั้ง",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางเวทมนตร์ มีโอกาส 3% ที่ INT +20, MATK +15 เป็นเวลา 7 วินาที",
+            "",
+            "ประเภท : One-Handed Staff พลังโจมตี : 40",
+            "น้ำหนัก : 50",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Professer"
+        ],
+        "slotCount": 2,
+        "ClassNum": 69,
+        "costume": false
+    },
+    "1873": {
+        "unidentifiedDisplayName": "Claw",
+        "unidentifiedResourceName": "바그낙",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Iron Nail",
+        "identifiedResourceName": "아이언네일",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "สนับมือที่กล่าวกันว่าฮีโร่โบราณได้เคยใช้",
+            "ถึงจะดูต่างจากสนับมือที่เคยเห็นทั่วไป แต่ความสามารถในการล้มศัตรูได้ในหมัดเดียวทำให้สนับมือนี้น่าสนใจเป็นอย่างมาก และดูเหมือนว่าจะตอบรับกันกับ Ancient Hero Boots",
+            "ทุกๆ การอัพเกรด 2 ขั้น ATK + 10.",
+            "ทุกๆ การอัพเกรด 3 ขั้น เพิ่ม Damage ของสกิล [Finger Offensive] 10%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่มพลังโจมตีทางกายภาพระยะไกล 12%",
+            "เมื่ออัพเกรดถึงขั้น 11 ลด VCT ของสกิล [Finger Offensive] 100%",
+            "เมื่อสวมใส่ร่วมกันกับ Ancient Hero Boots เมื่อทำการโจมตีทางกายภาพจะมีโอกาสเพิ่ม STR+20, ATK+ 15% เป็นเวลา 7 วินาที",
+            "ประเภท : Knuckle พลังโจมตี : 180",
+            "น้ำหนัก : 70",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Champion"
+        ],
+        "slotCount": 2,
+        "ClassNum": 12
+    },
+    "560094": {
+        "unidentifiedDisplayName": "Knuckle",
+        "unidentifiedResourceName": "바그낙",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Ray Knuckle ",
+        "identifiedResourceName": "섬광의손톱",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "สนับมือติดใบมีดที่ทำจากแร่ส่องประกายซึ่งค้นพบจากอุกกาบาตชิ้นหนึ่ง",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK + 10.",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Asura Strike 5%",
+            "เมื่ออัพเกรดถึงขั้น 9,  เพิ่มดาเมจต่อศัตรูขนาดใหญ่ 10%",
+            "เมื่ออัพเกรดถึงขั้น 11, เมื่อใช้สกิล Asura Strike จะยกเลิกผลการห้ามฟื้นฟู SP หลังใช้สกิล",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสที่ STR +20, ATK +15% เป็นเวลา 7 วินาที",
+            "",
+            "ประเภท : Knuckle พลังโจมตี : 185",
+            "น้ำหนัก : 70",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Champion Class"
+        ],
+        "slotCount": 2,
+        "ClassNum": 78,
+        "costume": false
+    },
+    "28646": {
+        "unidentifiedDisplayName": "Book",
+        "unidentifiedResourceName": "북",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS]Exorcist's Bible",
+        "identifiedResourceName": "퇴마의성서",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "คัมภีร์ทางศาสนาเกี่ยวกับการขับไล่ปีศาจที่บาทหลวงระดับสูงในสมัยโบราณเคยใช้",
+            "ดูเหมือนมันจะเข้าคู่กับ Ancient Hero Boots ",
+            "",
+            "MATK +160 ",
+            "ทุก ๆ การอัพเกรด 2 ขั้น MATK+ 10. ",
+            "ทุก ๆ การอัพเกรด 3 ขั้น ความสามารถในการใช้สกิล Heal และ Sanctuary 20%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Damage ทางเวทมนตร์ธาตุ Holy 10%",
+            "เเมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage สกิล Magnus Exorcismus ขึ้น 30% ",
+            "เมื่อทำการโจมตีเวทมนตร์ในระหว่างที่สวมใส่ร่วมกับ Ancient Hero Boots มีโอกาส INT + 20, MATK+ 15% เป็นเวลา 7 วินาที ",
+            "",
+            "ประเภท : Book พลังโจมตี : 165",
+            "น้ำหนัก : 50",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : High Priest Class"
+        ],
+        "slotCount": 2,
+        "ClassNum": 15
+    },
+    "570051": {
+        "unidentifiedDisplayName": "Violin",
+        "unidentifiedResourceName": "바이올린",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Trumpet Shell",
+        "identifiedResourceName": "소라고둥",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "แตรสังข์ เมื่อเป่าดูแล้วจะได้ยินเสียงไพเราะซึ่งมีความลึกลับซ่อนอยู่ด้วย",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "สามารถใช้สกิล Meteor Assault Lv.10 ได้",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damge ของสกิล [Meteor Assault] 20%",
+            "เมื่ออัพเกรดถึงขั้น 9 ลด VCT ของสกิล [Meteor Assault] 100%",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damge ของสกิล [Meteor Assault] 100%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ/เวทมนตร์ มีโอกาสที่ AGI +20, ATK +15% เป็นเวลา 7 วินาที",
+            "ประเภท : Instrument พลังโจมตี : 190",
+            "น้ำหนัก : 70",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Clown"
+        ],
+        "slotCount": 2,
+        "ClassNum": 13,
+        "costume": false
+    },
+    "580052": {
+        "unidentifiedDisplayName": "Rope",
+        "unidentifiedResourceName": "로프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Barbed Wire Whip K",
+        "identifiedResourceName": "가시철사",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "แส้ที่ถักด้วยลวดหนามแหลม",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "",
+            "MATK +190",
+            "สามารถใช้สกิล Wind Blade Lv.10 ได้",
+            "ทุก ๆ การอัพเกรด 2 ขั้น MATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage ของสกิล [Wind Blade] 20%",
+            "เมื่ออัพเกรดถึงขั้น 9 ลด VCT ของสกิล [Wind Blade] 100%",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damge ของสกิล [Wind Blade] 100%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ/เวทมนตร์ มีโอกาสที่ INT +20, MATK +15% เป็นเวลา 7 วินาที",
+            "ประเภท : Whip พลังโจมตี : 160",
+            "น้ำหนัก : 70",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Gypsy"
+        ],
+        "slotCount": 2,
+        "ClassNum": 14,
+        "costume": false
+    },
+    "800035": {
+        "unidentifiedDisplayName": "Pistol",
+        "unidentifiedResourceName": "식스슈터",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Crimson Rose",
+        "identifiedResourceName": "무쌍총",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "Revolver ที่ประดับตกแต่งด้วยดอกกุหลาบสีแดงสด ที่มือปืนสุดชำนาญการที่สุดได้เคยใช้มัน",
+            "ดูเหมือนจะตอบรับกันกับ Ancient Hero Boots",
+            "",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น ASPD +3%",
+            "เมื่ออัพเกรดถึงขั้น 7, ASPD +1, ATK +5%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่ม Critical Damage 20%",
+            "เมื่ออัพเกรดถึงขั้น 11 เมื่อใช้ Hot Barrel, CRI +20 และเพิ่ม Damage ทางกายภาพระยะไกล 15% เป็นเวลา 60 วินาที",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสที่จะ DEX +20 และเพิ่ม Damage ทางกายภาพระยะไกล 10% เป็นเวลา 7 วินาที",
+            "ประเภท : Revolver พลังโจมตี : 150",
+            "น้ำหนัก : 70",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Rebellion"
+        ],
+        "slotCount": 2,
+        "ClassNum": 17,
+        "costume": false
+    },
+    "830014": {
+        "unidentifiedDisplayName": "Gatling Gun",
+        "unidentifiedResourceName": "드리프터",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] The Black",
+        "identifiedResourceName": "어벤저개틀링건",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มชิ้นนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "Gatling Gun สีดำที่ใช้โดยผู้ที่มีระดับเป็นปรมาจารย์ สามารถใช้อาวุธปืนทุกชนิดได้อย่างชำนาญ",
+            "ดูเข้ากับ Ancient Hero Boots",
+            "",
+            "ทุกการอัพเกรด 2 ขั้น ATK + 10.",
+            "ทุกการอัพเกรด 3 ขั้น เพิ่มดาเมจทางกายภาพระยะไกล 2%",
+            "เมื่ออัพเกรดขั้น 7, เพิ่มดาเมจ Round Trip 15%, เพิ่มการใช้ SP ของสกิล Round Trip 10%",
+            "เมื่ออัพเกรดขั้น 9 , เมื่อใช้งาน Platinum Altar, ATK + 50 เป็นเวลา 90 วินาที, เพิ่มดาเมจทางกายภาพระยะไกล 10%",
+            "เมื่ออัพเกรดขั้น 11 , เพิ่มดาเมจ Round Trip อีก 15%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสเล็กน้อยที่ DEX +20, เพิ่มดาเมจทางกายภาพระยะไกล 10% เป็นเวลา 7 วินาที",
+            "ประเภท : Gatling Gun พลังโจมตี : 205",
+            "น้ำหนัก : 270",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Rebellion"
+        ],
+        "slotCount": 2,
+        "ClassNum": 19,
+        "costume": false
+    },
+    "840029": {
+        "unidentifiedDisplayName": "Grenade Launcher",
+        "unidentifiedResourceName": "디스트로이어",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Golden Lord Launcher",
+        "identifiedResourceName": "디바그레네이드건",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ปืน Grenade Launcher ที่ทำมาจากทองคำ ถูกใช้โดยนักแม่นปืนผู้มากความสามารถ",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "",
+            "ทุก ๆ การอัพเกรด 2 ขั้น เพิ่ม Damage ทางกายภาพระยะไกล 3%",
+            "ทุก ๆ การอัพเกรด 3 ขั้น ATK +15",
+            "เมื่ออัพเกรดถึงขั้น 7 เพิ่ม Damage สกิล Dragon Tail 15%",
+            "เมื่ออัพเกรดถึงขั้น 9 ลด Cooldown สกิล Dragon Tail 1 วินาที",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage สกิล Dragon Tail ขึ้นอีก 15%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาส DEX +20, เพิ่ม Damage ทางกายภาพระยะไกล 10% เป็นเวลา 7 วินาที",
+            "ประเภท : Grenade Launcher พลังโจมตี : 320",
+            "น้ำหนัก : 210",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Rebellion"
+        ],
+        "slotCount": 2,
+        "ClassNum": 21,
+        "costume": false
+    },
+    "28261": {
+        "unidentifiedDisplayName": "Shotgun",
+        "unidentifiedResourceName": "싱글샷건",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Demon Slayer Shot",
+        "identifiedResourceName": "데몬샷건",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ปืนลูกซองสำหรับกำจัดปีศาจร้ายที่ใช้โดยเหล่านักแม่นปืนระดับสูงที่สามารถควบคุมปืนทุกประเภทได้อย่างชำนาญ",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "",
+            "การโจมตีแบบกระจาย",
+            "ทุก ๆ การอัปเกรด 2 ขั้น เพิ่ม Damage ทางกายภาพระยะไกล 3%",
+            "ทุก ๆ การอัปเกรด 3 ขั้น MSP +2%",
+            "เมื่ออัปเกรดถึงขั้น 7 เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ประเภท Boss 10%",
+            "เมื่ออัปเกรดถึงขั้น 9 เมื่อใช้สกิล [Platinum Altar], ATK +50, เพิ่ม Damage ทางกายภาพระยะไกล 10% เป็นเวลา 90 วินาที",
+            "เมื่ออัปเกรดถึงขั้น 11 เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ประเภท Demon, Undead 15%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots และทำการโจมตีทางกายภาพ มีโอกาสที่จะ DEX +20, เพิ่ม Damage ทางกายภาพระยะไกล 10% เป็นเวลา 7 วินาที",
+            "ประเภท : Shotgun พลังโจมตี : 275",
+            "น้ำหนัก : 140",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Rebellion"
+        ],
+        "slotCount": 2,
+        "ClassNum": 20,
+        "costume": false
+    },
+    "510068": {
+        "unidentifiedDisplayName": "Knife",
+        "unidentifiedResourceName": "나이프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Surudoi Kaze",
+        "identifiedResourceName": "후츠노미타마",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "หนึ่งในดาบนินจาที่นินจาผู้ชำนาญการใช้ดาบคู่ในอดีต",
+            "ความสามารถที่แท้จริงของมันสามารถรับรู้ได้เมื่อสวมใส่กับดาบนินจา Kiri no Tsuyu อีกเล่มหนึ่ง",
+            "",
+            "เมื่อสวมใส่กับ Kiri no Tsuyu และ Ancient Hero Boots หากทำการโจมตึทางกายภาพ มีโอกาสเล็กน้อย ที่จะเพิ่ม STR + 20, ATK 10% เป็นเวลา 7 วินาที",
+            "ประเภท : Dagger พลังโจมตี : 150",
+            "น้ำหนัก : 100",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Ninja Class"
+        ],
+        "slotCount": 2,
+        "ClassNum": 1,
+        "costume": false
+    },
+    "510067": {
+        "unidentifiedDisplayName": "Knife",
+        "unidentifiedResourceName": "나이프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Kiri no Tsuyu",
+        "identifiedResourceName": "안개의요도",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "หนึ่งในดาบนินจาที่นินจาผู้ชำนาญการใช้ดาบคู่ในอดีต",
+            "ความสามารถที่แท้จริงของมันสามารถรับรู้ได้เมื่อสวมใส่กับดาบนินจา Surudoi Kaze อีกเล่มหนึ่ง",
+            "",
+            "เมื่อสวมใส่กับ Surudoi Kaze, ",
+            "ทุกๆ ขั้นอัพเกรดรวมครบ 3 ขั้น ATK + 10.",
+            "ทุกๆ ขั้นอัพเกรดรวมครบ 5 ขั้น ATK + 2%.",
+            "เมื่อขั้นอัพเกรดรวมครบ 14 ขึ้นไป, ดาเมจของ Cross Slash เพิ่มขึ้น 25%",
+            "เมื่อขั้นอัพเกรดรวมครบ 16 ขึ้นไป, ลดเวลาคูลไทม์ของสกิล Cross Slash ลง 2 วินาที",
+            "เมื่อขั้นอัพเกรดรวมครบ 18 ขึ้นไป, จะสามารถใช้งานสกิล Distorted Cresent ได้เท่ากับจำนวนเลเวลการเรียนรู้ของสกิล Shadow Trampling, จะสามารถใช้งานสกิล Shadow Trampling ได้เท่ากับจำนวนเลเวลการเรียนรู้ของสกิล Distorted Cresent",
+            "เมื่อขั้นอัพเกรดรวมครบ 20 ขึ้นไป, ดาเมจของ Cross Slash เพิ่มขึ้นอีก 25%",
+            "",
+            "ประเภท : Dagger พลังโจมตี : 150",
+            "น้ำหนัก : 100",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Ninja Class"
+        ],
+        "slotCount": 2,
+        "ClassNum": 1,
+        "costume": false
+    },
+    "13348": {
+        "unidentifiedDisplayName": "Shuriken",
+        "unidentifiedResourceName": "풍마_편익",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Huuma Shuriken Clearness",
+        "identifiedResourceName": "미라쥬풍마수리검",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "Shuriken ที่นินจาผู้โด่งดังในตำนานใช้งาน",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ไม่สามารถทำลายได้",
+            "",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage ทางกายภาพระยะไกล 2%",
+            "เมื่ออัพเกรดถึงขั้น 7 เพิ่ม Damage สกิล Swirling Petal 30%",
+            "เมื่ออัพเกรดถึงขั้น 9 ลด Cooldown สกิล Swirling Petal 1 วินาที",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage ทางกายภาพต่อศัตรูธาตุ Fire, Shadow 15% และเพิ่ม Damage ทางกายภาพต่อศัตรูประเภท Undead, Demon 20%",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสที่ STR +20, เพิ่ม Damage ทางกายภาพระยะไกล 10% เป็นเวลา 7 วินาที",
+            "ประเภท : Huuma Shuriken พลังโจมตี : 230",
+            "น้ำหนัก : 130",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Ninja Class"
+        ],
+        "slotCount": 2,
+        "ClassNum": 22,
+        "costume": false
+    },
+    "550162": {
+        "unidentifiedDisplayName": "Rod",
+        "unidentifiedResourceName": "롯드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Freedom Stick",
+        "identifiedResourceName": "신축만능팔",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "คทาเวทที่ไม่ผูกมัดกับวิถีใดใด วีรบุรษผู้หนึ่งเคยใช้ในอดีต",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ไม่สามารถทำลายได้",
+            "MATK + 160",
+            "ทุก ๆ การอัพเกรด 2 ขั้น MATK + 10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิลธาตุ Water 10%",
+            "เมื่ออัพเกรดถึงขั้น 9 ลด Variable Cast Time 10%",
+            "เมื่ออัพเกรดถึงขั้น 11 สามารถใช้สกิล Snow Flake Draft Lv.5 ได้",
+            "",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots",
+            "เมื่อทำการโจมตีเวทมนตร์ มีโอกาสที่ INT + 20, MATK + 15% เป็นระยะเวลา 7 วินาที",
+            "ประเภท : One-Handed Staff พลังโจมตี : 70",
+            "น้ำหนัก : 100",
+            "เลเวลอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Super Novice"
+        ],
+        "slotCount": 2,
+        "ClassNum": 69,
+        "costume": false
+    },
+    "510177": {
+        "unidentifiedDisplayName": "Knife",
+        "unidentifiedResourceName": "나이프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Fortune Fang Dagger",
+        "identifiedResourceName": "프리스트의검",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "กริชเขี้ยวแห่งโชคชะตา อาวุธที่เหล่าจอมโจรต่างตามหา",
+            "",
+            "Perfect Dodge + 20",
+            "ทุก ๆ การอัพเกรด 3 ขั้น Atk + 3%",
+            "เมื่ออัพเกรดถึงขั้น 9, ASPD +10%",
+            "เมื่ออัพเกรดถึงขั้น 11 จะไม่เกิด Penalty ขนาดอาวุธ",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots,",
+            "เมื่อทำการโจมตีทางกายภาพมีโอกาสที่ AGI +20, ATK +15% เป็นระยะเวลา 7 วินาที",
+            "ประเภท : Dagger พลังโจมตี : 90",
+            "น้ำหนัก : 120",
+            "เลเวลอาวุธ : 2",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : Swordman Class, Magician Class, Archer Class, Merchant Class, Thief Class, Ninja Class"
+        ],
+        "slotCount": 4,
+        "ClassNum": 31,
+        "costume": false
+    },
+    "500080": {
+        "unidentifiedDisplayName": "Dagger",
+        "unidentifiedResourceName": "나이프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Blessed Knife",
+        "identifiedResourceName": "매지컬블레이드",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "มีดสั้นที่วีรชนผู้กล้าในอดีตเคยใช้มันสู้รบ",
+            "กล่าวขานกันว่า ภายในเปี่ยมไปด้วยพรของเหล่าเทวทูต จึงทำให้ผู้ที่ได้รับการคุ้มครองจากทูตสวรรค์เท่านั้นที่ใช้มีดนี้ได้",
+            "ดูกลมกลืนเข้ากับ Ancient Hero Boots",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +10",
+            "ทุก ๆ การอัพเกรด 3 ขั้น เพิ่ม Damage สกิล Holy Cross 20%",
+            "เมื่ออัพเกรดถึงขั้น 9, ASPD +10%",
+            "เมื่ออัพเกรดถึงขั้น 11 สามารถใช้สกิล Holy Cross Lv. 7 ได้",
+            "เมื่อสวมใส่ร่วมกับ Ancient Hero Boots เมื่อโจมตีทางกายภาพ มีโอกาสที่ STR +20, ATK +15% เป็นเวลา 7 วินาที",
+            "ประเภท : Dagger พลังโจมตี : 200",
+            "น้ำหนัก : 120",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 98",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 2,
+        "ClassNum": 31,
+        "costume": false
+    }
+}

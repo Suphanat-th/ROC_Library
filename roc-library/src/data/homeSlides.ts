@@ -15,6 +15,22 @@ const thaiDate = (iso: string) =>
 /** How many pictures the reel on a Scroll slide shows. */
 const REEL_SIZE = 5;
 
+/**
+ * The rewards shown on the 5th Anniversary rewards slide, picked by hand (the middle one first).
+ * They have no rarity, so every card takes one Tier colour.
+ */
+const ANNIVERSARY_REEL: NonNullable<Extract<HomeSlide["art"], { kind: "reel" }>["prizes"]> = [
+  { id: "18202", name: "[NFS] Narcissus Bow" },
+  { id: "13348", name: "[NFS] Huuma Shuriken Clearness" },
+  { id: "410250", name: "[NFS] Odin Mask" },
+  { id: "500080", name: "[NFS] Blessed Knife" },
+  { id: "590094", name: "[NFS] Meteor Striker" },
+].map(({ id, name }) => ({
+  src: `/assets/images/anvs/baphomet/${id}.bmp`,
+  tier: "SR" as const,
+  name,
+}));
+
 function scrollSlide(
   scroll: ScrollDef,
   tone: "festa" | "libra",
@@ -83,6 +99,17 @@ export async function buildHomeSlides(): Promise<HomeSlide[]> {
       cta: "เปิดดูกิจกรรม",
       glyph: "5",
       art: { kind: "party" },
+    },
+    {
+      id: "anniversary5th-rewards",
+      href: "/5thAnvs/rewards",
+      tone: "anniversary",
+      kicker: "5TH ANNIVERSARY REWARDS",
+      title: "ของรางวัลฉลองครบรอบ 5 ปี",
+      description: "แลกอาวุธ Ancient Weapon Set และชุด Gacha Event ด้วย Gacha Ticket",
+      meta: "Phase 2 เริ่ม 2 ธ.ค. 2026 · Baphomet และ Moonlight",
+      cta: "ดูของรางวัล",
+      art: { kind: "reel", prizes: ANNIVERSARY_REEL },
     },
   ];
 

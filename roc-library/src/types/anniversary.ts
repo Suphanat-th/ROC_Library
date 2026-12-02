@@ -57,6 +57,8 @@ export interface QuestTask {
   /** what to kill, collect or do, e.g. "Firewood" */
   label: string;
   count?: number;
+  /** an amount the game has not told us yet, written out instead of `count`, e.g. "???" */
+  countText?: string;
   /** unit of the count, e.g. "ชิ้น" or "ตัว" */
   unit?: string;
   /** where it comes from, e.g. "จากการสังหาร Savage [Event]" */
@@ -127,6 +129,24 @@ export interface RecurringQuest {
   notes?: string[];
 }
 
+/** A personal quest of the World quest that stays apart from the server count (a Side Quest). */
+export interface SideQuest {
+  /** the quest's name, e.g. "World Fruit" */
+  title: string;
+  /** who gives it, e.g. "Elf Kid" */
+  giver?: string;
+  /** what the player needs or pays to take it, e.g. the Zeny for a roll or the Chapter to finish */
+  conditions?: string[];
+  /** what to do; one quest can ask for more than one thing, each done on its own */
+  tasks: QuestTask[];
+  /** remarks the official page makes that still need checking in the game */
+  notes?: string[];
+  /** what it pays */
+  rewards: QuestTask[];
+  /** when it can be taken again, as the game words its Cooldown quest */
+  cooldown: string;
+}
+
 /** Daily, Weekly or World quests of the event. */
 export interface RecurringQuestGroup {
   id: "daily" | "weekly" | "world";
@@ -139,6 +159,8 @@ export interface RecurringQuestGroup {
   acceptAt?: string;
   /** the Chapter (1 to 6) that must be finished before the quests can be taken */
   requiresChapter?: number;
+  /** Side Quests under the World quest, after its two linked quests */
+  sideQuests?: SideQuest[];
   /** how often the rewards come, e.g. "ได้รับ 1 ครั้ง ต่อเควส" */
   rewardNote?: string;
 }
@@ -147,6 +169,19 @@ export interface RecurringQuestGroup {
 export interface JobChangeStop {
   job: string;
   place: string;
+}
+
+/** One block of the Part 2 update: a title and the lines under it; a coordinate in a line becomes a link. */
+export interface Part2Group {
+  title: string;
+  lines: string[];
+}
+
+/** What the 2 Dec 2026 update (Part 2) changed or added, from the official Part 2 page. */
+export interface Part2Update {
+  /** when Part 2 runs, written out for the page */
+  period: string;
+  groups: Part2Group[];
 }
 
 /** Facts of the Story Quest that cut across Chapters, shown under the map. */

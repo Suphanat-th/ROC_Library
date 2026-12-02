@@ -13,7 +13,7 @@ The frame shared by every Tool: the Navbar, the Sidebar, and the content area th
 _Avoid_: Layout, wrapper, chrome
 
 **Home slider**:
-The banners at the top of the home page, one poster per event or Scroll, looping on their own and pausing under the pointer. Each poster keeps its event's own colours in both Theme modes, and its text and pictures are built from the same files as the event's page, so a new round of an event or a new Scroll needs no change to the slider. Order: Monster x3, 5th Anniversary, Libra Scroll, Festa Scroll, Zodiac Capricorn Scroll, Taurus Crown Scroll. They are never hidden by date.
+The banners at the top of the home page, one poster per event or Scroll, looping on their own and pausing under the pointer. Each poster keeps its event's own colours in both Theme modes, and its text and pictures are built from the same files as the event's page, so a new round of an event or a new Scroll needs no change to the slider. Order: Monster x3, 5th Anniversary, 5th Anniversary rewards, Libra Scroll, Festa Scroll, Zodiac Capricorn Scroll, Taurus Crown Scroll. They are never hidden by date.
 _Avoid_: Carousel, hero, ad
 
 **Monster x3**:
@@ -231,6 +231,18 @@ _Avoid_: The Flash Calc, speed calculator
 **Cast calculator**:
 The Tool at /cast-calc (it replaces the old VCT calculator) where a player enters one skill's own Base numbers (Fixed cast, VCT, Global CD and Skill CD) in one card, kept apart from what reduces them (the reductions, DEX, INT and ASPD, in a group for each part), and sees how the parts fit together on the Cast bar: when any other skill can be used again and when the same skill can. It shows how far each part still is from reaching 0 (the shortfall). It follows the Renewal rules of the game (not the old Pre-renewal DEX/150 rule), and the ROC patch notes list the same five columns per skill (FCT, VCT, Skill CD, Global CD, Cost SP). For now it is for Members only, like the Costume simulator: its Sidebar tile appears only while a Member is signed in, and the page itself refuses anyone who is not.
 _Avoid_: VCT calculator, cast time calculator
+
+**Monster database**:
+The Tool at /monsters, shown to players as "Monsters", where a player searches and filters the monsters the game's own files list and opens one to see its details beside the list. It is built only from the game's monster table (MonsterDetail.json): for each monster the game's job code (such as JT_ZOMBIE_DRAGON), the name of its sprite, its drawing size and its effect codes. It has no real names, levels, HP, races, elements or Spawn maps, because the game's files do not hold them; the name shown is the job code made readable ("Zombie Dragon"), with the code itself in the details. An entry that has no job code is not listed. Both its small picture (on each card) and its large picture (in the details) are the monster's own sprite playing the chosen Monster pose, one drawn small and one large, with the monster's Monster effect where the game has a file for it; where the sprite cannot be loaded a card shows the monster's old GIF if there is one, else a placeholder. Its pictures always play, whatever the player's system says about reduced motion, as the GIFs they replace did. For now it is for Members only, like the Costume simulator and the Cast calculator. It does not use the site's own monster table (the one behind the MVP Hunter and Monster x3).
+_Avoid_: Monster list, Monster DB
+
+**Monster pose**:
+One of the motions a monster's sprite holds, played in a loop: Idle, Walk, Attack, Hit and Die (a sprite may hold fewer, or more, called "special" ones, whose meaning is not known). One Monster pose is chosen for the whole Monster database, so every card and the details play the same one (it starts on Walk); a monster that does not hold it plays Idle. Only the details can turn the monster to the eight directions; the cards always face south. It is not the Costume preview's Pose.
+_Avoid_: Action, animation, stance
+
+**Monster effect**:
+A light or ground effect the game puts on a monster (the aura of a boss, a magic circle under its feet), named in the game's monster table by a code such as EF_RED_WAVE1. The Monster database draws it from the game's own effect file where the game has one that can be told from the code; the many that the game's client draws itself (such as EF_GREEN99_3 or EF_BLUELIGHTBODY) are only listed by their code until a picture of them is available. It is not a Hat effect (which a costume item carries).
+_Avoid_: Aura, Hat effect (for this kind)
 
 **Fixed cast**:
 The part of a skill's casting time that stats cannot shorten, in seconds. Only its own reductions lower it: the seconds reductions (they add up) are taken off first, then the one highest % reduction (% reductions do not add up) is applied to what is left. It never goes below 0.
@@ -520,8 +532,11 @@ One thing a quest asks the player to do: kill a monster, collect an item, answer
 _Avoid_: Objective, step
 
 **Recurring quests**:
-The Daily and Weekly quests of the event side by side, and the World quest on its own row below, all under the Chapter map. Daily quests must be reported again after one day. The World quest is two linked quests. Dragon Cataclysm is a personal hunt of 50 Hydrolancer, once every four days, that pays Black Soul and Jam Pancake. The World Event adds up every Dragon Cataclysm quest handed in by the whole server; at 555, 5,555 and 55,555 every player gets a reward (the Buffer User, then World Fruit and Echo Stone every day).
-_Avoid_: Side quests
+The Daily and Weekly quests of the event side by side, and the World quest on its own row below, all under the Chapter map. Daily quests must be reported again after one day. The World quest is two linked quests, followed by its Side Quests. Dragon Cataclysm is a personal hunt of 50 Hydrolancer, once every four days, that pays Black Soul and Jam Pancake. The World Event adds up every Dragon Cataclysm quest handed in by the whole server; at 555, 5,555 and 55,555 every player gets a reward (the Buffer User, then World Fruit and Echo Stone every day).
+
+**Side Quest**:
+A personal quest of the World quest that stands apart from Dragon Cataclysm and the World Event: it is not handed in to the server's count. The game names them "Side Quest 5th - …" and each has a Cooldown quest that says when it can be taken again. There are two kinds, as the official Part 2 page gives them (it overrides what was first read from the game files): World Fruit (Elf Kid; costs 555,555 Zeny per roll, one random quest a day, either kill 25 Dolomedes in dic_fild01 / dic_fild02 or 25 Pinguicula in spl_fild02; again after 04:00; pays 50 World Fruit and 30 Echo Stone) and Mutant Dragon (needs Chapter V, from Dragon Seal Stone; kill 1 Wicked Blue Mutant Dragon in Bossnia F1 - F4; again after 4 days at 04:00; pays 50 Black Soul, tradable and 1 : 1 for World Fruit; the page also says it counts with Hydrolancer toward the World Reward, which is not confirmed in the game). Their pay counts in the World Fruit plan's totals (the World Fruit quest as 50 a day with no Chapter needed, because the page names no condition beyond its Zeny; the Mutant Dragon as 50 Black Soul every 4 days after Chapter V). Where the World Fruit quest is taken is not on the page.
+_Avoid_: Side quests (lower case, as a group name), Cooldown quest (that is the waiting period, not a second quest)
 
 **Chapter**:
 One of the six story parts of the 5th Anniversary event, one per town, numbered I to VI. Each has an English name, a Thai name, a short passage and a closing line. A Chapter whose picture is not revealed yet shows a "?" box.
@@ -536,16 +551,27 @@ One in-game item given for the 5th Anniversary event. Each server (Baphomet, Moo
 _Avoid_: Prize (that is a Scroll's), loot, drop, Item Reward
 
 **Reward type**:
-The kind of equipment an Anniversary reward is: Header Gear (headgear and helms) or Accessory (everything else). It is read from the item's own "ประเภท" line, and a type with no rewards is hidden.
+The section an Anniversary reward is shown in. Phase 1 has two, read from the item's own "ประเภท" line: Header Gear (headgear and helms) or Accessory (everything else). Phase 2 has one (Ancient Weapon Set) and the Gacha Event has three, its slots as the official table groups them (Middle, Garment, Shoes). A type with no rewards is hidden.
 _Avoid_: Category, slot
 
 **Exchange notes**:
-The three things a player must know before exchanging for an Anniversary reward: it costs one [NFS] Gacha Ticket and 1,000,000 Zeny per exchange, and it is done at the NPC Dr.Time in Invaded Prontera (prt_q 139 182). They are the same for both servers and shown on the 5th Anniversary page above the server choice.
+The three things a player must know before exchanging for an Anniversary reward: it costs one [NFS] Gacha Ticket and 1,000,000 Zeny per exchange, and it is done at the NPC Dr.Time in Invaded Prontera (prt_q 139 182). They are the same for both servers and shown on the 5th Anniversary page above the server choice. They describe the first (Phase 1) rewards only: the Part 2 exchanges are done at a different NPC, Young Man (prt_q 144 177), as the official Part 2 page states in its shared exchange conditions for both of its lists.
 _Avoid_: Requirements, instructions
 
 **Exchange cost**:
-What one exchange of an Anniversary reward costs: one [NFS] Gacha Ticket and 1,000,000 Zeny, the same for every reward. The player chooses which reward to exchange for; it is not random.
+What one exchange of an Anniversary reward costs: one [NFS] Gacha Ticket and 1,000,000 Zeny, the same for every Phase 1 and Phase 2 reward. The player chooses which reward to exchange for; it is not random. The Gacha Event's items cost double (see below); the Picked reward summary adds each item at its own batch's price.
 _Avoid_: Price, gacha rate
+
+**Phase 1 / Phase 2 rewards**:
+The two batches of Anniversary rewards. Phase 1 is the set already on the 5th Anniversary page (Header Gear and Accessory, exchanged at NPC Dr.Time). Phase 2 is the Ancient Weapon Set (33 weapons and Ancient Hero Boots) that the official Part 2 page adds on 2 December 2026, the same list for both servers: the same Exchange cost (one [NFS] Gacha Ticket and 1,000,000 Zeny) but exchanged at NPC Young Man (prt_q 144 177). The 5th Anniversary page shows each batch under the one before it, with its own notice of cost and NPC, and its items can be picked like Phase 1's.
+_Avoid_: Part 2 rewards (Part 2 is the official name of the whole update, see Part 2 update)
+
+**Gacha Event**:
+The second exchange of the 5th Anniversary's Part 2 ("5th Anniversary Gacha Event"), on Baphomet only and at the NPC Young Man (prt_q 144 177, named once for the whole Part 2 page, not by the Gacha Event itself): 2 [NFS] Gacha Tickets and 2,000,000 Zeny per exchange, for 28 equipment items: 10 Middle, 16 Garment and 2 Shoes (the official page's header also names Lower and Shield, but its table has none). The 5th Anniversary page shows it under Phase 2 on the Baphomet tab, with its own cost notice, and its items can be picked; their price (2 Tickets and 2,000,000 Zeny each) is counted per item in the Picked reward summary.
+_Avoid_: Gacha (that is the Guarantee Gacha), Ancient Weapon Set (the official page's name for the event)
+
+**Part 2 update**:
+What the official Part 2 page (2 December 2026 12:00 to 13 January 2027 05:59) changed or added in the middle of the 5th Anniversary event: the Marin form's times, the VIP Black Card and World Fruit shop additions, the Fairy Jumping Event, [Event] monster spawns and HP, and the Wicked Blue Mutant Dragon. The 5th Anniversary page shows it as one card at the top of section 03; the event's overall period (28 October 2026 to 13 January 2027) is unchanged.
 
 **Picked reward**:
 An Anniversary reward the player has added on the 5th Anniversary page to see what the whole set would cost. A reward can be picked more than once, each pick being one more exchange. A bar at the bottom of the screen shows the running total, and a Summary opens a window listing each picked reward with its count and the total Exchange cost. Picks are cleared when the player switches server, and nothing is bought or saved.

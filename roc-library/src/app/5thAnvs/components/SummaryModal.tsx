@@ -1,14 +1,17 @@
 import type { PatchItemsDto } from "@/types/patch";
 import WorldFruitInfo from "./WorldFruitInfo";
 import {
-  EXCHANGE_COST,
   WORLD_FRUIT_PER_TICKET,
-  REWARD_TYPES,
-  rewardTypeOf,
+  REWARD_GROUPS,
+  exchangeTotals,
+  rewardGroupId,
+  type RewardBatchId,
 } from "@/services/anniversary/anniversaryService";
 
 interface SummaryModalProps {
   items: Record<string, PatchItemsDto>;
+  /** which batch each item came from, for its price */
+  batchOf: Record<string, RewardBatchId>;
   picked: ReadonlyMap<string, number>;
   imageSrc: (id: string) => string;
   onClear: () => void;
@@ -20,15 +23,18 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 /** What the player picked, grouped by Reward type, and what it all costs. */
 export default function SummaryModal({
   items,
+  batchOf,
   picked,
   imageSrc,
   onClear,
   onClose,
 }: SummaryModalProps) {
   const rows = [...picked.entries()].filter(([id]) => items[id]);
-  const total = rows.reduce((sum, [, n]) => sum + n, 0);
-  const groups = REWARD_TYPES.map((type) => {
-    const inType = rows.filter(([id]) => rewardTypeOf(items[id]) === type.id);
+  const { pieces: total, tickets, zeny } = exchangeTotals(picked, batchOf);
+  const groups = REWARD_GROUPS.map((type) => {
+    const inType = rows.filter(
+      ([id]) => batchOf[id] === type.batch && rewardGroupId(type.batch, id, items[id]) === type.id,
+    );
     return {
       type,
       rows: inType,
@@ -97,7 +103,7 @@ export default function SummaryModal({
           </div>
           <div className="flex justify-between">
             <dt>[NFS] Gacha Ticket</dt>
-            <dd className="font-bold">{fmt(total * EXCHANGE_COST.gachaTickets)} ใบ</dd>
+            <dd className="font-bold">{fmt(tickets)} ใบ</dd>
           </div>
           <div className="flex justify-between text-sm text-base-content/70">
             <dt className="flex items-center gap-1.5">
@@ -105,12 +111,12 @@ export default function SummaryModal({
               <WorldFruitInfo variant="chip" />
             </dt>
             <dd className="font-bold">
-              {fmt(total * EXCHANGE_COST.gachaTickets * WORLD_FRUIT_PER_TICKET)} ชิ้น
+              {fmt(tickets * WORLD_FRUIT_PER_TICKET)} ชิ้น
             </dd>
           </div>
           <div className="flex justify-between text-lg">
             <dt className="font-bold">Zeny</dt>
-            <dd className="font-black">{fmt(total * EXCHANGE_COST.zeny)}</dd>
+            <dd className="font-black">{fmt(zeny)}</dd>
           </div>
         </dl>
 

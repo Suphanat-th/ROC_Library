@@ -11,9 +11,9 @@ const DAILY_REWARDS: QuestTask[] = [
   { kind: "reward", label: "Jam Pancake", count: 20, itemImageId: 592 },
 ];
 
-/** Weekly Quest pays three times the World Fruit from 4 Nov to 2 Dec 2026 (patch of 4 Nov); the rest is unchanged. */
+/** Weekly Quest paid three times the World Fruit (60) from 4 Nov to 2 Dec 2026; that ended with Part 2, so it is back to 20. */
 const WEEKLY_REWARDS: QuestTask[] = [
-  { kind: "reward", label: "World Fruit", count: 60, itemImageId: 6435 },
+  { kind: "reward", label: "World Fruit", count: 20, itemImageId: 6435 },
   { kind: "reward", label: "Jam Pancake", count: 20, itemImageId: 592 },
 ];
 
@@ -30,9 +30,9 @@ export const CHAPTER_QUESTS: ChapterQuest[] = [
     ],
     intro: "ท่าน Valkyrie ให้ไปสังหารมอนสเตอร์ต่อไปนี้ แล้วกลืนกินพลังมา",
     tasks: [
-      { kind: "kill", label: "Plankton", count: 10, unit: "ตัว", monsterId: 1161 },
-      { kind: "kill", label: "Hydra", count: 20, unit: "ตัว", monsterId: 1068 },
-      { kind: "kill", label: "Marina", count: 30, unit: "ตัว", monsterId: 1141 },
+      { kind: "kill", label: "Plankton", count: 5, unit: "ตัว", monsterId: 1161 },
+      { kind: "kill", label: "Hydra", count: 5, unit: "ตัว", monsterId: 1068 },
+      { kind: "kill", label: "Marina", count: 5, unit: "ตัว", monsterId: 1141 },
     ],
     rewards: [
       { kind: "reward", label: "Job EXP LV 50" },
@@ -49,15 +49,15 @@ export const CHAPTER_QUESTS: ChapterQuest[] = [
     steps: [
       "คุยกับ NPC Guarder ใน Payon เพื่อรับเควสเก็บวัตถุดิบ 3 อย่าง",
       "ฆ่ามอนสเตอร์ [Event] ตามด้านล่าง วัตถุดิบเข้ากระเป๋าเองเมื่อรับเควสแล้ว",
-      "Firewood: Savage ที่ Payon Forest (pay_fild09 / pay_fild08) ไปทางมุมขวาของ Payon",
-      "Leaf Made Wood: Muka ที่ Payon Cave 1F / 2F (pay_dun00 / pay_dun01) ผ่านทางเหนือของ Payon > Archer Village > Payon Cave",
-      "Clean Water: Marina ที่ Payon Cave 3F (pay_dun02) เส้นทางเดียวกับ Muka",
+      "Firewood: Savage [Event] ที่ Payon Forest (pay_fild01 / pay_fild07 / pay_fild08 / pay_fild10)",
+      "Leaf Made Wood: Muka [Event] แมพเดียวกัน (ไม่ออกใน Payon Cave แล้วตั้งแต่ Part 2)",
+      "Clean Water: Marina [Event] แมพเดียวกัน ทั้ง 3 ตัวออกพร้อมกัน แมพละ 60 ตัว",
       "กลับไปส่งกับ Guarder ระบบลบวัตถุดิบชนิดนั้นที่ถืออยู่ทั้งหมด",
     ],
     tasks: [
-      { kind: "collect", label: "Firewood", count: 30, unit: "ชิ้น", via: "จากการสังหาร Savage [Event]", monsterId: 1166, itemImageId: 25254 },
-      { kind: "collect", label: "Leaf Made Wood", count: 30, unit: "ชิ้น", via: "จากการสังหาร Muka [Event]", monsterId: 1055, itemImageId: 6553 },
-      { kind: "collect", label: "Clean Water", count: 30, unit: "ชิ้น", via: "จากการสังหาร Marina [Event]", monsterId: 1141, itemImageId: 6466 },
+      { kind: "collect", label: "Firewood", count: 5, unit: "ชิ้น", via: "จากการสังหาร Savage [Event]", monsterId: 1166, itemImageId: 25254 },
+      { kind: "collect", label: "Leaf Made Wood", count: 5, unit: "ชิ้น", via: "จากการสังหาร Muka [Event]", monsterId: 1055, itemImageId: 6553 },
+      { kind: "collect", label: "Clean Water", count: 5, unit: "ชิ้น", via: "จากการสังหาร Marina [Event]", monsterId: 1141, itemImageId: 6466 },
     ],
     rewards: [
       { kind: "reward", label: "เปลี่ยนเป็น Hi Novice LV 1 / Job 1 หรือ Hi Extend LV 99 / Job 1", via: "ดูตารางเปลี่ยนอาชีพด้านล่าง" },
@@ -72,7 +72,7 @@ export const CHAPTER_QUESTS: ChapterQuest[] = [
     gameTitle: "Chapter III - Free trade : การเปิดเส้นทางการค้า",
     kind: "ตอบคำถาม",
     intro: "เมื่อท่านต้องการการสนับสนุน ท่านก็ต้องผ่านบททดสอบ",
-    requirements: ["Hi Class LV 1 + Job 50 ขึ้นไป {{Hi 1 เท่านั้น เช่น Hi Archer ห้ามขึ้น Hi2}} หรือ Extend LV 99 + Job 50 ขึ้นไป", "อยู่ในร่าง Marin", "จบ Chapter II แล้ว", "ทำได้ 1 ครั้งต่อตัวละคร"],
+    requirements: ["อยู่ในร่าง Marin", "จบ Chapter II แล้ว", "ทำได้ 1 ครั้งต่อตัวละคร"],
     steps: ["คุยกับ NPC Black Market ใน Alberta แล้วเลือกบทสนทนาตอบคำถาม", "ตอบให้ถูกทั้ง 5 ข้อ ถ้าผิดต้องเริ่มใหม่และรอ 30 วินาที"],
     tasks: [{ kind: "quiz", label: "ตอบคำถามให้ถูกทั้งหมด", count: 5, unit: "ข้อ" }],
     quizAnswers: ["Prontera", "Glast Heim", "Super Novice", "Awakened", "Dracula"],
@@ -84,6 +84,7 @@ export const CHAPTER_QUESTS: ChapterQuest[] = [
       { kind: "reward", label: "ปลดล็อก Chapter IV (Geffen)" },
     ],
     notes: [
+      "ตั้งแต่ Part 2 ตัดเงื่อนไข Job 50 ออกแล้ว รับเควสได้ทันที ระบบเช็กแค่ว่าผ่าน Chapter II",
       "หากตอบผิดแม้แต่ข้อเดียว ต้องกลับมาตอบใหม่ภายหลัง",
       "เมื่อตอบผิด (กับ Black Market) ต้องรอ 30 วินาทีก่อนตอบใหม่",
     ],
@@ -119,13 +120,13 @@ export const CHAPTER_QUESTS: ChapterQuest[] = [
     notes: ["ตั้งแต่ 4 พ.ย. 2026 ไม่เช็ค LV และ Job ตอนรับเควสแล้ว เช็กเฉพาะว่าผ่าน Chapter IV"],
     steps: [
       "คุยกับ NPC 5th Anniversary Exchange ใน Morroc รับได้พร้อมกันสูงสุด 2 เควส",
-      "Shadow Stone: Desert Wolf [Event] ที่ Pyramid 3F / 4F (moc_pryd03 / moc_pryd04) ผ่านมุมซ้ายบนของ Morroc > Morroc Ruins > Pyramid",
+      "Shadow Stone: Desert Wolf [Event] ที่ Pyramid 2F / 3F / 4F (moc_pryd02 / moc_pryd03 / moc_pryd04) ผ่านมุมซ้ายบนของ Morroc > Morroc Ruins > Pyramid",
       "Flame Stone: Jakk [Event] ที่ Sphinx B1F / B2F (in_sphinx1 / in_sphinx2) ผ่านกลางซ้ายของ Morroc > Sograt Desert > Sphinx",
       "กลับไปส่งกับ NPC เดิม",
     ],
     tasks: [
-      { kind: "collect", label: "Shadow Stone", count: 45, unit: "ชิ้น", via: "จากการสังหาร Desert Wolf [Event]", monsterId: 1106, itemImageId: 105675 },
-      { kind: "collect", label: "Flame Stone", count: 45, unit: "ชิ้น", via: "จากการสังหาร Jakk [Event]", monsterId: 1130, itemImageId: 105676 },
+      { kind: "collect", label: "Shadow Stone", count: 10, unit: "ชิ้น", via: "จากการสังหาร Desert Wolf [Event]", monsterId: 1106, itemImageId: 105675 },
+      { kind: "collect", label: "Flame Stone", count: 10, unit: "ชิ้น", via: "จากการสังหาร Jakk [Event]", monsterId: 1130, itemImageId: 105676 },
     ],
     rewards: [
       { kind: "reward", label: "สิทธิ์ซื้อ 5th ROC Anniversary Ring [1]", via: "ราคา 10,000,000 Zeny · ซื้อได้ 1 ครั้งต่อตัวละคร" },
@@ -188,11 +189,11 @@ export const RECURRING_QUESTS: RecurringQuestGroup[] = [
   {
     id: "weekly",
     title: "Weekly Quest",
-    note: "ทำได้ครบ 3 เควส · รวม World Fruit 180 ต่อสัปดาห์ (โปรโมชัน 3 เท่า 4 พ.ย. – 2 ธ.ค. 2026 · ปกติ 60)",
+    note: "ทำได้ครบ 3 เควส · รวม World Fruit 60 ต่อสัปดาห์ (โปรโมชัน 3 เท่าจบแล้วเมื่อ 2 ธ.ค. 2026)",
     requiresChapter: 5,
     acceptAt: "prt_q 156 195",
     rewards: WEEKLY_REWARDS,
-    rewardNote: "ส่งเควสสำเร็จ · ได้รับ 1 ครั้ง ต่อเควส · ครบ 3 เควส World Fruit 180",
+    rewardNote: "ส่งเควสสำเร็จ · ได้รับ 1 ครั้ง ต่อเควส · ครบ 3 เควส World Fruit 60",
     quests: [
       {
         title: "Weekly 1",
@@ -216,6 +217,41 @@ export const RECURRING_QUESTS: RecurringQuestGroup[] = [
     title: "World Quest",
     note: "กิจกรรมทั้งเซิร์ฟเวอร์ · 28 ต.ค. 2026 – 13 ม.ค. 2027 · ต้องผ่าน Chapter V - Break your limits (Morroc) ก่อนรับภารกิจ",
     requiresChapter: 5,
+    /** Side Quest 5th, as the official Part 2 page gives it (2 Dec 2026) */
+    sideQuests: [
+      {
+        title: "World Fruit",
+        giver: "Elf Kid",
+        conditions: ["จ่าย 555,555 Zeny ต่อการสุ่มเควส 1 ครั้ง", "สุ่มได้เควสเดียวต่อวัน: Dolomedes หรือ Pinguicula อย่างใดอย่างหนึ่ง"],
+        tasks: [
+          { kind: "kill", label: "Dolomedes", count: 25, unit: "ตัว", via: "ในแผนที่ dic_fild01, dic_fild02 (ถ้าสุ่มได้)", monsterId: 2092 },
+          { kind: "kill", label: "Pinguicula", count: 25, unit: "ตัว", via: "ในแผนที่ spl_fild02 (ถ้าสุ่มได้)", monsterId: 1995 },
+        ],
+        rewards: [
+          { kind: "reward", label: "World Fruit", count: 50, itemImageId: 6435 },
+          { kind: "reward", label: "Echo Stone", count: 30, itemImageId: 1002441 },
+        ],
+        cooldown: "วันละ 1 ครั้ง · รับได้อีกครั้งหลังเวลา 04:00",
+      },
+      {
+        title: "Mutant Dragon",
+        giver: "Dragon Seal Stone",
+        conditions: ["ต้องผ่าน Chapter V"],
+        tasks: [{ kind: "kill", label: "Wicked Blue Mutant Dragon", count: 1, unit: "ตัว", via: "ภายใน Bossnia F1 – F4" }],
+        rewards: [
+          {
+            kind: "reward",
+            label: "Black Soul",
+            count: 50,
+            itemImageId: 6914,
+            exchange: { label: "World Fruit", rate: "1 : 1", itemImageId: 6435 },
+            tradable: true,
+          },
+        ],
+        notes: ["หน้าทางการบอกว่านับรวมกับ Hydrolancer สำหรับ World Reward (ควรตรวจในเกม)"],
+        cooldown: "รับได้อีกครั้งหลัง 4 วัน เวลา 04:00",
+      },
+    ],
     quests: [
       {
         title: "1 · Dragon Cataclysm (Special Quest)",
@@ -226,8 +262,8 @@ export const RECURRING_QUESTS: RecurringQuestGroup[] = [
             label: "Hydrolancer [Event]",
             count: 50,
             unit: "ตัว",
-            via: "แผนที่ Prontera Field · เวลาที่ปรากฏ:",
-            badges: ["ทุกศุกร์", "ทุกเสาร์", "ทุกอาทิตย์", "30 ต.ค. – 10 ม.ค."],
+            via: "Prontera Field (prt_fild01 / 03 / 05 / 06 / 08) · เวลาที่ปรากฏ:",
+            badges: ["ทุกวัน", "ถึงจบกิจกรรม (13 ม.ค.)", "แมพละ 60 ตัว"],
             monsterId: 1720,
           },
           {

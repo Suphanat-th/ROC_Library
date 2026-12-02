@@ -1,0 +1,794 @@
+{
+    "410173": {
+        "unidentifiedDisplayName": "Glasses",
+        "unidentifiedResourceName": "글래스",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Mini Glasses",
+        "identifiedResourceName": "미니글래스",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "แว่นตาอันเล็กที่ทำให้ผู้สวมใส่ดูเป็นผู้คงแก่เรียน",
+            "ประเภท : Headgear พลังป้องกัน : 2",
+            "ตำแหน่ง : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 47,
+        "costume": false
+    },
+    "410162": {
+        "unidentifiedDisplayName": "Blinker",
+        "unidentifiedResourceName": "눈가리개",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Wing Of Bless",
+        "identifiedResourceName": "프로텍트페더",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "เครื่องประดับที่ถูกทำมาให้กับนางฟ้าแม่ทูนหัวผู้ที่มีจิตใจที่แสนดีกับเด็กๆ พอสวมใส่แล้วรู้สึกว่ากลายเป็นคนใจดีขึ้นมากกว่าปกติ... คิดไปเองหรือเปล่านะ?",
+            "ลด Fixed Cast Time -0.1 วินาที",
+            "เมื่อ STR มีค่าตั้งแต่ 90 ขึ้นไป MHP +1%",
+            "เมื่อ AGI มีค่าตั้งแต่ 90 ขึ้นไป Perfect Dodge +3",
+            "เมื่อ VIT มีค่าตั้งแต่ 90 ขึ้นไป MDEF +1",
+            "เมื่อ INT มีค่าตั้งแต่ 90 ขึ้นไป MSP +1%",
+            "เมื่อ DEX มีค่าตั้งแต่ 90 ขึ้นไป ลด Fixed Cast Time -0.1 วินาที",
+            "เมื่อ LUK มีค่าตั้งแต่ 90 ขึ้นไป FLEE +10.",
+            "ประเภท : Helm พลังป้องกัน : 0",
+            "ตำแหน่ง : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 1232,
+        "costume": false
+    },
+    "410181": {
+        "unidentifiedDisplayName": "Accessory",
+        "unidentifiedResourceName": "리본",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Sigrun's Wing",
+        "identifiedResourceName": "사이그룬의날개",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "หมวกรูปทรงปีกที่ปรับเข้ากันกับรูปทรงของนักรบได้อย่างน่าแปลกใจ",
+            "ASPD + 1 สำหรับ Knight, Theif, Merchant, Taegweon, Taekwon Master class",
+            "MATK + 5 และเพิ่มผลของ Heal ขึ้น 2% สำหรับ Magician, Acolyte, Ninja, Soul linger class",
+            "เพิ่มความแรงในการโจมตีระยะไกล 2% สำหรับ Archer, Gun slinger class",
+            "HP + 120, SP + 60 สำหรับ Novice และ Super Novice class.",
+            "ประเภท : Headgear พลังป้องกัน : 2",
+            "ตำแหน่ง : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 568,
+        "costume": false
+    },
+    "410164": {
+        "unidentifiedDisplayName": "Ribbon",
+        "unidentifiedResourceName": "리본",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Little Elf Ears",
+        "identifiedResourceName": "타레요정의귀",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "หูที่กำลังโด่งดังในโลกแฟชั่น เมื่อสวมใส่แล้วให้ความรู้สึกเหมือนได้เป็นเอลฟ์ตัวน้อยแสนน่ารักขึ้นมาทันใด!",
+            "ATK + 10",
+            "ASPD + 5%",
+            "ประเภท : Helm พลังป้องกัน : 0",
+            "ตำแหน่ง : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 80",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 875,
+        "costume": false
+    },
+    "410153": {
+        "unidentifiedDisplayName": "Ribbon",
+        "unidentifiedResourceName": "리본",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] White Clay Filler",
+        "identifiedResourceName": "White_Clay_Filler",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ดินสอพองแป้งไทยปะหน้าเป็นสัญลักษณ์ของผู้เข้าร่วมเทศกาลสงกรานต์",
+            "เพิ่มความต้านทานต่อธาตุ Water 7%",
+            "ลด Damage ที่ได้รับจากศัตรูเผ่า Demi-Human 3%",
+            "ประเภท : Helm พลังป้องกัน : 5",
+            "ตำแหน่ง : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 1632,
+        "costume": false
+    },
+    "410204": {
+        "unidentifiedDisplayName": "Headband",
+        "unidentifiedResourceName": "머리띠",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Third Eyes",
+        "identifiedResourceName": "다크니스아이즈",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "CRI + 3,Critical Damage +3%",
+            "ประเภท : Headgear พลังป้องกัน : 10",
+            "ประเภท : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 60",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 467,
+        "costume": false
+    },
+    "410250": {
+        "unidentifiedDisplayName": "Smile",
+        "unidentifiedResourceName": "스마일",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Odin Mask",
+        "identifiedResourceName": "오딘마스크",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "หน้ากากที่ Odin เคยสวมใส่ระหว่างการต่อสู้อันดุเดือดระหว่างเหล่าทวยเทพและมนุษย์",
+            "ขณะสวมใส่ จะได้รับพลังจาก Odin ทำให้ได้รับผลดังต่อไปนี้",
+            "เพิ่มดาเมจที่ทำต่อมอนสเตอร์ Boss 3%",
+            "เพิ่ม DEF เท่ากับ Base STR",
+            "เมื่อโจมตีทางกายภาพ มีโอกาส 1% ที่จะฟื้นฟู HP 1% ของพลังโจมตี, โอกาสฟื้นฟูเพิ่มขึ้นเท่ากับ Base VIT",
+            "เพิ่ม Flee เท่ากับ Base AGI",
+            "เพิ่ม MDEF เท่ากับ Base INT",
+            "เพิ่ม HIT เท่ากับ Base DEX",
+            "เพิ่มความต้านทานสถานะที่ผิดปกติ (Poison, Curse, Silence, Confuse, Blind) โดยมีอัตราเท่ากับ Base LUK",
+            "",
+            "ประเภท : Headgear พลังป้องกัน : 1",
+            "ตำแหน่ง : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 20",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 480,
+        "costume": false
+    },
+    "410237": {
+        "unidentifiedDisplayName": "Cap",
+        "unidentifiedResourceName": "캡",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Bell Pigeon",
+        "identifiedResourceName": "벨의비둘기",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "นกพิราบแสนน่ารักจะนำโชคดีมาสู่คุณ",
+            "All State + 1",
+            "เมื่อได้รับการโจมตีทางกายภาพ มีโอกาสร่าย Ruwach Lv.1",
+            "หากสวมใส่คู่กับ Angel Wing, ได้รับ EXP เพิ่มขึ้น 5%",
+            "ไม่สามารถ Updrade หรือ ทำลายได้",
+            "",
+            "ประเภท : Headgear พลังป้องกัน : 5",
+            "ตำแหน่ง : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 1034,
+        "costume": false
+    },
+    "410305": {
+        "unidentifiedDisplayName": "Ribbon",
+        "unidentifiedResourceName": "리본",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Diabolus Wing",
+        "identifiedResourceName": "블러디천사날개귀",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "All Status +5",
+            "―――――――――――――",
+            "เมื่อสวมใส่ร่วมกับ Diabolus Armor",
+            "STR +8, DEX +4, MaxHP +1350",
+            "ทุก ๆ การอัพเกรด Diabolus Armor 1 ขั้น Atk + 15,",
+            "เพิ่มความต้านทานต่อสถานะ Stun, Stone Curse 3%",
+            "―――――――――――――",
+            "เมื่อสวมใส่ร่วมกับ Diabolus Robe",
+            "MDEF +25, MaxSP +350,",
+            "ลด Delay หลังใช้สกิล 10%",
+            "ทุก ๆ การอัพเกรด Diabolus Robe 1 ขั้น MATK +15,",
+            "เมื่อใช้สกิลประเภท Heal เพิ่มปริมาณฟื้นฟู HP 2%",
+            "―――――――――――――",
+            "เมื่อสวมใส่ร่วมกับ Diabolus Manteau",
+            "MaxHP +900, ลด Damage ที่ได้รับจากการโจมตีทางกายภาพระยะไกล 10%",
+            "ทุก ๆ การอัพเกรด Diabolus Manteau 1 ขั้น",
+            "ลด Damage ที่ได้รับจากการโจมตีธาตุ Fire・Water・Wind 2%",
+            "―――――――――――――",
+            "เมื่อสวมใส่ร่วมกับ Diabolus Boots",
+            "ทุก ๆ 3 BaseLv, HP + 100",
+            "ทุก ๆ การอัพเกรด Diabolus Boots 1 ขั้น",
+            "ATK +12, MATK +12",
+            "―――――――――――――",
+            "เมื่อสวมใส่ร่วมกับ Diabolus Ring",
+            "MaxHP +2000, MaxSP +200,",
+            "เมื่อใช้สกิลประเภท Heal เพิ่มปริมาณฟื้นฟู HP 15%",
+            "ประเภท : Headgear พลังป้องกัน : 2",
+            "ตำแหน่ง : Middle น้ำหนัก : 30",
+            "เลเวลที่ต้องการ : 90",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 680,
+        "costume": false
+    },
+    "410374": {
+        "unidentifiedDisplayName": "Ribbon",
+        "unidentifiedResourceName": "리본",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Gryphon Ears",
+        "identifiedResourceName": "그리폰의날개귀",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "เครื่องประดับรูปปีกกริฟฟอนที่ทำมาจากขนของกริฟฟอน",
+            "",
+            "MaxHP + 15%",
+            "เพิ่มความต้านทานต่อ Player 5%",
+            "สามารถใช้สกิล HP Recovery Lv.10",
+            "",
+            "เมื่อ Base Lv.88",
+            "สามารถใช้สกิล Safety Wall Lv.10 ได้",
+            "เมื่อเรียนรู้สกิล Devotion ถึง Lv.5 ลด Fixed Cast Time 30%",
+            "",
+            "ประเภท : Headgear พลังป้องกัน : 0",
+            "ตำแหน่ง : Middle น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 80",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 1328,
+        "costume": false
+    },
+    "480195": {
+        "unidentifiedDisplayName": "Garment",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Enforcer cape",
+        "identifiedResourceName": "집행자의망토",
+        "identifiedDescriptionName": [
+            "^ff0000 ไอเทมนี้ไม่สามารถแลกเปลี่ยนกับไอดีอื่นได้",
+            "ผ้าคลุมที่ชุ่มโชกไปด้วยเลือดนี้แฝงไปด้วยออร่าดำทมิฬ",
+            "ลด Delay หลังใช้สกิล 5%",
+            "เพิ่ม Damage ของสกิล [Grimtooth] 1% ต่อ LV.ตัวละคร",
+            "เมื่อค่าอัพเกรดของ Enforcer Cape มากกว่าขั้น 5, เมื่อเรียนรู้สกิล [Grimtooth] ถึง Level 5, เพิ่ม Damage ของสกิล Grimtooth 50%",
+            "เมื่อค่าอัพเกรดของ Enforcer Cape มากกว่าขั้น 7 เป็นต้นไป, MAXSP + 5%, ลด Delay หลังใช้สกิล 3% ",
+            "เมื่อค่าอัพเกรดของ Enforcer Cape มากกว่าขั้น 9 เป็นต้นไป, ลด Delay หลังใช้สกิล 3% ",
+            "^ff0000Ban Guild War&PVP",
+            "ประเภท : Garment  พลังป้องกัน : 18",
+            "น้ำหนัก : 30",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480180": {
+        "unidentifiedDisplayName": "Muffler",
+        "unidentifiedResourceName": "머플러",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Light Darkness Wing",
+        "identifiedResourceName": "빛과어둠의날개",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ปีกที่ได้รับการออกแบบให้ปีกข้างซ้ายเป็นสีขาว ปีกด้านขวาเป็นสีดำ",
+            "MDEF + 20",
+            "EXP +1%",
+            "All Status +1",
+            "ทุก ๆ การตีบวก +5 เพิ่มปริมาณฟื้นฟูจากสกิล Heal ทั้งหมดที่ใช้ขึ้น 10%",
+            "เมื่อสวมใส่ร่วมกับ Costume Light And Darkness Crown ลดความเสี่ยหายทางกายภาพที่ได้รับจากมอนสเตอร์ขนาดเล็ก, กลาง, ใหญ่ลง 3%",
+            "ประเภท : Garment  พลังป้องกัน : 20",
+            "น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 20,
+        "costume": false
+    },
+    "480227": {
+        "unidentifiedDisplayName": "Garment",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Wing Of Happiness",
+        "identifiedResourceName": "행복의날개",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ปีกที่ทำให้คุณรู้สึกมีความสุข",
+            "All State + 3",
+            "สามารถใช้งาน Increase Agi Lv.3",
+            "",
+            "เมื่อสวมใส่ร่วมกับ Angel Of Happiness หรือ [NFS] Angel Of Happiness",
+            "เพิ่มอัตราการฟื้นฟู HP 5%, เพิ่มอัตราการฟื้นฟู SP 5%",
+            "เมื่ออัพเกรดถึงขั้น 5 จะเพิ่มพลังป้องกันธาตุ Holy 15%",
+            "เมื่ออัพเกรดถึงขั้น 6 ทุก ๆ การอัพเกรด 1 ขั้น จะเพิ่มพลังป้องกันธาตุ Holy 5% (มีผลถึงการอัพเกรดขั้น 10)",
+            "ประเภท : Garment  พลังป้องกัน : 10",
+            "น้ำหนัก : 0",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 9,
+        "costume": false
+    },
+    "480241": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Mortal Cape",
+        "identifiedResourceName": "원소의망토",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ผ้าคลุมมรณะ ที่ผู้ใส่จะไม่สัมผัสถึงความสดชื่นอีกตลอดกาล",
+            "All State + 3.",
+            "สามารถใช้ [Tunnel Drive] Lv.3 ได้",
+            "",
+            "เมื่อสวมใส่ร่วมกับ Costume Great Devil Wing,",
+            "ลดการฟื้นฟู HP 5% และลดการฟื้นฟู SP 5%",
+            "เมื่ออัพเกรดถึงขั้น 5 เพิ่มความต้านทานการโจมตีธาตุ Shadow 15%",
+            "เมื่ออัพเกรดถึงขั้น 6 ขึ้นไป ทุก ๆ การอัพเกรด 1 ขั้น เพิ่มความต้านทานการโจมตีธาตุ Shadow 5%",
+            "(มีผลจนถึงการอัพเกรดขั้น 10)",
+            "ประเภท : Garment  พลังป้องกัน : 10",
+            "น้ำหนัก : 0",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480196": {
+        "unidentifiedDisplayName": "Garment",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Heal Amistr Bag",
+        "identifiedResourceName": "아미스트르가방",
+        "identifiedDescriptionName": [
+            "^ff0000 ไอเทมนี้ไม่สามารถแลกเปลี่ยนกับไอดีอื่นได้",
+            "กระเป๋าที่ทำเลียนแบบ  Homunculus &#39;Amistr&#39;",
+            "ALL Status + 1",
+            "สามารถใช้ [Heal] Level 1 ได้",
+            "ทุกๆ การอัพเกรด 2 ขั้น เพิ่ม EXP ที่ได้รับจากมอนสเตอร์ + 1%, อัตรา Item Drop + 1% ",
+            "เมื่ออัพเกรดถึงขั้น 9 เมื่อทำการโจมตีทางกายภาพ, หรือทางเวทและศัตรูตาย จะฟื้นฟู 3 SP ",
+            "ประเภท : Garment  พลังป้องกัน : 30",
+            "น้ำหนัก : 20",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 4,
+        "costume": false
+    },
+    "480178": {
+        "unidentifiedDisplayName": "Manteau",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS]Sharel Manteau",
+        "identifiedResourceName": "샤렐망토",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มชิ้นนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ผ้าคลุมเวทมนตร์ที่ทนทานต่อธาตุ ",
+            "ลด Damage ที่ได้รับจากมอนสเตอร์ธาตุ Fire 5% ",
+            "เพิ่ม Damage ที่ได้รับจากมอนสเตอร์เผ่า Demon 5% ",
+            "เมื่อสวมใส่ร่วมกับ Sharel Shield ทุก ๆ การอัพเกรด Sharel Manteau 1 ขั้น จะลด Damage ที่ได้รับจากมอนสเตอร์เผ่า Demon 1% ",
+            "เมื่อสวมใส่ร่วมกับ Sharel Shield ทุก ๆ การอัพเกรด Sharel Manteau 1 ขั้น จะเพิ่ม Damage ที่สร้างต่อมอนสเตอร์ธาตุ Fire 1% ",
+            "ประเภท : Garment  พลังป้องกัน : 20",
+            "น้ำหนัก : 70",
+            "เลเวลที่ต้องการ : 65",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480308": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Fallen Angel Wing",
+        "identifiedResourceName": "타락천사의날개",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ปีกสีดำขนาดใหญ่ของทูตสวรรค์ที่ร่วงหล่น",
+            "All State + 1.",
+            "ทุก ๆ Base STR 20, ATK + 1",
+            "ทุก ๆ Base INT 20, MATK + 1,",
+            "ทุก ๆ Base VIT 20, เพิ่มความต้านทานการโจมตีธาตุ Neutral 1%,",
+            "ทุก ๆ Base AGI 20, ASPD + 1%,",
+            "ทุก ๆ Base DEX 20, เพิ่มพลังโจมตีระยะไกล 1%, ",
+            "ทุก ๆ Base LUK 20, Critical Damage + 1%",
+            "",
+            "ประเภท : Garment  พลังป้องกัน : 10",
+            "น้ำหนัก : 0",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 3,
+        "costume": false
+    },
+    "480334": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Medical Cape",
+        "identifiedResourceName": "Medical_Cape",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ชุดผ้าคลุมของหน่วยปฐมพยาบาล",
+            "MHP +100, MSP +10",
+            "ลด Damage ที่ได้รับจากการโจมตีระยะไกล 5% (ไม่รวมเวทมนตร์)",
+            "ทุก ๆ การอัพเกรด 1 ขั้น ลด Damage ที่ได้รับจากการโจมตีระยะไกล เพิ่มอีก 1%",
+            "เมื่อสวมใส่โดย Alchemist และ Creator,",
+            "ทุก ๆ การอัพเกรด 1 ขั้น เพิ่มความแรงของสกิลประเภทฟื้นฟู 2%",
+            "เมื่อสวมใส่คู่กับ Red Combat Knife จะได้รับดาเมจของสกิล Acid Demonstration ลดลง 2% ต่ออัตราการตีบวกอาวุธ",
+            "",
+            "ประเภท : Garment  พลังป้องกัน : 12",
+            "น้ำหนัก : 60",
+            "เลเวลที่ต้องการ : 50",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480294": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Ladon's Skin",
+        "identifiedResourceName": "Skin_Of_Ladon",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ผิวหนังของมังกรสีน้ำตาล 100 หัวที่คอยปกปักษ์แอปเปิลทองคำ",
+            "",
+            "MDEF +10",
+            "ลด Damage ที่ได้รับจากศัตรูประเภท Brute, Demi-Human 5%",
+            "ลด Damage ที่ได้รับจากการโจมตีธาตุ Wind, Earth 5%",
+            "",
+            "เมื่ออัพเกรดตั้งแต่ 7 ขึ้นไป,",
+            "เมื่อกำจัดมอนสเตอร์ด้วยการโจมตีทางกายภาพ SP +10",
+            "",
+            "เมื่ออัพเกรดตั้งแต่ 8 ขึ้นไป,",
+            "เมื่อ Base VIT และ AGI รวมกันได้ทุก ๆ 20 หน่วย ",
+            "DEF+1, MDEF+1",
+            "",
+            "เมื่ออัพเกรดตั้งแต่ 9 ขึ้นไป,",
+            "เมื่อกำจัดมอนสเตอร์ด้วยการโจมตีทางกายภาพ SP +10",
+            "ประเภท : Garment พลังป้องกัน : 15",
+            "น้ำหนัก : 60",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480413": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Fire Dragon Coat ",
+        "identifiedResourceName": "화룡의외투",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "เสื้อโค้ทที่ทำขึ้นจากหนังของมังกรเพลิง",
+            "MaxHP + 5%",
+            "เพิ่มพลังโจมตีทางกายภาพและเวทมนตร์ธาตุ Fire 2%",
+            "เมื่ออัพเกรดถึงขั้น 7 เพิ่มพลังโจมตีทางกายภาพและเวทมนตร์ธาตุ Fire ขึ้นอีก 3%",
+            "ลดพลังโจมตีทางกายภาพและเวทมนตร์ธาตุ Water 10%",
+            "ประเภท : Garment  พลังป้องกัน : 10",
+            "น้ำหนัก : 30",
+            "เลเวลที่ต้องการ : 30",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480449": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Skin Of Marraco",
+        "identifiedResourceName": "Skin_Of_Marraco",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "STR + 5, LUK + 5",
+            "เพิ่มความต้านทานต่อการโจมตีธาตุ Holy, Ghost 5%",
+            "เพิ่มความต้านทานต่อมอนสเตอร์เผ่า Angel, Formless 5%",
+            "เมื่ออัพเกรดถึงขั้น 7, Critical Damage +5%",
+            "เมื่ออัพเกรดถึงขั้น 8  ทุก ๆ  Base STR และ LUK รวมกันได้ 20",
+            "CRI +1 , ASPD +1%",
+            "เมื่ออัพเกรดถึงขั้น 9, Critical Damage +5% เพิ่มเติม",
+            "ประเภท : Garment  พลังป้องกัน : 15",
+            "น้ำหนัก : 60",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480537": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Commander Manteau",
+        "identifiedResourceName": "Commander_manteau_J",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "ผ้าคลุมที่ออกแบบมาเพื่อแม่ทัพผู้ยิ่งใหญ่ เป็นสัญลักษณ์แห่งความกล้าหาญและการป้องกันในสนามรบ",
+            "ผ้าคลุมนี้ถูกถักทอด้วยวัสดุพิเศษที่ให้ความทนทานและเสริมพลังให้แก่ผู้สวมใส่",
+            "เพิ่มความต้านทานพลังโจมตีธาตุ Neutral 5%",
+            "ฟื้นฟู HP 500 ทุก ๆ 10 วินาที",
+            "เมื่ออัพเกรดถึงขั้น 7 ATK + 7%, ASPD + 10%",
+            "เมื่ออัพเกรดขั้น 9 ความเสียหายทางกายภาพต่อศัตรูทุกขนาด + 5%",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage ทางกายภาพระยะใกล้ 10%",
+            "เมื่ออัพเกรดถึงขั้น 12 ทุก ๆ 2 Base Level เพิ่ม Damage สกิล Holy Cross 1%, เพิ่ม Damage สกิล Martyr&#39;s Reckoning 2%",
+            "",
+            "เมื่อติดตั้งร่วมกับ Sealed Paladin Randel Card,",
+            "มอบธาตุ Holy ให้ชุดเกราะ",
+            "เมื่อได้รับ Damage ทางกายภาพ มีโอกาสสูงที่จะใช้สกิล Grand Cross Lv.10,",
+            "เพิ่ม Damage เวทมนตร์ธาตุ Holy 25%",
+            "",
+            "ประเภท : Garment  พลังป้องกัน : 55",
+            "น้ำหนัก : 150",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ต้องการ : Paladin"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480532": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Erymanthian Skin",
+        "identifiedResourceName": "ErymanthianSkin",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "หนังของหมูป่าตัวใหญ่และเจ้าเล่ห์ที่อาศัยอยู่ในพื้นที่สูงของภูมิภาคแห่งหนึ่ง",
+            "",
+            "CRI +3, ASPD +3%",
+            "เมื่ออัพเกรดถึงขั้น 7 CRI + 5, ASPD +7%",
+            "เมื่ออัพเกรดถึงขั้น 9 ASPD +10%",
+            "เมื่ออัพเกรดถึงขั้น 12 Dex + 5, Critical Damage 10%",
+            "",
+            "เมื่อสวมใส่ร่วมกับ Parfait V Hat [1] หรือ [NFS] Parfait V Hat [1]",
+            "ทุกๆ การเรียนรู้สกิล Beastbane 2 Level, เพิ่ม Damage ที่ทำต่อมอนสเตอร์ประเภท Brute, Insect 1%",
+            "ทุกๆ การเรียนรู้สกิล Steel Crow 2 Level, เพิ่ม Damage สกิล Blitz Beat 4%",
+            "ทุกๆ การเรียนรู้สกิล Falcon Eyes 2 Level, เพิ่ม Damage สกิล Falcon Assault 4%",
+            "",
+            "ประเภท : Garment  พลังป้องกัน : 12",
+            "น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 85",
+            "อาชีพที่ใส่ได้ : High Class เท่านั้น"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480514": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Manteau of Flame Heart",
+        "identifiedResourceName": "프레임하트망토",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "เสื้อคลุมที่มีพลังของไฟ ",
+            "ราวกับว่าปกป้องผู้สวมใส่จากกองกำลังภายนอก จะถูกปกคลุมไปด้วยเปลวไฟเสมอ",
+            "ลดความเสียหายที่ได้รับจากการโจมตีธาตุ Fire 10%",
+            "เพิ่มความเสียหายที่ได้รับจากการโจมตีธาตุ Water 10%",
+            "สะท้อนพลังโจมตีทางกายภาพระยะประชิดที่ได้รับ 10%",
+            "พลังโจมตีระยะประชิดที่สะท้อนเพิ่มเติม 2% ต่อการอัพเกรด",
+            "",
+            "ประเภท : Garment  พลังป้องกัน : 10",
+            "น้ำหนัก : 30",
+            "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "480491": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] God's Spiritual Wind",
+        "identifiedResourceName": "Tele_WG_Cape_LT",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "ผ้าคลุมลมที่มีจิตวิญญาณของพระเจ้าควบคุมอยู่ เพิ่มพลังทำลายล้างสูง",
+            "",
+            "ทุกๆ การอัพเกรด 2 ขั้น MATK + 10",
+            "ทุกๆ การอัพเกรด 4 ขั้น เพิ่ม Damage เวทมนตร์ธาตุ Wind, Ghost 3%",
+            "เมื่ออัพเกรดถึงขั้น 7 เพิ่ม Damage เวทมนตร์ที่ทำต่อศัตรูทุกขนาด 10%",
+            "เมื่ออัพเกรดถึงขั้น 11 ลด Delay หลังใช้สกิล 12%",
+            "เมื่ออัพเกรดถึงขั้น 13 เพิกเฉยต่อพลังป้องกันเวทมนตร์ของมอนสเตอร์ประเภทบอส 10%",
+            "",
+            "เมื่อติดตั้ง Ceila Card",
+            "เพิ่ม Damage เวทมนตร์ธาตุ Wind 10%",
+            "สามารถใช้สกิล Jupitel Thunder Lv.10 ได้",
+            "ทุกๆ การอัพเกรด Garment 2 ขั้น เพิ่ม Damage ทางเวทมนตร์ธาตุ Wind ขึ้นอีก 3%",
+            "",
+            "เมื่อติดตั้ง Kathryne Keyron Card",
+            "เพิ่ม Damage ทางเวทมนตร์ธาตุ Ghost 10%",
+            "ทุกๆ การอัพเกรด Garment 2 ขั้น เพิ่ม Damage ทางเวทมนตร์ธาตุ Ghost ขึ้นอีก 3%",
+            "เมื่ออัพเกรด Garment ถึงขั้น 12 เพิ่ม Damage ทางเวทมนตร์ที่ทำต่อศัตรูทุกขนาด 15%",
+            "",
+            "ประเภท : Garment  พลังป้องกัน : 10",
+            "น้ำหนัก : 30",
+            "เลเวลที่ต้องการ : 71",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": true
+    },
+    "480371": {
+        "unidentifiedDisplayName": "[NFS] Revolver Red Cape",
+        "unidentifiedResourceName": "홍련의스톨",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Revolver Red Cape",
+        "identifiedResourceName": "홍련의스톨",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ผ้าคลุมสีแดงของเหล่ามือปืนรับจ้าง พวกเขาจะใส่มันเพื่อปกปิดซ่อนอะไรบางอย่างบนร่างกาย",
+            "",
+            "ลด Cooldown สกิล Rich&#39;s Coin 3 วินาที",
+            "",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +20",
+            "ทุก ๆ การอัพเกรด 4 ขั้น เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+            "",
+            "เมื่ออัพเกรดถึงขั้น 9,",
+            "ลดปริมาณการใช้ SP สกิล Fire Dance 50%",
+            "ASPD +10%",
+            "",
+            "เมื่ออัพเกรดถึงขั้น 11,",
+            "เพิ่ม Damage สกิล Fire Dance 50%",
+            "เพิกเฉยต่อพลังป้องกันทางกายภาพของทุกเผ่า 20% (ยกเว้น Player)",
+            "ประเภท : Garment  พลังป้องกัน : 55",
+            "น้ำหนัก : 80",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Rebellion"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "470281": {
+        "unidentifiedDisplayName": "Sandle",
+        "unidentifiedResourceName": "샌들",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Enforcer Shoes",
+        "identifiedResourceName": "Enforcer_Shoes",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "รองเท้าที่ชุ่มไปด้วยเลือดเหล่านี้ปล่อยกลิ่นอายอันน่าสยดสยอง",
+            "Max HP + 3%, Max SP + 3%, MDEF + 10,",
+            "สามารถใช้งานสกิล Maximize Power Lv.1 ได้,",
+            "ลดปริมาณการใช้ SP ของสกิล Meteor Assault - 8",
+            "",
+            "เมื่ออัพเกรดถึงขั้น 5 ขึ้นไป",
+            "Max HP + 7%, Max SP + 7% เพิ่มเติม,",
+            "ทุกๆ 1 Base Lv, เพิ่ม Damage สกิล Meteor Assault 1%",
+            "",
+            "เมื่ออัพเกรดถึงขั้น 7 ขึ้นไป",
+            "MaxHP + 10%, MaxSP + 10% เพิ่มเติม",
+            "",
+            "เมื่ออัพเกรดถึงขั้น 9 ขึ้นไป",
+            "ทุกๆ การเรียนรู้สกิล Envenom 1 เลเวล Atk + 4%",
+            "ทุกๆ การเรียนรู้สกิล Cloaking 1 เลเวล ลดระยะเวลาร่ายสกิล Meteor Assault 5%",
+            "",
+            "เมื่ออัพเกรดถึงขั้น 12 ขึ้นไป",
+            "ทุกๆ การเรียนรู้สกิล Poison React 1 เลเวล เพิ่ม Damage สกิล Meteor Assault 30%",
+            "ทุกๆ การเรียนรู้สกิล Enchant Deadly Poison 1 เลเวล เพิกเฉยต่อพลังป้องกันทางกายภาพของศัตรูทุกเผ่า 5%",
+            "ประเภท : Shoe  พลังป้องกัน : 12",
+            "น้ำหนัก : 40",
+            "เลเวลที่ต้องการ : 90",
+            "อาชีพที่ใส่ได้ : Assassin Cross"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "470282": {
+        "unidentifiedDisplayName": "Sandal",
+        "unidentifiedResourceName": "샌들",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Elemental Boots",
+        "identifiedResourceName": "엘레멘탈부츠",
+        "identifiedDescriptionName": [
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "รองเท้าบูทที่มีพลังของธาตุธรรมชาติทั้งสี่ซ่อนอยู่",
+            "Flee+30, Dodge+10",
+            "เพิ่ม Damage สกิล Fire Bolt, Cold Bolt, Lightening Bolt, Earth Spike 15%(ทุกๆ การตีบวก 1 ขั้น เพิ่มอีก 2%)",
+            "เมื่ออัพเกรดถึงขั้น 7, MATK + 20",
+            "เมื่ออัพเกรดถึงขั้น 9 เมื่อทำการโจมตีทางกายภาพ มีโอกาส INT + 70, MATK + 10% เป็นระยะเวลา 5 วินาที",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage ทางเวทมนตร์ธาตุ Water, Wind, Earth, Fire 10%",
+            "",
+            "เมื่อสวมใส่ร่วมกับ Elemental Sword, ASPD +2, MATK +70,",
+            "เมื่ออัพเกรด Elemental Sword ถึงขั้น 10 ขึ้นไป เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 10%",
+            "ประเภท : Shoes  พลังป้องกัน : 10",
+            "น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 90",
+            "อาชีพที่ต้องการ : ทุกอาชีพ"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    }
+}

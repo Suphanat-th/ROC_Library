@@ -154,6 +154,8 @@ export default function QuestTaskRow({
   stacked?: boolean;
 }) {
   const { Icon, label } = KINDS[task.kind];
+  // an amount not known yet is written as text, e.g. "???"
+  const shownCount = task.countText ?? task.count;
   const itemFirst = task.kind === "collect" || task.kind === "reward";
   // a collected item and a reward both show the item first
   const kindIcon = (className: string) => (
@@ -200,9 +202,9 @@ export default function QuestTaskRow({
           <span className="sr-only">{label}: </span>
           {task.label}
         </p>
-        {task.count !== undefined && (
+        {shownCount !== undefined && (
           <span className="rounded-full bg-(--anv-ink) px-3 py-0.5 text-base font-black text-(--anv-cream)">
-            ×{task.count}
+            ×{shownCount}
             {task.unit ? ` ${task.unit}` : ""}
           </span>
         )}
@@ -231,9 +233,9 @@ export default function QuestTaskRow({
             ) : (
               <Icon aria-hidden className="h-6 w-6 text-(--anv-ink)/60" />
             )}
-            {task.count !== undefined && (
+            {shownCount !== undefined && (
               <span className="absolute -bottom-1.5 -right-1.5 rounded-full bg-(--anv-ink) px-1.5 py-0.5 text-xs font-black leading-none text-(--anv-cream)">
-                ×{task.count}
+                ×{shownCount}
               </span>
             )}
           </span>
@@ -276,9 +278,9 @@ export default function QuestTaskRow({
         <p className="font-bold leading-snug">
           <span className="sr-only">{label}: </span>
           {task.label}
-          {task.count !== undefined && (
+          {shownCount !== undefined && (
             <span className="ml-2 inline-block rounded-full bg-(--anv-ink) px-2 py-0.5 text-sm font-black text-(--anv-cream)">
-              ×{task.count}
+              ×{shownCount}
               {task.unit ? ` ${task.unit}` : ""}
             </span>
           )}

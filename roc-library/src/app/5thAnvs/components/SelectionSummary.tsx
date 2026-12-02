@@ -1,4 +1,4 @@
-import { EXCHANGE_COST, WORLD_FRUIT_PER_TICKET } from "@/services/anniversary/anniversaryService";
+import { WORLD_FRUIT_PER_TICKET } from "@/services/anniversary/anniversaryService";
 import WorldFruitInfo from "./WorldFruitInfo";
 
 interface SelectionSummaryProps {
@@ -6,6 +6,9 @@ interface SelectionSummaryProps {
   kinds: number;
   /** how many exchanges in all (a reward can be picked more than once) */
   count: number;
+  /** [NFS] Gacha Tickets and Zeny all the picks cost (each batch has its own price) */
+  tickets: number;
+  zeny: number;
   onOpen: () => void;
   onClear: () => void;
 }
@@ -13,10 +16,8 @@ interface SelectionSummaryProps {
 const ART = "/assets/images/anvs/landing";
 
 /** Bar pinned to the bottom of the screen: the running total, and the way into the full summary. */
-export default function SelectionSummary({ kinds, count, onOpen, onClear }: SelectionSummaryProps) {
+export default function SelectionSummary({ kinds, count, tickets, zeny, onOpen, onClear }: SelectionSummaryProps) {
   if (count === 0) return null;
-  const tickets = count * EXCHANGE_COST.gachaTickets;
-  const zeny = count * EXCHANGE_COST.zeny;
 
   return (
     <div
