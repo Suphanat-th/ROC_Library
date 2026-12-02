@@ -12,7 +12,6 @@ import {
 import type { AnniversaryServer } from "@/types/anniversary";
 import ItemCard from "../../patch-convert/ItemCard";
 import BatchNotice from "./BatchNotice";
-import ExchangeDiagram from "./ExchangeDiagram";
 import ExchangeNotes from "./ExchangeNotes";
 import RewardSection from "./RewardSection";
 import SectionHeading from "./SectionHeading";
@@ -65,7 +64,6 @@ export default function AnniversaryRewards({ index }: { index: string }) {
       <SectionHeading index={index} title="Rewards" id="rewards-title" />
 
       <div className="space-y-6 rounded-3xl bg-(--anv-orange)/10 p-4 sm:p-6">
-      <ExchangeDiagram />
       <ExchangeNotes />
 
       <div className="space-y-2">
