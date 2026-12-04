@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Send } from "lucide-react";
+import { Eye, EyeOff, Mail, Send } from "lucide-react";
 
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -13,14 +13,15 @@ interface MemberRow {
   suspended: boolean;
 }
 
-type Command = "list" | "invite" | "suspend" | "unsuspend" | "remove";
+type Command = "list" | "invite" | "resend" | "suspend" | "unsuspend" | "remove";
 
 /**
- * The owner's page for Members: invite by email, see the list, suspend or remove. The password is kept
+ * The owner's page for Members: invite by email, see the list, resend an unfinished Invite, suspend or remove. The password is kept
  * only in this page's memory and sent with every command; the Worker checks it each time.
  */
 export default function MemberAdmin() {
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [members, setMembers] = useState<MemberRow[] | null>(null);
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -71,6 +72,16 @@ export default function MemberAdmin() {
     await load();
   }
 
+  async function resend(row: MemberRow) {
+    const data = await send("resend", { id: row.id });
+    if (!data) return;
+    setMessage(
+      data.kind === "recovery"
+        ? `ผู้รับเคยกดลิงก์แล้วแต่ยังตั้งค่าไม่เสร็จ จึงส่งลิงก์ตั้งรหัสผ่านไปที่ ${row.email} แทน`
+        : `ส่งคำเชิญอีกครั้งไปที่ ${row.email} แล้ว`
+    );
+  }
+
   async function act(action: "suspend" | "unsuspend" | "remove", row: MemberRow) {
     if (action === "remove" && !window.confirm(`ลบ ${row.username ?? row.email} ออกจาก Member?`)) return;
     if (await send(action, { id: row.id })) await load();
@@ -88,15 +99,30 @@ export default function MemberAdmin() {
         >
           <div className="card-body gap-4">
             <h1 className="text-xl font-bold">แอดมิน Member</h1>
-            <input
-              className="input input-bordered w-full"
-              type="password"
-              placeholder="รหัสผ่านแอดมิน"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              required
-            />
+            {/* The eye has its own place beside the typing area, so nothing the browser draws in the input can cover it. */}
+            <div className="input input-bordered flex w-full items-center gap-2 pr-1">
+              <input
+                className="min-w-0 grow [&::-ms-reveal]:hidden"
+                type={showPassword ? "text" : "password"}
+                placeholder="รหัสผ่านแอดมิน"
+                aria-label="รหัสผ่านแอดมิน"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                autoCapitalize="none"
+                spellCheck={false}
+                required
+              />
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm btn-square shrink-0"
+                aria-label={showPassword ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน"}
+                title={showPassword ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน"}
+                onClick={() => setShowPassword((shown) => !shown)}
+              >
+                {showPassword ? <EyeOff aria-hidden="true" className="h-4 w-4" /> : <Eye aria-hidden="true" className="h-4 w-4" />}
+              </button>
+            </div>
             {error && (
               <p role="alert" className="text-sm text-error">
                 {error}
@@ -206,6 +232,11 @@ export default function MemberAdmin() {
                 <td className="break-all">{row.email}</td>
                 <td className="whitespace-nowrap">{new Date(row.createdAt).toLocaleDateString("th-TH")}</td>
                 <td className="whitespace-nowrap text-right">
+                  {!row.username && !row.suspended && (
+                    <button type="button" className="btn btn-ghost btn-xs text-primary" disabled={busy} onClick={() => resend(row)}>
+                      ส่งอีเมลอีกครั้ง
+                    </button>
+                  )}
                   <button
                     type="button"
                     className="btn btn-ghost btn-xs"

@@ -379,6 +379,22 @@ _Avoid_: Guide path
 A way to move the player to another place, either in the same map or to another map: a portal the player walks onto, or an NPC the player talks to. It is recorded with where it stands, where it leads, and the NPC's name when it is an NPC.
 _Avoid_: Portal, teleport
 
+**Memorial Dungeon**:
+An instanced dungeon that the game itself titles "Memorial Dungeon": for 2027 Airship Raid, Edda: Fall of Glast Heim, Sky Fortress: Vicious Mind and The Last Room. Faceworm Nest, Toy Factory and Jittlebug are ordinary instanced dungeons, not Memorial Dungeons.
+_Avoid_: Instance, MD (alone)
+
+**Road Map**:
+The server's published plan of what each quarter of a year brings, as announced by the game's operator and shown as one banner per item (Episodes, Memorial Dungeons, class updates, Season events, anniversary events), with a Battle Pass season named on some. It gives names and quarters, not details. The one the site follows is 2027's, 13 banners over Q1 to Q4.
+_Avoid_: Schedule, patch plan
+
+**Road Map entry**:
+One banner of the Road Map. It is either a dungeon (a Memorial Dungeon) or something else, which the site shows by name and kind only.
+_Avoid_: Roadmap item, update
+
+**Road Map page**:
+The Members-only Tool that shows how far the year has come and what is in it: the quarter the date falls in is marked, every quarter lists its Road Map entries, and pressing a dungeon's entry opens that dungeon's details (quarter, how to enter, level and party size, bosses, rewards, and whether it is out or waiting for the patch). A dungeon with no patch yet shows only its name and quarter, marked as waiting, and nothing is guessed; the three dungeons the game already has (Faceworm Nest, Toy Factory, Jittlebug) sit apart as already out, linking to their own guides. Whether an entry is out is set by hand when its patch comes; only the current quarter follows the date.
+_Avoid_: Dungeon overview, dungeon list, Road Map summary
+
 **MVP Hunter**:
 The Tool at /mvp, in the Sidebar as "MVP Hunter", that lists the MVPs and Mini bosses found on ordinary maps (none from Endless Tower, Ghost Palace or other instances, and none from guild dungeons), each with its picture, name, Spawn map and Respawn window. The player picks MVP or Mini Boss, types a Death time and the page works out when the boss returns; the player can also ask for the Route from a main town. Both servers share one list and one set of times.
 _Avoid_: MVP tracker, boss timer, MVP page
@@ -629,6 +645,10 @@ _Avoid_: CDN, image server, bucket
 A player the owner has invited to use the Members' entrance of Patch Convert. Only the owner can make a Member; nobody can sign up on their own. A Member who has finished setting up (see Invite) has a username, a password, and the email the invite went to. A Member stays signed in on a device while they keep using the site, but for at most 30 days from signing in; after that they must sign in again, however recently they visited.
 _Avoid_: User, account holder, subscriber
 
+**YouTube member**:
+A viewer who pays for a membership level on the หมากัดหมวด YouTube channel. Not the same as a Member: a YouTube member of any level is entitled to be invited by the owner, and is then a Member too. The owner suspends that Member once the YouTube membership has ended. The levels are หมาน้อย, whose mascot is a Chihuahua puppy in a graduation cap and glasses, and จ่าฝูง; the police dog of the logo stands for the channel itself, not for a level.
+_Avoid_: Member (alone, for the YouTube kind), subscriber
+
 **Invite**:
 The owner's act of adding a Member by email. The Member gets an email with a link, opens it, and chooses a username and a password; until then they are not yet a Member who can sign in. The same email link kind is used when a Member forgets the password and asks for a new one.
 _Avoid_: Registration, sign-up
@@ -650,5 +670,5 @@ The name a Member chooses when they finish their Invite: lowercase English lette
 _Avoid_: Nickname, handle, login name
 
 **Member admin page**:
-The owner-only page, in no menu and kept out of search engines, protected by an admin password separate from the Bot key page's, where the owner invites a Member by email, sees the list of Members (email, username, date joined) and removes or suspends one. A Member removed here can no longer sign in; the Member key does not change when this happens.
+The owner-only page, in no menu and kept out of search engines, protected by an admin password separate from the Bot key page's, where the owner invites a Member by email, sees the list of Members (email, username, date joined) and removes or suspends one. For someone who has not finished their Invite the owner can send the email again; if they had already opened the first link, the email sent is a new-password link, which leads to the same setting up. A Member removed here can no longer sign in; the Member key does not change when this happens.
 _Avoid_: Admin panel, user manager
