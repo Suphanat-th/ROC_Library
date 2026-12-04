@@ -1,7 +1,7 @@
 import Image from "next/image";
-import teteGuild from "../../../public/assets/images/GuildImage/vanCleef.png";
-import dogGuild from "../../../public/assets/images/GuildImage/dog.jpg";
-import rocFunGuild from "../../../public/assets/images/GuildImage/rocfun.png";
+import teteGuild from "../../../public/assets/images/GuildImage/vanCleef.webp";
+import dogGuild from "../../../public/assets/images/GuildImage/dog-small.webp";
+import rocFunGuild from "../../../public/assets/images/GuildImage/rocfun.webp";
 export default function FooterPage() {
   return (
     <footer className="fixed bottom-0 left-0 w-full px-2 py-2 bg-base-100 z-50 text-xs h-[50px] shadow-lg border-t-4 border-[#639ef7]">

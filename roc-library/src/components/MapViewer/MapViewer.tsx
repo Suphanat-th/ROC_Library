@@ -5,6 +5,7 @@ import { parseGnd } from "@/utils/gndParser";
 import { parseGat } from "@/utils/gatParser";
 import { parseRsw } from "@/utils/rswParser";
 import { createMapScene, type ColorMode, type MapPin, type MapRoute, type MapScene } from "./mapScene";
+import { fetchMapFile } from "@/utils/mapFile";
 
 interface MapViewerProps {
   /** Name of the map's files in public/assets/map/ (.gnd, .gat and .rsw), without extension. */
@@ -38,12 +39,6 @@ const MODES: { value: ColorMode; label: string }[] = [
 const TEXTURE_BASE = "/assets/sprite_data/texture";
 /** Models (buildings, walls, trees...) shared by every map; the map's .rsw file names the ones it uses. */
 const MODEL_BASE = "/assets/sprite_data/model";
-
-async function fetchBuffer(url: string): Promise<ArrayBuffer> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`โหลดไฟล์ไม่สำเร็จ (${response.status})`);
-  return response.arrayBuffer();
-}
 
 export default function MapViewer({
   name,
@@ -93,10 +88,10 @@ export default function MapViewer({
     (async () => {
       try {
         const [gndBuffer, gatBuffer, rsw] = await Promise.all([
-          fetchBuffer(`${base}/${file}.gnd`),
-          fetchBuffer(`${base}/${file}.gat`),
+          fetchMapFile(`${base}/${file}.gnd`),
+          fetchMapFile(`${base}/${file}.gat`),
           // the objects are optional: a map without a readable .rsw still opens as terrain
-          fetchBuffer(`${base}/${file}.rsw`).then(parseRsw).catch(() => null),
+          fetchMapFile(`${base}/${file}.rsw`).then(parseRsw).catch(() => null),
         ]);
         if (cancelled) return;
         const scene = createMapScene(

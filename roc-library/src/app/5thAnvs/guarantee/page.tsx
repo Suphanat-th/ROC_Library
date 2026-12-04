@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "ตู้การันตี · 5t
 
 function BackLink() {
   return (
-    <Link href="/5thAnvs" className="btn btn-sm w-fit gap-2">
+    <Link prefetch={false} href="/5thAnvs" className="btn btn-sm w-fit gap-2">
       <ArrowLeft aria-hidden className="h-4 w-4" />
       กลับหน้าหลัก 5th Anniversary
     </Link>

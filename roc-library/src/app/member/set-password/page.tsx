@@ -124,7 +124,7 @@ export default function SetPasswordPage() {
         {process.env.NODE_ENV !== "production" && why && (
           <p className="break-all rounded-box bg-base-200 p-2 font-mono text-xs text-base-content/70">dev: {why}</p>
         )}
-        <Link href="/member/forgot" className="btn btn-primary">
+        <Link prefetch={false} href="/member/forgot" className="btn btn-primary">
           ขอลิงก์ใหม่
         </Link>
       </>

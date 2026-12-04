@@ -111,6 +111,7 @@ export default function NoteBoard<T extends { id: number }>({
       <nav aria-label="หน้า dev" className="flex flex-wrap gap-2">
         {DEV_BOARDS.map((board) => (
           <Link
+            prefetch={false}
             key={board.href}
             href={board.href}
             aria-current={board.href === here ? "page" : undefined}

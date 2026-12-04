@@ -53,7 +53,7 @@ export default function CostumeGate() {
         <h1 className="text-2xl font-bold">Simulator Costume ROC</h1>
         <p className="mt-2 text-base-content/70">หน้านี้เปิดให้เฉพาะ Member ในตอนนี้</p>
         <p className="mt-4 text-sm">
-          <Link href={SIGN_IN} className="link">
+          <Link prefetch={false} href={SIGN_IN} className="link">
             Member เข้าสู่ระบบ
           </Link>
         </p>

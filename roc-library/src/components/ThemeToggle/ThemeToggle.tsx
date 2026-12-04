@@ -42,12 +42,12 @@ export function ThemeSwitch() {
             type="button"
             onClick={() => setTheme(value)}
             aria-pressed={on}
-            className={`flex items-center gap-1.5 rounded-[calc(var(--radius-field)-2px)] px-3 py-1.5 text-sm transition-colors ${on ? 'cursor-default' : 'cursor-pointer'} ${
+            className={`flex items-center gap-1.5 rounded-[calc(var(--radius-field)-2px)] px-2.5 py-1.5 text-sm transition-colors sm:px-3 ${on ? 'cursor-default' : 'cursor-pointer'} ${
               on ? 'bg-primary/20 font-semibold text-primary shadow-[0_0_10px_color-mix(in_oklab,var(--color-primary)_30%,transparent)]' : 'text-base-content/70 hover:text-primary'
             }`}
           >
             <Icon aria-hidden="true" className="h-4 w-4" />
-            {label}
+            <span className="max-sm:sr-only">{label}</span>
           </button>
         );
       })}

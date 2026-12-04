@@ -24,6 +24,7 @@ export default function AccountArea({ compact = false }: { compact?: boolean }) 
     return (
       <Link
         href={href}
+        prefetch={false}
         className={compact ? "btn btn-ghost btn-sm gap-1.5" : "btn btn-primary btn-sm gap-1.5"}
         aria-label="เข้าสู่ระบบ"
         onClick={() => {
@@ -72,10 +73,11 @@ export default function AccountArea({ compact = false }: { compact?: boolean }) 
       <button
         type="button"
         onClick={signOut}
+        title="ออกจากระบบ"
         className="btn btn-ghost btn-sm gap-1.5 text-base-content/70 hover:text-error"
       >
         <LogOut aria-hidden="true" className="h-4 w-4" />
-        ออกจากระบบ
+        <span className="max-sm:sr-only">ออกจากระบบ</span>
       </button>
     </div>
   );

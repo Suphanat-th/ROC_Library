@@ -73,6 +73,7 @@ export default function ScrollPicker({ scrolls, currentId }: Props) {
                 return (
                   <li key={s.id}>
                     <Link
+                      prefetch={false}
                       href={`/random-scroll?scroll=${s.id}`}
                       scroll={false}
                       onClick={() => setOpen(false)}

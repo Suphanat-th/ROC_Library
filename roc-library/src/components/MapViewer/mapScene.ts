@@ -4,6 +4,7 @@ import type { GndData } from "@/utils/gndParser";
 import { isWalkableGatType, type GatData } from "@/utils/gatParser";
 import type { RswData } from "@/utils/rswParser";
 import { createMapObjects } from "./mapObjects";
+import { loadMapPicture } from "@/utils/mapFile";
 
 export type ColorMode = "map" | "texture";
 
@@ -199,21 +200,14 @@ function buildWalkableMesh(gnd: GndData, gat: GatData): THREE.Mesh | null {
   return mesh;
 }
 
-function loadTexture(loader: THREE.TextureLoader, base: string, name: string): Promise<THREE.Texture | null> {
+async function loadTexture(base: string, name: string): Promise<THREE.Texture | null> {
   const path = name.replaceAll("\\", "/");
   const candidates = [...new Set([path, path.toLowerCase()])];
-  const attempt = (i: number): Promise<THREE.Texture | null> =>
-    i >= candidates.length
-      ? Promise.resolve(null)
-      : new Promise((resolve) => {
-          loader.load(
-            `${base}/${candidates[i]}`,
-            (texture) => resolve(texture),
-            undefined,
-            () => resolve(attempt(i + 1)),
-          );
-        });
-  return attempt(0);
+  const image = await loadMapPicture(candidates.map((candidate) => `${base}/${candidate}`));
+  if (!image) return null;
+  const texture = new THREE.Texture(image);
+  texture.needsUpdate = true;
+  return texture;
 }
 
 export function createMapScene(
@@ -356,11 +350,10 @@ export function createMapScene(
   };
 
   // Ground pictures are optional: parts without one keep the light colours.
-  const loader = new THREE.TextureLoader();
   const texturesLoaded = Promise.all(
     partTextureIds.map(async (id, i) => {
       const name = gnd.textures[id];
-      const texture = name ? await loadTexture(loader, textureBase, name) : null;
+      const texture = name ? await loadTexture(textureBase, name) : null;
       if (texture && !disposed) {
         texture.colorSpace = THREE.SRGBColorSpace;
         texture.wrapS = THREE.RepeatWrapping;

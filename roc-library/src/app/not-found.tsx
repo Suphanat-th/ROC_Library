@@ -44,7 +44,7 @@ export default function NotFound() {
             ลิงก์อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว ลองกลับหน้าแรก หรือเลือกเครื่องมือด้านล่าง
           </p>
 
-          <Link href="/" className="btn btn-primary mt-6 gap-2">
+          <Link prefetch={false} href="/" className="btn btn-primary mt-6 gap-2">
             <Home aria-hidden className="h-4 w-4" />
             กลับหน้าแรก
           </Link>
@@ -58,6 +58,7 @@ export default function NotFound() {
             {POPULAR.map((tool) => (
               <li key={tool.href}>
                 <Link
+                  prefetch={false}
                   href={tool.href}
                   className="group flex h-full items-center justify-between gap-3 rounded-box border border-base-300 bg-base-100 p-4 transition-colors hover:border-primary"
                 >

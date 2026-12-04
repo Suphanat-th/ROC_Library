@@ -80,16 +80,16 @@ export default function ToyFactoryMap({
     map.current.fitBounds(MAP_BOUNDS);
 
     // Add all 4 map images
-    L.imageOverlay("/assets/images/horrortoyfactory/map1.png", map1Bounds as L.LatLngBoundsExpression).addTo(
+    L.imageOverlay("/assets/images/horrortoyfactory/map1.webp", map1Bounds as L.LatLngBoundsExpression).addTo(
       map.current,
     );
-    L.imageOverlay("/assets/images/horrortoyfactory/map2.png", map2Bounds as L.LatLngBoundsExpression).addTo(
+    L.imageOverlay("/assets/images/horrortoyfactory/map2.webp", map2Bounds as L.LatLngBoundsExpression).addTo(
       map.current,
     );
-    L.imageOverlay("/assets/images/horrortoyfactory/map3.png", map3Bounds as L.LatLngBoundsExpression).addTo(
+    L.imageOverlay("/assets/images/horrortoyfactory/map3.webp", map3Bounds as L.LatLngBoundsExpression).addTo(
       map.current,
     );
-    L.imageOverlay("/assets/images/horrortoyfactory/map4.png", map4Bounds as L.LatLngBoundsExpression).addTo(
+    L.imageOverlay("/assets/images/horrortoyfactory/map4.webp", map4Bounds as L.LatLngBoundsExpression).addTo(
       map.current,
     );
 
@@ -124,7 +124,7 @@ export default function ToyFactoryMap({
     pathsRef.current = [];
 
     const warpIcon = L.icon({
-      iconUrl: "/assets/images/horrortoyfactory/warp.png",
+      iconUrl: "/assets/images/horrortoyfactory/warp.webp",
       iconSize: [32, 32],
       iconAnchor: [16, 16],
       popupAnchor: [0, -16],

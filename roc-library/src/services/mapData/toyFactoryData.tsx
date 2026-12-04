@@ -254,7 +254,7 @@ export const toyFactoryMap4Data: ToyFactoryMapData = {
       id: "npc_capturedsanta1",
       name: "Captured Santa",
       coordinates: [205, 328],
-      imagePath: "/assets/images/horrortoyfactory/CapturedSanta.gif",
+      imagePath: "/assets/images/horrortoyfactory/CapturedSanta.webp",
       header: "Santa - ถูกมัด",
       text: `แก้มัดเชือกที่จับ Santa ไว้ให้สำเร็จเพื่อปลดปล่อย Santa ออกมา`,
     },

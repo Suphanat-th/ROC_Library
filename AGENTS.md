@@ -32,6 +32,8 @@ npm run lint        # ESLint only (no typecheck/test scripts)
 - `/monsters` - Monster database (Members-only): built only from `public/assets/json/MonsterDetail.json` (job code, sprite name, size, effects, action count; no names or stats, so it no longer uses `mostersDb.tsx`); the name shown is the job code made readable; every card and the detail panel draw the sprite on a canvas (`MonsterPicture.tsx`, `public/assets/monster/`, gitignored, local only for now) playing one page-wide Monster pose (Walk at first; the details also pick a direction and special poses), with the effects that have a game file (`scripts/extract-monster-effects.mjs`, `MonsterEffects.json`), falling back to the old GIF (`src/data/monsterGifIds.ts`) then a placeholder.
 - `/status` and `/skill` - Status & Skill simulator (open to everyone, one page, two entrances): skill trees come from the game's `data.grf` via `scripts/extract-skill-tree.mjs` into the committed `public/assets/json/SkillTree.json`, `SkillDesc.json` and `public/assets/images/skill/icons.png`; jobs and Level caps are in `src/data/simJobs.ts`, status rules in `src/data/statusSimData.ts` (rAthena Renewal tables, unchecked against ROC)
 
+- Speed: every page should open with about 1.5 MB or less; the 3D maps of `/facewormnest-guide` and `/jittlebug` load only when their button is pressed (`MapOnDemand.tsx`), and `scripts/prepare-static.mjs` leaves compressed copies of map files, models and `.bmp` textures that `src/utils/mapFile.ts` reads in production
+
 ## Data Loading
 Services fetch from `/assets/json/*.json` at runtime. Ensure these files exist in `public/`.
 

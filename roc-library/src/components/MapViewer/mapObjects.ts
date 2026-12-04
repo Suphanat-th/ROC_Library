@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { parseRsm, type RsmData } from "@/utils/rsmParser";
 import type { RswData } from "@/utils/rswParser";
 import type { GndData } from "@/utils/gndParser";
+import { fetchModelFile, loadMapPicture } from "@/utils/mapFile";
 
 export interface MapObjects {
   /** Every placed model. Hidden until its pieces are ready. */
@@ -27,47 +28,29 @@ function pathCandidates(name: string): string[] {
   return [...new Set([path, path.toLowerCase()])].map((p) => p.split("/").map(encodeURIComponent).join("/"));
 }
 
-async function fetchFirst(base: string, name: string): Promise<Response | null> {
-  for (const candidate of pathCandidates(name)) {
-    const response = await fetch(`${base}/${candidate}`).catch(() => null);
-    if (response?.ok) return response;
-  }
-  return null;
-}
-
-function loadImage(url: string): Promise<HTMLImageElement | null> {
-  return new Promise((resolve) => {
-    const image = new Image();
-    image.onload = () => resolve(image);
-    image.onerror = () => resolve(null);
-    image.src = url;
-  });
-}
+const addresses = (base: string, name: string) => pathCandidates(name).map((candidate) => `${base}/${candidate}`);
 
 /** A model picture; the pure magenta of the game's pictures stands for "see through". */
 async function loadModelTexture(base: string, name: string): Promise<THREE.Texture | null> {
-  for (const candidate of pathCandidates(name)) {
-    const image = await loadImage(`${base}/${candidate}`);
-    if (!image) continue;
-    const canvas = document.createElement("canvas");
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return null;
-    ctx.drawImage(image, 0, 0);
-    const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    const px = data.data;
-    for (let i = 0; i < px.length; i += 4) {
-      if (px[i] > 230 && px[i + 1] < 40 && px[i + 2] > 230) px[i + 3] = 0;
-    }
-    ctx.putImageData(data, 0, 0);
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.wrapS = THREE.RepeatWrapping;
-    texture.wrapT = THREE.RepeatWrapping;
-    return texture;
+  const image = await loadMapPicture(addresses(base, name));
+  if (!image) return null;
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.drawImage(image, 0, 0);
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const px = data.data;
+  for (let i = 0; i < px.length; i += 4) {
+    if (px[i] > 230 && px[i + 1] < 40 && px[i + 2] > 230) px[i + 3] = 0;
   }
-  return null;
+  ctx.putImageData(data, 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  return texture;
 }
 
 /**
@@ -162,11 +145,11 @@ export function createMapObjects(source: ObjectsSource, gnd: GndData, isDisposed
   const instancesOf = (file: string) => source.rsw.models.filter((m) => m.file === file);
 
   const placeModel = async (file: string): Promise<number> => {
-    const response = await fetchFirst(source.modelBase, file);
-    if (!response || isDisposed()) return 0;
+    const buffer = await fetchModelFile(addresses(source.modelBase, file));
+    if (!buffer || isDisposed()) return 0;
     let rsm: RsmData;
     try {
-      rsm = parseRsm(await response.arrayBuffer());
+      rsm = parseRsm(buffer);
     } catch {
       return 0;
     }

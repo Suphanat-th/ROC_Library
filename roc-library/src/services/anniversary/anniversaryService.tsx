@@ -129,9 +129,9 @@ type RewardItems = Record<string, PatchItemsDto>;
 const batchKey = (batch: RewardBatchId, server: AnniversaryServer) => `${batch}:${server}`;
 
 /**
- * Loads the rewards of every batch of every server once, so switching server is instant
- * (no loading state) and warms the browser cache with the pictures. `items` joins the batches of the
- * chosen server; `batchOf` says which batch each item came from.
+ * Loads the rewards of every batch of every server once, so switching server is instant (no loading state).
+ * Their pictures are left to the page, which loads each as it comes near the screen. `items` joins the batches
+ * of the chosen server; `batchOf` says which batch each item came from.
  */
 export function useAnniversaryRewards(server: AnniversaryServer) {
   const [all, setAll] = useState<Record<string, RewardItems>>({});
@@ -139,7 +139,7 @@ export function useAnniversaryRewards(server: AnniversaryServer) {
 
   useEffect(() => {
     let cancelled = false;
-    for (const { id: serverId, imageDir } of ANNIVERSARY_SERVERS) {
+    for (const { id: serverId } of ANNIVERSARY_SERVERS) {
       for (const batch of REWARD_BATCHES) {
         if (!batch.servers.includes(serverId)) continue;
         const key = batchKey(batch.id, serverId);
@@ -151,9 +151,6 @@ export function useAnniversaryRewards(server: AnniversaryServer) {
           .then((items: RewardItems) => {
             if (cancelled) return;
             setAll((prev) => ({ ...prev, [key]: items }));
-            for (const itemId of Object.keys(items)) {
-              new Image().src = `/assets/images/anvs/${imageDir}/${itemId}.bmp`;
-            }
           })
           .catch((err) => {
             if (!cancelled) setErrors((prev) => ({ ...prev, [key]: err.message }));

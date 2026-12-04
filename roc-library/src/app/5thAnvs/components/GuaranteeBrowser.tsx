@@ -218,6 +218,7 @@ export default function GuaranteeBrowser({
                         <span className={`flex h-20 w-20 items-center justify-center rounded-lg ${KEY_TONE[tier.id].soft}`}>
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
+                            loading="lazy"
                             src={guaranteeImage(id)}
                             alt=""
                             className="h-14 w-14 object-contain drop-shadow"

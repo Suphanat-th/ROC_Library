@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import MapViewer from "@/components/MapViewer/MapViewer";
+import { useRef, useState } from "react";
+import MapOnDemand from "@/components/MapViewer/MapOnDemand";
 import type { MapPin, MapRoute } from "@/components/MapViewer/mapScene";
 import { facewormNestMapData } from "@/services/mapData/facewormNestData";
 import type { MapMarker } from "@/types/facewormNest";
@@ -28,6 +28,9 @@ const cell = ([x, y]: [number, number]) => ({ x, y });
 const chestNumber = (id: string) => id.replace("prop_", "").replace("_", ".");
 
 const zoneOf = (marker: MapMarker) => marker.stage ?? 1;
+
+/** The small copy of a chest picture, for the grid; the picture itself opens when the small one is pressed. */
+const thumbOf = (picture: string) => picture.replace("/teasure/", "/teasure/thumb/");
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
@@ -88,6 +91,13 @@ export default function FacewormNestGuidePage() {
   const [zone, setZone] = useState<Zone>("all");
   const [filters, setFilters] = useState<Filters>({ warp: true, chest: true, miniBoss: true, mvp: true, routes: true });
 
+  const chestDialog = useRef<HTMLDialogElement>(null);
+  const [openChest, setOpenChest] = useState<{ picture: string; label: string } | null>(null);
+  const showChest = (picture: string, label: string) => {
+    setOpenChest({ picture, label });
+    chestDialog.current?.showModal();
+  };
+
   const inZone = (z: number | undefined) => zone === "all" || z === undefined || z === zone;
 
   const chests = facewormNestMapData.treasure.filter((t) => inZone(zoneOf(t)));
@@ -100,7 +110,7 @@ export default function FacewormNestGuidePage() {
       ? facewormNestMapData.warp.map((m) => ({ ...cell(m.coordinates), kind: "warp" as const, image: `${ICONS}/warp-small.png` }))
       : []),
     ...(filters.chest
-      ? chests.map((m) => ({ ...cell(m.coordinates), kind: "chest" as const, image: `${ICONS}/teasure.gif` }))
+      ? chests.map((m) => ({ ...cell(m.coordinates), kind: "chest" as const, image: `${ICONS}/teasure.webp` }))
       : []),
     ...(filters.miniBoss
       ? facewormNestMapData.miniBosses.map((m) => ({ ...cell(m.coordinates), kind: "miniBoss" as const, image: `${ICONS}/mini.gif` }))
@@ -113,7 +123,7 @@ export default function FacewormNestGuidePage() {
 
   const layers: { key: keyof Filters; label: string; icon?: string; count: number }[] = [
     { key: "warp", label: "Warp", icon: "warp-small.png", count: facewormNestMapData.warp.length },
-    { key: "chest", label: "หีบสมบัติ", icon: "teasure.gif", count: chests.length },
+    { key: "chest", label: "หีบสมบัติ", icon: "teasure.webp", count: chests.length },
     { key: "miniBoss", label: "Mini boss", icon: "mini.gif", count: facewormNestMapData.miniBosses.length },
     { key: "mvp", label: "MVP", icon: "boss.gif", count: facewormNestMapData.bosses.length },
     { key: "routes", label: "เส้นทางแนะนำ", count: paths.length },
@@ -134,13 +144,13 @@ export default function FacewormNestGuidePage() {
           <h1 className="text-2xl font-bold leading-tight md:text-3xl">Faceworm Nest</h1>
           <p className="text-base-content/70">แมพ 3 มิติ พร้อมตำแหน่ง Warp, หีบสมบัติ, Mini boss และ MVP</p>
         </div>
-        <p className="text-sm text-base-content/60">ขอบคุณข้อมูลจาก Peet ROC</p>
+        <p className="w-full text-sm text-base-content/60 sm:w-auto">ขอบคุณข้อมูลจาก Peet ROC</p>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div className="min-w-0 space-y-2">
           <div className="h-[70svh] min-h-[26rem]">
-            <MapViewer name="1@face" title="Faceworm Nest" embedded pins={pins} routes={routes} />
+            <MapOnDemand name="1@face" title="Faceworm Nest" size="3 MB" embedded pins={pins} routes={routes} />
           </div>
           <p className="text-sm text-base-content/60">ลากเพื่อหมุน ล้อเมาส์หรือถ่างนิ้วเพื่อซูม</p>
         </div>
@@ -210,21 +220,49 @@ export default function FacewormNestGuidePage() {
           {chests.map((chest) => (
             <li key={chest.id} className="relative overflow-hidden rounded-box border border-base-300 bg-base-100">
               {chest.imagePath && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={chest.imagePath}
-                  alt={`หีบสมบัติ ${chestNumber(chest.id)}`}
-                  loading="lazy"
-                  className="aspect-video w-full bg-base-200 object-cover"
-                />
+                <button
+                  type="button"
+                  className={`block w-full cursor-zoom-in ${FOCUS} focus-visible:-outline-offset-2`}
+                  onClick={() => showChest(chest.imagePath!, `หีบสมบัติ ${chestNumber(chest.id)}`)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={thumbOf(chest.imagePath)}
+                    alt={`ดูรูปใหญ่ของหีบสมบัติ ${chestNumber(chest.id)}`}
+                    loading="lazy"
+                    className="aspect-video w-full bg-base-200 object-cover"
+                  />
+                </button>
               )}
-              <span className="badge badge-neutral absolute left-2 top-2 font-bold tabular-nums">
+              <span className="badge badge-neutral pointer-events-none absolute left-2 top-2 font-bold tabular-nums">
                 {chestNumber(chest.id)}
               </span>
             </li>
           ))}
         </ul>
       </section>
+
+      <dialog ref={chestDialog} className="modal" onClick={() => chestDialog.current?.close()} onClose={() => setOpenChest(null)}>
+        {openChest && (
+          <div className="modal-box w-11/12 max-w-5xl p-2">
+            {/* The small picture, already here, holds the place while the large one arrives over it. */}
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={thumbOf(openChest.picture)} alt="" className="w-full rounded-box" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={openChest.picture}
+                src={openChest.picture}
+                alt={openChest.label}
+                className="absolute inset-0 h-full w-full rounded-box"
+              />
+            </div>
+            <button type="button" className={`btn btn-ghost btn-block mt-2 ${FOCUS}`}>
+              {openChest.label} (กดที่ใดก็ได้เพื่อปิด)
+            </button>
+          </div>
+        )}
+      </dialog>
 
       <section aria-labelledby="fn-monsters" className="space-y-3">
         <h2 id="fn-monsters" className="text-xl font-bold">

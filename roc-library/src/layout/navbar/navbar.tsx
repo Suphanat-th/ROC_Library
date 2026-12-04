@@ -2,15 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Heart } from "lucide-react";
-import { useLoading } from "@/context/LoadingContext";
+import { Heart, Menu } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import AccountArea from "./AccountArea";
-import logo from "../../../public/assets/images/web/Logo.png";
+import logo from "../../../public/assets/images/web/Logo.webp";
 
 export default function NavBarPage() {
-  const { startNavigation } = useLoading();
-
   return (
     <nav className="fixed top-0 left-0 right-0 z-40 flex justify-between items-center px-3 sm:px-6 h-16 bg-base-100/90 backdrop-blur border-b border-primary/25 text-base-content shrink-0">
       <div className="flex items-center gap-1 sm:gap-3">
@@ -20,15 +17,13 @@ export default function NavBarPage() {
           className="btn btn-ghost btn-circle cursor-pointer"
           aria-label="Open menu"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" className="w-6 h-6 stroke-current stroke-2">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
+          <Menu aria-hidden="true" className="h-6 w-6" />
         </label>
 
         {/* Logo and Branding */}
         <Link
           href="/"
-          onClick={(e) => startNavigation("/", e)}
+          prefetch={false}
           className="flex items-center gap-2 rounded-field px-1 hover:text-primary transition-colors"
         >
           <Image
@@ -49,7 +44,7 @@ export default function NavBarPage() {
         <span className="hidden sm:inline text-sm text-base-content/60">by Bozm</span>
         <Link
           href="/donate"
-          onClick={(e) => startNavigation("/donate", e)}
+          prefetch={false}
           aria-label="สนับสนุนผู้พัฒนา"
           className="btn btn-ghost btn-sm gap-1.5 text-primary"
         >

@@ -23,7 +23,7 @@ export default function JobStonesPage() {
             {
               name: "Lord Knight Stone",
               version: 0,
-              image: "/assets/images/Icon/DefualtIconStone.png",
+              image: "/assets/images/Icon/DefualtIconStone.webp",
               stone: [],
               position: "garment",
               description: {
@@ -42,7 +42,7 @@ export default function JobStonesPage() {
             {
               name: "Lord Knight Stone",
               version: 1,
-              image: "/assets/images/Icon/DefualtIconStone.png",
+              image: "/assets/images/Icon/DefualtIconStone.webp",
               stone: [],
               position: "upper",
               description: {
@@ -57,7 +57,7 @@ export default function JobStonesPage() {
             {
               name: "Lord Knight Stone",
               version: 2,
-              image: "/assets/images/Icon/DefualtIconStone.png",
+              image: "/assets/images/Icon/DefualtIconStone.webp",
               stone: [],
               position: "middle",
               description: {
@@ -72,7 +72,7 @@ export default function JobStonesPage() {
             {
               name: "Lord Knight Stone",
               version: 3,
-              image: "/assets/images/Icon/DefualtIconStone.png",
+              image: "/assets/images/Icon/DefualtIconStone.webp",
               stone: [],
               position: "lower",
               description: {
@@ -97,7 +97,7 @@ export default function JobStonesPage() {
             {
               name: "Lord Knight Stone II",
               version: 0,
-              image: "/assets/images/Icon/LordKnightStoneGarment2.png",
+              image: "/assets/images/Icon/LordKnightStoneGarment2.webp",
               stone: [],
               position: "garment",
               description: {
@@ -116,7 +116,7 @@ export default function JobStonesPage() {
             {
               name: "Lord Knight Stone II",
               version: 1,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "upper",
               description: {
@@ -131,7 +131,7 @@ export default function JobStonesPage() {
             {
               name: "Lord Knight Stone II",
               version: 2,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "middle",
               description: {
@@ -146,7 +146,7 @@ export default function JobStonesPage() {
             {
               name: "Lord Knight Stone II",
               version: 3,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "lower",
               description: {
@@ -178,7 +178,7 @@ export default function JobStonesPage() {
             {
               name: "Paladin Stone",
               version: 0,
-              image: "/assets/images/Icon/PaladinGarmentStone.png",
+              image: "/assets/images/Icon/PaladinGarmentStone.webp",
               stone: [],
               position: "garment",
               description: {
@@ -197,7 +197,7 @@ export default function JobStonesPage() {
             {
               name: "Paladin Stone",
               version: 1,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "upper",
               description: {
@@ -212,7 +212,7 @@ export default function JobStonesPage() {
             {
               name: "Paladin Stone",
               version: 2,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "middle",
               description: {
@@ -227,7 +227,7 @@ export default function JobStonesPage() {
             {
               name: "Paladin Stone",
               version: 3,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "lower",
               description: {
@@ -251,7 +251,7 @@ export default function JobStonesPage() {
             {
               name: "Paladin Stone II",
               version: 0,
-              image: "/assets/images/Icon/PaladinGarmentStone.png",
+              image: "/assets/images/Icon/PaladinGarmentStone.webp",
               stone: [],
               position: "garment",
               description: {
@@ -270,7 +270,7 @@ export default function JobStonesPage() {
             {
               name: "Paladin Stone II",
               version: 1,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "upper",
               description: {
@@ -285,7 +285,7 @@ export default function JobStonesPage() {
             {
               name: "Paladin Stone II",
               version: 2,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "middle",
               description: {
@@ -300,7 +300,7 @@ export default function JobStonesPage() {
             {
               name: "Paladin Stone II",
               version: 3,
-              image: "/assets/images/Icon/LordKnightStone2.png",
+              image: "/assets/images/Icon/LordKnightStone2.webp",
               stone: [],
               position: "lower",
               description: {
@@ -332,7 +332,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone I",
               version: 0,
-              image: "/assets/images/Icon/AssasinGarmentStone.png",
+              image: "/assets/images/Icon/AssasinGarmentStone.webp",
               stone: [],
               position: "garment",
               description: {
@@ -351,7 +351,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone I",
               version: 1,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "upper",
               description: {
@@ -366,7 +366,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone I",
               version: 2,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "middle",
               description: {
@@ -381,7 +381,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone I",
               version: 3,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "lower",
               description: {
@@ -405,7 +405,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone II",
               version: 0,
-              image: "/assets/images/Icon/AssasinGarmentStone.png",
+              image: "/assets/images/Icon/AssasinGarmentStone.webp",
               stone: [],
               position: "garment",
               description: {
@@ -424,7 +424,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone II",
               version: 1,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "upper",
               description: {
@@ -439,7 +439,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone II",
               version: 2,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "middle",
               description: {
@@ -454,7 +454,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone II",
               version: 3,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "lower",
               description: {
@@ -487,7 +487,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone I",
               version: 0,
-              image: "/assets/images/Icon/AssasinGarmentStone.png",
+              image: "/assets/images/Icon/AssasinGarmentStone.webp",
               stone: [],
               position: "garment",
               description: {
@@ -506,7 +506,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone I",
               version: 1,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "upper",
               description: {
@@ -521,7 +521,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone I",
               version: 2,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "middle",
               description: {
@@ -536,7 +536,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone I",
               version: 3,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "lower",
               description: {
@@ -560,7 +560,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone II",
               version: 0,
-              image: "/assets/images/Icon/AssasinGarmentStone.png",
+              image: "/assets/images/Icon/AssasinGarmentStone.webp",
               stone: [],
               position: "garment",
               description: {
@@ -579,7 +579,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone II",
               version: 1,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "upper",
               description: {
@@ -594,7 +594,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone II",
               version: 2,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "middle",
               description: {
@@ -609,7 +609,7 @@ export default function JobStonesPage() {
             {
               name: "Assasin Cross Stone II",
               version: 3,
-              image: "/assets/images/Icon/ThiefStone.png",
+              image: "/assets/images/Icon/ThiefStone.webp",
               stone: [],
               position: "lower",
               description: {
@@ -804,7 +804,7 @@ export default function JobStonesPage() {
     {
       value: "all",
       label: "All",
-      image: "/assets/images/Icon/stoneIcon.png", // ใส่ไอคอนรวม หรือ placeholder
+      image: "/assets/images/Icon/stoneIcon.webp", // ใส่ไอคอนรวม หรือ placeholder
     },
     ...jobStones.flatMap((f) =>
       f.Stone.map((s) => ({

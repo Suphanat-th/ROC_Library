@@ -183,6 +183,7 @@ export default function CommentDrawTool({ draws, id, initial }: Props) {
               <div className="flex flex-wrap gap-2">
                 {draws.map((d) => (
                   <Link
+                    prefetch={false}
                     key={d.id}
                     href={`/random-scroll/facebook?draw=${d.id}`}
                     className={`btn btn-sm ${d.id === id ? "btn-secondary" : "btn-outline"}`}

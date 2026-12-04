@@ -41,7 +41,7 @@ The bar across the top of the Shell, the full width of the screen. It stays fixe
 _Avoid_: Header, topbar, sidebar
 
 **Sidebar**:
-The full-screen menu listing every Tool (the screen itself calls them "เมนู" / "menus", since Donate, บอกเรา and Skin UI are links rather than calculators or guides), in a hi-tech look (glowing grid backdrop, a thin scan line, lit corner ticks) whose effects play even when the player's system asks to reduce motion. It is hidden until the player opens it with the Menu toggle, then covers the whole screen: a head with the logo, the support button (to the Donate page), the Theme mode control (light and dark side by side, the current one lit), the Account area, and the close button; a title ("เลือกเมนู ที่ต้องการ") with a search box (it filters by name or one-line purpose as the player types, and Enter opens the first match); the Tools as numbered sections (Start, which holds Home alone as one full-width tile; Member, which holds Patch Convert and appears only while a Member is signed in; then Features, Dungeon, More (MUAD and 5th Anniversary come first) and Community (Donate, บอกเรา and Skin UI), each Tool a module with its icon, name, one-line purpose and index code, the current Tool marked "ที่นี่"; and a foot with the Supporters and the copyright line. It closes itself when a Tool is chosen, or on Esc or the close button. Patch Convert is listed only while a Member is signed in on that device; everyone else reaches it by its link and a key.
+The full-screen menu listing every Tool (the screen itself calls them "เมนู" / "menus", since Donate, บอกเรา and Skin UI are links rather than calculators or guides), in a hi-tech look (glowing grid backdrop, a thin scan line, lit corner ticks) whose effects play even when the player's system asks to reduce motion. It is hidden until the player opens it with the Menu toggle, then covers the whole screen: a head with the logo, the support button (to the Donate page), the Theme mode control (light and dark side by side, the current one lit), the Account area, and the close button; a title ("เลือกเมนู ที่ต้องการ") with a search box (it filters by name, one-line purpose or section name as the player types, Enter opens the first match, and it is empty again each time the Sidebar opens); Home in a full-width row of its own; below it the board of numbered sections, one column each on a wide screen (Member, which holds the Member-only Tools Patch Convert, the Costume simulator, the Cast calculator and the Monster database and appears only while a Member is signed in; Events & Tools: 5th Anniversary, Monster x3, Battle Pass Calculator, Random Scroll, MVP Hunter and MUAD; Dungeon: Endless Tower, Faceworm Nest, Toy Factory, Jittlebug and Central Laboratory; Simulator: Status & Skill and The Flash Calc (ASPD); Community: Donate, บอกเรา and Skin UI). Each section has one colour, worn by its head and its modules; each Tool is a module with a full-colour picture of its own as icon, its name and one-line purpose, cut at two corners like its icon's frame, the current Tool marked "ที่นี่" (on a phone the modules sit two to a row and leave the purpose out, except Home's); and a foot with the Supporters and the copyright line (at the end of the list on a phone). It closes itself when a Tool is chosen, or on Esc or the close button. Patch Convert is listed only while a Member is signed in on that device; everyone else reaches it by its link and a key.
 _Avoid_: Drawer, side menu, navbar
 
 **Menu toggle**:
@@ -297,7 +297,7 @@ How much ASPD one job gains or loses for holding one kind of weapon, as the game
 _Avoid_: Weapon penalty, weapon delay
 
 **Status & Skill simulator**:
-The Tool shown to players as "Simulator Status & Skill ROC", one page with two parts, a Status part (spending status points on STR, AGI, VIT, INT, DEX and LUK; for now it shows no numbers worked out from them, such as HP or ATK) and a Skill tree part (spending skill points). It has two entrances, /status and /skill: both open the same page, the first on the Status part and the second on the Skill tree part, and what the player has entered is kept when moving between them. The player picks any job of the four Class tiers (Class 1-2, High Class, Extended, Awakened), with the same job chooser as the Costume simulator, which draws each main job's jobs as the paths that lead to them (Swordman → Knight → Lord Knight → Awakened Lord Knight); a newly chosen job starts at its highest Base and Job level. It leaves out equipment, buffs, a target monster and damage, and it does not save or share a build for now. Class 3 jobs and Summoner, which the game's files hold, are left out because ROC does not have them. Anyone can open it, with no sign-in (unlike the Costume simulator and the Cast calculator, which are for Members).
+The Tool listed in the Sidebar as "Status & Skill", under Simulator (its page is headed "Status & Skill ROC"), one page with two parts, a Status part (spending status points on STR, AGI, VIT, INT, DEX and LUK; for now it shows no numbers worked out from them, such as HP or ATK) and a Skill tree part (spending skill points). It has two entrances, /status and /skill: both open the same page, the first on the Status part and the second on the Skill tree part, and what the player has entered is kept when moving between them. The player picks any job of the four Class tiers (Class 1-2, High Class, Extended, Awakened), with the same job chooser as the Costume simulator, which draws each main job's jobs as the paths that lead to them (Swordman → Knight → Lord Knight → Awakened Lord Knight); a newly chosen job starts at its highest Base and Job level. It leaves out equipment, buffs, a target monster and damage, and it does not save or share a build for now. Class 3 jobs and Summoner, which the game's files hold, are left out because ROC does not have them. Anyone can open it, with no sign-in (unlike the Costume simulator and the Cast calculator, which are for Members).
 _Avoid_: Build calculator, ro-calc, Stat calculator
 
 **Build image**:
@@ -357,7 +357,7 @@ An item that already existed and was changed by the latest patch. The Patch Conv
 _Avoid_: Updated item, changed item
 
 **Hint map**:
-A Map viewer page that also carries a dungeon's guide under the map: how to enter, the route, the monsters and the rewards. Jittlebug is the first. Positions of doors, boss rooms and NPCs are not shown until they are recorded.
+A Map viewer page that also carries a dungeon's guide under the map: how to enter, the route, the monsters and the rewards. Jittlebug is the first. Positions of doors, boss rooms and NPCs are not shown until they are recorded. The map is not loaded until the player asks for it with a button that says about how much it downloads, so the guide opens quickly on a slow connection.
 _Avoid_: Dungeon page, guide page
 
 **Faceworm Nest**:
@@ -368,7 +368,7 @@ One of the four numbered parts of Faceworm Nest, 1 to 4, each holding its own Tr
 _Avoid_: Stage, Map 1-4
 
 **Treasure chest**:
-A chest in Faceworm Nest that holds a reward, numbered by its Zone and order in it (such as 1.1 or 4.7), with a picture of where it stands.
+A chest in Faceworm Nest that holds a reward, numbered by its Zone and order in it (such as 1.1 or 4.7), with a picture of where it stands. The list of chests shows each picture small; pressing it shows the picture large.
 _Avoid_: Teasure, box (the 5th Anniversary's Chapter VI boxes are a different thing)
 
 **Recommended route**:
@@ -606,7 +606,7 @@ The visual mode the player has chosen: light or dark. Light is the default until
 _Avoid_: Color scheme, skin
 
 **Navigation feedback**:
-What the Shell shows while moving from one Tool to another, so the site never looks frozen.
+What the Shell shows while moving from one Tool to another, so the site never looks frozen. It is easy to notice, takes no clicks while it is up, and stays until the new Tool arrives, however long that is; it never gives up and returns to the Tool being left.
 _Avoid_: Loader, spinner, loading screen
 
 **Asset host**:

@@ -50,7 +50,7 @@ export default function ForgotPasswordPage() {
         <p className="text-sm text-base-content/70">
           ถ้าอีเมลนี้เป็นของ Member ระบบส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้แล้ว (ดูในกล่องสแปมด้วย)
         </p>
-        <Link href="/member/login" className="btn btn-ghost">
+        <Link prefetch={false} href="/member/login" className="btn btn-ghost">
           กลับไปเข้าสู่ระบบ
         </Link>
       </>
@@ -88,7 +88,7 @@ export default function ForgotPasswordPage() {
         {busy ? <span className="loading loading-spinner loading-sm" /> : "ส่งลิงก์"}
       </button>
 
-      <Link href="/member/login" className="link text-center text-sm">
+      <Link prefetch={false} href="/member/login" className="link text-center text-sm">
         กลับไปเข้าสู่ระบบ
       </Link>
     </form>

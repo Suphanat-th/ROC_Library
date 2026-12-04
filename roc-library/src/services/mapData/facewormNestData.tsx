@@ -42,7 +42,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [185, 55],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.1.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.1.webp",
       stage: 1,
     },
     {
@@ -51,7 +51,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [70, 35],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.2.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.2.webp",
       stage: 1,
     },
     {
@@ -60,7 +60,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [50, 175],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.3.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.3.webp",
       stage: 1,
     },
     {
@@ -69,7 +69,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [75, 210],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.4.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.4.webp",
       stage: 1,
     },
     {
@@ -78,7 +78,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [45, 220],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.5.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.5.webp",
       stage: 1,
     },
     {
@@ -87,7 +87,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [56, 265],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.6.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.6.webp",
       stage: 1,
     },
     {
@@ -96,7 +96,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [25, 290],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.7.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.7.webp",
       stage: 1,
     },
     {
@@ -105,7 +105,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [30, 365],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.8.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.8.webp",
       stage: 1,
     },
     {
@@ -114,7 +114,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [163, 343],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.9.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.9.webp",
       stage: 1,
     },
     {
@@ -123,7 +123,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [185, 360],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.10.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.10.webp",
       stage: 1,
     },
     {
@@ -132,7 +132,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [185, 315],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/1.11.png",
+      imagePath: "/assets/images/facewormnest/teasure/1.11.webp",
       stage: 1,
     },
     // Treasure Chest EP 2
@@ -142,7 +142,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [130, 140],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/2.1.png",
+      imagePath: "/assets/images/facewormnest/teasure/2.1.webp",
       stage: 2,
     },
     {
@@ -151,7 +151,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [108, 235],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/2.2.png",
+      imagePath: "/assets/images/facewormnest/teasure/2.2.webp",
       stage: 2,
     },
     {
@@ -160,7 +160,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [115, 305],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/2.3.png",
+      imagePath: "/assets/images/facewormnest/teasure/2.3.webp",
       stage: 2,
     },
     {
@@ -169,7 +169,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [135, 295],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/2.4.png",
+      imagePath: "/assets/images/facewormnest/teasure/2.4.webp",
       stage: 2,
     },
     // Treasure Chest EP 3
@@ -179,7 +179,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [260, 220],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/3.1.png",
+      imagePath: "/assets/images/facewormnest/teasure/3.1.webp",
       stage: 3,
     },
     {
@@ -188,7 +188,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [310, 260],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/3.2.png",
+      imagePath: "/assets/images/facewormnest/teasure/3.2.webp",
       stage: 3,
     },
     {
@@ -197,7 +197,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [220, 352],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/3.3.png",
+      imagePath: "/assets/images/facewormnest/teasure/3.3.webp",
       stage: 3,
     },
     {
@@ -206,7 +206,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [175, 208],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/3.4.png",
+      imagePath: "/assets/images/facewormnest/teasure/3.4.webp",
       stage: 3,
     },
     {
@@ -215,7 +215,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [153, 160],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/3.5.png",
+      imagePath: "/assets/images/facewormnest/teasure/3.5.webp",
       stage: 3,
     },
     // Treasure Chest EP 4
@@ -225,7 +225,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [240, 110],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/4.1.png",
+      imagePath: "/assets/images/facewormnest/teasure/4.1.webp",
       stage: 4,
     },
     {
@@ -234,7 +234,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [215, 90],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/4.2.png",
+      imagePath: "/assets/images/facewormnest/teasure/4.2.webp",
       stage: 4,
     },
     {
@@ -243,7 +243,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [240, 65],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/4.3.png",
+      imagePath: "/assets/images/facewormnest/teasure/4.3.webp",
       stage: 4,
     },
     {
@@ -252,7 +252,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [260, 65],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/4.4.png",
+      imagePath: "/assets/images/facewormnest/teasure/4.4.webp",
       stage: 4,
     },
     {
@@ -261,7 +261,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [305, 58],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/4.5.png",
+      imagePath: "/assets/images/facewormnest/teasure/4.5.webp",
       stage: 4,
     },
     {
@@ -270,7 +270,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [308, 158],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/4.6.png",
+      imagePath: "/assets/images/facewormnest/teasure/4.6.webp",
       stage: 4,
     },
     {
@@ -279,7 +279,7 @@ export const facewormNestMapData: FacewormNestMapData = {
       type: "property",
       coordinates: [285, 170],
       description: "Main entrance to Faceworm Nest",
-      imagePath: "/assets/images/facewormnest/teasure/4.7.png",
+      imagePath: "/assets/images/facewormnest/teasure/4.7.webp",
       stage: 4,
     },
   ],

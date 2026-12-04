@@ -18,6 +18,8 @@ const ATTACK = 5;
 const CAST = 12;
 /** Facing right, towards the Poring. */
 const NOVICE_FACING = 6;
+/** The one view of the costume that facing shows. */
+const COSTUME_VIEWS = ["side"];
 /** The Poring (a monster's ACT: idle 0, walk 1, attack 2, damage 3, die 4) faces left, towards the Novice. */
 const PORING_IDLE = 0;
 const PORING_HURT = 3;
@@ -131,7 +133,7 @@ export default function NoviceSwing({
       loadBody("m", BODY_NAME, 0),
       loadHead("m", HAIRSTYLE, 0),
       loadMob("poring").catch(() => undefined),
-      loadCustomCostume(COSTUME).catch(() => undefined),
+      loadCustomCostume(COSTUME, undefined, COSTUME_VIEWS).catch(() => undefined),
     ])
       .then(([body, head, mob, costume]) => {
         if (cancelled) return;

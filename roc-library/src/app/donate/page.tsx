@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Check, Copy, ExternalLink, Facebook, Heart } from "lucide-react";
-import payme from "../../../public/assets/images/web/Payme-crop.png";
+import payme from "../../../public/assets/images/web/Payme-crop.webp";
 
 const ACCOUNT_NUMBER = "019-1-78881-8";
 const ACCOUNT_NAME = "นาย สุภณัฐ ธนวรพัฒน์";

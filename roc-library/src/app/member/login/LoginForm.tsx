@@ -132,7 +132,7 @@ export default function LoginForm() {
         {busy ? <span className="loading loading-spinner loading-sm" /> : "เข้าสู่ระบบ"}
       </button>
 
-      <Link href="/member/forgot" className="link text-center text-sm">
+      <Link prefetch={false} href="/member/forgot" className="link text-center text-sm">
         ลืมรหัสผ่าน
       </Link>
     </form>

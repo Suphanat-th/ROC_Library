@@ -7,6 +7,7 @@ import { SLOT_SPRITE } from "@/data/anniversary5thGuarantee";
 export default function GuaranteeSlots() {
   return (
     <Link
+      prefetch={false}
       href="/5thAnvs/guarantee"
       className="group flex flex-wrap items-center gap-5 rounded-3xl border-2 border-(--anv-orange) bg-base-100 p-5 shadow-lg transition-shadow hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--anv-orange) sm:p-6"
     >

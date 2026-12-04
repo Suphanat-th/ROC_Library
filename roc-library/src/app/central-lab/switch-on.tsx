@@ -1,4 +1,4 @@
-const PANEL_IMAGE = "/assets/images/Cenlab/example_switchOn.png";
+const PANEL_IMAGE = "/assets/images/Cenlab/example_switchOn.webp";
 const TUBE_TOP = 43;
 const TUBE_BOTTOM = 116;
 

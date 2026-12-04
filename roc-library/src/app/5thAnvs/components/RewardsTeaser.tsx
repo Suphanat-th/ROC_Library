@@ -14,6 +14,7 @@ const PROPS: [string, string, string][] = [
 export default function RewardsTeaser() {
   return (
     <Link
+      prefetch={false}
       href="/5thAnvs/rewards"
       className="anvs-hero group relative block overflow-hidden rounded-3xl px-6 py-8 shadow-lg transition-shadow hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--anv-orange) sm:px-10 sm:py-10"
     >

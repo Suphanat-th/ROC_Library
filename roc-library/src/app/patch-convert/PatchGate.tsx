@@ -95,7 +95,7 @@ export default function PatchGate() {
           ประจำวันพุธ เวลา 06:00 เป็นต้นไป
         </p>
         <p className="mt-4 text-sm">
-          <Link href={SIGN_IN} className="link">
+          <Link prefetch={false} href={SIGN_IN} className="link">
             Member เข้าสู่ระบบ
           </Link>
         </p>

@@ -15,7 +15,7 @@ export default function ScrollFromUrl({ scrolls, devLink }: { scrolls: ScrollDef
     <>
       {devLink && (
         <div className="mx-auto w-full max-w-5xl px-4 pt-4 text-right">
-          <Link className="btn btn-warning btn-xs" href="/random-scroll/facebook">
+          <Link prefetch={false} className="btn btn-warning btn-xs" href="/random-scroll/facebook">
             [DEV] สุ่มจากคอมเมนต์ Facebook
           </Link>
         </div>

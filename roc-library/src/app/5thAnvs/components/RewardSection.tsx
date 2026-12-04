@@ -95,6 +95,7 @@ export default function RewardSection({
                   <span className="flex h-24 w-24 items-center justify-center rounded-xl bg-linear-to-br from-(--anv-orange) to-(--anv-cream)">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
+                      loading="lazy"
                       src={imageSrc(id)}
                       alt=""
                       className="h-16 w-16 object-contain drop-shadow"

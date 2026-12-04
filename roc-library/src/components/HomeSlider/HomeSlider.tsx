@@ -187,6 +187,7 @@ function Slide({ slide }: { slide: HomeSlide }) {
 
   return (
     <Link
+      prefetch={false}
       href={slide.href}
       className="group relative isolate flex h-[300px] w-full overflow-hidden sm:h-[360px] lg:h-[400px]"
       style={{ background: tone.bg, color: tone.fg }}

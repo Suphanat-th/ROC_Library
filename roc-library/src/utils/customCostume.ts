@@ -69,13 +69,13 @@ async function loadView(key: string, view: View, columns: number, count: number,
   });
 }
 
-async function build(key: string, version?: number): Promise<SpriteAsset> {
+async function build(key: string, version?: number, only?: readonly string[]): Promise<SpriteAsset> {
   const res = await fetch(versionedUrl(`cc/${key}/manifest.json`, version));
   if (!res.ok) throw new Error(`${res.status} manifest`);
   const manifest = (await res.json()) as Manifest;
   const count = manifest.frameMs.length;
 
-  const names = Object.keys(manifest.views);
+  const names = Object.keys(manifest.views).filter((name) => !only || only.includes(name));
   const pictures = await Promise.all(names.map((name) => loadView(key, manifest.views[name], manifest.columns, count, version)));
   const frames = pictures.flat();
   const firstOf = (name: string) => names.indexOf(name) * count;
@@ -87,6 +87,11 @@ async function build(key: string, version?: number): Promise<SpriteAsset> {
   for (let pose = 0; pose < POSE_COUNT; pose++) {
     for (let direction = 0; direction < 8; direction++) {
       const { view: name, mirror } = pose === SIT ? { view: "sit", mirror: false } : DIRECTION_VIEW[direction];
+      // A view that was not asked for has no pictures: its actions draw nothing.
+      if (!names.includes(name)) {
+        actions.push({ delay: TICK_MS, frames: [] });
+        continue;
+      }
       const view = manifest.views[name];
       const base = firstOf(name);
       // The frame is drawn centred on the layer's place, so the feet land on the origin; a turned-round frame lands them on the other side.
@@ -109,12 +114,15 @@ async function build(key: string, version?: number): Promise<SpriteAsset> {
   return { spr: { palette: new Uint8Array(1024), frames, indexedCount: 0 }, act: { actions } };
 }
 
-/** The sprite of a Custom Costume, loaded once. `version` goes up whenever its pictures are made again. */
-export function loadCustomCostume(key: string, version?: number): Promise<SpriteAsset> {
-  const id = `${key}|${version ?? ""}`;
+/**
+ * The sprite of a Custom Costume, loaded once. `version` goes up whenever its pictures are made again. `only` names the
+ * views to fetch ("front", "side", "back", "sit") for a page whose character never turns to the others.
+ */
+export function loadCustomCostume(key: string, version?: number, only?: readonly string[]): Promise<SpriteAsset> {
+  const id = `${key}|${version ?? ""}|${only?.join() ?? ""}`;
   let found = cache.get(id);
   if (!found) {
-    found = build(key, version);
+    found = build(key, version, only);
     // A failed load is tried again next time rather than remembered.
     found.catch(() => cache.delete(id));
     cache.set(id, found);

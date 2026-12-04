@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import NavBarPage from "@/layout/navbar/navbar";
 import SidebarPage from "@/layout/sidebar/sidebar";
 import { LoadingProvider } from "@/context/LoadingContext";
-import { LoadingOverlay, NavigationContent, NavigationProgress } from "@/components/Loader";
+import { LoadingOverlay, NavigationOverlay } from "@/components/Loader";
 import { themeInitScript } from "@/components/ThemeToggle";
 import { ToTopButton } from "@/components/ToTopButton";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -47,31 +47,34 @@ export default function RootLayout({
         className={`${mali.className} antialiased m-0 p-0 h-screen`}
       >
         <LoadingProvider>
-          <NavigationProgress />
+          <NavigationOverlay />
           <LoadingOverlay />
-          <ToTopButton />
-          {/* Hidden checkbox: checked = the full-screen menu is open. CSS only, so the menu is closed on first paint. */}
-          <div className="shell h-screen">
-            <input
-              id="sidebar-flip"
-              type="checkbox"
-              className="shell-flip sr-only"
-              aria-hidden="true"
-              tabIndex={-1}
-            />
+          {/* Everything the player can touch; Navigation feedback switches it off while a page loads. */}
+          <div id="site">
+            <ToTopButton />
+            {/* Hidden checkbox: checked = the full-screen menu is open. CSS only, so the menu is closed on first paint. */}
+            <div className="shell h-screen">
+              <input
+                id="sidebar-flip"
+                type="checkbox"
+                className="shell-flip sr-only"
+                aria-hidden="true"
+                tabIndex={-1}
+              />
 
-            {/* Full-screen menu */}
-            <aside className="shell-side hud-side text-base-content">
-              <SidebarPage />
-            </aside>
+              {/* Full-screen menu */}
+              <aside className="shell-side hud-side text-base-content">
+                <SidebarPage />
+              </aside>
 
-            {/* Content */}
-            <div className="flex flex-col h-full overflow-y-auto">
-              <NavBarPage />
+              {/* Content */}
+              <div className="flex flex-col h-full overflow-y-auto">
+                <NavBarPage />
 
-              {/* Page Content */}
-              <div className="flex-1 bg-base-200 pt-16">
-                <NavigationContent>{children}</NavigationContent>
+                {/* Page Content */}
+                <div className="flex-1 bg-base-200 pt-16">
+                  {children}
+                </div>
               </div>
             </div>
           </div>
