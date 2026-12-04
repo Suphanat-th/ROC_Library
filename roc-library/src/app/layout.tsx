@@ -7,6 +7,7 @@ import { LoadingProvider } from "@/context/LoadingContext";
 import { LoadingOverlay, NavigationOverlay } from "@/components/Loader";
 import { themeInitScript } from "@/components/ThemeToggle";
 import { ToTopButton } from "@/components/ToTopButton";
+import ArrivalEffect from "@/components/Arrival/ArrivalEffect";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 // Visit tracking runs only in a production build, never in `npm run dev`. Preview builds are off on
@@ -72,9 +73,10 @@ export default function RootLayout({
                 <NavBarPage />
 
                 {/* Page Content */}
-                <div className="flex-1 bg-base-200 pt-16">
+                <div id="page" className="flex-1 bg-base-200 pt-16">
                   {children}
                 </div>
+                <ArrivalEffect />
               </div>
             </div>
           </div>

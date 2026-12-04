@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Check, Download, Loader2 } from "lucide-react";
-import { PageSkeleton } from "@/components/Loader";
+import PatchSkeleton from "./PatchSkeleton";
 
 import { cardIllustrations } from "@/data/patchCard";
 import { useItemDb } from "@/services/patchData/itemsService";
@@ -234,16 +234,22 @@ function ExportableItem({
       </div>
 
       {/* The board the card sits on: a quiet dot grid so the card is the only loud thing. */}
-      <div className="rounded-box border border-base-300 bg-base-200 bg-[radial-gradient(color-mix(in_oklab,var(--color-base-content)_14%,transparent)_1px,transparent_1px)] bg-size-[18px_18px] p-3 sm:p-6">
-        <ItemCard
-          id={`item${patchKey}`}
-          item={item}
-          image={
-            <ImageConvertPage patchKey={patchKey} illustration={illustration} />
-          }
-          showSponsor
-          change={descriptionChange(change)}
-        />
+      <div className="relative">
+        <div className="rounded-box border border-base-300 bg-base-200 bg-[radial-gradient(color-mix(in_oklab,var(--color-base-content)_14%,transparent)_1px,transparent_1px)] bg-size-[18px_18px] p-3 sm:p-6">
+          <ItemCard
+            id={`item${patchKey}`}
+            item={item}
+            image={
+              <ImageConvertPage patchKey={patchKey} illustration={illustration} />
+            }
+            showSponsor
+            change={descriptionChange(change)}
+          />
+        </div>
+        {/* Signature effect of Patch Convert. It lies over the card, so it is never in the downloaded picture. */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-box">
+          <span className="card-sheen" />
+        </span>
       </div>
       <ChangeNote item={item} change={change} />
 
@@ -320,7 +326,7 @@ export default function PatchConvertClient() {
   // A search can hide the chosen item; fall back to the first match.
   const current = visible.find(([key]) => key === selected) ?? visible[0];
 
-  if (loading) return <PageSkeleton cards={3} />;
+  if (loading) return <PatchSkeleton />;
   if (error) {
     return (
       <main className="px-4 py-6 sm:px-6">

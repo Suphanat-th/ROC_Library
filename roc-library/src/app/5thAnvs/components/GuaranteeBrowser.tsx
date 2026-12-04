@@ -1,7 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useSlotEntrance } from "./useSlotEntrance";
 import { Check, KeyRound, Search, X } from "lucide-react";
-import { PageSkeleton } from "@/components/Loader";
+import { GuaranteeSkeleton } from "./ItemSkeletons";
 import SpritePlayer from "@/components/SpritePlayer/SpritePlayer";
 import {
   GUARANTEE_ITEMS,
@@ -31,6 +32,9 @@ export default function GuaranteeBrowser({
   const [version, setVersion] = useState(
     group.versions.includes(initialVersion) ? initialVersion : group.versions[0],
   );
+
+  const slot = useRef<HTMLDivElement>(null);
+  useSlotEntrance(slot, `${server}-${version}`);
 
   const slotItems = GUARANTEE_ITEMS[`${server}-${version}`];
   const openItem = openId ? items[openId] : undefined;
@@ -106,7 +110,7 @@ export default function GuaranteeBrowser({
         ))}
       </div>
 
-      <div key={`${server}-${version}`} className="anvs-fade space-y-4 rounded-2xl bg-base-100 p-5">
+      <div ref={slot} key={`${server}-${version}`} className="anvs-fade space-y-4 rounded-2xl bg-base-100 p-5">
         <div className="flex flex-wrap items-center gap-4">
           <SpritePlayer src={SLOT_SPRITE} size={140} label={`${slotName(version)} (${group.name})`} />
           <div className="leading-tight">
@@ -170,7 +174,7 @@ export default function GuaranteeBrowser({
             </div>
           </div>
         )}
-        {loading && <PageSkeleton cards={3} />}
+        {loading && <GuaranteeSkeleton />}
         {error && (
           <p role="alert" className="rounded-box bg-base-200 p-4 text-error">
             โหลดข้อมูลไอเท็มไม่สำเร็จ: {error}
@@ -187,6 +191,7 @@ export default function GuaranteeBrowser({
           visibleTiers.map((tier) => (
             <section
               key={tier.id}
+              data-tier={tier.id}
               aria-label={`${tier.key} ระดับ ${tier.grade}`}
               className={`overflow-hidden rounded-2xl border-2 ${KEY_TONE[tier.id].border} ${KEY_TONE[tier.id].soft}`}
             >

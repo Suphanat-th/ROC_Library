@@ -593,19 +593,47 @@ body {
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.75), transparent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .aspd-flash {
-    animation: aspd-flash 0.7s ease-out;
-  }
+.aspd-flash {
+  animation: aspd-flash 0.3s ease-out;
+}
 
+.aspd-pop {
+  transform-origin: top;
+  animation: aspd-pop 0.16s ease-out;
+}
+
+@keyframes aspd-surge {
+  from { opacity: 1; scale: 0.4; }
+  to { opacity: 0; scale: 2.2; }
+}
+
+@keyframes aspd-stamp {
+  from { opacity: 0; scale: 3; rotate: -18deg; }
+  70% { opacity: 1; scale: 0.9; rotate: 3deg; }
+  to { scale: 1; rotate: 0deg; }
+}
+
+.aspd-surge {
+  position: absolute;
+  top: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, #fff, rgb(125 211 252 / 0.7) 35%, transparent 70%);
+  animation: aspd-surge 0.3s ease-out;
+}
+
+.aspd-stamp {
+  animation: aspd-stamp 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .aspd-shine {
     display: block;
     animation: aspd-shine 2.6s linear infinite;
-  }
-
-  .aspd-pop {
-    transform-origin: top;
-    animation: aspd-pop 0.16s ease-out;
   }
 }
 
@@ -868,4 +896,166 @@ body {
 
 [data-theme=roc-dark] .anvs-link {
   color: color-mix(in srgb, #fd6c01 65%, white);
+}
+
+/* Arrival effect (see GLOSSARY): the line of light that sweeps down an arriving page */
+@keyframes arrive-scan {
+  from { translate: 0 0; opacity: 0.55; }
+  70% { opacity: 0.45; }
+  to { translate: 0 calc(100vh - 4rem); opacity: 0; }
+}
+
+.arrive-scan {
+  position: fixed;
+  inset-inline: 0;
+  top: 4rem;
+  z-index: 30;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--scan, var(--color-primary)) 25%, var(--scan, var(--color-primary)) 75%, transparent);
+  box-shadow: 0 0 8px 1px color-mix(in oklab, var(--scan, var(--color-primary)) 30%, transparent);
+  animation: arrive-scan 0.6s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+
+/* Skeleton (see GLOSSARY). Its light keeps crossing even when reduced motion is asked for. */
+@keyframes bone-light {
+  from { translate: -100% 0; }
+  to { translate: 100% 0; }
+}
+
+.bone {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-field);
+  background-color: var(--color-base-300);
+}
+
+.bone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 25%, color-mix(in oklab, var(--color-primary) 14%, transparent) 50%, transparent 75%);
+  animation: bone-light 1.2s ease-in-out infinite;
+}
+
+/* Monster database: the picked monster is scanned into the detail panel */
+@keyframes detail-scan {
+  from { top: 0; opacity: 1; }
+  85% { opacity: 1; }
+  to { top: 100%; opacity: 0; }
+}
+
+.detail-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 10;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--color-primary);
+  box-shadow: 0 0 20px 6px color-mix(in oklab, var(--color-primary) 55%, transparent);
+  animation: detail-scan 0.3s ease-in-out;
+}
+
+/* MVP Hunter: the boss's picture on its way to the Queue */
+.fly-ghost {
+  position: fixed;
+  top: -24px;
+  left: -24px;
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px var(--color-primary));
+}
+
+/* Signature effects drawn by the stylesheet (see GLOSSARY) */
+.effect-bit {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-error);
+}
+
+/* Central Laboratory: the lamps come on from the left */
+@keyframes cenlab-switch {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  65% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+.cenlab-switch {
+  animation: cenlab-switch 0.2s ease-out calc(var(--turn) * 50ms) backwards;
+}
+
+/* Patch Convert: a light across the Item card */
+@keyframes card-sheen {
+  from { translate: -150% 0; opacity: 1; }
+  to { translate: 450% 0; opacity: 1; }
+}
+
+.card-sheen {
+  position: absolute;
+  inset-block: -10%;
+  left: 0;
+  width: 25%;
+  rotate: 12deg;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.8), transparent);
+  animation: card-sheen 0.3s ease-in-out;
+}
+
+/* Costume simulator: a ring of light climbing from the character's feet */
+@keyframes costume-ring {
+  from { bottom: 14%; opacity: 1; scale: 1.15; }
+  to { bottom: 72%; opacity: 0; scale: 0.8; }
+}
+
+.costume-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  z-index: 10;
+  width: 48%;
+  height: 9%;
+  translate: -50% 0;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 0 18px var(--color-primary), inset 0 0 14px var(--color-primary);
+  animation: costume-ring 0.3s ease-out;
+}
+
+/* Feedback page: the envelope leaves */
+@keyframes fly-away {
+  from { translate: 0 0; scale: 1; opacity: 1; }
+  to { translate: 12rem -9rem; scale: 0.4; rotate: 25deg; opacity: 0; }
+}
+
+.fly-away {
+  position: absolute;
+  left: calc(50% - 1.5rem);
+  top: 1rem;
+  font-size: 3rem;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+  animation: fly-away 0.3s ease-in;
+}
+
+/* Member pages: something went well */
+@keyframes effect-pop {
+  from { scale: 0; rotate: -30deg; }
+  70% { scale: 1.2; rotate: 6deg; }
+  to { scale: 1; rotate: 0deg; }
+}
+
+.effect-pop {
+  animation: effect-pop 0.3s ease-out backwards;
 }

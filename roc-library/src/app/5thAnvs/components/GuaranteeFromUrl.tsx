@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { GuaranteeServer } from "@/data/anniversary5thGuarantee";
 import GuaranteeBrowser from "./GuaranteeBrowser";
+import { GuaranteeSkeleton } from "./ItemSkeletons";
 
 /** Opens the Guarantee browser on the server and version named in the link (?server=moonlight&v=2). */
 export default function GuaranteeFromUrl() {
@@ -17,6 +18,6 @@ export default function GuaranteeFromUrl() {
   }, []);
 
   // The browser keeps its own state after the first render, so it waits until the link has been read.
-  if (!start) return <div className="min-h-[60vh]" aria-busy="true" />;
+  if (!start) return <GuaranteeSkeleton />;
   return <GuaranteeBrowser initialServer={start.server} initialVersion={start.version} />;
 }

@@ -19,6 +19,8 @@ import {
 } from "@/utils/mvpRespawn";
 import ReportModal from "./components/ReportModal";
 import RouteModal from "./components/RouteModal";
+import { useQueueMotion } from "./useQueueMotion";
+import MvpSkeleton from "./MvpSkeleton";
 
 const TIMES_KEY = "roc-mvp-death-times";
 const MEMOS_KEY = "roc-mvp-memos";
@@ -137,7 +139,7 @@ export default function MvpTrackerPage() {
     () => true,
     () => false,
   );
-  return mounted ? <MvpTracker /> : null;
+  return mounted ? <MvpTracker /> : <MvpSkeleton />;
 }
 
 function MvpTracker() {
@@ -209,6 +211,8 @@ function MvpTracker() {
     )
     .sort((a, b) => a.respawn.from - b.respawn.from);
 
+  const queue = useQueueMotion();
+
   const query = search.trim().toLowerCase();
   const ofKind = (id: BossKind) => mvps.filter((mvp) => (mvp.miniBoss ? "mini" : "mvp") === id);
   const shown = ofKind(kind).filter((mvp) => !query || mvp.name.toLowerCase().includes(query));
@@ -243,7 +247,7 @@ function MvpTracker() {
         </dl>
       </header>
 
-      <section aria-labelledby="mvp-tracked-title" className="space-y-4">
+      <section ref={queue} aria-labelledby="mvp-tracked-title" className="space-y-4">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h2 id="mvp-tracked-title" className="flex items-center gap-2 text-2xl font-bold text-base-content">
             <Clock aria-hidden className="h-6 w-6 text-primary" /> กำลังจับเวลา
@@ -266,10 +270,11 @@ function MvpTracker() {
             ))}
           </ol>
         ) : (
-          <ul className="space-y-3">
+          <ul className="relative space-y-3">
             {tracked.map(({ mvp, spawn, death, respawn }) => (
               <TrackedCard
                 key={spawnKey(mvp, spawn)}
+                id={spawnKey(mvp, spawn)}
                 mvp={mvp}
                 spawn={spawn}
                 mapName={links?.maps[spawn.map]?.name}
@@ -429,6 +434,7 @@ function ProgressBar({ percent, className }: { percent: number; className: strin
 }
 
 interface TrackedCardProps {
+  id: string;
   mvp: Mvp;
   spawn: MapSpawn;
   mapName: string | undefined;
@@ -442,11 +448,13 @@ interface TrackedCardProps {
 }
 
 /** One timed boss as a row: sprite, who and where, the countdown with its bar, then the actions. */
-function TrackedCard({ mvp, spawn, mapName, death, respawn, now, memo, onDeath, onMemo, onRoute }: TrackedCardProps) {
+function TrackedCard({ id, mvp, spawn, mapName, death, respawn, now, memo, onDeath, onMemo, onRoute }: TrackedCardProps) {
   const status = STATUS_STYLE[respawn.status];
   const label = `${mvp.name} ที่ ${spawn.map}`;
   return (
     <li
+      data-queue={id}
+      data-death={death}
       className={`grid min-w-0 items-center gap-x-5 gap-y-3 rounded-xl border-2 bg-base-100 p-4 sm:grid-cols-[auto_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.1fr)_auto] ${status.rail}`}
     >
       <Sprite src={mvp.image} size="h-16 w-16 sm:h-20 sm:w-20" />

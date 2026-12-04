@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { QUICK, glow } from "@/utils/effects";
 import { WORLD_FRUIT_PER_TICKET } from "@/services/anniversary/anniversaryService";
 import WorldFruitInfo from "./WorldFruitInfo";
 
@@ -17,10 +19,19 @@ const ART = "/assets/images/anvs/landing";
 
 /** Bar pinned to the bottom of the screen: the running total, and the way into the full summary. */
 export default function SelectionSummary({ kinds, count, tickets, zeny, onOpen, onClear }: SelectionSummaryProps) {
+  // Signature effect of the Rewards page: the total answers every pick.
+  const bar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!bar.current) return;
+    bar.current.animate([{ scale: 1 }, { scale: 1.045, offset: 0.4 }, { scale: 1 }], { duration: QUICK, easing: "ease-out" });
+    glow(bar.current, "#fd6c01");
+  }, [count, tickets]);
+
   if (count === 0) return null;
 
   return (
     <div
+      ref={bar}
       role="status"
       className="sticky bottom-3 z-30 mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl border-2 border-(--anv-orange) bg-base-100 px-5 py-3 shadow-xl"
     >

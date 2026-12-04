@@ -22,11 +22,13 @@ export function AspdTrack({ aspd, max }: { aspd: number; max: number }) {
         className="relative h-3 rounded-full bg-sky-400/15"
       >
         <div
-          className="relative h-full overflow-hidden rounded-full bg-linear-to-r from-sky-500 to-cyan-300 shadow-[0_0_12px_rgb(56_189_248/0.8)] transition-[width] duration-500 motion-reduce:transition-none"
+          className="relative h-full overflow-hidden rounded-full bg-linear-to-r from-sky-500 to-cyan-300 shadow-[0_0_12px_rgb(56_189_248/0.8)] transition-[width] duration-200"
           style={{ width: `${position(aspd)}%` }}
         >
           <span className="aspd-shine" />
         </div>
+        {/* a burst of light at the head of the bar each time the value moves */}
+        <span key={aspd} aria-hidden className="aspd-surge" style={{ left: `${position(aspd)}%` }} />
         {CAPS.map((cap) => (
           <span
             key={cap}

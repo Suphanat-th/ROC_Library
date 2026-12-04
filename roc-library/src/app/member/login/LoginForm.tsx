@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import HumanCheck, { humanCheckEnabled } from "@/components/member/HumanCheck";
 import { checkMember, markSeen, memberAuthConfigured, memberClient } from "@/utils/memberAuth";
 import { normalizeUsername, safeNextPath } from "@/utils/memberRules";
+import { shake } from "@/utils/effects";
+import MemberSkeleton from "../MemberSkeleton";
 
 /**
  * Member sign-in. The Worker finds the email behind the username and signs in; the browser then keeps the
@@ -39,9 +41,14 @@ export default function LoginForm() {
     };
   }, [router]);
 
-  async function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
+    const form = event.currentTarget;
+    const fail = (message: string) => {
+      setError(message);
+      shake(form); // Signature effect of the Member pages
+    };
     setError("");
     setBusy(true);
     try {
@@ -52,7 +59,7 @@ export default function LoginForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.access_token) {
-        setError(data.message ?? "เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง");
+        fail(data.message ?? "เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง");
         // The Human check token is good for one try only.
         setCaptcha("");
         setCaptchaRound((round) => round + 1);
@@ -63,13 +70,13 @@ export default function LoginForm() {
         ? await supabase.auth.setSession({ access_token: data.access_token, refresh_token: data.refresh_token })
         : { error: new Error("not configured") };
       if (sessionError) {
-        setError("เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง");
+        fail("เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง");
         return;
       }
       markSeen();
       router.replace(next);
     } catch {
-      setError("เชื่อมต่อไม่ได้ กรุณาลองอีกครั้ง");
+      fail("เชื่อมต่อไม่ได้ กรุณาลองอีกครั้ง");
     } finally {
       setBusy(false);
     }
@@ -79,7 +86,7 @@ export default function LoginForm() {
     return <p className="text-error">ระบบ Member ยังไม่ได้ตั้งค่า</p>;
   }
   if (checking) {
-    return <div className="flex justify-center py-6" aria-busy="true"><span className="loading loading-spinner" /></div>;
+    return <MemberSkeleton />;
   }
 
   return (

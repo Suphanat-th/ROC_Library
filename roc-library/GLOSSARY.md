@@ -484,7 +484,7 @@ The in-game code of a character, 6 or 7 digits, written like 186-253 or 0048-051
 _Avoid_: ID, character code
 
 **5th Anniversary page**:
-The Tool that presents the 5th Anniversary event on a main page of six numbered sections (the Chapter map, the Recurring quests, the story guide, Reward & Exchange (a way into the Rewards page, and the Garantee Gacha slots), the World Fruit plan, and the Warp portals), headed by a Section nav, plus a separate Rewards page with a link back. It follows the project's orange-and-cream poster look in both Theme modes, and animates only when the player has not asked for reduced motion.
+The Tool that presents the 5th Anniversary event on a main page of six numbered sections (the Chapter map, the Recurring quests, the story guide, Reward & Exchange (a way into the Rewards page, and the Garantee Gacha slots), the World Fruit plan, and the Warp portals), headed by a Section nav, plus a separate Rewards page with a link back. It follows the project's orange-and-cream poster look in both Theme modes. Its floating and scrolling motion plays only when the player has not asked for reduced motion; the short Arrival effect and Signature effect play for everyone, as on every Tool.
 _Avoid_: Landing page, event page
 
 **Hero**:
@@ -606,8 +606,20 @@ The visual mode the player has chosen: light or dark. Light is the default until
 _Avoid_: Color scheme, skin
 
 **Navigation feedback**:
-What the Shell shows while moving from one Tool to another, so the site never looks frozen. It is easy to notice, takes no clicks while it is up, and stays until the new Tool arrives, however long that is; it never gives up and returns to the Tool being left.
+What the Shell shows while moving from one Tool to another, so the site never looks frozen: the Skeleton of the Tool being opened takes the content's place under the Navbar, with a label naming that Tool. A Tool that arrives almost at once shows nothing. It is easy to notice, takes no clicks while it is up, and stays until the new Tool arrives, however long that is; it never gives up and returns to the Tool being left.
 _Avoid_: Loader, spinner, loading screen
+
+**Arrival effect**:
+The short effect a Tool plays once as it appears, the same hi-tech language on every Tool: a light line sweeps across, the heading locks in (an English heading runs through characters, a Thai one slides in) and the blocks of the page come in one after another. It waits while the whole page is still a Skeleton; where only a part of the page is waiting, that part comes in when it arrives. Moving from one Tool to another plays all of it, after the Navigation feedback; on a page opened straight from a link the blocks already on screen are left as they are, and only what takes the place of a Skeleton comes in. It plays even for a player whose device asks for less motion. A Tool with a poster look of its own (5th Anniversary, Monster x3) wears it in its own colour and more lightly, with its heading left alone. The home page and MUAD have entrances of their own instead; owner-only pages, developer pages and pages in no menu have none. Moving between the two parts of the Status & Skill simulator is not an arrival.
+_Avoid_: Page transition, intro, splash
+
+**Skeleton**:
+The empty shape of a Tool, shown while the player really is waiting for it; it is never held up just to be seen. While a Tool waits for its own content the Skeleton is laid out like that Tool; during Navigation feedback it is one of a few shapes, one for each kind of Tool (calculator, grid of cards, guide with a map, list, form). A light keeps crossing it until the content arrives, even for a player whose device asks for less motion, so a waiting page never looks stuck.
+_Avoid_: Placeholder page, spinner (that is the small turning ring)
+
+**Signature effect**:
+The one effect a Tool has of its own beside the Arrival effect, suited to what the player does there (such as a newly timed boss shooting into the MVP Hunter's Queue). It is never part of a picture the player saves.
+_Avoid_: Easter egg, animation (alone)
 
 **Asset host**:
 The separate address that serves the site's heavy static files (monster pictures, minimaps, sprites, maps) so the Shell and Tools do not carry them. Every picture of that kind is asked for through it; when none is set, they come from the site itself.

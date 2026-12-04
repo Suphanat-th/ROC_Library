@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { checkMember } from "@/utils/memberAuth";
 import PatchConvertClient from "./PatchConvertClient";
+import PatchSkeleton from "./PatchSkeleton";
 
 type Gate = "checking" | "open" | "closed";
 
@@ -74,7 +75,7 @@ export default function PatchGate() {
     };
   }, [router]);
 
-  if (gate === "checking") return <div className="min-h-[50vh]" aria-busy="true" />;
+  if (gate === "checking") return <PatchSkeleton />;
   if (gate === "open") return <PatchConvertClient />;
 
   return (

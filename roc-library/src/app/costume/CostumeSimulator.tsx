@@ -1159,6 +1159,9 @@ export default function CostumeSimulator() {
             </div>
           )}
 
+          {/* Signature effect of the Costume simulator. It is not drawn on the canvas, so no GIF carries it. */}
+          {!loading && <span key={builtFor} aria-hidden="true" className="costume-ring" />}
+
           <div className="absolute inset-0">
             {background && (
               <div

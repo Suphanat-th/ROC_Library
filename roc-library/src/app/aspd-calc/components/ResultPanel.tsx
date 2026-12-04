@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Zap } from "lucide-react";
 import { attacksPerSecond } from "@/utils/aspdFormula";
+import { useSettled } from "@/utils/useEffects";
 import { AspdTrack, BeatLane } from "./ASPDGauge";
 import type { ResultPanelProps } from "../types";
 
-/** Runs the shown number up or down to the target instead of jumping; jumps when motion is reduced. */
+/** Runs the shown number up or down to the target instead of jumping. */
 function useCountUp(target: number) {
   const [shown, setShown] = useState(target);
   const current = useRef(target);
@@ -12,10 +13,10 @@ function useCountUp(target: number) {
   useEffect(() => {
     const from = current.current;
     if (from === target) return;
-    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 350;
+    const duration = 220;
     const start = performance.now();
     let frame = requestAnimationFrame(function tick(now) {
-      const progress = duration === 0 ? 1 : Math.min(1, (now - start) / duration);
+      const progress = Math.min(1, (now - start) / duration);
       const value = Math.round(from + (target - from) * (1 - (1 - progress) ** 3));
       current.current = value;
       setShown(value);
@@ -29,6 +30,7 @@ function useCountUp(target: number) {
 
 export default function ResultPanel({ tierLabel, maxASPD, result }: ResultPanelProps) {
   const shownASPD = useCountUp(result.final);
+  const settled = useSettled(result.final);
   const attacksPerSec = attacksPerSecond(result.finalRaw, maxASPD);
   const atCap = result.final >= maxASPD;
   const overCap = result.finalRaw - maxASPD;
@@ -39,8 +41,8 @@ export default function ResultPanel({ tierLabel, maxASPD, result }: ResultPanelP
       aria-labelledby="aspd-result-heading"
       className={`aspd-screen flex flex-col gap-5 p-5 ${atCap ? "aspd-screen-max" : ""}`}
     >
-      {/* Remounts on every change of ASPD, so the glow plays once per change */}
-      <span key={result.final} className="aspd-flash" />
+      {/* Remounts when ASPD has settled on a new value, so the glow plays once per change */}
+      <span key={settled} className="aspd-flash" />
       <Zap
         aria-hidden="true"
         strokeWidth={1}
@@ -66,7 +68,7 @@ export default function ResultPanel({ tierLabel, maxASPD, result }: ResultPanelP
             {shownASPD}
           </p>
           {atCap ? (
-            <span className="mb-2 rounded-md bg-amber-400 px-2.5 py-1 font-mono text-sm font-black text-amber-950">MAX</span>
+            <span className="aspd-stamp mb-2 rounded-md bg-amber-400 px-2.5 py-1 font-mono text-sm font-black text-amber-950">MAX</span>
           ) : (
             <span className="mb-2 font-mono text-xl font-bold text-sky-300">
               .{result.finalExact.toFixed(2).split(".")[1]}

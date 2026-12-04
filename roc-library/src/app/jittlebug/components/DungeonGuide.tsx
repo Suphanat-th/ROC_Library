@@ -1,6 +1,7 @@
 "use client";
 
 import type { MemorialDungeonGuide } from "@/types/memorialDungeon";
+import { useRevealOnScroll } from "@/utils/useEffects";
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
@@ -13,8 +14,10 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 /** Guide beside a dungeon's Map viewer: how to enter, the route, the monsters and the rewards. */
 export default function DungeonGuide({ guide }: { guide: MemorialDungeonGuide }) {
+  const sections = useRevealOnScroll<HTMLDivElement>(":scope > section");
+
   return (
-    <div className="mx-auto max-w-6xl space-y-8 px-4 pb-8">
+    <div ref={sections} className="mx-auto max-w-6xl space-y-8 px-4 pb-8">
       <section aria-labelledby="dg-entry" className="space-y-3">
         <h2 id="dg-entry" className="text-xl font-bold">
           เข้าดัน

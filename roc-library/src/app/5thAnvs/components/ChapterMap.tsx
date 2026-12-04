@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ANNIVERSARY_INFO_SECTIONS } from "@/data/anniversary5thInfo";
 import { CHAPTER_QUESTS } from "@/data/anniversary5thQuests";
 import ChapterCard from "./ChapterCard";
@@ -26,13 +26,21 @@ export default function ChapterMap() {
   const selectedEntry = selected === null ? undefined : entries[selected];
   const selectedQuest = selectedEntry ? questOf(selectedEntry.title) : undefined;
 
+  // Signature effect of the 5th Anniversary page: the regions lift one after another, I to VI.
+  const map = useRef<HTMLElement>(null);
+  useEffect(() => {
+    map.current?.querySelectorAll(".anvs-land .top").forEach((top, i) => {
+      top.animate([{ transform: "none" }, { transform: "translateY(-22px)", offset: 0.45 }, { transform: "none" }], { duration: 300, delay: i * 60, easing: "ease-out" });
+    });
+  }, []);
+
   const clear = () => {
     setActive(null);
     setPinned(false);
   };
 
   return (
-    <section aria-label="แผนที่ Chapter" className="space-y-4">
+    <section ref={map} aria-label="แผนที่ Chapter" className="space-y-4">
       <div
         className="anvs-sea relative overflow-hidden rounded-3xl border-4 border-(--anv-ink) shadow-xl"
         onClick={clear}

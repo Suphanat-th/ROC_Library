@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { checkMember } from "@/utils/memberAuth";
 import CostumeSimulator from "./CostumeSimulator";
+import CostumeSkeleton from "./CostumeSkeleton";
 
 type Gate = "checking" | "open" | "closed";
 
@@ -44,7 +45,7 @@ export default function CostumeGate() {
     };
   }, [router]);
 
-  if (gate === "checking") return <div className="min-h-[50vh]" aria-busy="true" />;
+  if (gate === "checking") return <CostumeSkeleton />;
   if (gate === "open") return <CostumeSimulator />;
 
   return (

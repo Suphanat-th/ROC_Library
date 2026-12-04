@@ -1,3 +1,5 @@
+import { useLockIn } from "@/components/Arrival/useLockIn";
+
 const PANEL_IMAGE = "/assets/images/Cenlab/example_switchOn.webp";
 const TUBE_TOP = 43;
 const TUBE_BOTTOM = 116;
@@ -42,21 +44,22 @@ export default function LightCodePanel({ binary }: LightCodePanelProps) {
           </radialGradient>
         </defs>
         {LAMPS.map((lamp, index) =>
-          bits[index] === "1" ? <LitLamp key={index} {...lamp} /> : null,
+          bits[index] === "1" ? <LitLamp key={index} turn={index} {...lamp} /> : null,
         )}
       </svg>
     </div>
   );
 }
 
-function LitLamp({ top, bottom, duration, delay }: (typeof LAMPS)[number]) {
+function LitLamp({ turn, top, bottom, duration, delay }: (typeof LAMPS)[number] & { turn: number }) {
   const timing = {
     "--lamp-duration": `${duration}s`,
     "--lamp-delay": `${delay}s`,
+    "--turn": turn,
   } as React.CSSProperties;
 
   return (
-    <g style={timing}>
+    <g style={timing} className="cenlab-switch">
       <ellipse
         className="cenlab-lamp-halo"
         cx={(top + bottom) / 2}
@@ -84,7 +87,8 @@ export function LampBits({ binary }: { binary: string }) {
           {group.split("").map((bit, index) => (
             <span
               key={index}
-              className={`h-10 w-5 rounded-full border-2 lg:w-6 ${
+              style={{ "--turn": groupIndex * 4 + index } as React.CSSProperties}
+              className={`cenlab-switch h-10 w-5 rounded-full border-2 lg:w-6 ${
                 bit === "1"
                   ? "border-accent bg-accent shadow-[0_0_10px_var(--color-accent)]"
                   : "border-base-content/25 bg-transparent"
@@ -104,11 +108,14 @@ interface CodeReadoutProps {
 
 /** The two forms of one day's code: the number to enter and the lamps to light. */
 export function CodeReadout({ code, binary }: CodeReadoutProps) {
+  const entry = useLockIn<HTMLElement>(code, 550);
   return (
     <dl className="flex h-full flex-col justify-center gap-6 rounded-box border border-base-300 bg-base-100 p-5">
       <div>
         <dt className="text-sm font-semibold text-base-content/70">รหัสเข้า (Entry code)</dt>
-        <dd className="mt-1 text-7xl font-extrabold leading-none tabular-nums text-primary lg:text-8xl">{code}</dd>
+        <dd key={code} ref={entry} className="mt-1 text-7xl font-extrabold leading-none tabular-nums text-primary lg:text-8xl">
+          {code}
+        </dd>
       </div>
       <div>
         <dt className="mb-2 text-sm font-semibold text-base-content/70">ไฟที่ต้องเปิด (Light code)</dt>

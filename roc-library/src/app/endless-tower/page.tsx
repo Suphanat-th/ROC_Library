@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRevealOnScroll } from "@/utils/useEffects";
 import Image from "next/image";
 import MonstersDb from "@/services/mosters/mostersDb";
 import type { ElementMonster, Monster } from "@/types/monster";
@@ -332,6 +333,7 @@ function FloorRow({ data, enhanced }: { data: BossFloor; enhanced?: boolean }) {
 }
 
 export default function EndlessTowerPage() {
+  const floors = useRevealOnScroll<HTMLDivElement>(":scope > div");
   return (
     <div
       className="min-h-screen w-full"
@@ -448,7 +450,7 @@ export default function EndlessTowerPage() {
               👑 List BOSS MVP — ชั้น 1–100
             </h2>
           </div>
-          <div className="p-4 space-y-2">
+          <div ref={floors} className="p-4 space-y-2">
             {floorData1to100.map((row) => (
               <FloorRow key={row.floor} data={row} enhanced={false} />
             ))}

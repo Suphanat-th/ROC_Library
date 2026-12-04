@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { CalendarDays, CalendarRange, Trophy } from "lucide-react";
 import {
   DAILY_QUESTS,
@@ -10,6 +10,8 @@ import {
 import { CalculationResult, LevelData } from "../types";
 import QuestTicket from "./QuestTicket";
 import CollapsibleQuestTicket from "./CollapsibleQuestTicket";
+import { glow } from "@/utils/effects";
+import { useOnChange, useSettled } from "@/utils/useEffects";
 
 interface CurrentStatusSectionProps {
   totalPoints: number;
@@ -102,6 +104,12 @@ export default function CurrentStatusSection({
   completedSeasonQuestsList,
   setCompletedSeasonQuestsList,
 }: CurrentStatusSectionProps) {
+  // Signature effect of the Battle Pass calculator: a level lights up once it settles on a new value.
+  const now = useRef<HTMLDivElement>(null);
+  const atEnd = useRef<HTMLDivElement>(null);
+  useOnChange(useSettled(`${currentLevel}|${currentPoints}`), () => now.current && glow(now.current));
+  useOnChange(useSettled(projectedLevelData.level), () => atEnd.current && glow(atEnd.current, "var(--color-warning)"));
+
   return (
     <div className="card w-full border border-base-300 bg-base-100 text-base-content shadow-md">
       <div className="card-body p-4 sm:p-6 lg:p-7">
@@ -131,7 +139,7 @@ export default function CurrentStatusSection({
                 กรอกแต้มรวมปัจจุบัน
               </span>
             </label>
-            <div className="mt-3 rounded-lg border border-base-300 bg-base-200 p-4">
+            <div ref={now} className="mt-3 rounded-lg border border-base-300 bg-base-200 p-4">
               <div className="text-center">
                 <div className="mb-1 text-xs font-semibold text-primary">
                   Level ปัจจุบัน
@@ -148,7 +156,7 @@ export default function CurrentStatusSection({
         </div>
 
         {/* Summary Scroll BP */}
-        <div className="mt-6 rounded-xl border-t border-base-300 bg-base-200 p-4 pt-6">
+        <div ref={atEnd} className="mt-6 rounded-xl border-t border-base-300 bg-base-200 p-4 pt-6">
           <div className="text-center">
             <div className="mb-3 text-sm font-bold text-base-content/80">
               จนถึงวันสุดท้าย จะได้ Level ถ้าทำ Daily, Weekly ครบ

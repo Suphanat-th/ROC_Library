@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
+import { Bone, SkeletonFrame } from "@/components/Loader/Bone";
 import { DungeonMapContainer, MapFilter } from "@/components/DungeonMap";
 import { toyFactoryMergedMapData } from "@/services/mapData/toyFactoryData";
 
@@ -9,12 +10,9 @@ import { toyFactoryMergedMapData } from "@/services/mapData/toyFactoryData";
 const ToyFactoryMap = dynamic(() => import("./ToyFactoryMap"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full flex items-center justify-center bg-base-200">
-      <div className="text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-        <p className="text-base-content/70">Loading map...</p>
-      </div>
-    </div>
+    <SkeletonFrame part className="h-full w-full [&>div]:h-full">
+      <Bone className="h-full min-h-96" />
+    </SkeletonFrame>
   ),
 });
 

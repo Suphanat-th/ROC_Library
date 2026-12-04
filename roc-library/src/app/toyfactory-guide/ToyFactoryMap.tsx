@@ -55,6 +55,7 @@ export default function ToyFactoryMap({
   const map = useRef<L.Map | null>(null);
   const markersRef = useRef<L.Marker[]>([]);
   const pathsRef = useRef<L.Polyline[]>([]);
+  const dropped = useRef(false);
 
   // Effect 1: Initialize map (only once)
   useEffect(() => {
@@ -318,6 +319,18 @@ export default function ToyFactoryMap({
       (polyline as any).colorName = path.color?.toLowerCase() || "red";
       pathsRef.current.push(polyline);
     });
+
+    // Signature effect of the Toy Factory guide. The pins' own place is a transform, so the fall uses translate.
+    if (!dropped.current && markersRef.current.length > 0) {
+      dropped.current = true;
+      const step = 320 / markersRef.current.length;
+      markersRef.current.forEach((marker, i) => {
+        marker.getElement()?.animate(
+          [{ opacity: 0, translate: "0 -70px" }, { opacity: 1, translate: "0 0" }],
+          { duration: 260, delay: i * step, easing: "cubic-bezier(0.3, 1.5, 0.5, 1)", fill: "backwards" },
+        );
+      });
+    }
   }, [mapData]);
 
   // Update marker visibility based on filters

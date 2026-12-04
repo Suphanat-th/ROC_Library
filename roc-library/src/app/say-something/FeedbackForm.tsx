@@ -54,7 +54,9 @@ export default function FeedbackForm() {
       </p>
 
       {status === "sent" ? (
-        <div className="card bg-base-200 border border-base-300">
+        <div className="card relative bg-base-200 border border-base-300">
+          {/* Signature effect of the Feedback page */}
+          <span aria-hidden="true" className="fly-away">✉️</span>
           <div className="card-body items-center text-center">
             <p className="text-lg font-semibold">ขอบคุณที่บอกเรา 💌</p>
             <p className="text-base-content/70">ข้อความของคุณถูกส่งถึงผู้พัฒนาแล้ว</p>

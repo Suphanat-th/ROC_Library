@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { markSeen, memberAuthConfigured, memberClient } from "@/utils/memberAuth";
 import { normalizeUsername, passwordProblem, usernameProblem } from "@/utils/memberRules";
+import { shake } from "@/utils/effects";
+import MemberSkeleton from "../MemberSkeleton";
 
 type Stage = "checking" | "no-link" | "form";
 
@@ -76,16 +78,21 @@ export default function SetPasswordPage() {
     };
   }, []);
 
-  async function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const supabase = memberClient();
     if (!supabase || busy) return;
+    const form = event.currentTarget;
+    const fail = (message: string) => {
+      setError(message);
+      shake(form); // Signature effect of the Member pages
+    };
     setError("");
 
     const name = normalizeUsername(username);
     const problem = (needsUsername ? usernameProblem(name) : null) ?? passwordProblem(password);
-    if (problem) return setError(problem);
-    if (password !== again) return setError("รหัสผ่านสองช่องไม่ตรงกัน");
+    if (problem) return fail(problem);
+    if (password !== again) return fail("รหัสผ่านสองช่องไม่ตรงกัน");
 
     setBusy(true);
     try {
@@ -97,16 +104,16 @@ export default function SetPasswordPage() {
           body: JSON.stringify({ action: "claim", token: data.session?.access_token, username: name }),
         });
         const info = await res.json().catch(() => ({}));
-        if (!res.ok) return setError(info.message ?? "บันทึก username ไม่สำเร็จ");
+        if (!res.ok) return fail(info.message ?? "บันทึก username ไม่สำเร็จ");
       }
       const { error: updateError } = await supabase.auth.updateUser({ password });
-      if (updateError) return setError("ตั้งรหัสผ่านไม่สำเร็จ: " + updateError.message);
+      if (updateError) return fail("ตั้งรหัสผ่านไม่สำเร็จ: " + updateError.message);
       // The profile now carries the username; fetch it so the Navbar can show it right away.
       await supabase.auth.refreshSession();
       markSeen();
       router.replace("/");
     } catch {
-      setError("เชื่อมต่อไม่ได้ กรุณาลองอีกครั้ง");
+      fail("เชื่อมต่อไม่ได้ กรุณาลองอีกครั้ง");
     } finally {
       setBusy(false);
     }
@@ -114,7 +121,7 @@ export default function SetPasswordPage() {
 
   if (!memberAuthConfigured()) return <p className="text-error">ระบบ Member ยังไม่ได้ตั้งค่า</p>;
   if (stage === "checking") {
-    return <div className="flex justify-center py-6" aria-busy="true"><span className="loading loading-spinner" /></div>;
+    return <MemberSkeleton />;
   }
   if (stage === "no-link") {
     return (

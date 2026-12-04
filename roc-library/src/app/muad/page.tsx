@@ -1,5 +1,6 @@
 "use client";
-import { PageSkeleton } from "@/components/Loader";
+import { RewardsSkeleton } from "../5thAnvs/components/ItemSkeletons";
+import MuadSkeleton from "./MuadSkeleton";
 import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import ItemCard from "../patch-convert/ItemCard";
@@ -98,7 +99,7 @@ export default function ROPage() {
     });
   };
 
-  if (loading) return <PageSkeleton cards={3} />;
+  if (loading) return <MuadSkeleton />;
   if (error) return <p>Error: {error}</p>;
 
   const showcase = isCostume ? COSTUME_SHOWCASE : NORMAL_SHOWCASE;
@@ -214,7 +215,7 @@ export default function ROPage() {
         aria-label="รายละเอียดไอเทม"
         className="mx-auto max-w-5xl space-y-6 px-4 sm:px-6"
       >
-        {detailsLoading && <PageSkeleton cards={3} />}
+        {detailsLoading && <RewardsSkeleton />}
         {isCostume && errorShadow && (
           <p role="alert" className="rounded-box bg-base-100 p-4 text-error">
             โหลดข้อมูลชุด Costume ไม่สำเร็จ: {errorShadow}

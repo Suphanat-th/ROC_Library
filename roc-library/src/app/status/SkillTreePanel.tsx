@@ -6,6 +6,7 @@ import { SimJob, SkillStage, TAB_LABEL } from "@/data/simJobs";
 import type { SkillInfo, SkillTreeFile } from "@/types/skillTree";
 import { SkillLevels, canLower, checkStages, maxLevelFor, needsFor, needsMet, planRaise, skillPointsSpent, slotsOf, stageNeed, stageSpent as spentIn } from "@/utils/statusSim";
 import { useSkillDescriptions } from "./useSkillTree";
+import { useSkillMarks } from "./useSkillMarks";
 
 const COLUMNS = 7;
 /* A cell is wider than its two buttons side by side, so the buttons of neighbouring skills never touch. */
@@ -381,7 +382,7 @@ export default function SkillTreePanel({
                 const state = stateOf(level, max, open);
                 const { left: x, top: y } = place(slot);
                 return (
-                  <div key={id} className="absolute" style={{ left: x, top: y, width: cellW, height: cellH }}>
+                  <div key={id} data-skill={id} data-level={level} data-state={state} className="absolute" style={{ left: x, top: y, width: cellW, height: cellH }}>
                     <div
                       className={`absolute flex flex-col items-center rounded-box border p-1.5 backdrop-blur-[1px] ${CARD[state]} ${
                         picked === id ? "ring-2 ring-primary" : related.has(id) ? "ring-2 ring-accent" : ""
@@ -426,8 +427,10 @@ export default function SkillTreePanel({
     );
   };
 
+  const board = useSkillMarks();
+
   return (
-    <section aria-label="Skill tree" className="sim-hud min-w-0 p-3 sm:p-5">
+    <section ref={board} aria-label="Skill tree" className="sim-hud min-w-0 p-3 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-lg font-bold">แจกสกิล</h2>

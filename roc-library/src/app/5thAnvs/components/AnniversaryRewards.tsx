@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Check } from "lucide-react";
-import { PageSkeleton } from "@/components/Loader";
+import { RewardsSkeleton } from "./ItemSkeletons";
 import {
   ANNIVERSARY_SERVERS,
   REWARD_GROUPS,
@@ -103,7 +103,7 @@ export default function AnniversaryRewards({ index }: { index: string }) {
         </div>
       </div>
 
-      {loading && <PageSkeleton cards={3} />}
+      {loading && <RewardsSkeleton />}
       {error && (
         <p role="alert" className="rounded-box bg-base-100 p-4 text-error">
           โหลดข้อมูลของรางวัลไม่สำเร็จ: {error}

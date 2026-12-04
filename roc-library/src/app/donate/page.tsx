@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Check, Copy, ExternalLink, Facebook, Heart } from "lucide-react";
+import { burst } from "@/utils/effects";
 import payme from "../../../public/assets/images/web/Payme-crop.webp";
 
 const ACCOUNT_NUMBER = "019-1-78881-8";
@@ -29,10 +30,12 @@ type CopyState = "idle" | "done" | "failed";
 export default function DonatePage() {
   const [copyState, setCopyState] = useState<CopyState>("idle");
 
-  const copyAccount = async () => {
+  const copyAccount = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    const button = event.currentTarget;
     try {
       await navigator.clipboard.writeText(ACCOUNT_NUMBER.replaceAll("-", ""));
       setCopyState("done");
+      burst(button, "♥"); // Signature effect of the Donate page
     } catch {
       setCopyState("failed");
     }

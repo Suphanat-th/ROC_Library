@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import HumanCheck, { humanCheckEnabled } from "@/components/member/HumanCheck";
 import { memberAuthConfigured } from "@/utils/memberAuth";
+import { CircleCheck } from "lucide-react";
+import { shake } from "@/utils/effects";
 
 /** Asks the Worker (after the Human check) to email a link for choosing a new password. The answer is the same whether or not the address belongs to a Member. */
 export default function ForgotPasswordPage() {
@@ -14,9 +16,14 @@ export default function ForgotPasswordPage() {
   const [captcha, setCaptcha] = useState("");
   const [captchaRound, setCaptchaRound] = useState(0);
 
-  async function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
+    const form = event.currentTarget;
+    const fail = (message: string) => {
+      setError(message);
+      shake(form); // Signature effect of the Member pages
+    };
     setError("");
     setBusy(true);
     try {
@@ -30,9 +37,9 @@ export default function ForgotPasswordPage() {
         return;
       }
       const data = await res.json().catch(() => ({}));
-      setError(data.message ?? "ส่งลิงก์ไม่สำเร็จ กรุณาลองอีกครั้ง");
+      fail(data.message ?? "ส่งลิงก์ไม่สำเร็จ กรุณาลองอีกครั้ง");
     } catch {
-      setError("เชื่อมต่อไม่ได้ กรุณาลองอีกครั้ง");
+      fail("เชื่อมต่อไม่ได้ กรุณาลองอีกครั้ง");
     } finally {
       // The Human check token is good for one try only.
       setCaptcha("");
@@ -46,6 +53,7 @@ export default function ForgotPasswordPage() {
   if (sent) {
     return (
       <>
+        <CircleCheck aria-hidden="true" className="effect-pop mx-auto size-16 text-success" />
         <h1 className="text-2xl font-bold">ตรวจอีเมลของคุณ</h1>
         <p className="text-sm text-base-content/70">
           ถ้าอีเมลนี้เป็นของ Member ระบบส่งลิงก์ตั้งรหัสผ่านใหม่ไปให้แล้ว (ดูในกล่องสแปมด้วย)

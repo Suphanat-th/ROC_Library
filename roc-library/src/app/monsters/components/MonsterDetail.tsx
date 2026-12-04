@@ -1,5 +1,6 @@
 "use client";
 
+import { useLockIn } from "@/components/Arrival/useLockIn";
 import { DIRECTIONS, FIRST_SPECIAL_POSE, poseName, type MonsterEntry } from "@/utils/monsterFilter";
 import MonsterPicture from "./MonsterPicture";
 
@@ -32,11 +33,15 @@ export default function MonsterDetail({ monster, pose, onPose, direction, onDire
   // the poses past Idle to Die, which only some sprites hold
   const specials = Array.from({ length: Math.max(0, monster.poses - FIRST_SPECIAL_POSE) }, (_, i) => FIRST_SPECIAL_POSE + i);
 
+  // Signature effect of the Monster database, with the scan line over the picture: the picked name locks in
+  const title = useLockIn<HTMLHeadingElement>(monster.id, 300);
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col items-center gap-3">
         {/* keyed by the monster so a sprite of the one picked before never lingers */}
-        <div className="rounded-xl bg-base-200 p-2">
+        <div className="relative overflow-hidden rounded-xl bg-base-200 p-2">
+          <span key={`scan-${monster.id}`} aria-hidden className="detail-scan" />
           <MonsterPicture
             key={monster.id}
             sprite={monster.sprite}
@@ -50,7 +55,7 @@ export default function MonsterDetail({ monster, pose, onPose, direction, onDire
           />
         </div>
         <div className="text-center">
-          <h2 className="text-2xl font-bold leading-tight text-base-content">{monster.name}</h2>
+          <h2 key={monster.id} ref={title} className="text-2xl font-bold leading-tight text-base-content">{monster.name}</h2>
           {monster.job && <p className="mt-1 text-xs tabular-nums text-base-content/60">ID {monster.id}</p>}
         </div>
       </div>

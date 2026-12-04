@@ -20,6 +20,7 @@ import {
 import { monsterDetails, monsterEffectTable } from "@/utils/monsterSprite";
 import MonsterDetail from "./components/MonsterDetail";
 import MonsterPicture from "./components/MonsterPicture";
+import MonsterSkeleton from "./MonsterSkeleton";
 
 /** How many cards the list shows at first, and how many more each press of "แสดงเพิ่ม" adds. */
 const PAGE = 48;
@@ -81,6 +82,8 @@ export default function MonsterDatabase() {
   const found = sortMonsters(filterMonsters(monsters, filters), sort);
   const picked = monsters.find((monster) => monster.id === pickedId) ?? null;
 
+  if (table.state === "loading") return <MonsterSkeleton />;
+
   return (
     <main className="mx-auto max-w-7xl px-4 pb-10 pt-4 text-base-content sm:px-6 lg:pt-8">
       <header className="mb-4">
@@ -88,11 +91,6 @@ export default function MonsterDatabase() {
         <p className="mt-1 text-sm text-base-content/70">มอนสเตอร์ตามตารางของเกม ชื่อที่เห็นมาจากรหัส Job ของเกม ไม่ใช่ชื่อในเกม</p>
       </header>
 
-      {table.state === "loading" && (
-        <p className="py-16 text-center text-sm text-base-content/70" aria-busy="true">
-          กำลังโหลดรายชื่อมอนสเตอร์…
-        </p>
-      )}
       {table.state === "failed" && (
         <p className="py-16 text-center text-sm text-error">โหลดรายชื่อมอนสเตอร์ไม่ได้ ลองรีเฟรชหน้า</p>
       )}

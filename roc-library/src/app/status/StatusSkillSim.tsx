@@ -12,6 +12,7 @@ import SkillTreePanel from "./SkillTreePanel";
 import StatusPanel from "./StatusPanel";
 import { renderBuildImage } from "./buildImage";
 import { useSkillTree } from "./useSkillTree";
+import SkillSkeleton from "./SkillSkeleton";
 
 export type SimPart = "status" | "skill";
 
@@ -318,7 +319,7 @@ export default function StatusSkillSim({ initialPart }: { initialPart: SimPart }
           ) : tree === false ? (
             <p className="text-error">โหลดข้อมูลสกิลไม่สำเร็จ (public/assets/json/SkillTree.json) รัน scripts/extract-skill-tree.mjs ก่อน</p>
           ) : (
-            <div className="sim-hud min-h-48 animate-pulse" aria-busy="true" />
+            <SkillSkeleton />
           ))}
       </div>
     </main>

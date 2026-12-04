@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useEventEntrance } from "./useEventEntrance";
 import { ChevronDown, Search, X } from "lucide-react";
 import { ElementDot, MonsterElementLists, Stat } from "@/components/MonsterStats";
 import MonstersDb from "@/services/mosters/mostersDb";
@@ -42,6 +43,7 @@ export default function MonsterEcomDatabase({ event }: { event: MonsterX3Event }
   const [selectedGroup, setSelectedGroup] = useState("All");
   const [sortBy, setSortBy] = useState<SortKey>("exp");
   const [descending, setDescending] = useState(true);
+  const page = useEventEntrance();
 
   // รายชื่อ ID, พื้นที่ และ EXP/JOB ปกติของงาน อยู่ใน src/data/monsterx3/main.json
   const monsterx3Ids = event.monsters.map((m) => m.id);
@@ -87,12 +89,13 @@ export default function MonsterEcomDatabase({ event }: { event: MonsterX3Event }
   };
 
   return (
-    <main className="px-4 py-6 sm:px-6">
+    <main ref={page} className="px-4 py-6 sm:px-6">
       <div className="mx-auto max-w-7xl space-y-5">
         {/* Event header: what it is, whether it is on, and until when */}
         <header className="relative overflow-hidden rounded-box border border-base-300 bg-base-100 p-5 sm:p-6">
           <span
             aria-hidden="true"
+            data-stamp
             className="pointer-events-none absolute -right-2 -top-6 select-none text-[9rem] font-black leading-none text-accent/15 sm:text-[12rem]"
           >
             ×{event.multiplier}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import MapOnDemand from "@/components/MapViewer/MapOnDemand";
+import { useChestEntrance } from "./useChestEntrance";
 import type { MapPin, MapRoute } from "@/components/MapViewer/mapScene";
 import { facewormNestMapData } from "@/services/mapData/facewormNestData";
 import type { MapMarker } from "@/types/facewormNest";
@@ -97,6 +98,8 @@ export default function FacewormNestGuidePage() {
     setOpenChest({ picture, label });
     chestDialog.current?.showModal();
   };
+
+  const chestList = useChestEntrance(zone);
 
   const inZone = (z: number | undefined) => zone === "all" || z === undefined || z === zone;
 
@@ -216,7 +219,7 @@ export default function FacewormNestGuidePage() {
           หีบสมบัติ {zone === "all" ? "ทุกโซน" : `โซน ${zone}`}
           <span className="ml-2 text-base font-normal text-base-content/60">{chests.length} หีบ</span>
         </h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <ul ref={chestList} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {chests.map((chest) => (
             <li key={chest.id} className="relative overflow-hidden rounded-box border border-base-300 bg-base-100">
               {chest.imagePath && (
