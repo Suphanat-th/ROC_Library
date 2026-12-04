@@ -1,7 +1,6 @@
 "use client";
 import { PageSkeleton } from "@/components/Loader";
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { RefreshCw } from "lucide-react";
 import ItemCard from "../patch-convert/ItemCard";
 import {
@@ -10,6 +9,8 @@ import {
 } from "@/services/patchData/itemsService";
 import ImageConvertPageMuad from "./ImageConvertPageMuad";
 import { ItemInfoMuad } from "@/types/muad";
+import { useSummon } from "./useSummon";
+import { prefersReducedMotion } from "@/utils/motion";
 
 /** One equipment piece shown around the character. Text is plain data, not HTML. */
 interface ShowcaseItem {
@@ -84,15 +85,15 @@ const STATS = [
 ];
 
 export default function ROPage() {
-  const reduceMotion = useReducedMotion();
   const [isCostume, setIsCostume] = useState(false);
 
   const { items, loading, error } = useItemDbItemMUAD();
   const { itemsShadow, loadingShadow, errorShadow } = useItemDbShadowMUAD();
+  const showcaseRef = useSummon(!loading && !error, isCostume ? "costume" : "normal");
 
   const scrollToDetail = (id: string) => {
     document.getElementById(id)?.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
       block: "start",
     });
   };
@@ -109,6 +110,7 @@ export default function ROPage() {
     <main className="min-h-screen bg-[radial-gradient(circle_at_center,#ffb347_0%,#ff8c00_50%,#e65100_100%)] pb-16">
       {/* SECTION 1: Showcase around the character */}
       <section
+        ref={showcaseRef}
         aria-label="ชุดอุปกรณ์ของหมากัดหมวด"
         className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12"
       >
@@ -123,6 +125,7 @@ export default function ROPage() {
               {STATS.map((stat) => (
                 <div
                   key={stat.label}
+                  data-muad="stat"
                   className="flex flex-col items-center leading-tight"
                 >
                   <span className="text-xs font-bold text-white/80">
@@ -135,28 +138,28 @@ export default function ROPage() {
               ))}
             </div>
 
-            <motion.div
-              initial={reduceMotion ? false : { scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.8 }}
+            <div
+              data-muad="stage"
               className="relative flex aspect-square w-64 items-center justify-center rounded-full border border-white/30 bg-white/20 shadow-[0_0_80px_rgba(255,255,255,0.3)] backdrop-blur-3xl md:w-80"
             >
+              {/* A slowly turning rune ring, and the shock ring of a summon */}
+              <span aria-hidden="true" className="pointer-events-none absolute -inset-3 rounded-full border-2 border-dashed border-white/50 motion-safe:animate-[spin_18s_linear_infinite]" />
+              <span aria-hidden="true" data-muad="burst" className="pointer-events-none absolute inset-0 rounded-full border-8 border-white opacity-0 shadow-[0_0_50px_20px_rgba(255,255,255,0.8)]" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                data-muad="hero"
                 src="/assets/images/muad/preview.webp"
                 alt="ตัวละครหมากัดหมวด"
                 className="relative z-10 h-auto w-full drop-shadow-2xl"
               />
-              <motion.img
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src="/assets/images/muad/effect.webp"
                 alt=""
                 aria-hidden="true"
-                style={{ originX: 0.5, originY: 1 }}
-                animate={reduceMotion ? undefined : { rotate: [0, 3, -3, 0] }}
-                transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
-                className="pointer-events-none absolute inset-0 z-10 h-auto w-full mix-blend-screen"
+                className="muad-sway pointer-events-none absolute inset-0 z-10 h-auto w-full mix-blend-screen"
               />
-            </motion.div>
+            </div>
 
             <div className="flex flex-col items-center gap-3">
               <div className="rounded-full bg-white px-6 py-2 text-base font-black text-orange-700 shadow-lg">
@@ -245,6 +248,7 @@ function ShowcaseChip({
   return (
     <button
       type="button"
+      data-muad="chip"
       onClick={onSelect}
       data-theme="roc-light"
       className="flex w-full cursor-pointer items-start gap-3 rounded-2xl bg-white/90 p-3 text-left shadow-xl transition-colors hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

@@ -7,6 +7,7 @@ import { expService } from "@/services/serverInfo/expService";
 import { dropService } from "@/services/serverInfo/dropService";
 import { deathService } from "@/services/serverInfo/deathService";
 import RateColumn from "./RateColumn";
+import { useInfoBoot } from "./useInfoBoot";
 import {
   formatDuration,
   formatThaiClock,
@@ -72,6 +73,7 @@ function MaintenanceStrip({ now }: { now: number | null }) {
 
 export default function ServerInfo() {
   const now = useSyncExternalStore(subscribe, getNow, getServerNow);
+  const card = useInfoBoot();
   const date = now === null ? null : new Date(now);
 
   const exp = date ? getRateStatus(expService(), date) : null;
@@ -81,13 +83,20 @@ export default function ServerInfo() {
   return (
     <div className="flex w-full justify-center">
       <section
+        ref={card}
         aria-labelledby="server-info-heading"
-        className="w-full max-w-5xl overflow-hidden rounded-box border border-base-300 bg-base-100 shadow-sm"
+        className="relative w-full max-w-5xl overflow-hidden rounded-box border border-base-300 bg-base-100 shadow-sm"
       >
+        <span
+          aria-hidden="true"
+          data-info="scan"
+          className="pointer-events-none absolute inset-y-0 z-10 w-1/4 -skew-x-12 bg-linear-to-r from-transparent via-primary/30 to-transparent opacity-0"
+        />
         <div className="flex flex-col gap-2 border-b border-base-300 p-4 sm:flex-row sm:items-end sm:justify-between sm:p-5">
           <div>
             <h2
               id="server-info-heading"
+              data-info="heading"
               className="text-xl font-bold text-base-content sm:text-2xl"
             >
               Server Info

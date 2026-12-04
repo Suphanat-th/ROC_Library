@@ -1,8 +1,7 @@
 "use client";
-import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-/** Slides its content up and fades it in the first time it scrolls into view. */
+/** Slides its content up and fades it in the first time it scrolls into view (CSS, "anvs-reveal"). */
 export default function Reveal({
   children,
   delay = 0,
@@ -11,16 +10,27 @@ export default function Reveal({
   /** seconds to wait, to stagger a row of them */
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.dataset.seen = "";
+        observer.disconnect();
+      },
+      { rootMargin: "-80px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const style: CSSProperties = { transitionDelay: `${delay}s` };
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: "easeOut", delay }}
-    >
+    <div ref={ref} className="anvs-reveal" style={style}>
       {children}
-    </motion.div>
+    </div>
   );
 }

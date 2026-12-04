@@ -155,19 +155,68 @@ body {
   to { transform: translateY(100vh); }
 }
 
+/* The line that powers the Sidebar on as it opens */
+.hud-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 20;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--color-primary);
+  box-shadow: 0 0 22px 8px color-mix(in oklab, var(--color-primary) 55%, transparent);
+}
+
 .hud-mono {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
-/* Menu entries flow in one by one (--i is the line number) */
-@keyframes hud-in {
-  from { opacity: 0; transform: translateX(-14px); }
-  to { opacity: 1; transform: none; }
+/* The Sidebar's opening. It replays every time the menu opens, lasts about 0.6 s, and everything can be clicked from
+   the first frame. --d is each piece's turn; the text that scrambles meanwhile is GSAP's (useMenuBoot). */
+@keyframes boot-scan {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(100vh); }
 }
 
-.hud-in {
-  animation: hud-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  animation-delay: calc(var(--i, 0) * 45ms);
+@keyframes boot-drop {
+  from { opacity: 0; transform: translateY(-18px); }
+}
+
+@keyframes boot-slide {
+  from { opacity: 0; transform: translateX(-30px); }
+}
+
+@keyframes boot-stretch {
+  from { opacity: 0; transform: scaleX(0.5); }
+}
+
+@keyframes boot-rule {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes boot-fold {
+  from { opacity: 0; transform: perspective(700px) translateY(22px) rotateX(-70deg); }
+}
+
+@keyframes boot-socket {
+  from { transform: scale(0.2) rotate(-35deg); }
+}
+
+@keyframes boot-pop {
+  from { transform: scale(0); }
+}
+
+.shell-flip:checked ~ .shell-side {
+  .hud-scan { animation: boot-scan 0.6s cubic-bezier(0.4, 0, 1, 1); }
+  [data-boot="head"] { animation: boot-drop 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  [data-boot="title"] { animation: boot-slide 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 30ms backwards; }
+  [data-boot="search"] { transform-origin: 100% 50%; animation: boot-stretch 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) 60ms backwards; }
+  [data-boot="bay-head"] { animation: boot-rule 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) backwards; }
+  .boot-tile { transform-origin: 50% 0; animation: boot-fold 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 50ms) backwards; }
+  .boot-tile .menu-socket { animation: boot-socket 0.26s cubic-bezier(0.3, 1.9, 0.5, 1) calc(var(--d, 50ms) + 70ms) backwards; }
+  [data-boot="supporter"] { animation: boot-pop 0.25s cubic-bezier(0.3, 1.8, 0.5, 1) 0.25s backwards; }
 }
 
 /* A section's head on the Sidebar board: its number and a full-width rule in the section's colour */
@@ -293,6 +342,88 @@ body {
 
 .nav-overlay {
   animation: nav-overlay 0.15s ease-out 0.12s both;
+}
+
+/* MUAD: the effect over the character sways on its feet */
+@keyframes muad-sway {
+  0%, 100% { transform: rotate(0); }
+  33% { transform: rotate(3deg); }
+  66% { transform: rotate(-3deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .muad-sway {
+    transform-origin: 50% 100%;
+    animation: muad-sway 1s ease-in-out infinite;
+  }
+}
+
+/* 5th Anniversary header and info sections (held back for now): the words rise in turn, the props pop in, float and
+   drift as the header scrolls away, and a section slides up the first time it is seen. All of it only when the player
+   has not asked for reduced motion. */
+@keyframes anvs-rise {
+  from { opacity: 0; translate: 0 24px; }
+}
+
+@keyframes anvs-piece-in {
+  from { opacity: 0; scale: 0.5; }
+}
+
+@keyframes anvs-piece-float {
+  0%, 100% { transform: translateY(0) rotate(calc(var(--tilt) * -1)); }
+  50% { transform: translateY(-14px) rotate(var(--tilt)); }
+}
+
+@keyframes anvs-cloud-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(28px); }
+}
+
+@keyframes anvs-parallax {
+  to { translate: 0 calc(var(--depth) * -90px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anvs-rise {
+    animation: anvs-rise 0.5s ease-out calc(0.1s + var(--turn) * 0.12s) backwards;
+  }
+
+  .anvs-piece-in {
+    animation: anvs-piece-in 0.6s cubic-bezier(0.3, 1.7, 0.5, 1) calc(0.25s + var(--turn) * 0.1s) backwards;
+  }
+
+  .anvs-piece-float {
+    animation: anvs-piece-float var(--cycle) ease-in-out calc(var(--turn) * 0.3s) infinite;
+  }
+
+  .anvs-cloud-drift {
+    animation: anvs-cloud-drift var(--cycle) ease-in-out calc(var(--turn) * 0.3s) infinite;
+  }
+
+  .anvs-reveal {
+    opacity: 0;
+    translate: 0 32px;
+    transition: opacity 0.5s ease-out, translate 0.5s ease-out;
+  }
+
+  .anvs-reveal[data-seen] {
+    opacity: 1;
+    translate: none;
+  }
+
+  /* Browsers without scroll-driven animations keep the props where they are */
+  @supports (animation-timeline: view()) {
+    /* Named on the header: from inside it, view() would take the header (overflow hidden) as the thing that scrolls */
+    .anvs-hero {
+      view-timeline-name: --anvs-hero;
+    }
+
+    .anvs-parallax {
+      animation: anvs-parallax linear both;
+      animation-timeline: --anvs-hero;
+      animation-range: exit;
+    }
+  }
 }
 
 /* MUAD showcase: gentle float on large screens only, and never with reduced motion */

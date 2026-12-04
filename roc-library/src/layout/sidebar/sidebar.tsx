@@ -10,6 +10,7 @@ import dogGuild from "../../../public/assets/images/GuildImage/dog-small.webp";
 import rocFunGuild from "../../../public/assets/images/GuildImage/rocfun.webp";
 import { ArrowUpRight, ExternalLink, Heart, Search, X } from "lucide-react";
 import { SidebarIcon } from "@/components/SidebarIcon";
+import { useMenuBoot } from "./useMenuBoot";
 import { useMember } from "@/utils/useMember";
 import { ThemeSwitch } from "@/components/ThemeToggle";
 import AccountArea from "@/layout/navbar/AccountArea";
@@ -130,15 +131,15 @@ function closeMenu() {
 function MenuTile({
   item,
   hue,
-  index,
+  delay,
   first,
   wide = false,
 }: {
   item: MenuItem;
   /** Its section's colour. */
   hue: Hue;
-  /** Its turn in the wave of tiles that flows in when the menu opens. */
-  index: number;
+  /** Its turn (ms) in the wave of modules that folds down when the menu opens. */
+  delay: number;
   /** The first search result: Enter opens it. */
   first: boolean;
   /** Has a whole row to itself. */
@@ -160,8 +161,8 @@ function MenuTile({
       aria-current={isActive ? "page" : undefined}
       data-tool=""
       title={item.desc}
-      style={{ "--i": index, "--color-primary": `var(--sec-${hue})` } as React.CSSProperties}
-      className={`hud-item hud-in group relative flex items-center gap-2.5 bg-base-100/80 py-1.5 pl-1.5 ${item.external ? "pr-6" : "pr-2 md:pr-4"} focus-visible:outline-2 focus-visible:outline-primary ${
+      style={{ "--d": `${delay}ms`, "--color-primary": `var(--sec-${hue})` } as React.CSSProperties}
+      className={`hud-item boot-tile group relative flex items-center gap-2.5 bg-base-100/80 py-1.5 pl-1.5 ${item.external ? "pr-6" : "pr-2 md:pr-4"} focus-visible:outline-2 focus-visible:outline-primary ${
         wide ? "min-h-14" : "min-h-14 md:min-h-[4.5rem] squat:min-h-12"
       } squat:py-1 ${wide ? "squat:min-h-12" : ""
       } ${lit ? "hud-item-active bg-primary/10" : ""} ${first ? "hud-item-first" : ""}`}
@@ -201,6 +202,7 @@ const supporters = [
 export default function SidebarPage() {
   const { signedIn } = useMember();
   const [query, setQuery] = useState("");
+  useMenuBoot();
 
   // Esc closes the menu; opening it puts the cursor in the search box, except on a touch screen, where that would
   // raise the keyboard over the menu.
@@ -242,8 +244,10 @@ export default function SidebarPage() {
 
   return (
     <>
+      <div aria-hidden="true" data-boot="scan" className="hud-scan" />
+
       {/* Head: brand, the player's controls (support, colour mode, account), and the way out */}
-      <div className="relative z-10 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-primary/25 px-3 py-2.5 sm:px-8">
+      <div data-boot="head" className="relative z-10 flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-primary/25 px-3 py-2.5 sm:px-8">
         <Link
           href="/"
           prefetch={false}
@@ -284,13 +288,13 @@ export default function SidebarPage() {
         <div className="mx-auto max-w-[96rem]">
           {/* Title + search: the one thing most visits come here to do */}
           <div className="mb-4 flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-6 squat:mb-2">
-            <div className="shrink-0">
-              <p className="hud-mono hidden text-[0.65rem] uppercase tracking-[0.25em] text-primary sm:block squat:hidden">Menu index</p>
+            <div data-boot="title" className="shrink-0">
+              <p data-boot="eyebrow" className="hud-mono hidden text-[0.65rem] uppercase tracking-[0.25em] text-primary sm:block squat:hidden">Menu index</p>
               <h1 className="text-xl font-semibold leading-tight sm:text-3xl squat:text-2xl">
                 เลือกเมนู <span className="text-primary">ที่ต้องการ</span>
               </h1>
             </div>
-            <label className="hud-search input flex h-11 w-full items-center gap-3 bg-base-100/80 sm:max-w-md squat:h-10">
+            <label data-boot="search" className="hud-search input flex h-11 w-full items-center gap-3 bg-base-100/80 sm:max-w-md squat:h-10">
               <Search aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
               <input
                 id="sidebar-search"
@@ -311,8 +315,8 @@ export default function SidebarPage() {
 
           <div id="sidebar-tools">
             {homeFound && (
-              <div className="mb-5 squat:mb-2">
-                <MenuTile item={home} hue="blue" index={0} first={!!q} wide />
+              <div data-boot="home" className="mb-5 squat:mb-2">
+                <MenuTile item={home} hue="blue" delay={50} first={!!q} wide />
               </div>
             )}
 
@@ -322,15 +326,16 @@ export default function SidebarPage() {
               className="md:columns-3 md:gap-4 xl:grid xl:grid-cols-[repeat(var(--cols),minmax(0,1fr))] xl:items-start"
             >
               {board.map((section, c) => (
-                <section key={section.id} aria-label={section.name} className="mb-5 break-inside-avoid xl:mb-0">
+                <section key={section.id} data-boot="bay" aria-label={section.name} className="mb-5 break-inside-avoid xl:mb-0">
                   <h2
-                    className="hud-bay hud-in mb-2.5 flex items-baseline gap-2.5 pb-1.5 squat:mb-1.5 squat:pb-1"
-                    style={{ "--i": c + 1, "--color-primary": `var(--sec-${section.hue})` } as React.CSSProperties}
+                    data-boot="bay-head"
+                    className="hud-bay mb-2.5 flex items-baseline gap-2.5 pb-1.5 squat:mb-1.5 squat:pb-1"
+                    style={{ "--d": `${60 + c * 45}ms`, "--color-primary": `var(--sec-${section.hue})` } as React.CSSProperties}
                   >
-                    <span className="hud-mono text-2xl font-semibold leading-none text-primary">
+                    <span data-boot="bay-number" className="hud-mono text-2xl font-semibold leading-none text-primary">
                       {String(section.number).padStart(2, "0")}
                     </span>
-                    <span className="text-sm font-semibold uppercase tracking-widest">{section.name}</span>
+                    <span data-boot="bay-name" className="text-sm font-semibold uppercase tracking-widest">{section.name}</span>
                     <span className="hud-mono ml-auto text-[0.65rem] tracking-wider text-base-content/50">
                       ×{section.items.length}
                     </span>
@@ -341,7 +346,7 @@ export default function SidebarPage() {
                         key={tool.id}
                         item={tool}
                         hue={section.hue}
-                        index={c + row + 2}
+                        delay={90 + c * 45 + row * 25}
                         first={!!q && !homeFound && c === 0 && row === 0}
                       />
                     ))}
@@ -376,7 +381,7 @@ export default function SidebarPage() {
         <p className="hud-mono text-xs font-semibold uppercase tracking-widest text-primary/80">Supporter</p>
         <ul className="flex items-center gap-2">
           {supporters.map((g) => (
-            <li key={g.label} className="tooltip tooltip-top" data-tip={g.label}>
+            <li key={g.label} data-boot="supporter" className="tooltip tooltip-top" data-tip={g.label}>
               <Image
                 src={g.img}
                 alt={g.label}

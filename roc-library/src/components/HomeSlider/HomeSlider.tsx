@@ -11,6 +11,7 @@ import "swiper/css/pagination";
 import type { HomeSlide, SlideTone } from "@/types/homeSlide";
 import { usePrizeImageUrl } from "@/components/ScrollRoller/PrizeImage";
 import { TIER_STYLE } from "@/components/ScrollRoller/tierStyles";
+import { useSlideEntrance } from "./useSlideEntrance";
 
 /**
  * Each slide is a poster: its colours belong to the event and stay the same in light and dark,
@@ -76,6 +77,7 @@ function PartyArt() {
           key={p.src}
           src={`${PARTY}/${p.src}.svg`}
           alt=""
+          data-slide="piece"
           className={`absolute h-auto drop-shadow-lg ${p.className}`}
         />
       ))}
@@ -100,6 +102,7 @@ function MonsterArt({ images }: { images: { src: string; alt: string }[] }) {
           key={m.src}
           src={m.src}
           alt={m.alt}
+          data-slide="piece"
           className={`relative h-auto w-auto max-w-[34%] object-contain drop-shadow-xl ${
             m === first
               ? "max-h-[62%] sm:max-h-[72%]"
@@ -131,6 +134,7 @@ function ReelCell({
   return (
     <div
       title={name}
+      data-slide="piece"
       className={`flex shrink-0 items-center justify-center rounded-lg border-b-4 bg-white/95 shadow-lg ${
         TIER_STYLE[tier].border
       } ${rare ? "h-28 w-20 scale-110 ring-2 ring-white sm:h-36 sm:w-24 lg:h-44 lg:w-32" : "h-24 w-16 sm:h-28 sm:w-20 lg:h-36 lg:w-24"} ${
@@ -189,6 +193,7 @@ function Slide({ slide }: { slide: HomeSlide }) {
     <Link
       prefetch={false}
       href={slide.href}
+      data-slide-id={slide.id}
       className="group relative isolate flex h-[300px] w-full overflow-hidden sm:h-[360px] lg:h-[400px]"
       style={{ background: tone.bg, color: tone.fg }}
     >
@@ -203,6 +208,12 @@ function Slide({ slide }: { slide: HomeSlide }) {
         }}
       />
 
+      <span
+        aria-hidden="true"
+        data-slide="sheen"
+        className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/4 -skew-x-12 bg-linear-to-r from-transparent via-white/45 to-transparent opacity-0"
+      />
+
       <div className="relative z-10 flex h-full w-[70%] flex-col justify-center gap-2 px-5 sm:w-[56%] sm:gap-3 sm:pl-16 sm:pr-4 lg:pl-20">
         <p className="flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] sm:text-xs">
           <span
@@ -210,18 +221,19 @@ function Slide({ slide }: { slide: HomeSlide }) {
             className="h-0.5 w-6 rounded-full"
             style={{ background: tone.accent }}
           />
-          {slide.kicker}
+          <span data-slide="kicker">{slide.kicker}</span>
         </p>
-        <h2 className="text-balance text-2xl font-extrabold leading-[1.1] sm:text-4xl lg:text-5xl">
+        <h2 data-slide="title" className="text-balance text-2xl font-extrabold leading-[1.1] sm:text-4xl lg:text-5xl">
           {slide.title}
         </h2>
-        <p className="line-clamp-3 max-w-prose text-sm opacity-90 sm:text-base">
+        <p data-slide="text" className="line-clamp-3 max-w-prose text-sm opacity-90 sm:text-base">
           {slide.description}
         </p>
         {slide.meta && (
-          <p className="text-xs opacity-80 sm:text-sm">{slide.meta}</p>
+          <p data-slide="text" className="text-xs opacity-80 sm:text-sm">{slide.meta}</p>
         )}
         <span
+          data-slide="text"
           className="mt-1 inline-flex min-h-11 items-center gap-2 self-start rounded-full px-5 text-sm font-bold shadow-md transition-transform group-hover:-translate-y-0.5"
           style={{ background: tone.cta, color: tone.ctaFg }}
         >
@@ -237,6 +249,7 @@ function Slide({ slide }: { slide: HomeSlide }) {
         {slide.glyph && (
           <span
             aria-hidden="true"
+            data-slide="glyph"
             className="absolute right-[4%] top-1/2 -translate-y-1/2 select-none text-[12rem] font-black leading-none sm:text-[18rem] lg:text-[22rem]"
             style={{
               color: tone.glyph,
@@ -266,8 +279,11 @@ function Slide({ slide }: { slide: HomeSlide }) {
 
 /** The banners at the top of the home page. They loop on their own, and pause under the pointer. */
 export default function HomeSlider({ slides }: { slides: HomeSlide[] }) {
+  const entrance = useSlideEntrance();
+
   return (
     <Swiper
+      {...entrance}
       modules={[Navigation, Pagination, Autoplay]}
       navigation
       pagination={{ clickable: true }}

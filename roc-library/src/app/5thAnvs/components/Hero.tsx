@@ -1,6 +1,4 @@
-"use client";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import type { CSSProperties } from "react";
 import { ANNIVERSARY_INFO_SECTIONS } from "@/data/anniversary5thInfo";
 import FloatingArt from "./FloatingArt";
 
@@ -11,30 +9,20 @@ const LINKS = [
 
 /** Poster header of the page: the title, links to each section and the Floating art. */
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const rise = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 24 },
-          animate: { opacity: 1, y: 0 },
-          transition: { delay: 0.1 + i * 0.12, duration: 0.5, ease: "easeOut" as const },
-        };
+  /** Which turn a block takes in the rise (CSS, "anvs-rise"). */
+  const turn = (i: number) => ({ "--turn": i }) as CSSProperties;
 
   return (
     <header
-      ref={ref}
       className="anvs-hero anvs-dots relative overflow-hidden rounded-3xl px-6 py-10 shadow-lg sm:px-10 sm:py-14"
     >
       <div aria-hidden className="anvs-rays" />
       <div className="relative grid items-center gap-8 lg:grid-cols-[1.05fr_1fr]">
         <div className="space-y-5">
-          <motion.p {...rise(0)} className="text-sm font-bold uppercase tracking-widest">
+          <p style={turn(0)} className="anvs-rise text-sm font-bold uppercase tracking-widest">
             Ragnarok Online Classic
-          </motion.p>
-          <motion.h1 {...rise(1)} aria-label="Anniversary 5TH" className="leading-none">
+          </p>
+          <h1 style={turn(1)} aria-label="Anniversary 5TH" className="anvs-rise leading-none">
             <span aria-hidden className="block text-3xl font-black uppercase tracking-wide sm:text-4xl">
               Anniversary
             </span>
@@ -42,11 +30,11 @@ export default function Hero() {
               <span className="anvs-glyph text-[8rem] font-black leading-[0.9] sm:text-[11rem]">5</span>
               <span className="mb-3 text-4xl font-black sm:mb-5 sm:text-6xl">TH</span>
             </span>
-          </motion.h1>
-          <motion.p {...rise(2)} className="text-lg font-semibold">
+          </h1>
+          <p style={turn(2)} className="anvs-rise text-lg font-semibold">
             ข้อมูลกิจกรรมฉลองครบรอบ 5 ปี
-          </motion.p>
-          <motion.nav {...rise(3)} aria-label="ไปยังหัวข้อ" className="flex flex-wrap gap-2 pt-1">
+          </p>
+          <nav style={turn(3)} aria-label="ไปยังหัวข้อ" className="anvs-rise flex flex-wrap gap-2 pt-1">
             {LINKS.map((link) => (
               <a
                 key={link.href}
@@ -56,9 +44,9 @@ export default function Hero() {
                 {link.label}
               </a>
             ))}
-          </motion.nav>
+          </nav>
         </div>
-        <FloatingArt progress={scrollYProgress} />
+        <FloatingArt />
       </div>
     </header>
   );

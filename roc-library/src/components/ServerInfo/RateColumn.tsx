@@ -84,6 +84,7 @@ export default function RateColumn({
       <div className="flex items-center justify-between gap-2">
         <h3
           id={headingId}
+          data-info="tag"
           className={`rounded-field px-2 py-0.5 font-mono text-xs font-bold tracking-widest ${tagClass}`}
         >
           {label}
@@ -92,7 +93,7 @@ export default function RateColumn({
       </div>
 
       <div className="mt-4">
-        <p className="font-mono text-5xl font-bold leading-none tabular-nums sm:text-6xl">
+        <p data-info="total" className="font-mono text-5xl font-bold leading-none tabular-nums sm:text-6xl">
           {status ? `${status.total}%` : "—"}
         </p>
         <p className="mt-2 text-sm text-base-content/70">
