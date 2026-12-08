@@ -341,7 +341,7 @@ One of the twelve jobs of the Awakened tier (Lord Knight, Paladin, High Priest, 
 _Avoid_: Trans (alone), Awake (alone), Third job
 
 **Refine simulator**:
-The Tool at /refine where a player picks a piece of equipment (Armor or Weapon Lv.1-4), a Refine material, the Refine level it is at now and the one wanted, and refines it by pressing a button (or lets Auto keep refining until the wanted level), watching the smith strike and the word Success or Fail. It shows what reaching the wanted level costs on average beside what the refining actually used. It also refines BP equipment, a separate kind of refining with its own rules. For now it is for Members only.
+The Tool at /refine where a player picks a piece of equipment (Armor or Weapon Lv.1-4), a Refine material, the Refine level it is at now and the one wanted, and refines it by pressing a button (or lets Auto keep refining until the wanted level), watching the smith strike and the word Success or Fail. It shows what reaching the wanted level costs on average beside what the refining actually used. It also refines BP equipment, a separate kind of refining with its own rules. It is open to everyone.
 _Avoid_: Refine calculator, upgrade simulator
 
 **Refine level**:

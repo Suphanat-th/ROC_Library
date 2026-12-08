@@ -1,6 +1,6 @@
-import RefineGate from "./RefineGate";
+import RefineSim from "./RefineSim";
 
-// The Member check runs in the browser (see RefineGate), so this page has no server code and can be a static file.
+// Open to everyone.
 export default function RefinePage() {
-  return <RefineGate />;
+  return <RefineSim />;
 }
