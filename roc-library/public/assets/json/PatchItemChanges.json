@@ -1,112 +1,99 @@
 {
-  "592": {
-    "name": "Jam Pancake",
+  "25176": {
+    "name": "Blue Aura Effect (Middle)",
     "changes": [
       {
         "field": "unidentifiedDescriptionName",
         "before": [
-          "น้ำหนัก : 15"
+          "<NAVI>[Gurgio Gulmani]<INFO>mal_in01,24,121,0,100,0,0</INFO></NAVI>"
         ],
-        "after": [
-          "น้ำหนัก : 1"
-        ]
+        "after": []
       },
       {
         "field": "identifiedDescriptionName",
         "before": [
-          "น้ำหนัก : 15"
+          "<NAVI>[Gurgio Gulmani]<INFO>mal_in01,24,121,0,100,0,0</INFO></NAVI>"
         ],
-        "after": [
-          "น้ำหนัก : 1"
-        ]
+        "after": []
       }
     ]
   },
-  "108238": {
-    "name": "Transformer (Marin)",
-    "changes": [
-      {
-        "field": "unidentifiedDescriptionName",
-        "before": [
-          "ม้วนกระดาษเวทย์มนตร์ ที่ทำให้คุณเปลี่ยนร่างเป็น Marin ได้เป็นเวลา 15 นาที",
-          "เพิ่มความเร็วการเคลื่อนที่สูงสุด ในขณะที่อยู่ในร่าง Marin"
-        ],
-        "after": [
-          "ม้วนกระดาษเวทย์มนตร์ ที่ทำให้คุณเปลี่ยนร่างเป็น Marin ได้เป็นเวลา 1 นาที",
-          "ระยะเวลา Buff 30 นาที",
-          "เพิ่มความเร็วการเคลื่อนที่สูงสุด"
-        ]
-      },
-      {
-        "field": "identifiedDescriptionName",
-        "before": [
-          "ม้วนกระดาษเวทย์มนตร์ ที่ทำให้คุณเปลี่ยนร่างเป็น Marin ได้เป็นเวลา 15 นาที",
-          "เพิ่มความเร็วการเคลื่อนที่สูงสุด ในขณะที่อยู่ในร่าง Marin"
-        ],
-        "after": [
-          "ม้วนกระดาษเวทย์มนตร์ ที่ทำให้คุณเปลี่ยนร่างเป็น Marin ได้เป็นเวลา 1 นาที",
-          "ระยะเวลา Buff 30 นาที",
-          "เพิ่มความเร็วการเคลื่อนที่สูงสุด"
-        ]
-      }
-    ]
-  },
-  "301065": {
-    "name": "Riko Card",
+  "401017": {
+    "name": "Costume Lude Hood",
     "changes": [
       {
         "field": "identifiedDescriptionName",
         "before": [
-          "ลดดาเมจจากธาตุ Neutral 20%"
+          "[Designer Heidam]"
         ],
-        "after": [
-          "ลดดาเมจจากธาตุ Neutral 20 %"
-        ]
+        "after": []
       }
     ]
   },
-  "1000896": {
-    "name": "Glacier Record Coin",
+  "420598": {
+    "name": "Costume Jack Castle Bat",
+    "changes": [
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "[Designer Heidam]"
+        ],
+        "after": []
+      }
+    ]
+  },
+  "440026": {
+    "name": "Costume Cat Ears Whisper Cloth",
+    "changes": [
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "[Designer Heidam]"
+        ],
+        "after": []
+      }
+    ]
+  },
+  "480645": {
+    "name": "Costume Bloody Murderer Knife",
+    "changes": [
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "[Designer Heidam]"
+        ],
+        "after": []
+      }
+    ]
+  },
+  "1000923": {
+    "name": "Sagittarius Coin",
     "changes": [
       {
         "field": "unidentifiedDisplayName",
         "before": [
-          "Incursion Record Coin"
+          "Scorpio Coin"
         ],
         "after": [
-          "Glacier Record Coin"
+          "Sagittarius Coin"
         ]
       },
       {
         "field": "identifiedDisplayName",
         "before": [
-          "Incursion Record Coin"
+          "Scorpio Coin"
         ],
         "after": [
-          "Glacier Record Coin"
+          "Sagittarius Coin"
         ]
       },
       {
         "field": "identifiedDescriptionName",
         "before": [
-          "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 2 ธันวาคม 2569)"
+          "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 25 พฤศจิกายน 2569)"
         ],
         "after": [
-          "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 13 มกราคม 2569)"
-        ]
-      }
-    ]
-  },
-  "1002510": {
-    "name": "OOC Gold Bar",
-    "changes": [
-      {
-        "field": "identifiedDescriptionName",
-        "before": [
-          "ไอเทมนี้จะถูกลบออกวันที่ 30 กันยายน 2569"
-        ],
-        "after": [
-          "ไอเทมนี้จะถูกลบออกวันที่ 6 มกราคม 2570"
+          "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 13  มกราคม 2569)"
         ]
       }
     ]

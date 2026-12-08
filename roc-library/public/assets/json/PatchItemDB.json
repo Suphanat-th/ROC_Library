@@ -1,173 +1,36 @@
 {
-    "592": {
-        "unidentifiedDisplayName": "Jam Pancake",
-        "unidentifiedResourceName": "딸기잼팬케이크",
+    "25176": {
+        "unidentifiedDisplayName": "Blue Aura Effect (Middle)",
+        "unidentifiedResourceName": "블루크리스탈조각",
         "unidentifiedDescriptionName": [
-            "เค้กแยมสตรอเบอรี่ มันจะดูน่ากินกว่านี้ถ้าสตรอเบอรี่สุขงอม",
-            "^000088รักษาสถานะผิดปกติทั้งหมด, ^000088เพิ่ม HP และ SP",
-            "(^ff0000ไอเท็มดังกล่าวจะถูกลบหลังจบกิจกรรม) ",
-            "^ffffff_",
-            "น้ำหนัก : 1"
+            "ติดตั้ง Effect เมื่อ Enchant ใส่ Slot ช่องที่ 4 ของ Middle Costume",
+            "^ff0000Blue Aura"
         ],
-        "identifiedDisplayName": "Jam Pancake",
-        "identifiedResourceName": "딸기잼팬케이크",
+        "identifiedDisplayName": "Blue Aura Effect (Middle)",
+        "identifiedResourceName": "블루크리스탈조각",
         "identifiedDescriptionName": [
-            "เค้กแยมสตรอเบอรี่ มันจะดูน่ากินกว่านี้ถ้าสตรอเบอรี่สุขงอม",
-            "^000088รักษาสถานะผิดปกติทั้งหมด, ^000088เพิ่ม HP และ SP",
-            "(^ff0000ไอเท็มดังกล่าวจะถูกลบหลังจบกิจกรรม) ",
-            "น้ำหนัก : 1"
+            "ติดตั้ง Effect เมื่อ Enchant ใส่ Slot ช่องที่ 4 ของ Middle Costume",
+            "^ff0000Blue Aura",
+            "น้ำหนัก : 10"
         ],
         "slotCount": 0,
         "ClassNum": 0,
         "patchType": "modified"
     },
-    "108238": {
-        "unidentifiedDisplayName": "Transformer (Marin)",
-        "unidentifiedResourceName": "Marin_Pattern_Hat",
+    "108804": {
+        "unidentifiedDisplayName": "Sagittarius Scroll",
+        "unidentifiedResourceName": "사수자리스크롤",
         "unidentifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ม้วนกระดาษเวทย์มนตร์ ที่ทำให้คุณเปลี่ยนร่างเป็น Marin ได้เป็นเวลา 1 นาที",
+            "คัมภีร์ลึกลับที่ผนึกพลังแห่งกลุ่มดาว Sagittarius ราศีแห่งนักธนูผู้มุ่งสู่ดวงดาว ว่ากันว่าผู้ที่ครอบครองจะได้รับพรแห่งการเล็งเป้าหมาย นำพาโชคชะตาไปสู่เส้นทางแห่งชัยชนะ",
             "",
-            "ระยะเวลา Buff 30 นาที",
-            "เพิ่มความเร็วการเคลื่อนที่สูงสุด",
-            "เมื่อเลเวลสูงกว่า 99 เพิ่มค่าประสบการณ์ 50%",
-            "เมื่อเลเวลต่ำกว่า 100 เพิ่มค่าประสบการณ์ 150%",
-            "",
-            "^ff0000คำเตือน! การเปลี่ยนร่างจะถูกยกเลิกโดยทันที หากตัวละครตาย",
-            "(ไอเท็มชิ้นนี้จะถูกลบหลังสิ้นสุดระยะเวลากิจกรรม)"
+            "^ff0000(หากเปิดใช้งานหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570 จะไม่ได้รับ Sagittarius Coin)"
         ],
-        "identifiedDisplayName": "Transformer (Marin)",
-        "identifiedResourceName": "Marin_Pattern_Hat",
+        "identifiedDisplayName": "Sagittarius Scroll",
+        "identifiedResourceName": "사수자리스크롤",
         "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ม้วนกระดาษเวทย์มนตร์ ที่ทำให้คุณเปลี่ยนร่างเป็น Marin ได้เป็นเวลา 1 นาที",
+            "คัมภีร์ลึกลับที่ผนึกพลังแห่งกลุ่มดาว Sagittarius ราศีแห่งนักธนูผู้มุ่งสู่ดวงดาว ว่ากันว่าผู้ที่ครอบครองจะได้รับพรแห่งการเล็งเป้าหมาย นำพาโชคชะตาไปสู่เส้นทางแห่งชัยชนะ",
             "",
-            "ระยะเวลา Buff 30 นาที",
-            "เพิ่มความเร็วการเคลื่อนที่สูงสุด",
-            "เมื่อเลเวลสูงกว่า 99 เพิ่มค่าประสบการณ์ 50%",
-            "เมื่อเลเวลต่ำกว่า 100 เพิ่มค่าประสบการณ์ 150%",
-            "",
-            "^ff0000คำเตือน! การเปลี่ยนร่างจะถูกยกเลิกโดยทันที หากตัวละครตาย",
-            "(ไอเท็มชิ้นนี้จะถูกลบหลังสิ้นสุดระยะเวลากิจกรรม)",
-            "",
-            "น้ำหนัก : 0"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "modified"
-    },
-    "108760": {
-        "unidentifiedDisplayName": "Record Select Album",
-        "unidentifiedResourceName": "Record_Album_TW",
-        "unidentifiedDescriptionName": [
-            "บันทึกของนักผจญภัยที่ไปสำรวจพื้นที่ Tomb Of Honor",
-            "ผู้เล่นสามารถทำการเลือก Record ได้ 1 ชิ้น จากรายการดังนี้",
-            "",
-            "[ไอเท็มที่สามารถเลือกรับได้]",
-            "Record of Swordsman",
-            "Record of Thief",
-            "Record of Mage",
-            "Record of Archer",
-            "Record of Merchant",
-            "Record of Acolyte",
-            "Record of Swordsman 2",
-            "Record of Thief 2",
-            "Record of Mage 2",
-            "Record of Archer 2",
-            "Record of Merchant 2",
-            "Record of Acolyte 2"
-        ],
-        "identifiedDisplayName": "Record Select Album",
-        "identifiedResourceName": "Record_Album_TW",
-        "identifiedDescriptionName": [
-            "บันทึกของนักผจญภัยที่ไปสำรวจพื้นที่ Tomb Of Honor",
-            "ผู้เล่นสามารถทำการเลือก Record ได้ 1 ชิ้น จากรายการดังนี้",
-            "",
-            "[ไอเท็มที่สามารถเลือกรับได้]",
-            "Record of Swordsman",
-            "Record of Thief",
-            "Record of Mage",
-            "Record of Archer",
-            "Record of Merchant",
-            "Record of Acolyte",
-            "Record of Swordsman 2",
-            "Record of Thief 2",
-            "Record of Mage 2",
-            "Record of Archer 2",
-            "Record of Merchant 2",
-            "Record of Acolyte 2",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "108761": {
-        "unidentifiedDisplayName": "[NFS] Record Select Album",
-        "unidentifiedResourceName": "Record_Album_TW",
-        "unidentifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "บันทึกของนักผจญภัยที่ไปสำรวจพื้นที่ Tomb Of Honor",
-            "ผู้เล่นสามารถทำการเลือก Record ได้ 1 ชิ้น จากรายการดังนี้",
-            "",
-            "[ไอเท็มที่สามารถเลือกรับได้]",
-            "[NFS] Record of Swordsman",
-            "[NFS] Record of Thief",
-            "[NFS] Record of Mage",
-            "[NFS] Record of Archer",
-            "[NFS] Record of Merchant",
-            "[NFS] Record of Acolyte",
-            "[NFS] Record of Swordsman 2",
-            "[NFS] Record of Thief 2",
-            "[NFS] Record of Mage 2",
-            "[NFS] Record of Archer 2",
-            "[NFS] Record of Merchant 2",
-            "[NFS] Record of Acolyte 2"
-        ],
-        "identifiedDisplayName": "[NFS] Record Select Album",
-        "identifiedResourceName": "Record_Album_TW",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "",
-            "บันทึกของนักผจญภัยที่ไปสำรวจพื้นที่ Tomb Of Honor",
-            "ผู้เล่นสามารถทำการเลือก Record ได้ 1 ชิ้น จากรายการดังนี้",
-            "",
-            "[ไอเท็มที่สามารถเลือกรับได้]",
-            "[NFS] Record of Swordsman",
-            "[NFS] Record of Thief",
-            "[NFS] Record of Mage",
-            "[NFS] Record of Archer",
-            "[NFS] Record of Merchant",
-            "[NFS] Record of Acolyte",
-            "[NFS] Record of Swordsman 2",
-            "[NFS] Record of Thief 2",
-            "[NFS] Record of Mage 2",
-            "[NFS] Record of Archer 2",
-            "[NFS] Record of Merchant 2",
-            "[NFS] Record of Acolyte 2",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "108762": {
-        "unidentifiedDisplayName": "Glacier Record Scroll",
-        "unidentifiedResourceName": "Ice_Stone_4th",
-        "unidentifiedDescriptionName": [
-            "ม้วนคัมภีร์แห่งธารน้ำแข็งที่ผนึกพลังแห่งความหนาวเหน็บเอาไว้ ภายในบรรจุสุดยอดกาชาตลอดปี 2026",
-            "",
-            "^ff0000(หากเปิดใช้งานหลังปิดปรับปรุงเซิร์ฟเวอร์ประจำสัปดาห์วันที่ 13 มกราคม 2570 จะไม่ได้รับ Glacier Record Coin)"
-        ],
-        "identifiedDisplayName": "Glacier Record Scroll",
-        "identifiedResourceName": "Ice_Stone_4th",
-        "identifiedDescriptionName": [
-            "ม้วนคัมภีร์แห่งธารน้ำแข็งที่ผนึกพลังแห่งความหนาวเหน็บเอาไว้ ภายในบรรจุสุดยอดกาชาตลอดปี 2026",
-            "",
-            "^ff0000(หากเปิดใช้งานหลังปิดปรับปรุงเซิร์ฟเวอร์ประจำสัปดาห์วันที่ 13 มกราคม 2570 จะไม่ได้รับ Glacier Record Coin)",
+            "^ff0000(หากเปิดใช้งานหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570 จะไม่ได้รับ Sagittarius Coin)",
             "",
             "น้ำหนัก : 1"
         ],
@@ -176,68 +39,46 @@
         "costume": false,
         "patchType": "new"
     },
-    "108767": {
-        "unidentifiedDisplayName": "Bossnia Card Box 2",
-        "unidentifiedResourceName": "2019_SStarR_Tbox",
-        "unidentifiedDescriptionName": [
-            "กล่องสุ่มสำหรับกิจกรรม Bossnia เท่านั้น เมื่อทำการเปิดสุ่ม มีโอกาสได้รับ MVP Card"
-        ],
-        "identifiedDisplayName": "Bossnia Card Box 2",
-        "identifiedResourceName": "2019_SStarR_Tbox",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "กล่องสุ่มสำหรับกิจกรรม Bossnia เท่านั้น เมื่อทำการเปิดสุ่ม มีโอกาสได้รับ MVP Card",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "301065": {
-        "unidentifiedDisplayName": "Riko Card",
-        "unidentifiedResourceName": "이름없는카드",
-        "unidentifiedDescriptionName": [
-            "ทุก ๆ 10 ผลรวมของ Base STR และ DEX, ATK + 5.",
-            "ทุก ๆ 10 ผลรวมของ Base  INT และ VIT , MATK +5",
-            "ลดดาเมจจากธาตุ Neutral 20",
-            "ได้รับดาเมจจากธาตุอื่นๆเพิ่มขึ้น 20 %",
-            ""
-        ],
-        "identifiedDisplayName": "Riko Card",
-        "identifiedResourceName": "이름없는카드",
-        "identifiedDescriptionName": [
-            "ทุก ๆ 10 ผลรวมของ Base STR และ DEX, ATK + 5.",
-            "ทุก ๆ 10 ผลรวมของ Base  INT และ VIT , MATK +5",
-            "ลดดาเมจจากธาตุ Neutral 20 %",
-            "ได้รับดาเมจจากธาตุอื่นๆเพิ่มขึ้น 20 %",
-            "",
-            "ประเภท : Card",
-            "ใช้กับ : Garment",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "modified"
-    },
-    "400357": {
-        "unidentifiedDisplayName": "Helm",
-        "unidentifiedResourceName": "헬름",
+    "315947": {
+        "unidentifiedDisplayName": "Sagittarius Gem",
+        "unidentifiedResourceName": "Sagittarius_E_Card",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Costume Dragonhelm Gold",
-        "identifiedResourceName": "용투구_금",
+        "identifiedDisplayName": "Sagittarius Gem",
+        "identifiedResourceName": "Sagittarius_E_Card",
         "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "หมวกมังกรทอง จัดทำขึ้นเป็นพิเศษเนื่องในโอกาสเฉลิมฉลองครบรอบ 5 ปี Ragnarok Online Classic",
-            "เล่าขานกันว่า ผู้ที่ได้ครอบครองหมวกใบนี้คือผู้ที่ได้รับการยอมรับในฐานะนักล่ามังกรอย่างแท้จริง",
+            "อัญมณี Opal ที่เจียระไนเป็นสัญลักษณ์แห่งราศี Sagittarius",
+            "เชื่อกันว่าผู้ครอบครองจะได้รับพลังแห่งความมุ่งมั่นและความลึกลับของเซนทอร์ถือคันธนู",
+            "LUK + 2,",
+            "ASPD + 10%",
             "",
-            "[ความสามารถพิเศษในช่วงเวลากิจกรรม]",
-            "เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อ [Event] Hydrolancer 100%",
-            "ลด Damage ทางกายภาพ/เวทมนตร์ที่ได้รับจาก [Event] Hydrolancer 20%",
-            "^ff0000(ความสามารถของไอเท็มชิ้นนี้จะถูกลบหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570)",
+            "เมื่อสวมใส่ร่วมกับ Sagittarius Diadem [1] หรือ [NFS] Sagittarius Diadem [1],",
+            "ทุก ๆ การอัพเกรด Headgear 1 ขั้น, ลดระยะเวลาร่ายสกิล Blitz Beat, Focused Arrow Strike 5%,",
+            "CRI + 3, Critical Damage + 10%",
+            "ลด Damage ที่ได้รับจาก Player 20%",
+            "",
+            "เมื่อสวมใส่ร่วมกับ Sagittarius Ring [1] หรือ [NFS] Sagittarius Ring [1],",
+            "ทุก ๆ 1 Job ของตัวละคร เพิ่ม Damage สกิล Blitz Beat 4%,",
+            "ทุก ๆ 1 Level ของตัวละคร เพิ่ม Damage สกิล Focused Arrow Strike 2%",
+            "^ff0000คุณสมบัติคอมโบนี้จะไม่แสดงผลใน GvG & PvP"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "401017": {
+        "unidentifiedDisplayName": "Cap",
+        "unidentifiedResourceName": "캡",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Costume Lude Hood",
+        "identifiedResourceName": "루드후드",
+        "identifiedDescriptionName": [
+            "ใส่หมวก แล้วกลายร่างเป็นวิญญาณ!",
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบสามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box13 ได้",
             "",
             "ประเภท : Costume พลังป้องกัน : 0",
             "ตำแหน่ง : Upper น้ำหนัก : 0",
@@ -245,100 +86,322 @@
             "อาชีพที่ใส่ได้ : ทุกอาชีพ"
         ],
         "slotCount": 0,
-        "ClassNum": 452,
+        "ClassNum": 1282,
         "costume": true,
-        "patchType": "new"
+        "patchType": "modified"
     },
-    "401319": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
+    "401690": {
+        "unidentifiedDisplayName": "Helm",
+        "unidentifiedResourceName": "헬름",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Costume Dark Night Rune Helm",
-        "identifiedResourceName": "Viva_Adul_Hat_RA",
+        "identifiedDisplayName": "Sagittarius Diadem",
+        "identifiedResourceName": "인마궁보관",
         "identifiedDescriptionName": [
-            "รูนเฮล์มสีดำสนิท ที่ถูกโอบล้อมไปด้วยกลิ่นอายแห่งจอมมาร",
+            "มงกุฎงดงามที่ประดับสัญลักษณ์ธนู ตัวแทนแห่งราศี Sagittarius จักรราศีลำดับที่ 9",
+            "เชื่อกันว่าประกายอัญมณีบนมงกุฎซ่อนความลับแห่งดวงดาวและพลังแห่งการผจญภัยเอาไว้",
             "",
-            "^CC3D3D[ความสามารถช่วงเวลากิจกรรม].",
-            "เพิ่มพลังโจมตี Monster เผ่า Demon และ Undead แรงขึ้น 10%,",
-            "ค่าประสบการณ์จากการกำจัด Monster เผ่า Demon และ Undead +10%",
-            "^ff0000(ความสามารถของไอเท็มชิ้นนี้จะถูกลบหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 27 มกราคม 2570)",
+            "HIT + 50,",
+            "DEX + 10, ATK + 50,",
+            "ลด Global Cooldown 20%,",
+            "เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ทุกประเภท 10%",
             "",
+            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 35%",
+            "เมื่ออัพเกรดถึงขั้น 9 เมื่อกำจัดมอนสเตอร์ด้วยการโจมตีทางกายภาพระยะไกล ฟื้้นฟู HP 500, SP 20",
+            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 35%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "สามารถใช้งานสกิล Fear Breeze Lv.5 ได้,",
+            "ลด Damage ที่ได้รับจากมอนสเตอร์ประเภท Boss 10%",
+            "",
+            "ประเภท : Headgear พลังป้องกัน : 12",
+            "ตำแหน่ง : Upper น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 1,
+        "ClassNum": 618,
+        "costume": false,
+        "patchType": "new"
+    },
+    "401691": {
+        "unidentifiedDisplayName": "Helm",
+        "unidentifiedResourceName": "헬름",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Sagittarius Diadem",
+        "identifiedResourceName": "인마궁보관",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "มงกุฎงดงามที่ประดับสัญลักษณ์ธนู ตัวแทนแห่งราศี Sagittarius จักรราศีลำดับที่ 9",
+            "เชื่อกันว่าประกายอัญมณีบนมงกุฎซ่อนความลับแห่งดวงดาวและพลังแห่งการผจญภัยเอาไว้",
+            "",
+            "HIT + 50,",
+            "DEX + 10, ATK + 50,",
+            "ลด Global Cooldown 20%,",
+            "เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ทุกประเภท 10%",
+            "",
+            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 35%",
+            "เมื่ออัพเกรดถึงขั้น 9 เมื่อกำจัดมอนสเตอร์ด้วยการโจมตีทางกายภาพระยะไกล ฟื้้นฟู HP 500, SP 20",
+            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 35%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "สามารถใช้งานสกิล Fear Breeze Lv.5 ได้,",
+            "ลด Damage ที่ได้รับจากมอนสเตอร์ประเภท Boss 10%",
+            "",
+            "ประเภท : Headgear พลังป้องกัน : 12",
+            "ตำแหน่ง : Upper น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 1,
+        "ClassNum": 618,
+        "costume": false,
+        "patchType": "new"
+    },
+    "420598": {
+        "unidentifiedDisplayName": "Bubble Gum",
+        "unidentifiedResourceName": "풍선껌",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Costume Jack Castle Bat",
+        "identifiedResourceName": "잭캐슬배트",
+        "identifiedDescriptionName": [
+            "Jack Castle Bat จะคอยตามติดเจ้านายไปทุกที่",
+            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box14 ได้",
             "ประเภท : Costume พลังป้องกัน : 0",
-            "ประเภท : Upper น้ำหนัก : 0",
+            "ตำแหน่ง : Lower น้ำหนัก : 0",
             "เลเวลที่ต้องการ : 1",
             "อาชีพที่ใส่ได้ : ทุกอาชีพ"
         ],
         "slotCount": 0,
-        "ClassNum": 2174,
+        "ClassNum": 1041,
+        "costume": true,
+        "patchType": "modified"
+    },
+    "440026": {
+        "unidentifiedDisplayName": "Ribbon",
+        "unidentifiedResourceName": "리본",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Costume Cat Ears Whisper Cloth",
+        "identifiedResourceName": "C_Cat_Whisper_Cloth",
+        "identifiedDescriptionName": [
+            "ผ้าของวิสเปอร์ ที่ไม่รู้เพราะเหตุใดพอคลุมศีรษะแล้ว จะมีกลายเป็นหูแมวโผล่ออกมา",
+            "ให้ความรู้สึกเหมือนร่างกายเบาขึ้นเล็กน้อย",
+            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box15 ได้",
+            "ประเภท : Costume พลังป้องกัน : 0",
+            "ตำแหน่ง : Upper / Middle / Lower น้ำหนัก : 0",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 2578,
+        "costume": true,
+        "patchType": "modified"
+    },
+    "480560": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Costume Resurrection Bow",
+        "identifiedResourceName": "C_Resurrection_Bow",
+        "identifiedDescriptionName": [
+            "ธนูที่ได้รับแรงบันดาลใจจากกลุ่มดาวซึ่งควบคุมพลังแห่งชีวิต",
+            "ด้วยรูปลักษณ์ที่ดูราวกับปลดปล่อยกระแสพลังชีวิตออกมา ผู้คนจึงเรียกมันว่าธนูแห่งการฟื้นคืนชีพ",
+            "ประเภท : Costume พลังป้องกัน : 0",
+            "ตำแหน่ง : Garment น้ำหนัก : 0",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 263,
         "costume": true,
         "patchType": "new"
     },
-    "1000896": {
-        "unidentifiedDisplayName": "Glacier Record Coin",
+    "480645": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Costume Bloody Murderer Knife",
+        "identifiedResourceName": "C_Bloody_Murderer_Knife",
+        "identifiedDescriptionName": [
+            "มีดสำหรับแฟชั่น ที่ดูคล้ายกับอาวุธที่ Bloody Murderer ถืออยู่",
+            "บนคมมีดเหมือนถูกทาไว้ด้วยแยมสตรอว์เบอร์รี!",
+            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box17 ได้",
+            "ประเภท : Costume พลังป้องกัน : 0",
+            "ตำแหน่ง : Garment น้ำหนัก : 0",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 243,
+        "costume": true,
+        "patchType": "modified"
+    },
+    "491153": {
+        "unidentifiedDisplayName": "Ring",
+        "unidentifiedResourceName": "링",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Sagittarius Ring",
+        "identifiedResourceName": "Sagittarius_Ring_J",
+        "identifiedDescriptionName": [
+            "แหวนที่สลักลวดลายคันธนูและลูกศรโอบล้อมอัญมณีลึกลับ รังสรรค์ขึ้นภายใต้มนตร์เสน่ห์แห่งกลุ่มดาว Sagittarius",
+            "เป็นสัญลักษณ์แห่งคำมั่นสัญญาอันเป็นนิรันดร์",
+            "",
+            "ASPD + 1",
+            "CRI + 10",
+            "",
+            "เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+            "HIT + 30, Critical Damage + 10%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 7 ขึ้นไป, MaxHP + 10%, ASPD + 5%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 9 ขึ้นไป, เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ประเภท Boss 10%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 11 ขึ้นไป, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 20%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "เพิ่ม Damage ทางกายภาพระยะไกล 15%,",
+            "เมื่อโจมตีทางกายภาพ มีโอกาส 1% ต่อระดับของสกิล Wind Walker ที่จะร่ายสกิล Blitz Beat และ Focused Arrow Strike",
+            "ประเภท : Accessory  พลังป้องกัน : 0",
+            "น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "491154": {
+        "unidentifiedDisplayName": "Ring",
+        "unidentifiedResourceName": "링",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Sagittarius Ring",
+        "identifiedResourceName": "Sagittarius_Ring_J",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "แหวนที่สลักลวดลายคันธนูและลูกศรโอบล้อมอัญมณีลึกลับ รังสรรค์ขึ้นภายใต้มนตร์เสน่ห์แห่งกลุ่มดาว Sagittarius",
+            "เป็นสัญลักษณ์แห่งคำมั่นสัญญาอันเป็นนิรันดร์",
+            "",
+            "ASPD + 1",
+            "CRI + 10",
+            "",
+            "เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+            "HIT + 30, Critical Damage + 10%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 7 ขึ้นไป, MaxHP + 10%, ASPD + 5%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 9 ขึ้นไป, เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ประเภท Boss 10%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 11 ขึ้นไป, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 20%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "เพิ่ม Damage ทางกายภาพระยะไกล 15%,",
+            "เมื่อโจมตีทางกายภาพ มีโอกาส 1% ต่อระดับของสกิล Wind Walker ที่จะร่ายสกิล Blitz Beat และ Focused Arrow Strike",
+            "ประเภท : Accessory  พลังป้องกัน : 0",
+            "น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "700149": {
+        "unidentifiedDisplayName": "Bow",
+        "unidentifiedResourceName": "보우",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Sagittarius Hunter Bow",
+        "identifiedResourceName": "Sagittarius_Hunter_Bow",
+        "identifiedDescriptionName": [
+            "ธนูที่มีคันศรสง่างามดุจพลังแห่งนักล่า สร้างขึ้นภายใต้แสงแห่งกลุ่มดาว Sagittarius",
+            "ว่ากันว่าหัวศรจะเปล่งประกายเมื่อโชคชะตาของผู้ถือครองกำลังมุ่งสู่เส้นทางแห่งการเปลี่ยนแปลง",
+            "เมื่อผู้สวมใส่มีค่า DEX พื้นฐาน 110 หรือมากกว่า ยกเลิกโทษขนาดของอาวุธ",
+            "",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 7 ขึ้นไป, เพิกเฉยพลังป้องกัน (DEF) ของมอนสเตอร์ทุกเผ่า 50%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 9 ขึ้นไป, มีโอกาส 3% ที่จะได้รับ HP 5% ของความเสียหายที่ทำได้",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 11 ขึ้นไป, เพิกเฉยพลังป้องกัน (DEF) ของมอนสเตอร์ทุกเผ่าเพิ่มเติม 50%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "ทุก ๆ การอัพเกรด 1 ขั้น เพิ่ม Damage สกิล Skill Focused Arrow Strike, Blitz Beat 30%,",
+            "เพิ่ม Damage ทางกายภาพระยะไกล 3%, Critical Damage + 3%",
+            "",
+            "ประเภท : Bow พลังโจมตี : 220",
+            "น้ำหนัก : 100",
+            "เลเวล Weapon : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 2,
+        "ClassNum": 11,
+        "costume": false,
+        "patchType": "new"
+    },
+    "700150": {
+        "unidentifiedDisplayName": "Bow",
+        "unidentifiedResourceName": "보우",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Sagittarius Hunter Bow",
+        "identifiedResourceName": "Sagittarius_Hunter_Bow",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "ธนูที่มีคันศรสง่างามดุจพลังแห่งนักล่า สร้างขึ้นภายใต้แสงแห่งกลุ่มดาว Sagittarius",
+            "ว่ากันว่าหัวศรจะเปล่งประกายเมื่อโชคชะตาของผู้ถือครองกำลังมุ่งสู่เส้นทางแห่งการเปลี่ยนแปลง",
+            "เมื่อผู้สวมใส่มีค่า DEX พื้นฐาน 110 หรือมากกว่า ยกเลิกโทษขนาดของอาวุธ",
+            "",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 7 ขึ้นไป, เพิกเฉยพลังป้องกัน (DEF) ของมอนสเตอร์ทุกเผ่า 50%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 9 ขึ้นไป, มีโอกาส 3% ที่จะได้รับ HP 5% ของความเสียหายที่ทำได้",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 11 ขึ้นไป, เพิกเฉยพลังป้องกัน (DEF) ของมอนสเตอร์ทุกเผ่าเพิ่มเติม 50%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "ทุก ๆ การอัพเกรด 1 ขั้น เพิ่ม Damage สกิล Skill Focused Arrow Strike, Blitz Beat 30%,",
+            "เพิ่ม Damage ทางกายภาพระยะไกล 3%, Critical Damage + 3%",
+            "",
+            "ประเภท : Bow พลังโจมตี : 220",
+            "น้ำหนัก : 100",
+            "เลเวล Weapon : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 2,
+        "ClassNum": 11,
+        "costume": false,
+        "patchType": "new"
+    },
+    "1000923": {
+        "unidentifiedDisplayName": "Sagittarius Coin",
         "unidentifiedResourceName": "금화",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Glacier Record Coin",
+        "identifiedDisplayName": "Sagittarius Coin",
         "identifiedResourceName": "금화",
         "identifiedDescriptionName": [
-            "^ff0000ไอเท็มชิ้นนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
             "เหรียญสีทองแวววาวระยิบระยับ",
             "ลองเอาไปหยอดที่ [Guarantee Gacha] พิกัดแผนที่กิจกรรมกันเถอะ",
-            "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 13 มกราคม 2569)",
+            "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 13  มกราคม 2569)",
             "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,
         "costume": false,
         "patchType": "modified"
-    },
-    "1002510": {
-        "unidentifiedDisplayName": "OOC Gold Bar",
-        "unidentifiedResourceName": "Heros_Gold_Bar",
-        "unidentifiedDescriptionName": [
-            "แร่สีทองที่ดูเหมือนมีมูลค่าได้รับจากการเข้าร่วมโปรโมชั่นพิเศษจาก OneOne เท่านั้น",
-            "สามารถสะสมเพื่อแลกรับไอเทมต่าง ๆ ได้ที่ NPC ที่อยู่ที่เมือง Prontera ใน Rune Midgarts (prontera 154  187)"
-        ],
-        "identifiedDisplayName": "OOC Gold Bar",
-        "identifiedResourceName": "Heros_Gold_Bar",
-        "identifiedDescriptionName": [
-            "แร่สีทองที่ดูเหมือนมีมูลค่าได้รับจากการเข้าร่วมโปรโมชั่นพิเศษจาก OneOne เท่านั้น",
-            "สามารถสะสมเพื่อแลกรับไอเทมต่าง ๆ ได้ที่ NPC ที่อยู่ที่เมือง Prontera ใน Rune Midgarts (prontera 154  187)",
-            "^ff0000ไอเทมนี้จะถูกลบออกวันที่ 6 มกราคม 2570",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "modified"
-    },
-    "1003395": {
-        "unidentifiedDisplayName": "5th Anniv Ring Enchant Ticket",
-        "unidentifiedResourceName": "G방어구교환티켓",
-        "unidentifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "5th Anniv Ring Enchant Ticket ที่ถูกทำขึ้นเพื่อฉลองครบรอบ 5 ปี Ragnarok Online Classic",
-            "ใช้สำหรับป้องกันการลดระดับการ Enchant แหวนครบรอบ 5 ปี 1 ครั้ง ต่อการใช้ 1 ใบ",
-            "",
-            "^ff0000(ไอเท็มดังกล่าวจะถูกลบหลังจากปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570)"
-        ],
-        "identifiedDisplayName": "5th Anniv Ring Enchant Ticket",
-        "identifiedResourceName": "G방어구교환티켓",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "5th Anniv Ring Enchant Ticket ที่ถูกทำขึ้นเพื่อฉลองครบรอบ 5 ปี Ragnarok Online Classic",
-            "ใช้สำหรับป้องกันการลดระดับการ Enchant แหวนครบรอบ 5 ปี 1 ครั้ง ต่อการใช้ 1 ใบ",
-            "",
-            "^ff0000(ไอเท็มดังกล่าวจะถูกลบหลังจากปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570)",
-            "",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
     }
 }
