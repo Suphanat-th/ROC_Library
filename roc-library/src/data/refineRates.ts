@@ -161,10 +161,17 @@ export const eventAt = (now: Date) => REFINE_EVENTS.find((e) => e.from <= now &&
 
 /* BP equipment (GLOSSARY: BP equipment, BP type, Mysterious Medal, Refine floor): Battle Pass gear refined only at the
    event's own smith, from the Shadowed Dream Battle Pass poster (servers Baphomet and Moonlight). A Fail is a Downgrade
-   that never goes under a Refine floor; there is no Break and no Blessing. */
+   that never goes under a Refine floor; there is no Break and no Blessing. God Furnace and God Hammer (GLOSSARY) are
+   the BP smith's own items: a Furnace keeps a Fail Protected, a Hammer gives the step its God Hammer chance. */
 
 export const MEDAL_ID = 805;
 export const MEDAL_NAME = "Mysterious Medal";
+
+/** The Battle Pass God Furnace and God Hammer (the Chrono Pass and 5th Anniversary ones are other items). */
+export const FURNACE_ID = 1002796;
+export const FURNACE_NAME = "God Furnace";
+export const HAMMER_ID = 1002797;
+export const HAMMER_NAME = "God Hammer";
 
 /** One step of a BP table: the attempt from +n to +n+1. */
 export interface BpStep {
@@ -172,6 +179,10 @@ export interface BpStep {
   /** Zeny the event smith takes for the attempt (fixed by the table). */
   zeny: number;
   rate: number;
+  /** The chance with a God Hammer: the poster's own total for the step (not worked out from `rate`). */
+  hammerRate: number;
+  /** God Furnaces that keep a Fail of this attempt (0 where a Fail cannot drop: the step starts at a Refine floor). */
+  furnaces: number;
 }
 
 export interface BpTable {
@@ -183,26 +194,32 @@ export interface BpTable {
   bpLevels: { upTo: number; level: number }[];
 }
 
-const step = (medals: number, zeny: number, rate: number): BpStep => ({ medals, zeny, rate: rate / 100 });
+const step = (medals: number, zeny: number, rate: number, hammerRate: number, furnaces: number): BpStep => ({
+  medals,
+  zeny,
+  rate: rate / 100,
+  hammerRate: hammerRate / 100,
+  furnaces,
+});
 
 /** The Shadowed Dream Battle Pass table (Shadow Weapon, Boots Zodiac, Boots Infinity). */
 const SHADOWED_DREAM: BpTable = {
   steps: [
-    step(10, 100_000, 96),
-    step(15, 100_000, 96),
-    step(20, 100_000, 96),
-    step(25, 100_000, 96),
-    step(35, 100_000, 70),
-    step(45, 200_000, 60),
-    step(55, 200_000, 50),
-    step(75, 200_000, 30),
-    step(95, 200_000, 30),
-    step(115, 200_000, 25),
-    step(155, 300_000, 25),
-    step(195, 300_000, 20),
-    step(250, 300_000, 20),
-    step(250, 300_000, 14),
-    step(250, 300_000, 14),
+    step(10, 100_000, 96, 100, 0),
+    step(15, 100_000, 96, 100, 1),
+    step(20, 100_000, 96, 100, 1),
+    step(25, 100_000, 96, 100, 1),
+    step(35, 100_000, 70, 80, 0),
+    step(45, 200_000, 60, 70, 1),
+    step(55, 200_000, 50, 60, 1),
+    step(75, 200_000, 30, 40, 0),
+    step(95, 200_000, 30, 40, 1),
+    step(115, 200_000, 25, 35, 1),
+    step(155, 300_000, 25, 35, 0),
+    step(195, 300_000, 20, 30, 2),
+    step(250, 300_000, 20, 30, 2),
+    step(250, 300_000, 14, 24, 3),
+    step(250, 300_000, 14, 24, 3),
   ],
   floors: [4, 7, 10],
   bpLevels: [

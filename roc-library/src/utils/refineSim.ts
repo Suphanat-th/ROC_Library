@@ -2,7 +2,7 @@
    Blessing, Protected, Average cost, Stock to prepare). A Break does not end anything here: the simulator carries on
    from the same Refine level, as if the player had another piece at that level. A Downgrade drops one level (never
    below +0). A Fail under a Blessing is Protected: the level stays. BP equipment has its own table: a Fail is a Downgrade
-   that never goes under a Refine floor. */
+   that never goes under a Refine floor, or Protected under a God Furnace; a God Hammer raises the chance. */
 
 import {
   BLESSING_MAX,
@@ -61,6 +61,9 @@ export interface AttemptResult {
   fee: number;
   /** Blacksmith Blessings spent on it. */
   blessings: number;
+  /** God Furnaces and God Hammers spent on it (BP equipment only). */
+  furnaces: number;
+  hammers: number;
   success: boolean;
   /** What the Fail did; null on a Success. */
   fail: FailKind | null;
@@ -71,9 +74,10 @@ export function attempt(setup: RefineSetup, level: number, random = Math.random)
   const kind = kindAt(setup.plan, level);
   const blessings = blessingsAt(setup, level);
   const success = random() < successRate(setup.equipment, kind, level, setup.event);
-  if (success) return { from: level, to: level + 1, kind, medals: 0, fee: 0, blessings, success, fail: null };
+  const spent = { kind, medals: 0, fee: 0, blessings, furnaces: 0, hammers: 0 };
+  if (success) return { from: level, to: level + 1, ...spent, success, fail: null };
   const fail: FailKind = blessings > 0 ? "protected" : FAIL_OF[kind];
-  return { from: level, to: fail === "downgrade" ? Math.max(0, level - 1) : level, kind, medals: 0, fee: 0, blessings, success, fail };
+  return { from: level, to: fail === "downgrade" ? Math.max(0, level - 1) : level, ...spent, success, fail };
 }
 
 /* The refining as a chain over the levels +0 .. +target-1; reaching the target ends it. */
@@ -130,6 +134,8 @@ export interface AverageCost {
   medals: number;
   /** Zeny paid to the event smith (BP equipment). */
   fees: number;
+  furnaces: number;
+  hammers: number;
   breaks: number;
   downgrades: number;
   protected: number;
@@ -143,6 +149,8 @@ const noCost = (): AverageCost => ({
   blessings: 0,
   medals: 0,
   fees: 0,
+  furnaces: 0,
+  hammers: 0,
   breaks: 0,
   downgrades: 0,
   protected: 0,
@@ -337,25 +345,44 @@ export interface BpSetup {
   table: BpTable;
   start: number;
   target: number;
+  /** The steps (by the level they start at) on which God Furnaces and God Hammers are used. */
+  furnaceSteps: number[];
+  hammerSteps: number[];
 }
+
+/** God Furnaces one attempt from +`level` spends under this setup (0 where none is used or none is needed). */
+export const bpFurnacesAt = ({ table, furnaceSteps }: BpSetup, level: number) =>
+  furnaceSteps.includes(level) ? (table.steps[level]?.furnaces ?? 0) : 0;
+
+/** God Hammers one attempt from +`level` spends (one on each chosen step). */
+export const bpHammersAt = ({ hammerSteps }: BpSetup, level: number) => (hammerSteps.includes(level) ? 1 : 0);
+
+/** The chance of the attempt from +`level` under this setup. */
+export const bpRateAt = (setup: BpSetup, level: number) => {
+  const step = setup.table.steps[level];
+  return bpHammersAt(setup, level) > 0 ? step.hammerRate : step.rate;
+};
 
 /** One Refine attempt on BP equipment from +`level`. */
-export function bpAttempt({ table }: BpSetup, level: number, random = Math.random): AttemptResult {
-  const { medals, zeny, rate } = table.steps[level];
-  const success = random() < rate;
-  const to = success ? level + 1 : bpFailTo(table, level);
-  return { from: level, to, kind: null, medals, fee: zeny, blessings: 0, success, fail: success ? null : "downgrade" };
+export function bpAttempt(setup: BpSetup, level: number, random = Math.random): AttemptResult {
+  const { medals, zeny } = setup.table.steps[level];
+  const furnaces = bpFurnacesAt(setup, level);
+  const spent = { kind: null, medals, fee: zeny, blessings: 0, furnaces, hammers: bpHammersAt(setup, level) };
+  if (random() < bpRateAt(setup, level)) return { from: level, to: level + 1, ...spent, success: true, fail: null };
+  if (furnaces > 0) return { from: level, to: level, ...spent, success: false, fail: "protected" };
+  return { from: level, to: bpFailTo(setup.table, level), ...spent, success: false, fail: "downgrade" };
 }
 
-function bpChainOf({ table, target }: BpSetup): Chain {
-  const n = target;
+function bpChainOf(setup: BpSetup): Chain {
+  const n = setup.target;
   const levels = Array.from({ length: n }, (_, i) => i);
+  const kept = levels.map((i) => bpFurnacesAt(setup, i) > 0);
   return {
     n,
     kind: levels.map(() => null),
-    p: levels.map((i) => table.steps[i].rate),
-    fail: levels.map(() => "downgrade" as const),
-    failTo: levels.map((i) => bpFailTo(table, i)),
+    p: levels.map((i) => bpRateAt(setup, i)),
+    fail: levels.map((i) => (kept[i] ? "protected" : "downgrade")),
+    failTo: levels.map((i) => (kept[i] ? i : bpFailTo(setup.table, i))),
     cost: levels.map(() => 0),
   };
 }
@@ -367,23 +394,33 @@ export function bpAverageCost(setup: BpSetup): AverageCost {
   const chain = bpChainOf(setup);
   result.visits = visitsOf(chain, setup.start);
   result.visits.forEach((v, i) => {
-    const { medals, zeny, rate } = setup.table.steps[i];
+    const { medals, zeny } = setup.table.steps[i];
     result.attempts += v;
     result.medals += v * medals;
     result.fees += v * zeny;
-    result.downgrades += v * (1 - rate);
+    result.furnaces += v * bpFurnacesAt(setup, i);
+    result.hammers += v * bpHammersAt(setup, i);
+    if (chain.fail[i] === "protected") result.protected += v * (1 - chain.p[i]);
+    else result.downgrades += v * (1 - chain.p[i]);
   });
   return result;
 }
 
-/** How many Mysterious Medals are needed to reach the target with chance `q`. */
-export function bpMedalStock(setup: BpSetup, q: number): number | null {
+/** What a BP item stock counts per attempt from each level. */
+const BP_SPENDS = {
+  medals: (setup: BpSetup, i: number) => setup.table.steps[i].medals,
+  furnaces: bpFurnacesAt,
+  hammers: bpHammersAt,
+};
+
+/** How many Mysterious Medals, God Furnaces or God Hammers are needed to reach the target with chance `q` (null: none used). */
+export function bpStock(setup: BpSetup, what: keyof typeof BP_SPENDS, q: number): number | null {
   if (setup.start >= setup.target) return null;
   const chain = bpChainOf(setup);
   return quantile(
     chain,
     setup.start,
-    setup.table.steps.slice(0, chain.n).map((s) => s.medals),
+    Array.from({ length: chain.n }, (_, i) => BP_SPENDS[what](setup, i)),
     q,
   );
 }

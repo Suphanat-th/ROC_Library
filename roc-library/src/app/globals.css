@@ -1,6 +1,18 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+/* Tailwind v4 leaves buttons with the default arrow: anything that can be pressed shows the pointing hand. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary,
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+}
+
 @plugin "daisyui/theme" {
   name: "roc-light";
   default: true;

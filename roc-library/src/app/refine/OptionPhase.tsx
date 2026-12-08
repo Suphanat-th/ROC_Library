@@ -13,9 +13,11 @@ import {
   OPTION_NEEDS,
   RESET_ZENY,
   SPECIAL_EFFECTS,
+  SPECIAL_ICON,
   SPECIAL_NAME,
   STONE_ORES,
   STONE_TRADE,
+  optionIconId,
   optionName,
   optionTitle,
   type OptionKind,
@@ -124,6 +126,67 @@ const heldName = (slot: OptionSlot, held: OptionNow) => {
 };
 
 const levelOf = (slot: OptionSlot, held: OptionNow) => (slot === 2 ? held.special : held.rolled[slot].level);
+
+/** The icon of what a slot holds now (none while empty). */
+const heldIcon = (slot: OptionSlot, held: OptionNow) => {
+  if (slot === 2) return held.special > 0 ? itemPicture(SPECIAL_ICON) : null;
+  const s = held.rolled[slot];
+  return s.kind && s.level > 0 ? itemPicture(optionIconId(s.kind, s.level)) : null;
+};
+
+/** An option's game icon (24 px), or an empty socket. */
+function OptionIcon({ src, className = "h-6 w-6" }: { src: string | null; className?: string }) {
+  if (!src) return <span aria-hidden className={`${className} shrink-0 rounded-full border border-dashed border-current opacity-30`} />;
+  // eslint-disable-next-line @next/next/no-img-element -- the game's 24 px item icon
+  return <img src={src} alt="" className={`${className} shrink-0 [image-rendering:pixelated]`} />;
+}
+
+/** The six options (and "any") as buttons with their icons. */
+function KindPicker({
+  value,
+  onChange,
+  label,
+}: {
+  value: OptionKind | "any";
+  onChange: (kind: OptionKind | "any") => void;
+  label: string;
+}) {
+  const choices: { id: OptionKind | "any"; name: string }[] = [
+    { id: "any", name: "อะไรก็ได้" },
+    ...OPTION_KINDS.map((k) => ({ id: k.id, name: optionTitle(k.id) })),
+  ];
+  return (
+    <div role="radiogroup" aria-label={label} className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+      {choices.map((c) => {
+        const chosen = c.id === value;
+        return (
+          <button
+            key={c.id}
+            type="button"
+            role="radio"
+            aria-checked={chosen}
+            onClick={() => onChange(c.id)}
+            className={`flex min-w-0 items-center gap-1.5 rounded-lg border-2 px-2 py-1.5 text-left text-xs leading-tight transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+              chosen ? "border-primary bg-primary/10 font-semibold" : "border-base-300 hover:border-primary/50"
+            }`}
+          >
+            {c.id === "any" ? (
+              <span
+                aria-hidden
+                className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-base-300 text-sm font-bold text-base-content/70"
+              >
+                ?
+              </span>
+            ) : (
+              <OptionIcon src={itemPicture(optionIconId(c.id))} />
+            )}
+            <span className="min-w-0">{c.name}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 /** Short and long names of a step, for the chart and the chances. */
 export const stepLabel = (ladder: OptionLadder, i: number): RowLabel => {
@@ -236,6 +299,11 @@ export function useOptionPhase(zenyOf: (name: string) => number, onChange: (ladd
     const level = levelOf(slot, current.held);
     return `ช่อง ${slot} · ${level > 0 ? `Lv${level}` : "ว่าง"}`;
   };
+  /** The icon beside the anvil's words: what the slot being worked holds. */
+  const chipIconOf = (current: OptionRun) => {
+    const slot = ladder.steps[current.pos]?.slot ?? ladder.slots[ladder.slots.length - 1].slot;
+    return heldIcon(slot, current.held) ?? undefined;
+  };
 
   const change = (nextPlan: OptionPlan, nextNow: OptionNow) => {
     setPlan(nextPlan);
@@ -266,6 +334,7 @@ export function useOptionPhase(zenyOf: (name: string) => number, onChange: (ladd
     noteOf,
     resultOf,
     chipOf,
+    chipIconOf,
     change,
   };
 }
@@ -410,7 +479,10 @@ export function OptionPlanFields({
                 slot === 2 ? (
                   <li key={slot} className="rounded-xl border border-base-300 p-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold">ช่อง 2 · {SPECIAL_NAME}</span>
+                      <span className="flex items-center gap-1.5 text-sm font-semibold">
+                        <OptionIcon src={itemPicture(SPECIAL_ICON)} />
+                        ช่อง 2 · {SPECIAL_NAME}
+                      </span>
                       <label className="ml-auto flex items-center gap-2 text-sm">
                         ถึง
                         <select
@@ -431,20 +503,7 @@ export function OptionPlanFields({
                 ) : (
                   <li key={slot} className="rounded-xl border border-base-300 p-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold">ช่อง {slot}</span>
-                      <select
-                        aria-label={`Option ช่อง ${slot}`}
-                        className="select select-bordered select-sm min-w-0 flex-1"
-                        value={plan.goals[slot].kind}
-                        onChange={(e) => setGoal(slot, { kind: e.target.value as OptionKind | "any" })}
-                      >
-                        <option value="any">อะไรก็ได้</option>
-                        {OPTION_KINDS.map((k) => (
-                          <option key={k.id} value={k.id}>
-                            {optionTitle(k.id)}
-                          </option>
-                        ))}
-                      </select>
+                      <span className="flex-1 text-sm font-semibold">ช่อง {slot}</span>
                       {slot === plan.through ? (
                         <select
                           aria-label={`Lv ที่ต้องการ ช่อง ${slot}`}
@@ -464,7 +523,8 @@ export function OptionPlanFields({
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-base-content/70">
+                    <KindPicker label={`Option ช่อง ${slot}`} value={plan.goals[slot].kind} onChange={(kind) => setGoal(slot, { kind })} />
+                    <p className="mt-1.5 text-xs text-base-content/70">
                       {plan.goals[slot].kind === "any"
                         ? `สุ่มได้อะไรก็เก็บไว้ แล้วอัปถึง Lv${target}`
                         : `ได้ ${optionName(plan.goals[slot].kind as OptionKind, target)} · สุ่มไม่ตรงต้อง Reset (${millions(RESET_ZENY[slot])}M) แล้วสุ่มใหม่`}
@@ -488,6 +548,7 @@ export function OptionPlanFields({
                 return (
                   <li key={slot} className={`flex flex-wrap items-center gap-2 ${locked ? "opacity-50" : ""}`}>
                     <span className="w-14 text-sm font-semibold">ช่อง {slot}</span>
+                    <OptionIcon src={locked ? null : heldIcon(slot, now)} className="h-6 w-6 text-base-content" />
                     {slot === 2 ? (
                       <select
                         aria-label="ตอนนี้ ช่อง 2"
@@ -534,7 +595,7 @@ export function OptionPlanFields({
                         </select>
                       </>
                     )}
-                    {locked && <span className="w-full pl-16 text-xs text-base-content/60">ใส่ได้เมื่อช่องก่อนหน้าครบ</span>}
+                    {locked && <span className="w-full pl-24 text-xs text-base-content/60">ใส่ได้เมื่อช่องก่อนหน้าครบ</span>}
                   </li>
                 );
               })}
@@ -580,7 +641,6 @@ export function OptionPlanFields({
               label: stepLabel(opt.ladder, i).short,
               rate: opt.ladder.p[i],
               material: `${opt.ore.name} ×${s.cost.stones * STONE_TRADE} · Medal ×${s.cost.medals}`,
-              blessings: 0,
             }))}
             showMaterial
           />
@@ -595,7 +655,7 @@ export function SlotLadder({ opt, working }: { opt: OptionPhase; working: boolea
   const held = opt.run.held;
   const current = working ? (opt.ladder.steps[opt.run.pos]?.slot ?? null) : null;
   return (
-    <div className="flex items-center gap-3 border-t border-white/5 bg-black/20 px-3 py-2.5 sm:px-5 lg:min-w-0 lg:flex-[2] lg:border-l lg:border-t-0 lg:border-white/10">
+    <div className="flex items-center gap-3 border-t border-white/5 bg-black/20 px-3 py-2.5 sm:px-5">
       <StageTag>Options</StageTag>
       <ol className="grid min-w-0 flex-1 gap-2 sm:auto-cols-fr sm:grid-flow-col" aria-label="ช่อง Options">
         {targetsOf(opt.plan).map(({ slot, target }) => {
@@ -613,6 +673,7 @@ export function SlotLadder({ opt, working }: { opt: OptionPhase; working: boolea
               >
                 ช่อง {slot}
               </span>
+              <OptionIcon src={heldIcon(slot, held)} className="h-5 w-5 text-stone-400" />
               <span className="min-w-0 flex-1 truncate text-xs text-stone-300">{heldName(slot, held)}</span>
               <span className="flex shrink-0 gap-0.5" aria-label={`Lv${level} จากเป้า Lv${target}`}>
                 {levels(1, MAX_OPTION_LEVEL).map((l) => (

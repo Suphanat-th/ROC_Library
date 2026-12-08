@@ -389,7 +389,7 @@ An item (BSB on the page) spent beside the Refine material that keeps a Fail fro
 _Avoid_: Protection, anti-break, กันแตก (in code)
 
 **Protected**:
-A Fail that a Blacksmith Blessing kept: the equipment stays at the same Refine level. Counted apart from Break and Downgrade.
+A Fail that a Blacksmith Blessing or a God Furnace kept: the equipment stays at the same Refine level. Counted apart from Break and Downgrade.
 _Avoid_: Safe fail, saved
 
 **Downgrade**:
@@ -411,6 +411,14 @@ _Avoid_: Medal coin, BP ore
 **Refine floor**:
 A Refine level BP equipment cannot fall under once it has reached it (+4, +7 and +10 in the Shadowed Dream table): a Fail there leaves it where it is.
 _Avoid_: Safe level, checkpoint
+
+**God Furnace**:
+An item spent beside the Mysterious Medals that keeps a Fail on BP equipment from dropping a level, making it Protected. Each step takes its own number of them (none on the steps that start at a Refine floor, where a Fail cannot drop anyway), spent whether the attempt succeeds or fails. In the simulator the player chooses it step by step.
+_Avoid_: BP protection, กันแตก (in code)
+
+**God Hammer**:
+An item spent beside the Mysterious Medals that gives a BP attempt the step's God Hammer chance, the event table's own total for that step (in the Shadowed Dream table it is 10 points above the usual chance, never above 100%). One is spent on each attempt, whether it succeeds or fails. In the simulator the player chooses it step by step, together with or apart from the God Furnace.
+_Avoid_: Rate up, BP hammer
 
 **BP option**:
 Enchanting a pair of BP shoes (for now Boots Zodiac only) at the event's Enchant Machine: filling Option slots 4, 3 and 2 in that order, each slot raised to its highest level before the next can be started. It needs the shoes at +9 or higher, so in the simulator it follows refining in the same run (refine to the target, then the options), while its summary is kept apart from refining's.

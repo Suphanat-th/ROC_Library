@@ -4,6 +4,7 @@ import { Calculator, Check, Coins, PartyPopper, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import LevelChart, { ChartPanel, type LevelRow } from "./components/LevelChart";
 import ModeTabs, { type Tool } from "./components/ModeTabs";
+import BpStepPicker from "./components/BpStepPicker";
 import {
   OptionEstimate,
   OptionPlanFields,
@@ -27,6 +28,7 @@ import {
   CHUNK,
   HudStat,
   ItemFrame,
+  ItemSwitch,
   LOG_SIZE,
   MILLION,
   MoneyInput,
@@ -68,6 +70,10 @@ import {
   materialName,
   MEDAL_ID,
   MEDAL_NAME,
+  FURNACE_ID,
+  FURNACE_NAME,
+  HAMMER_ID,
+  HAMMER_NAME,
   bpType,
   successRate,
   type Equipment,
@@ -80,7 +86,10 @@ import {
   blessingsAt,
   bpAttempt,
   bpAverageCost,
-  bpMedalStock,
+  bpFurnacesAt,
+  bpHammersAt,
+  bpRateAt,
+  bpStock,
   emptyTally,
   kindAt,
   kindsUsed,
@@ -114,12 +123,15 @@ interface Run {
   /** Mysterious Medals and event-smith Zeny spent (BP equipment). */
   medals: number;
   fees: number;
+  /** God Furnaces and God Hammers spent (BP equipment). */
+  furnaces: number;
+  hammers: number;
   /** Attempts made from each level, by outcome. */
   perLevel: Outcomes[];
 }
 
 /** What is paid for: a run so far, or the average. */
-type Cost = Pick<Run, "attempts" | "blessings" | "byKind" | "medals" | "fees">;
+type Cost = Pick<Run, "attempts" | "blessings" | "byKind" | "medals" | "fees" | "furnaces" | "hammers">;
 
 /** One line of the log: a Refine attempt, or a step of the BP options that follow it. */
 type LogEntry = ({ part: "refine" } & AttemptResult & { n: number }) | ({ part: "option" } & OptionAttempt & { n: number });
@@ -137,6 +149,8 @@ const freshRun = (level: number): Run => ({
   byKind: emptyTally(),
   medals: 0,
   fees: 0,
+  furnaces: 0,
+  hammers: 0,
   perLevel: Array.from({ length: MAX_LEVEL }, noOutcomes),
 });
 
@@ -155,6 +169,8 @@ const addTo = (run: Run, r: AttemptResult): Run => {
     byKind: r.kind ? { ...run.byKind, [r.kind]: run.byKind[r.kind] + 1 } : run.byKind,
     medals: run.medals + r.medals,
     fees: run.fees + r.fee,
+    furnaces: run.furnaces + r.furnaces,
+    hammers: run.hammers + r.hammers,
     perLevel,
   };
 };
@@ -229,6 +245,9 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const [eventOn, setEventOn] = useState(eventNow);
   const [blessingOn, setBlessingOn] = useState(false);
   const [blessingFrom, setBlessingFrom] = useState(BLESSING_MIN);
+  /** The BP steps (by the level they start at) given a God Furnace or a God Hammer. */
+  const [furnaceSteps, setFurnaceSteps] = useState<number[]>([]);
+  const [hammerSteps, setHammerSteps] = useState<number[]>([]);
 
   const { prices, rate, unitOf, zenyOf, savePrice, saveUnit, saveRate, focusRate } = pricing;
   const { soundOn, play, switchSound } = sound;
@@ -281,7 +300,15 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const phaseOf = (r: Run, o: OptionRun) => (r.level < target ? "refine" : optionsLive && o.pos < opt.total ? "option" : "done");
   const phase = phaseOf(run, opt.run);
   const bpKind = bpType(bpTypeId);
-  const bpSetup: BpSetup = { table: bpKind.table, start, target };
+  const bpSetup: BpSetup = {
+    table: bpKind.table,
+    start,
+    target,
+    furnaceSteps: bp ? furnaceSteps : [],
+    hammerSteps: bp ? hammerSteps : [],
+  };
+  const furnaceUsed = bp && levels(start, target - 1).some((l) => bpFurnacesAt(bpSetup, l) > 0);
+  const hammerUsed = bp && levels(start, target - 1).some((l) => bpHammersAt(bpSetup, l) > 0);
   const used = bp ? [] : kindsUsed(setup);
   const blessingUsed = !bp && levels(start, target - 1).some((l) => blessingsAt(setup, l) > 0);
   /** What the totals spend on: each used item with its Zeny price, then the fee per attempt. */
@@ -297,6 +324,12 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   }[] = bp
     ? [
         { name: MEDAL_NAME, icon: itemPicture(MEDAL_ID), unit: "ชิ้น", each: zenyOf(MEDAL_NAME), of: (c: Cost) => c.medals },
+        ...(furnaceUsed || run.furnaces > 0
+          ? [{ name: FURNACE_NAME, icon: itemPicture(FURNACE_ID), unit: "ชิ้น", each: zenyOf(FURNACE_NAME), of: (c: Cost) => c.furnaces }]
+          : []),
+        ...(hammerUsed || run.hammers > 0
+          ? [{ name: HAMMER_NAME, icon: itemPicture(HAMMER_ID), unit: "ชิ้น", each: zenyOf(HAMMER_NAME), of: (c: Cost) => c.hammers }]
+          : []),
         { name: "ค่าตี", icon: null, unit: "ครั้ง", each: 1, of: (c: Cost) => c.fees, shown: (c: Cost) => c.attempts },
       ]
     : [
@@ -320,7 +353,20 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const avgZeny = zenyFor(avg);
   // Stock to prepare is the slow part (a long plan walks hundreds of thousands of totals): worked out once per plan,
   // not again on every attempt of a run.
-  const planKey = JSON.stringify([mode, bpTypeId, equipment, start, target, eventOn, blessingOn, blessingFrom, firstKind, plan]);
+  const planKey = JSON.stringify([
+    mode,
+    bpTypeId,
+    equipment,
+    start,
+    target,
+    eventOn,
+    blessingOn,
+    blessingFrom,
+    firstKind,
+    plan,
+    [...bpSetup.furnaceSteps].sort((a, b) => a - b),
+    [...bpSetup.hammerSteps].sort((a, b) => a - b),
+  ]);
   const stock = remembered(planKey, () => [
     ...(bp
       ? [
@@ -328,9 +374,31 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             key: "medal",
             name: MEDAL_NAME,
             picture: itemPicture(MEDAL_ID, true),
-            q50: bpMedalStock(bpSetup, 0.5),
-            q90: bpMedalStock(bpSetup, 0.9),
+            q50: bpStock(bpSetup, "medals", 0.5),
+            q90: bpStock(bpSetup, "medals", 0.9),
           },
+          ...(furnaceUsed
+            ? [
+                {
+                  key: "furnace",
+                  name: FURNACE_NAME,
+                  picture: itemPicture(FURNACE_ID, true),
+                  q50: bpStock(bpSetup, "furnaces", 0.5),
+                  q90: bpStock(bpSetup, "furnaces", 0.9),
+                },
+              ]
+            : []),
+          ...(hammerUsed
+            ? [
+                {
+                  key: "hammer",
+                  name: HAMMER_NAME,
+                  picture: itemPicture(HAMMER_ID, true),
+                  q50: bpStock(bpSetup, "hammers", 0.5),
+                  q90: bpStock(bpSetup, "hammers", 0.9),
+                },
+              ]
+            : []),
         ]
       : []),
     ...used.map((kind) => ({
@@ -363,6 +431,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const noteOf = (r: AttemptResult) => {
     if (!r.kind) {
       if (r.success) return `+${r.from} → +${r.to} · Medal ${r.medals}`;
+      if (r.fail === "protected") return `Furnace กันไว้ที่ +${r.from} · ใช้ ${r.furnaces}`;
       return r.to === r.from ? `พลาดที่ +${r.from} · ไม่ต่ำกว่า +${r.from}` : `Downgrade +${r.from} → +${r.to}`;
     }
     const name = materialName(r.kind, equipment);
@@ -514,12 +583,10 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
 
   // The step the smith is on now: its chance, and the Blessings it would spend.
   const nowRate =
-    run.level >= target
-      ? null
-      : bp
-        ? bpKind.table.steps[run.level].rate
-        : successRate(equipment, kindAt(plan, run.level), run.level, eventOn);
+    run.level >= target ? null : bp ? bpRateAt(bpSetup, run.level) : successRate(equipment, kindAt(plan, run.level), run.level, eventOn);
   const nowBlessings = run.level >= target || bp ? 0 : blessingsAt(setup, run.level);
+  const nowFurnaces = run.level >= target || !bp ? 0 : bpFurnacesAt(bpSetup, run.level);
+  const nowHammer = run.level < target && bp && bpHammersAt(bpSetup, run.level) > 0;
   const optNow = phase === "option" ? optionNow(opt) : null;
 
   const equipmentName = bp ? bpKind.name : (EQUIPMENT.find((e) => e.id === equipment)?.name ?? "");
@@ -527,7 +594,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const unblessed = levels(start, target - 1).filter((l) => blessingsAt(setup, l) === 0);
   const breaksUsed = (!bp && unblessed.some((l) => FAIL_OF[kindAt(plan, l)] === "break")) || run.breaks > 0;
   const downgradesUsed = bp || unblessed.some((l) => FAIL_OF[kindAt(plan, l)] === "downgrade") || run.downgrades > 0;
-  const protectedUsed = !bp && (blessingUsed || run.protected > 0);
+  const protectedUsed = blessingUsed || furnaceUsed || run.protected > 0;
 
   // The levels the chart shows: the run's, and any lower one a Downgrade reached.
   const lowest = Math.min(start, ...run.perLevel.map((o, l) => (o.success + o.break + o.downgrade + o.protected > 0 ? l : MAX_LEVEL)));
@@ -577,10 +644,11 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             target={phase === "refine" ? target : 1}
             smith={bp ? "elder" : "young"}
             chipText={chipText}
-            words={bp ? { protected: "Reroll" } : undefined}
+            chipIcon={showOptions ? opt.chipIconOf(opt.run) : undefined}
+            words={showOptions ? { protected: "Reroll" } : undefined}
           />
 
-          <div className="order-first flex items-center justify-between gap-3 bg-black/40 px-3 py-2 sm:absolute sm:left-5 sm:top-5 sm:order-none sm:block sm:max-w-[60%] sm:rounded-xl sm:bg-black/45 sm:px-4 sm:py-3 sm:backdrop-blur-sm">
+          <div className="order-first flex items-center justify-between gap-3 bg-black/40 px-3 py-2 sm:absolute sm:left-5 sm:top-5 sm:order-none sm:block sm:max-w-[19rem] sm:rounded-xl sm:bg-black/55 sm:px-4 sm:py-3">
             <div>
               <p className="text-xs text-stone-300 sm:text-sm">
                 {equipmentName}
@@ -593,7 +661,15 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                   +{start} <span className="text-amber-300/80">→</span> +{target}
                 </p>
               )}
-              {showOptions && <p className="mt-1 hidden text-xs text-stone-300 sm:block">{goalText(opt.plan)}</p>}
+              {showOptions && (
+                <ul className="mt-1 hidden text-xs leading-snug text-stone-300 sm:block">
+                  {goalText(opt.plan)
+                    .split(" · ")
+                    .map((g) => (
+                      <li key={g}>{g}</li>
+                    ))}
+                </ul>
+              )}
               <p className={`mt-1 hidden items-center gap-1 text-xs text-stone-300 ${showOptions || bp ? "" : "sm:flex"}`}>
                 {bp && (
                   // eslint-disable-next-line @next/next/no-img-element -- the game's 24 px item icon
@@ -637,6 +713,8 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                     <span className="text-xs text-stone-300 sm:text-sm">โอกาสขึ้น +{run.level + 1}</span>
                     <span className="text-lg font-bold tabular-nums text-amber-300 sm:text-3xl">{percent(nowRate)}</span>
                     {nowBlessings > 0 && <span className="rounded bg-sky-400/20 px-1.5 text-xs text-sky-200">BSB ×{nowBlessings}</span>}
+                    {nowFurnaces > 0 && <span className="rounded bg-sky-400/20 px-1.5 text-xs text-sky-200">Furnace ×{nowFurnaces}</span>}
+                    {nowHammer && <span className="rounded bg-emerald-400/20 px-1.5 text-xs text-emerald-200">Hammer</span>}
                   </>
                 )}
               </p>
@@ -661,7 +739,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
         </div>
 
         {/* The run's route along the forge's foot: the levels, then (BP options) the slots; one row on a wide screen */}
-        <div className={optionsLive ? "lg:flex" : ""}>
+        <div>
           {start < target && <LevelLadder start={start} target={target} level={run.level} stage={optionsLive ? "ตีบวก" : undefined} />}
           {optionsLive && <SlotLadder opt={opt} working={phase === "option"} />}
         </div>
@@ -738,6 +816,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                         <li>
                           พลาดลด 1 ขั้น ไม่แตก ไม่ต่ำกว่า{" "}
                           <b className="text-base-content">{bpKind.table.floors.map((f) => `+${f}`).join(", ")}</b> · ใช้ใบการันตีและ BSB ไม่ได้
+                          ใช้ {FURNACE_NAME} กับ {HAMMER_NAME} แทน
                         </li>
                       </ul>
                     </div>
@@ -798,15 +877,6 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                     .map((b, i, all) => `${i === 0 ? `ตีถึง +${b.upTo}` : `+${all[i - 1].upTo + 1} ถึง +${b.upTo}`} ใช้ ${b.level} ขึ้นไป`)
                     .join(" · ")}
                 </p>
-                <OddsLadder
-                  rows={levels(start, target - 1).map((l) => ({
-                    to: l + 1,
-                    rate: bpKind.table.steps[l].rate,
-                    material: `Medal ×${bpKind.table.steps[l].medals}`,
-                    blessings: 0,
-                  }))}
-                  showMaterial
-                />
               </>
             )}
           </Step>
@@ -898,54 +968,18 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
               </Step>
 
               <Step n={4} title="กันแตก (BSB)">
-                <div className="flex items-start gap-3 rounded-xl border border-base-300 p-3">
-                  <ItemFrame src={itemPicture(BLESSING_ID, true)} alt={BLESSING_NAME} />
-                  <div className="min-w-0 flex-1">
-                    <label className="flex cursor-pointer items-center gap-3">
-                      <input
-                        type="checkbox"
-                        className="toggle toggle-info toggle-sm"
-                        checked={blessingOn}
-                        onChange={(e) => setBlessingOn(e.target.checked)}
-                      />
-                      <span className="text-sm font-semibold">ใช้ {BLESSING_NAME}</span>
-                    </label>
-                    <p className="mt-1 text-xs text-base-content/70">
-                      ตีพลาดแล้วไม่แตก ไม่ลดขั้น ใช้ได้ตอนตีจาก +{BLESSING_MIN} ถึง +{BLESSING_MAX}
-                    </p>
-                    {blessingOn && (
-                      <label className="mt-2 flex items-center gap-2 text-sm">
-                        เริ่มใช้ตั้งแต่
-                        <select
-                          className="select select-bordered select-sm w-20 px-2"
-                          value={blessingFrom}
-                          onChange={(e) => setBlessingFrom(Number(e.target.value))}
-                        >
-                          {levels(BLESSING_MIN, BLESSING_MAX).map((l) => (
-                            <option key={l} value={l}>
-                              +{l}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    )}
-                    <p className="mt-2 flex flex-wrap gap-1 text-[0.7rem] tabular-nums text-base-content/70">
-                      {levels(BLESSING_MIN, BLESSING_MAX).map((l) => (
-                        <span
-                          key={l}
-                          className={`rounded px-1.5 py-0.5 ${blessingOn && l >= blessingFrom ? "bg-info/15 text-base-content" : "bg-base-200"}`}
-                        >
-                          +{l} ×{blessingCost(l)}
-                        </span>
-                      ))}
-                    </p>
-                    {blessingOn && !blessingUsed && (
-                      <p className="mt-2 text-xs text-warning">
-                        ช่วง +{start} → +{target} ไม่มีขั้นที่ใช้ BSB ได้
-                      </p>
-                    )}
-                  </div>
-                </div>
+                <ItemSwitch
+                  picture={itemPicture(BLESSING_ID, true)}
+                  name={BLESSING_NAME}
+                  on={blessingOn}
+                  onOn={setBlessingOn}
+                  from={blessingFrom}
+                  onFrom={setBlessingFrom}
+                  fromLevels={levels(BLESSING_MIN, BLESSING_MAX)}
+                  note={`ตีพลาดแล้วไม่แตก ไม่ลดขั้น ใช้ได้ตอนตีจาก +${BLESSING_MIN} ถึง +${BLESSING_MAX}`}
+                  spends={levels(BLESSING_MIN, BLESSING_MAX).map((l) => ({ level: l, text: `×${blessingCost(l)}` }))}
+                  warning={blessingUsed ? undefined : `ช่วง +${start} → +${target} ไม่มีขั้นที่ใช้ BSB ได้`}
+                />
 
                 <OddsLadder
                   rows={levels(start, target - 1).map((l) => {
@@ -954,7 +988,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                       to: l + 1,
                       rate: successRate(equipment, kind, l, eventOn),
                       material: materialName(kind, equipment),
-                      blessings: blessingsAt(setup, l),
+                      extras: blessingsAt(setup, l) > 0 ? [`BSB ×${blessingsAt(setup, l)}`] : [],
                     };
                   })}
                   showMaterial={plan.length > 1}
@@ -963,9 +997,29 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             </>
           )}
 
-          {bp && <OptionPlanFields opt={opt} n={3} refineTarget={target} onEnabled={switchOptions} />}
+          {bp && (
+            <Step n={3} title="กันตกและเพิ่มโอกาส">
+              {start < target ? (
+                <BpStepPicker
+                  table={bpKind.table}
+                  steps={levels(start, target - 1)}
+                  furnaceSteps={furnaceSteps}
+                  hammerSteps={hammerSteps}
+                  onChange={(f, h) => {
+                    setFurnaceSteps(f);
+                    setHammerSteps(h);
+                    reset();
+                  }}
+                />
+              ) : (
+                <p className="text-sm text-base-content/60">แผนนี้ไม่ได้ตีบวก ทำ Options อย่างเดียว</p>
+              )}
+            </Step>
+          )}
 
-          <Step n={bp ? 4 : 5} title="ราคา">
+          {bp && <OptionPlanFields opt={opt} n={4} refineTarget={target} onEnabled={switchOptions} />}
+
+          <Step n={5} title="ราคา">
             <div className="space-y-2">
               <label className="mb-3 flex items-center gap-2 rounded-box bg-base-200 px-3 py-2">
                 <span className="min-w-0 flex-1 text-sm font-semibold">เรท บาท / 1M Zeny</span>
@@ -974,6 +1028,8 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
               </label>
               {[
                 ...(bp ? [{ name: MEDAL_NAME, icon: itemPicture(MEDAL_ID) }] : []),
+                ...(furnaceUsed ? [{ name: FURNACE_NAME, icon: itemPicture(FURNACE_ID) }] : []),
+                ...(hammerUsed ? [{ name: HAMMER_NAME, icon: itemPicture(HAMMER_ID) }] : []),
                 ...(optionsLive ? [{ name: opt.ore.name, icon: itemPicture(opt.ore.item) }] : []),
                 ...used.map((k) => ({ name: materialName(k, equipment), icon: itemPicture(materialId(k, equipment)) })),
                 ...(blessingUsed ? [{ name: BLESSING_NAME, icon: itemPicture(BLESSING_ID) }] : []),
@@ -1173,6 +1229,15 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                   </dd>
                 </div>
               )}
+              {protectedUsed && (
+                <div>
+                  <dt className="text-xs text-base-content/60">เฉลี่ย Protected</dt>
+                  <dd>
+                    <Approx />
+                    {average(avg.protected)} ครั้ง
+                  </dd>
+                </div>
+              )}
               {blessingUsed && (
                 <div>
                   <dt className="text-xs text-base-content/60">เฉลี่ย BSB</dt>
@@ -1285,6 +1350,8 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                       <span className="truncate text-xs text-base-content/60">
                         {e.kind ? materialName(e.kind, equipment) : `Medal ×${e.medals}`}
                         {e.blessings > 0 && ` + BSB ×${e.blessings}`}
+                        {e.furnaces > 0 && ` + Furnace ×${e.furnaces}`}
+                        {e.hammers > 0 && " + Hammer"}
                       </span>
                     </li>
                   ),
@@ -1299,7 +1366,13 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
         // One Forge log for the BP run: refining, then the options
         <ChartPanel label="บันทึกเตา ตีบวกและ Options">
           {start < target && (
-            <LevelChart embedded rows={chartRows} shown={chartShown} current={allAttempts > 0 && phase === "refine" ? run.level : null} />
+            <LevelChart
+              embedded
+              rows={chartRows}
+              shown={chartShown}
+              names={{ protected: "Protected (Furnace)" }}
+              current={allAttempts > 0 && phase === "refine" ? run.level : null}
+            />
           )}
           <LevelChart
             embedded
@@ -1312,7 +1385,12 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
           />
         </ChartPanel>
       ) : (
-        <LevelChart rows={chartRows} shown={chartShown} current={allAttempts > 0 && phase === "refine" ? run.level : null} />
+        <LevelChart
+          rows={chartRows}
+          shown={chartShown}
+          names={bp ? { protected: "Protected (Furnace)" } : undefined}
+          current={allAttempts > 0 && phase === "refine" ? run.level : null}
+        />
       )}
     </>
   );
@@ -1399,7 +1477,7 @@ function MaterialPicker({
 function LevelLadder({ start, target, level, stage }: { start: number; target: number; level: number; stage?: string }) {
   const low = Math.min(start, level);
   return (
-    <div className={`flex items-center gap-3 bg-black/20 px-3 py-2.5 sm:px-5 ${stage ? "lg:min-w-0 lg:flex-[3]" : ""}`}>
+    <div className="flex items-center gap-3 bg-black/20 px-3 py-2.5 sm:px-5">
       {stage && <StageTag>{stage}</StageTag>}
       <ol className="flex min-w-0 flex-1 gap-1 sm:gap-1.5" aria-label={`ขั้นปัจจุบัน +${level} จากเป้า +${target}`}>
         {levels(low, target).map((l) => {

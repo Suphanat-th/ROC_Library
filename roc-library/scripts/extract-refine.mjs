@@ -22,7 +22,10 @@ const ITEMS_OUT = path.join(ROOT, "public/assets/images/refine/items");
 
 /** The Refine materials and the Blacksmith Blessing (keep in step with ITEM_IDS in src/data/refineRates.ts). */
 // Refine materials, the Blacksmith Blessing, then BP: Mysterious Medal and one picture per BP type.
-const ITEMS = [984, 985, 6240, 6241, 7619, 7620, 6225, 6226, 6635, 805, 24019, 470471, 470357, 1003307];
+// Then God Furnace and God Hammer (Battle Pass ones, used at Berlin Blacksmith).
+const ITEMS = [984, 985, 6240, 6241, 7619, 7620, 6225, 6226, 6635, 805, 24019, 470471, 470357, 1003307, 1002796, 1002797];
+/** Items only the icon is taken from: the BP options (keep in step with OPTION_ICON_IDS in src/data/bpOptions.ts). */
+const ICONS_ONLY = [4832, 4811, 311389, 4815, 4869, 4807, 4863, 312438];
 
 const SOUNDS = [
   ["data/wav/effect/refine/bs_refine_1.wav", "strike.wav"],
@@ -70,4 +73,10 @@ for (const id of ITEMS) {
   await picture("collection", resource).webp({ lossless: true }).toFile(path.join(ITEMS_OUT, `${id}.webp`));
   await picture("item", resource).png().toFile(path.join(ITEMS_OUT, `${id}-icon.png`));
   console.log(`${id}  ${table[id].identifiedDisplayName}`);
+}
+for (const id of ICONS_ONLY) {
+  const resource = table[id]?.identifiedResourceName;
+  if (!resource) throw new Error(`Item ${id} is not in iteminfo`);
+  await picture("item", resource).png().toFile(path.join(ITEMS_OUT, `${id}-icon.png`));
+  console.log(`${id}  ${table[id].identifiedDisplayName} (icon)`);
 }

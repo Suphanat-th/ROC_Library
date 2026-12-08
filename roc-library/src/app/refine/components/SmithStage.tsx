@@ -88,6 +88,7 @@ export default function SmithStage({
   target,
   smith: who = "young",
   chipText,
+  chipIcon,
   words = {},
 }: {
   control: React.RefObject<StageControl | null>;
@@ -96,6 +97,8 @@ export default function SmithStage({
   smith?: SmithId;
   /** What the anvil shows in place of the Refine level (BP options: "ช่อง 4 · Lv3"). */
   chipText?: string;
+  /** A small game icon shown before `chipText` (the option the slot holds). */
+  chipIcon?: string;
   /** Words shown in place of the usual ones, by outcome. */
   words?: Partial<Record<Result, string>>;
 }) {
@@ -333,7 +336,7 @@ export default function SmithStage({
           {/* The Refine level, on the front of the anvil */}
           <span
             ref={chip}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border px-2.5 py-0.5 font-black ${chipText ? "text-base sm:text-xl lg:text-2xl" : "text-xl sm:text-2xl lg:text-3xl"} tabular-nums tracking-wide shadow-lg backdrop-blur-sm ${
+            className={`absolute w-max -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border px-2.5 py-0.5 font-black ${chipText ? "text-base sm:text-xl lg:text-2xl" : "text-xl sm:text-2xl lg:text-3xl"} tabular-nums tracking-wide shadow-lg backdrop-blur-sm ${
               reached
                 ? "border-emerald-300 bg-emerald-500/30 text-emerald-100 shadow-emerald-400/40"
                 : "border-amber-300/70 bg-black/45 text-amber-100 shadow-amber-500/30"
@@ -343,6 +346,14 @@ export default function SmithStage({
               top: `${look.level.y * 100}%`,
             }}
           >
+            {chipText && chipIcon && (
+              // eslint-disable-next-line @next/next/no-img-element -- the game's 24 px item icon
+              <img
+                src={chipIcon}
+                alt=""
+                className="mr-1.5 inline-block h-5 w-5 align-[-0.15em] [image-rendering:pixelated] sm:h-6 sm:w-6"
+              />
+            )}
             {chipText ?? `+${level}`}
           </span>
         </div>

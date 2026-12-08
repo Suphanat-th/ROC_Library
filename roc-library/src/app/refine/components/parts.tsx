@@ -330,7 +330,8 @@ export function OddsLadder({
     label?: string;
     rate: number;
     material: string;
-    blessings: number;
+    /** What else the attempt spends, written on its bar ("BSB ×4", "Furnace ×2"). */
+    extras?: string[];
   }[];
   showMaterial: boolean;
 }) {
@@ -348,9 +349,9 @@ export function OddsLadder({
               className={`absolute inset-y-0 left-0 rounded-md ${r.rate >= 0.5 ? "bg-success/70" : r.rate >= 0.2 ? "bg-warning/70" : "bg-error/70"}`}
               style={{ width: `${Math.max(r.rate * 100, 1.5)}%` }}
             />
-            {(showMaterial || r.blessings > 0) && (
+            {(showMaterial || (r.extras?.length ?? 0) > 0) && (
               <span className="absolute inset-y-0 left-2 flex items-center truncate text-[0.7rem] text-base-content/80">
-                {[showMaterial ? r.material : "", r.blessings > 0 ? `BSB ×${r.blessings}` : ""].filter(Boolean).join(" · ")}
+                {[showMaterial ? r.material : "", ...(r.extras ?? [])].filter(Boolean).join(" · ")}
               </span>
             )}
           </span>
@@ -379,6 +380,80 @@ export function OddsLadder({
     <div className="mt-4">
       <p className="mb-1.5 text-xs text-base-content/60">{title}</p>
       {list}
+    </div>
+  );
+}
+
+/**
+ * An item the player switches on from a chosen level (the Blacksmith Blessing): its picture, the
+ * switch, what it does, the level it starts from and what each level spends.
+ */
+export function ItemSwitch({
+  picture,
+  name,
+  on,
+  onOn,
+  from,
+  onFrom,
+  fromLevels,
+  note,
+  tone = "info",
+  spends,
+  warning,
+}: {
+  picture: string;
+  name: string;
+  on: boolean;
+  onOn: (on: boolean) => void;
+  from: number;
+  onFrom: (level: number) => void;
+  fromLevels: number[];
+  note: string;
+  /** The toggle's colour: info for keeping a Fail, success for raising the chance. */
+  tone?: "info" | "success";
+  /** What an attempt from each level spends (or gets), lit from `from` while on. */
+  spends: { level: number; text: string }[];
+  /** Shown while on, when the plan's levels never use it. */
+  warning?: string;
+}) {
+  return (
+    <div className="flex items-start gap-3 rounded-xl border border-base-300 p-3">
+      <ItemFrame src={picture} alt={name} />
+      <div className="min-w-0 flex-1">
+        <label className="flex cursor-pointer items-center gap-3">
+          <input
+            type="checkbox"
+            className={`toggle toggle-sm ${tone === "success" ? "toggle-success" : "toggle-info"}`}
+            checked={on}
+            onChange={(e) => onOn(e.target.checked)}
+          />
+          <span className="text-sm font-semibold">ใช้ {name}</span>
+        </label>
+        <p className="mt-1 text-xs text-base-content/70">{note}</p>
+        {on && (
+          <label className="mt-2 flex items-center gap-2 text-sm">
+            เริ่มใช้ตั้งแต่
+            <select className="select select-bordered select-sm w-20 px-2" value={from} onChange={(e) => onFrom(Number(e.target.value))}>
+              {fromLevels.map((l) => (
+                <option key={l} value={l}>
+                  +{l}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <p className="mt-2 flex flex-wrap gap-1 text-[0.7rem] tabular-nums text-base-content/70">
+          {spends.map((x) => (
+            <span
+              key={x.level}
+              className={`rounded px-1.5 py-0.5 ${on && x.level >= from ? (tone === "success" ? "bg-success/15 text-base-content" : "bg-info/15 text-base-content") : "bg-base-200"}`}
+            >
+              +{x.level} {x.text}
+            </span>
+          ))}
+        </p>
+        {on && warning && <p className="mt-2 text-xs text-warning">{warning}</p>}
+      </div>
     </div>
   );
 }
@@ -496,9 +571,5 @@ export function ForgeControls({
 
 /** The name of one part of a BP run on the forge's foot ("ตีบวก", "Options"). */
 export function StageTag({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="hidden shrink-0 text-xs font-semibold text-amber-300/80 sm:block">
-      {children}
-    </span>
-  );
+  return <span className="hidden w-14 shrink-0 text-xs font-semibold text-amber-300/80 sm:block">{children}</span>;
 }
