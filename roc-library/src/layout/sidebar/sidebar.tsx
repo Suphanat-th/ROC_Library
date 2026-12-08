@@ -60,6 +60,7 @@ const menu: Section[] = [
       { id: "costume", name: "Simulator Costume ROC", icon: "costume", href: "/costume", membersOnly: true, desc: "ลองแต่งตัวละคร อาชีพ ผม สี และ Costume" },
       { id: "cast-calc", name: "Cast Calculator", icon: "cast-calc", href: "/cast-calc", membersOnly: true, desc: "คำนวณเวลาร่ายและ Delay ของสกิล" },
       { id: "monsters", name: "Monsters", icon: "monsters", href: "/monsters", membersOnly: true, desc: "มอนสเตอร์ทั้งหมดของเกม พร้อมภาพ Sprite" },
+      { id: "refine", name: "Refine Simulator", icon: "refine", href: "/refine", membersOnly: true, desc: "จำลองการตีบวก ดูโอกาสและแร่ที่ต้องเตรียม" },
     ],
   },
   {

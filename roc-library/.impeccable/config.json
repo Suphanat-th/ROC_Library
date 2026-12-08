@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-12T06:49:09.381Z",
         "reason": "agent triage: L74 is a 2px moving playhead line inside the beat lane, not a side border on a card"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "src/app/refine/RefineSim.tsx"
+        ],
+        "createdAt": "2026-12-08T07:23:28.264Z",
+        "reason": "Claude triage: stone-400 is only the disabled state (disabled:text-stone-400 on disabled:bg-white/10 over the near-black forge #140a07), not on the amber fill; contrast is high"
       }
     ]
   }

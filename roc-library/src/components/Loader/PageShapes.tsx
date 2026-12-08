@@ -12,6 +12,7 @@ const SHAPES: Record<string, Shape> = {
   "/cast-calc": "calc",
   "/status": "calc",
   "/skill": "calc",
+  "/refine": "calc",
   "/monsters": "cards",
   "/monsterx3": "cards",
   "/mvp": "cards",

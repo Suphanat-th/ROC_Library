@@ -340,6 +340,66 @@ _Avoid_: Skill list, skill build
 One of the twelve jobs of the Awakened tier (Lord Knight, Paladin, High Priest, Champion, High Wizard, Professor, Whitesmith, Creator, Sniper, Clown / Gypsy, Assassin Cross, Stalker), named "Awakened" and the High Class job's name, such as Awakened Sniper (the Status & Skill simulator lists Clown and Gypsy apart, since their skills differ). Its skills are all those of its Class 1, Class 2 and High Class jobs, with higher maximum levels for some, plus Full Throttle. The game's files also hold two further Awakened stages with still higher levels; the Tool shows only the first until the game has the others.
 _Avoid_: Trans (alone), Awake (alone), Third job
 
+**Refine simulator**:
+The Tool at /refine where a player picks a piece of equipment (Armor or Weapon Lv.1-4), a Refine material, the Refine level it is at now and the one wanted, and refines it by pressing a button (or lets Auto keep refining until the wanted level), watching the smith strike and the word Success or Fail. It shows what reaching the wanted level costs on average beside what the refining actually used. Refining Battle Pass gear (Refine BP) is a later, separate part. For now it is for Members only.
+_Avoid_: Refine calculator, upgrade simulator
+
+**Refine level**:
+The +N a piece of equipment carries (+0 to +15). Each step up has its own chance of success, set by the equipment, the Refine material and whether the Event rate applies.
+_Avoid_: Upgrade level, plus
+
+**Refine material**:
+The ore spent on one Refine attempt. It comes in two groups with separate rate tables: the ordinary group (Oridecon, Elunium, HI Oridecon, HI Elunium) and the Enriched/HD group (Enriched Oridecon, Enriched Elunium, HD Bradium, HD Carnium). Weapons take the Oridecon/Carnium kind and Armor the Elunium/Bradium kind, so the player only picks the group and whether it is HI/HD.
+_Avoid_: Ore (alone), stone
+
+**Material plan**:
+The player's list of which Refine material to use from which Refine level on ("from +4 Oridecon, from +8 HD Carnium"), its first row starting at the current Refine level. Every Refine attempt uses the row that covers the level it starts from, so a Downgrade back below a row's level returns to the earlier material.
+_Avoid_: Ore switch, material schedule
+
+**Average cost**:
+What reaching the wanted Refine level takes on average with a Material plan, worked out without refining: Refine attempts, each Refine material by count, Zeny (materials and Refine fees), Breaks and Downgrades. Shown as "เฉลี่ย".
+_Avoid_: Expected cost, estimate
+
+**Stock to prepare**:
+How many of each Refine material a player should have to reach the wanted Refine level with a 50% and with a 90% chance. Shown as "ควรเตรียม".
+_Avoid_: Safe amount, budget
+
+**Refine attempt**:
+One strike of the smith: one Refine material spent and either a Success (the Refine level rises by one) or a Fail.
+_Avoid_: Try, hit
+
+**Refine fee**:
+The Zeny the smith charges for each Refine attempt, set by the kind of equipment (Weapon Lv.1-4 or Armor). The Refine simulator starts from the game's usual fees and lets the player change them.
+_Avoid_: Refine cost (that is the whole sum), NPC fee
+
+**Price unit**:
+The money a price in the Refine simulator is written in: Zeny or baht, chosen for each Refine material and the Blacksmith Blessing on its own. A Refine fee is always Zeny.
+_Avoid_: Currency
+
+**Baht rate**:
+The baht the player pays for 1 M Zeny, written by the player ("บาท / 1M"); not an official price. It turns baht prices into Zeny and the whole sum into baht.
+_Avoid_: Exchange rate, Zeny price
+
+**Break**:
+The result of a Fail with an ordinary or Enriched material: in the game the equipment is destroyed. The Refine simulator counts it but carries on from the same Refine level, as though the player had another piece at that level, since it does not price equipment.
+_Avoid_: Destroy, burn
+
+**Blacksmith Blessing**:
+An item (BSB on the page) spent beside the Refine material that keeps a Fail from doing anything: the equipment neither breaks nor drops. It works with every Refine material, does not change the chance of success, and can be used on attempts from +7 up to +13, more of them the higher the level (1 at +7, 2, 4, 7, 11, 16, then 22 at +13). In the Refine simulator the player switches it on from a chosen level up to +13.
+_Avoid_: Protection, anti-break, กันแตก (in code)
+
+**Protected**:
+A Fail that a Blacksmith Blessing kept: the equipment stays at the same Refine level. Counted apart from Break and Downgrade.
+_Avoid_: Safe fail, saved
+
+**Downgrade**:
+The result of a Fail with an HI or HD material: the equipment survives and its Refine level drops by one.
+_Avoid_: Drop, fall back
+
+**Event rate**:
+The higher chance of success the game gives during a refine event, shown in the event's table beside the usual chance. The Refine simulator uses it by itself during the event's dates, and the player can switch it on or off.
+_Avoid_: Bonus rate, boosted rate
+
 **Map viewer**:
 The shared view that shows one game map's terrain in 3D, which the player can rotate, tilt and zoom with mouse or fingers. Each map gets its own page that opens the same Map viewer. It can colour the ground by height or light, and can overlay which cells are walkable. It shows the ground and the still objects placed on it, such as buildings, walls and trees, in the real-surface mode; the black map shows the ground only. It is lit the way the map's file says (colour and direction of the light), so a night map looks dark; a switch brings back an even bright light. Water, effects, sounds and animation are not shown.
 _Avoid_: Map page, 3D map
