@@ -158,3 +158,75 @@ export const EVENT_NAME = "กิจกรรมตีบวกหรรษา";
 
 /** The event running at `now`, if any. */
 export const eventAt = (now: Date) => REFINE_EVENTS.find((e) => e.from <= now && now <= e.to);
+
+/* BP equipment (GLOSSARY: BP equipment, BP type, Mysterious Medal, Refine floor): Battle Pass gear refined only at the
+   event's own smith, from the Shadowed Dream Battle Pass poster (servers Baphomet and Moonlight). A Fail is a Downgrade
+   that never goes under a Refine floor; there is no Break and no Blessing. */
+
+export const MEDAL_ID = 805;
+export const MEDAL_NAME = "Mysterious Medal";
+
+/** One step of a BP table: the attempt from +n to +n+1. */
+export interface BpStep {
+  medals: number;
+  /** Zeny the event smith takes for the attempt (fixed by the table). */
+  zeny: number;
+  rate: number;
+}
+
+export interface BpTable {
+  /** Row n is the attempt from +n to +n+1. */
+  steps: BpStep[];
+  /** Refine floors, low to high: a Fail never takes the equipment under the highest one it has reached. */
+  floors: number[];
+  /** Battle Pass levels the event asks for, as notes (the simulator does not check them). */
+  bpLevels: { upTo: number; level: number }[];
+}
+
+const step = (medals: number, zeny: number, rate: number): BpStep => ({ medals, zeny, rate: rate / 100 });
+
+/** The Shadowed Dream Battle Pass table (Shadow Weapon, Boots Zodiac, Boots Infinity). */
+const SHADOWED_DREAM: BpTable = {
+  steps: [
+    step(10, 100_000, 96),
+    step(15, 100_000, 96),
+    step(20, 100_000, 96),
+    step(25, 100_000, 96),
+    step(35, 100_000, 70),
+    step(45, 200_000, 60),
+    step(55, 200_000, 50),
+    step(75, 200_000, 30),
+    step(95, 200_000, 30),
+    step(115, 200_000, 25),
+    step(155, 300_000, 25),
+    step(195, 300_000, 20),
+    step(250, 300_000, 20),
+    step(250, 300_000, 14),
+    step(250, 300_000, 14),
+  ],
+  floors: [4, 7, 10],
+  bpLevels: [
+    { upTo: 9, level: 300 },
+    { upTo: 15, level: 600 },
+  ],
+};
+
+export type BpType = "shadow-weapon" | "boots-zodiac" | "boots-infinity";
+
+/** Each BP type, with its table and the item whose picture stands for it. */
+export const BP_TYPES: { id: BpType; name: string; picture: number; table: BpTable }[] = [
+  { id: "boots-zodiac", name: "Boots Zodiac", picture: 470471, table: SHADOWED_DREAM },
+  { id: "boots-infinity", name: "Boots Infinity", picture: 470357, table: SHADOWED_DREAM },
+  { id: "shadow-weapon", name: "Shadow Weapon", picture: 24019, table: SHADOWED_DREAM },
+];
+
+/** The BP types the page offers for now (the others are kept for later). */
+export const BP_SHOWN: BpType[] = ["boots-zodiac"];
+
+export const bpType = (id: BpType) => BP_TYPES.find((t) => t.id === id) ?? BP_TYPES[0];
+
+/** Where a Fail from +`level` leaves BP equipment: one level down, never under the highest floor it has reached. */
+export function bpFailTo(table: BpTable, level: number): number {
+  const floor = Math.max(0, ...table.floors.filter((f) => f <= level));
+  return Math.max(floor, level - 1);
+}

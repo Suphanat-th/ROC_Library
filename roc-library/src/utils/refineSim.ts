@@ -1,9 +1,20 @@
 /* The maths of the Refine simulator (see GLOSSARY: Material plan, Refine attempt, Break, Downgrade, Blacksmith
    Blessing, Protected, Average cost, Stock to prepare). A Break does not end anything here: the simulator carries on
    from the same Refine level, as if the player had another piece at that level. A Downgrade drops one level (never
-   below +0). A Fail under a Blessing is Protected: the level stays. */
+   below +0). A Fail under a Blessing is Protected: the level stays. BP equipment has its own table: a Fail is a Downgrade
+   that never goes under a Refine floor. */
 
-import { BLESSING_MAX, FAIL_OF, MATERIAL_KINDS, blessingCost, successRate, type Equipment, type MaterialKind } from "@/data/refineRates";
+import {
+  BLESSING_MAX,
+  FAIL_OF,
+  MATERIAL_KINDS,
+  blessingCost,
+  bpFailTo,
+  successRate,
+  type BpTable,
+  type Equipment,
+  type MaterialKind,
+} from "@/data/refineRates";
 
 export interface PlanRow {
   /** The Refine level this row starts at. */
@@ -42,7 +53,12 @@ export function kindAt(plan: PlanRow[], level: number): MaterialKind {
 export interface AttemptResult {
   from: number;
   to: number;
-  kind: MaterialKind;
+  /** The Refine material used; null for BP equipment. */
+  kind: MaterialKind | null;
+  /** Mysterious Medals spent (BP equipment only). */
+  medals: number;
+  /** Zeny the event smith took (BP equipment only; an ordinary Refine fee is the player's own setting). */
+  fee: number;
   /** Blacksmith Blessings spent on it. */
   blessings: number;
   success: boolean;
@@ -55,15 +71,15 @@ export function attempt(setup: RefineSetup, level: number, random = Math.random)
   const kind = kindAt(setup.plan, level);
   const blessings = blessingsAt(setup, level);
   const success = random() < successRate(setup.equipment, kind, level, setup.event);
-  if (success) return { from: level, to: level + 1, kind, blessings, success, fail: null };
+  if (success) return { from: level, to: level + 1, kind, medals: 0, fee: 0, blessings, success, fail: null };
   const fail: FailKind = blessings > 0 ? "protected" : FAIL_OF[kind];
-  return { from: level, to: fail === "downgrade" ? Math.max(0, level - 1) : level, kind, blessings, success, fail };
+  return { from: level, to: fail === "downgrade" ? Math.max(0, level - 1) : level, kind, medals: 0, fee: 0, blessings, success, fail };
 }
 
 /* The refining as a chain over the levels +0 .. +target-1; reaching the target ends it. */
 interface Chain {
   n: number;
-  kind: MaterialKind[];
+  kind: (MaterialKind | null)[];
   p: number[];
   /** What a Fail from each level is, and where it goes. */
   fail: FailKind[];
@@ -111,6 +127,9 @@ export interface AverageCost {
   attempts: number;
   byKind: Tally;
   blessings: number;
+  medals: number;
+  /** Zeny paid to the event smith (BP equipment). */
+  fees: number;
   breaks: number;
   downgrades: number;
   protected: number;
@@ -118,23 +137,40 @@ export interface AverageCost {
   visits: number[];
 }
 
-/** What reaching the target takes on average (expected attempts from each level of the chain). */
-export function averageCost(setup: RefineSetup): AverageCost {
-  const result: AverageCost = { attempts: 0, byKind: emptyTally(), blessings: 0, breaks: 0, downgrades: 0, protected: 0, visits: [] };
-  if (setup.start >= setup.target) return result;
-  const { n, kind, p, fail, failTo, cost } = chainOf(setup);
-  // visits v solve v = e_start + v Q, i.e. (I - Q)^T v = e_start.
+const noCost = (): AverageCost => ({
+  attempts: 0,
+  byKind: emptyTally(),
+  blessings: 0,
+  medals: 0,
+  fees: 0,
+  breaks: 0,
+  downgrades: 0,
+  protected: 0,
+  visits: [],
+});
+
+/** Expected attempts from each level of the chain, starting at `start`: v solves v = e_start + v Q, i.e. (I - Q)^T v = e_start. */
+function visitsOf({ n, p, failTo }: Chain, start: number): number[] {
   const a = Array.from({ length: n }, (_, r) => Array.from({ length: n }, (_, c) => (r === c ? 1 : 0)));
   for (let i = 0; i < n; i++) {
     if (i + 1 < n) a[i + 1][i] -= p[i];
     a[failTo[i]][i] -= 1 - p[i];
   }
-  const b = Array.from({ length: n }, (_, i) => (i === setup.start ? 1 : 0));
-  const visits = solve(a, b).map((v) => Math.max(0, v));
+  const b = Array.from({ length: n }, (_, i) => (i === start ? 1 : 0));
+  return solve(a, b).map((v) => Math.max(0, v));
+}
+
+/** What reaching the target takes on average (expected attempts from each level of the chain). */
+export function averageCost(setup: RefineSetup): AverageCost {
+  const result = noCost();
+  if (setup.start >= setup.target) return result;
+  const chain = chainOf(setup);
+  const { kind, p, fail, cost } = chain;
+  const visits = visitsOf(chain, setup.start);
   result.visits = visits;
   visits.forEach((v, i) => {
     result.attempts += v;
-    result.byKind[kind[i]] += v;
+    if (kind[i]) result.byKind[kind[i]] += v;
     result.blessings += v * cost[i];
     if (fail[i] === "break") result.breaks += v * (1 - p[i]);
     else if (fail[i] === "downgrade") result.downgrades += v * (1 - p[i]);
@@ -145,8 +181,7 @@ export function averageCost(setup: RefineSetup): AverageCost {
 
 type Matrix = number[][];
 
-const multiply = (x: Matrix, y: Matrix): Matrix =>
-  x.map((row) => y[0].map((_, c) => row.reduce((sum, v, k) => sum + v * y[k][c], 0)));
+const multiply = (x: Matrix, y: Matrix): Matrix => x.map((row) => y[0].map((_, c) => row.reduce((sum, v, k) => sum + v * y[k][c], 0)));
 
 const apply = (d: number[], m: Matrix): number[] => m[0].map((_, c) => d.reduce((sum, v, k) => sum + v * m[k][c], 0));
 
@@ -159,7 +194,12 @@ const sum = (d: number[]) => d.reduce((s, v) => s + v, 0);
 export function stockToPrepare(setup: RefineSetup, kind: MaterialKind, q: number): number | null {
   if (setup.start >= setup.target) return null;
   const chain = chainOf(setup);
-  return quantile(chain, setup.start, chain.kind.map((k) => (k === kind ? 1 : 0)), q);
+  return quantile(
+    chain,
+    setup.start,
+    chain.kind.map((k) => (k === kind ? 1 : 0)),
+    q,
+  );
 }
 
 /** How many Blacksmith Blessings are needed to reach the target with chance `q`; null when none are used. */
@@ -168,6 +208,8 @@ export function blessingStock(setup: RefineSetup, q: number): number | null {
   const chain = chainOf(setup);
   return quantile(chain, setup.start, chain.cost, q);
 }
+
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
 
 /** The largest count the weighted search below will reach before it gives up (shown as "too many"). */
 const COUNT_LIMIT = 2_000_000;
@@ -178,6 +220,17 @@ const COUNT_LIMIT = 2_000_000;
  */
 function quantile(chain: Chain, start: number, weight: number[], q: number): number | null {
   const { n, p, failTo } = chain;
+  // Totals only move in steps of the weights' greatest common divisor: walk in those steps.
+  const g = weight.filter((w) => w > 0).reduce((a, b) => gcd(a, b), 0) || 1;
+  if (g > 1) {
+    const found = quantile(
+      chain,
+      start,
+      weight.map((w) => w / g),
+      q,
+    );
+    return found === null ? null : found * g;
+  }
   const inK = weight.map((w) => w > 0);
   const K = weight.map((_, i) => i).filter((i) => inK[i]);
   if (K.length === 0) return null;
@@ -204,7 +257,12 @@ function quantile(chain: Chain, start: number, weight: number[], q: number): num
       });
       cols.push(solve(a, b));
     }
-    others.forEach((s, r) => hit.set(s, K.map((_, j) => cols[j][r])));
+    others.forEach((s, r) =>
+      hit.set(
+        s,
+        K.map((_, j) => cols[j][r]),
+      ),
+    );
   }
   const landOn = (level: number): number[] => {
     if (level >= n) return K.map(() => 0);
@@ -273,9 +331,91 @@ function quantile(chain: Chain, start: number, weight: number[], q: number): num
   return Infinity;
 }
 
+// BP equipment -------------------------------------------------------------------------------------------------------
+
+export interface BpSetup {
+  table: BpTable;
+  start: number;
+  target: number;
+}
+
+/** One Refine attempt on BP equipment from +`level`. */
+export function bpAttempt({ table }: BpSetup, level: number, random = Math.random): AttemptResult {
+  const { medals, zeny, rate } = table.steps[level];
+  const success = random() < rate;
+  const to = success ? level + 1 : bpFailTo(table, level);
+  return { from: level, to, kind: null, medals, fee: zeny, blessings: 0, success, fail: success ? null : "downgrade" };
+}
+
+function bpChainOf({ table, target }: BpSetup): Chain {
+  const n = target;
+  const levels = Array.from({ length: n }, (_, i) => i);
+  return {
+    n,
+    kind: levels.map(() => null),
+    p: levels.map((i) => table.steps[i].rate),
+    fail: levels.map(() => "downgrade" as const),
+    failTo: levels.map((i) => bpFailTo(table, i)),
+    cost: levels.map(() => 0),
+  };
+}
+
+/** What reaching the target takes on average with BP equipment. */
+export function bpAverageCost(setup: BpSetup): AverageCost {
+  const result = noCost();
+  if (setup.start >= setup.target) return result;
+  const chain = bpChainOf(setup);
+  result.visits = visitsOf(chain, setup.start);
+  result.visits.forEach((v, i) => {
+    const { medals, zeny, rate } = setup.table.steps[i];
+    result.attempts += v;
+    result.medals += v * medals;
+    result.fees += v * zeny;
+    result.downgrades += v * (1 - rate);
+  });
+  return result;
+}
+
+/** How many Mysterious Medals are needed to reach the target with chance `q`. */
+export function bpMedalStock(setup: BpSetup, q: number): number | null {
+  if (setup.start >= setup.target) return null;
+  const chain = bpChainOf(setup);
+  return quantile(
+    chain,
+    setup.start,
+    setup.table.steps.slice(0, chain.n).map((s) => s.medals),
+    q,
+  );
+}
+
 /** The kinds the Material plan uses on the way to the target (a level below the start uses the first row's). */
 export function kindsUsed(setup: RefineSetup): MaterialKind[] {
   const used = new Set<MaterialKind>();
   for (let i = setup.start; i < setup.target; i++) used.add(kindAt(setup.plan, i));
   return MATERIAL_KINDS.filter((k) => used.has(k));
 }
+
+// Any ladder of steps ---------------------------------------------------------------------------------------------------
+
+/** A ladder of steps: from step i a success goes to i + 1 (past the last: done), a failure to `failTo[i]` (at most i). */
+export interface Ladder {
+  p: number[];
+  failTo: number[];
+}
+
+const ladderChain = ({ p, failTo }: Ladder): Chain => ({
+  n: p.length,
+  kind: p.map(() => null),
+  p,
+  fail: p.map(() => "downgrade" as const),
+  failTo,
+  cost: p.map(() => 0),
+});
+
+/** Expected attempts made from each step of the ladder, starting at `start`. */
+export const ladderVisits = (ladder: Ladder, start: number): number[] =>
+  start >= ladder.p.length ? ladder.p.map(() => 0) : visitsOf(ladderChain(ladder), start);
+
+/** The smallest total of `weight` (per attempt from each step) that is enough to finish the ladder with chance `q`. */
+export const ladderStock = (ladder: Ladder, start: number, weight: number[], q: number): number | null =>
+  start >= ladder.p.length ? null : quantile(ladderChain(ladder), start, weight, q);

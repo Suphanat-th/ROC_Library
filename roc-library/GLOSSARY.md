@@ -341,7 +341,7 @@ One of the twelve jobs of the Awakened tier (Lord Knight, Paladin, High Priest, 
 _Avoid_: Trans (alone), Awake (alone), Third job
 
 **Refine simulator**:
-The Tool at /refine where a player picks a piece of equipment (Armor or Weapon Lv.1-4), a Refine material, the Refine level it is at now and the one wanted, and refines it by pressing a button (or lets Auto keep refining until the wanted level), watching the smith strike and the word Success or Fail. It shows what reaching the wanted level costs on average beside what the refining actually used. Refining Battle Pass gear (Refine BP) is a later, separate part. For now it is for Members only.
+The Tool at /refine where a player picks a piece of equipment (Armor or Weapon Lv.1-4), a Refine material, the Refine level it is at now and the one wanted, and refines it by pressing a button (or lets Auto keep refining until the wanted level), watching the smith strike and the word Success or Fail. It shows what reaching the wanted level costs on average beside what the refining actually used. It also refines BP equipment, a separate kind of refining with its own rules. For now it is for Members only.
 _Avoid_: Refine calculator, upgrade simulator
 
 **Refine level**:
@@ -393,8 +393,52 @@ A Fail that a Blacksmith Blessing kept: the equipment stays at the same Refine l
 _Avoid_: Safe fail, saved
 
 **Downgrade**:
-The result of a Fail with an HI or HD material: the equipment survives and its Refine level drops by one.
+The result of a Fail with an HI or HD material, or of any Fail on BP equipment: the equipment survives and its Refine level drops by one (never under a Refine floor).
 _Avoid_: Drop, fall back
+
+**BP equipment**:
+Equipment from a Battle Pass that is refined only at the event's own smith, with its own table of chances, Mysterious Medals and Zeny per step; a Fail is a Downgrade, never a Break, and no guarantee or Blacksmith Blessing can be used.
+_Avoid_: Refine BP item, pass gear
+
+**BP type**:
+A group of BP equipment refined with the same table, such as Shadow Weapon, Boots Zodiac or Boots Infinity. The simulator offers only Boots Zodiac for now.
+_Avoid_: BP category, BP class
+
+**Mysterious Medal**:
+The material BP equipment is refined with; each step takes its own number of them.
+_Avoid_: Medal coin, BP ore
+
+**Refine floor**:
+A Refine level BP equipment cannot fall under once it has reached it (+4, +7 and +10 in the Shadowed Dream table): a Fail there leaves it where it is.
+_Avoid_: Safe level, checkpoint
+
+**BP option**:
+Enchanting a pair of BP shoes (for now Boots Zodiac only) at the event's Enchant Machine: filling Option slots 4, 3 and 2 in that order, each slot raised to its highest level before the next can be started. It needs the shoes at +9 or higher, so in the simulator it follows refining in the same run (refine to the target, then the options), while its summary is kept apart from refining's.
+_Avoid_: Shoes enchant, random option (that is one Option roll)
+
+**Option slot**:
+One of the places on BP shoes that holds an option: slot 4 and slot 3 take an option chosen by an Option roll, slot 2 takes the Special option.
+_Avoid_: Socket, card slot
+
+**Option roll**:
+Drawing one of six options (Expert Archer, Fighting Spirit, Expert Magician, Spell, Attack Delay, Critical) at level 1 into an empty Option slot; it always succeeds. The simulator takes each option as equally likely, since the event does not say.
+_Avoid_: Random enchant, gacha
+
+**Option upgrade**:
+Raising the option in an Option slot one level (up to 5) for Enchant Stones, Mysterious Medals and Zeny; a failure spends them and drops it one level, never under level 1.
+_Avoid_: Enchant level up, refine option
+
+**Special option**:
+Spirit of Knight, the option slot 2 holds, raised from level 1 to 5 with its own table.
+_Avoid_: Slot 2 enchant, special enchant
+
+**Option reset**:
+Clearing slot 4 or slot 3 for Zeny so it can be rolled again; the simulator resets a slot whenever an Option roll gives an option the player did not want.
+_Avoid_: Reroll (that is the roll after it)
+
+**Enchant Stone**:
+Enchant Stone (Battle Pass), the material every Option roll and Option upgrade takes besides Mysterious Medals. One is traded for 50 Oridecon or 50 Elunium, so the simulator counts and prices it as that ore.
+_Avoid_: Enchant gem, BP stone
 
 **Event rate**:
 The higher chance of success the game gives during a refine event, shown in the event's table beside the usual chance. The Refine simulator uses it by itself during the event's dates, and the player can switch it on or off.
@@ -627,11 +671,11 @@ One in-game item given for the 5th Anniversary event. Each server (Baphomet, Moo
 _Avoid_: Prize (that is a Scroll's), loot, drop, Item Reward
 
 **Reward type**:
-The section an Anniversary reward is shown in. Phase 1 has two, read from the item's own "ประเภท" line: Header Gear (headgear and helms) or Accessory (everything else). Phase 2 has one (Ancient Weapon Set) and the Gacha Event has three, its slots as the official table groups them (Middle, Garment, Shoes). A type with no rewards is hidden.
+The section an Anniversary reward is shown in, named the same in its heading and in the Reward type links. Phase 1 has two, read from the item's own "ประเภท" line: Header Gear (headgear and helms) or Accessory (everything else). Phase 2 has one, Ancient Weapon, and the Gacha Event has three, its slots as the official table groups them: Header Middle (the table's "Middle"), Garment and Shoes. Which Phase a type belongs to is told by the notice above that Phase, not by the type's name. A type with no rewards is hidden, and so is its link.
 _Avoid_: Category, slot
 
 **Exchange notes**:
-The three things a player must know before exchanging for an Anniversary reward: it costs one [NFS] Gacha Ticket and 1,000,000 Zeny per exchange, and it is done at the NPC Dr.Time in Invaded Prontera (prt_q 139 182). They are the same for both servers and shown on the 5th Anniversary page above the server choice. They describe the first (Phase 1) rewards only: the Part 2 exchanges are done at a different NPC, Young Man (prt_q 144 177), as the official Part 2 page states in its shared exchange conditions for both of its lists.
+The three things a player must know before exchanging for an Anniversary reward: it costs one [NFS] Gacha Ticket and 1,000,000 Zeny per exchange, and it is done at the NPC Dr.Time in Invaded Prontera (prt_q 139 182). They are the same for both servers and shown as Phase 1's notice, above its rewards, like the notices of Phase 2 and the Gacha Event. They describe the first (Phase 1) rewards only: the Part 2 exchanges are done at a different NPC, Young Man (prt_q 144 177), as the official Part 2 page states in its shared exchange conditions for both of its lists.
 _Avoid_: Requirements, instructions
 
 **Exchange cost**:
@@ -650,8 +694,12 @@ _Avoid_: Gacha (that is the Guarantee Gacha), Ancient Weapon Set (the official p
 What the official Part 2 page (2 December 2026 12:00 to 13 January 2027 05:59) changed or added in the middle of the 5th Anniversary event: the Marin form's times, the VIP Black Card and World Fruit shop additions, the Fairy Jumping Event, [Event] monster spawns and HP, and the Wicked Blue Mutant Dragon. The 5th Anniversary page shows it as one card at the top of section 03; the event's overall period (28 October 2026 to 13 January 2027) is unchanged.
 
 **Picked reward**:
-An Anniversary reward the player has added on the 5th Anniversary page to see what the whole set would cost. A reward can be picked more than once, each pick being one more exchange. A bar at the bottom of the screen shows the running total, and a Summary opens a window listing each picked reward with its count and the total Exchange cost. Picks are cleared when the player switches server, and nothing is bought or saved.
+An Anniversary reward the player has added on the 5th Anniversary page to see what the whole set would cost. A reward can be picked more than once, each pick being one more exchange. A bar at the bottom of the screen shows the running total and which server it is for, and a Summary opens a window listing each picked reward with its count and the total Exchange cost. Each server keeps its own picks: switching server shows that server's picks and leaves the other's as they were until the page is left. Nothing is bought or saved.
 _Avoid_: Cart, selection, order
+
+**Server choice**:
+The first step of the Rewards page: Baphomet or Moonlight, Baphomet every time the page opens. It stays at the top of the screen while the player scrolls, with a row of Reward type links under it that jump to a type and mark the one being read. Switching server shows that server's Anniversary rewards from the start of the list.
+_Avoid_: Server tab, server filter
 
 **Reward search**:
 The search box each Reward type has beside its title. It filters that type's Anniversary rewards while the player types, by part of the item name and ignoring upper/lower case, and shows how many matched out of the total. It is cleared when the player switches server.
@@ -682,8 +730,12 @@ The visual mode the player has chosen: light or dark. Light is the default until
 _Avoid_: Color scheme, skin
 
 **Navigation feedback**:
-What the Shell shows while moving from one Tool to another, so the site never looks frozen: the Skeleton of the Tool being opened takes the content's place under the Navbar, with a label naming that Tool. A Tool that arrives almost at once shows nothing. It is easy to notice, takes no clicks while it is up, and stays until the new Tool arrives, however long that is; it never gives up and returns to the Tool being left.
+What the Shell shows while moving from one Tool to another, so the site never looks frozen: the Skeleton of the Tool being opened takes the content's place under the Navbar, with a label naming that Tool. A Tool that arrives almost at once shows nothing. It is easy to notice, takes no clicks while it is up, and stays until the new Tool arrives, however long that is; it never gives up and returns to the Tool being left. The new Tool opens at its top, however far down the one being left was, also after Back or Forward; only a link to a particular place on a Tool opens there.
 _Avoid_: Loader, spinner, loading screen
+
+**To top button**:
+The round arrow at the bottom right of every Tool, shown once the player has scrolled some way down; pressing it takes the content back to the top in one short move, even for a player whose device asks for less motion. Where a Tool keeps a bar of its own along the bottom, the button sits above it.
+_Avoid_: Scroll to top, back-to-top button
 
 **Arrival effect**:
 The short effect a Tool plays once as it appears, the same hi-tech language on every Tool: a light line sweeps across, the heading locks in (an English heading runs through characters, a Thai one slides in) and the blocks of the page come in one after another. It waits while the whole page is still a Skeleton; where only a part of the page is waiting, that part comes in when it arrives. Moving from one Tool to another plays all of it, after the Navigation feedback; on a page opened straight from a link the blocks already on screen are left as they are, and only what takes the place of a Skeleton comes in. It plays even for a player whose device asks for less motion. A Tool with a poster look of its own (5th Anniversary, Monster x3) wears it in its own colour and more lightly, with its heading left alone. The home page and MUAD have entrances of their own instead; owner-only pages, developer pages and pages in no menu have none. Moving between the two parts of the Status & Skill simulator is not an arrival.

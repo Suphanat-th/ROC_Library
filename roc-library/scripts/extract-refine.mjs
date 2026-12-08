@@ -21,7 +21,8 @@ const OUT = path.join(ROOT, "public/assets/audio/refine");
 const ITEMS_OUT = path.join(ROOT, "public/assets/images/refine/items");
 
 /** The Refine materials and the Blacksmith Blessing (keep in step with ITEM_IDS in src/data/refineRates.ts). */
-const ITEMS = [984, 985, 6240, 6241, 7619, 7620, 6225, 6226, 6635];
+// Refine materials, the Blacksmith Blessing, then BP: Mysterious Medal and one picture per BP type.
+const ITEMS = [984, 985, 6240, 6241, 7619, 7620, 6225, 6226, 6635, 805, 24019, 470471, 470357, 1003307];
 
 const SOUNDS = [
   ["data/wav/effect/refine/bs_refine_1.wav", "strike.wav"],

@@ -12,17 +12,44 @@ export type Pose = "ready" | "strike" | "success" | "fail";
    place in each (measured within 1%), so swapping them reads as one motion. All four are drawn at once and only the
    current one shown, so no swap waits for a download. */
 const POSES: Pose[] = ["ready", "strike", "success", "fail"];
-const POSE_ALT: Record<Pose, string> = {
-  ready: "ช่างตีบวกง้างค้อน",
-  strike: "ช่างตีบวกทุบค้อนลงทั่ง",
-  success: "ช่างตีบวกดีใจ ตีสำเร็จ",
-  fail: "ช่างตีบวกตกใจ ตีไม่สำเร็จ",
-};
-const poseUrl = (pose: Pose) => `/assets/images/refine/smith-${pose}.webp`;
+/** Who refines: the young smith for ordinary equipment, the old event smith (Berlin Blacksmith) for BP equipment. */
+export type SmithId = "young" | "elder";
 
-/* Where things are in the square picture, as fractions of its side. */
-const HIT_SPOT = { x: 0.76, y: 0.66 }; // the equipment on the anvil, where the hammer lands
-const LEVEL_SPOT = { x: 0.775, y: 0.79 }; // the front of the anvil, where the Refine level is shown
+const SMITHS: Record<
+  SmithId,
+  {
+    file: string;
+    alt: Record<Pose, string>;
+    /** Where things are in the square picture, as fractions of its side: the equipment on the anvil (where the hammer
+        lands) and the front of the anvil (where the Refine level is shown). */
+    hit: { x: number; y: number };
+    level: { x: number; y: number };
+  }
+> = {
+  young: {
+    file: "smith",
+    alt: {
+      ready: "ช่างตีบวกง้างค้อน",
+      strike: "ช่างตีบวกทุบค้อนลงทั่ง",
+      success: "ช่างตีบวกดีใจ ตีสำเร็จ",
+      fail: "ช่างตีบวกตกใจ ตีไม่สำเร็จ",
+    },
+    hit: { x: 0.76, y: 0.66 },
+    level: { x: 0.775, y: 0.79 },
+  },
+  // Pixel-art poses made with ChatGPT, put into the same square by script with the anvil aligned on its stump.
+  elder: {
+    file: "elder",
+    alt: {
+      ready: "ตาลุงช่างตีบวกแบกค้อน",
+      strike: "ตาลุงช่างตีบวกทุบค้อนลงทั่ง",
+      success: "ตาลุงช่างตีบวกหัวเราะ ตีสำเร็จ",
+      fail: "ตาลุงช่างตีบวกเกาหัว ตีไม่สำเร็จ",
+    },
+    hit: { x: 0.73, y: 0.6 },
+    level: { x: 0.75, y: 0.72 },
+  },
+};
 
 export type Result = "success" | "break" | "downgrade" | "protected";
 
@@ -59,11 +86,20 @@ export default function SmithStage({
   control,
   level,
   target,
+  smith: who = "young",
+  chipText,
+  words = {},
 }: {
   control: React.RefObject<StageControl | null>;
   level: number;
   target: number;
+  smith?: SmithId;
+  /** What the anvil shows in place of the Refine level (BP options: "ช่อง 4 · Lv3"). */
+  chipText?: string;
+  /** Words shown in place of the usual ones, by outcome. */
+  words?: Partial<Record<Result, string>>;
 }) {
+  const look = SMITHS[who];
   const stage = useRef<HTMLDivElement>(null);
   const smith = useRef<HTMLDivElement>(null);
   const word = useRef<HTMLDivElement>(null);
@@ -79,7 +115,7 @@ export default function SmithStage({
     if (!box || !art) return null;
     const b = box.getBoundingClientRect();
     const a = art.getBoundingClientRect();
-    return { box, x: a.left - b.left + a.width * HIT_SPOT.x, y: a.top - b.top + a.height * HIT_SPOT.y, size: a.width };
+    return { box, x: a.left - b.left + a.width * look.hit.x, y: a.top - b.top + a.height * look.hit.y, size: a.width };
   };
 
   const bit = (box: HTMLElement, x: number, y: number, className: string) => {
@@ -286,8 +322,8 @@ export default function SmithStage({
             // eslint-disable-next-line @next/next/no-img-element -- four small local pictures swapped in place
             <img
               key={p}
-              src={poseUrl(p)}
-              alt={p === pose ? POSE_ALT[p] : ""}
+              src={`/assets/images/refine/${look.file}-${p}.webp`}
+              alt={p === pose ? look.alt[p] : ""}
               aria-hidden={p !== pose}
               draggable={false}
               className={`absolute inset-0 h-full w-full select-none object-contain ${p === pose ? "opacity-100" : "opacity-0"}`}
@@ -297,17 +333,17 @@ export default function SmithStage({
           {/* The Refine level, on the front of the anvil */}
           <span
             ref={chip}
-            className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-lg border px-2.5 py-0.5 text-xl font-black tabular-nums tracking-wide shadow-lg backdrop-blur-sm sm:text-2xl lg:text-3xl ${
+            className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border px-2.5 py-0.5 font-black ${chipText ? "text-base sm:text-xl lg:text-2xl" : "text-xl sm:text-2xl lg:text-3xl"} tabular-nums tracking-wide shadow-lg backdrop-blur-sm ${
               reached
                 ? "border-emerald-300 bg-emerald-500/30 text-emerald-100 shadow-emerald-400/40"
                 : "border-amber-300/70 bg-black/45 text-amber-100 shadow-amber-500/30"
             }`}
             style={{
-              left: `${LEVEL_SPOT.x * 100}%`,
-              top: `${LEVEL_SPOT.y * 100}%`,
+              left: `${look.level.x * 100}%`,
+              top: `${look.level.y * 100}%`,
             }}
           >
-            +{level}
+            {chipText ?? `+${level}`}
           </span>
         </div>
       </div>
@@ -322,7 +358,7 @@ export default function SmithStage({
                   outcome.done ? "text-emerald-300" : WORD[outcome.result].tone
                 }`}
               >
-                {outcome.done ? "Success!!" : WORD[outcome.result].text}
+                {outcome.done ? "Success!!" : (words[outcome.result] ?? WORD[outcome.result].text)}
               </p>
               <p className="mt-1 rounded-full bg-black/40 px-3 py-0.5 text-xs font-semibold text-white/90 sm:text-base">{outcome.note}</p>
             </>
