@@ -64,6 +64,9 @@ export default function CentralLabPage() {
   };
 
   useEffect(() => {
+    // the page scrolls inside the Shell, not the window
+    const scroller = document.getElementById("scroller");
+    if (!scroller) return;
     const tabRefs: { ref: React.RefObject<HTMLDivElement>; tab: TabType }[] = [
       { ref: dailyRef, tab: "daily" },
       { ref: calendarRef, tab: "calendar" },
@@ -79,15 +82,14 @@ export default function CentralLabPage() {
         }
       });
       // The last section can be too short to reach the line; treat the bottom as it.
-      const doc = document.documentElement;
-      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) {
         current = "monster";
       }
       setActiveTab(current);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+    return () => scroller.removeEventListener("scroll", onScroll);
   }, []);
 
   // A page left open past 00:00 in Thailand moves on to the new day's code.

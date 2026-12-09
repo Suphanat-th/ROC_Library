@@ -13,7 +13,7 @@ import { lockHeading } from "./lockHeading";
 
 const BLOCKS = 6;
 /** /status and /skill are two doors into one Tool: moving between them is not arriving. */
-const toolOf = (path: string) => (path === "/skill" ? "/status" : path);
+export const toolOf = (path: string) => (path === "/skill" ? "/status" : path);
 
 /** The Tools with a poster look of their own wear the effect in their own colour, more lightly. */
 function posterColour(path: string): string | undefined {

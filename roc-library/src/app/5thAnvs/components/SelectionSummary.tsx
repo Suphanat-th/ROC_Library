@@ -33,6 +33,7 @@ export default function SelectionSummary({ kinds, count, tickets, zeny, onOpen, 
     <div
       ref={bar}
       role="status"
+      data-bottom-bar
       className="sticky bottom-3 z-30 mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-2xl border-2 border-(--anv-orange) bg-base-100 px-5 py-3 shadow-xl"
     >
       <p className="font-bold">

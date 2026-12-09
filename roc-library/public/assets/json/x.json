@@ -1,71 +1,270 @@
 {
-    "24262": {
-        "unidentifiedDisplayName": "Shadow Shoes",
-        "unidentifiedResourceName": "슈즈쉐도우",
+    "108804": {
+        "unidentifiedDisplayName": "Sagittarius Scroll",
+        "unidentifiedResourceName": "사수자리스크롤",
         "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Assassin Shadow Shoes",
-        "identifiedResourceName": "슈즈쉐도우",
-        "identifiedDescriptionName": [
-            "รองเท้าศักดิ์สิทธิ์ช่วยปกป้องผู้สวมใส่ สามารถใส่ชิ้นเดียวได้แต่พลังของมันจะลดลง",
-            "เพิ่ม Damage ของสกิล Grimtooth 20%",
-            "ทุกการอัพเกรด 1 ขั้น เพิ่ม Damage ของสกิล Grimtooth อีก 5%",
-            "ประเภท : Shadow",
-            "ตำแหน่ง : Shoes น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ :ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": true
-    },
-    "24275": {
-        "unidentifiedDisplayName": "Shadow Armor",
-        "unidentifiedResourceName": "아머쉐도우",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Assassin Shadow Armor",
-        "identifiedResourceName": "아머쉐도우",
-        "identifiedDescriptionName": [
-            "เสื้อเกราะศักดิ์สิทธิ์ช่วยปกป้องผู้สวมใส่ สามารถใส่ชิ้นเดียวได้แต่พลังของมันจะลดลง",
-            "ลดปริมาณการใช้ SP ของสกิล Sonic Blow 20%",
-            "ทุกการอัพเกรด 1 ขั้น ลดปริมาณการใช้ SP ของสกิล Sonic Blow ลงอีก 3%",
+            "คัมภีร์ลึกลับที่ผนึกพลังแห่งกลุ่มดาว Sagittarius ราศีแห่งนักธนูผู้มุ่งสู่ดวงดาว ว่ากันว่าผู้ที่ครอบครองจะได้รับพรแห่งการเล็งเป้าหมาย นำพาโชคชะตาไปสู่เส้นทางแห่งชัยชนะ",
             "",
-            "เมื่อสวมใส่กับ Assassin Shadow Shoes,",
-            "ลดปริมาณการใช้ SP ของสกิล Grimtooth 20%",
-            "เพิ่ม Damage ของสกิล Sonic Blow 20%",
-            "ประเภท : Shadow",
-            "ตำแหน่ง : Armorน้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ :ทุกอาชีพ"
+            "^ff0000(หากเปิดใช้งานหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570 จะไม่ได้รับ Sagittarius Coin)"
+        ],
+        "identifiedDisplayName": "Sagittarius Scroll",
+        "identifiedResourceName": "사수자리스크롤",
+        "identifiedDescriptionName": [
+            "คัมภีร์ลึกลับที่ผนึกพลังแห่งกลุ่มดาว Sagittarius ราศีแห่งนักธนูผู้มุ่งสู่ดวงดาว ว่ากันว่าผู้ที่ครอบครองจะได้รับพรแห่งการเล็งเป้าหมาย นำพาโชคชะตาไปสู่เส้นทางแห่งชัยชนะ",
+            "",
+            "^ff0000(หากเปิดใช้งานหลังปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570 จะไม่ได้รับ Sagittarius Coin)",
+            "",
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
         "ClassNum": 0,
-        "costume": true
+        "costume": false,
+        "patchType": "new"
     },
-    "20747": {
-        "unidentifiedDisplayName": "Garment",
-        "unidentifiedResourceName": "망토",
+    "480560": {
+        "unidentifiedDisplayName": "Hood",
+        "unidentifiedResourceName": "후드",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Manteau of Great Nature",
-        "identifiedResourceName": "망토오브그레이트네이쳐",
+        "identifiedDisplayName": "Costume Resurrection Bow",
+        "identifiedResourceName": "C_Resurrection_Bow",
         "identifiedDescriptionName": [
-            "เสื้อคลุมที่มีพลังแห่งผืนดิน ราวกับปกป้องผู้สวมใส่จากศัตรู ล้อมรอบด้วยหินแข็งแกร่ง",
-            "ลดความเสียหายที่ได้รับจากการโจมตีธาตุ Earth -10%",
-            "เพิ่มความเสียหายที่ได้รับจากการโจมตีธาตุ Fire +10%",
-            "เมื่อได้รับการโจมตีทางกายภาพระยะใกล้และไกล, มีโอกาสร่าย Stone Curse ใส่ศัตรูทั้งหมดที่อยู่ในบริเวณ 5*5 ช่อง จากศูนย์กลางของตัวเอง",
-            "เมื่ออัพเกรดตั้งแต่ 5 ขึ้นไป, ทุกการอัพเกรด 1 เมื่อได้รับการโจมตีทางกายภาพระยะใกล้และไกล เพิ่มโอกาสร่าย Stone Curse",
-            "ไม่สามารถทำลายได้",
-            "ประเภท : Garment พลังป้องกัน : 10",
-            "น้ำหนัก : 30",
+            "ธนูที่ได้รับแรงบันดาลใจจากกลุ่มดาวซึ่งควบคุมพลังแห่งชีวิต",
+            "ด้วยรูปลักษณ์ที่ดูราวกับปลดปล่อยกระแสพลังชีวิตออกมา ผู้คนจึงเรียกมันว่าธนูแห่งการฟื้นคืนชีพ",
+            "ประเภท : Costume พลังป้องกัน : 0",
+            "ตำแหน่ง : Garment น้ำหนัก : 0",
+            "เลเวลที่ต้องการ : 1",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 263,
+        "costume": true,
+        "patchType": "new"
+    },
+    "401690": {
+        "unidentifiedDisplayName": "Helm",
+        "unidentifiedResourceName": "헬름",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Sagittarius Diadem",
+        "identifiedResourceName": "인마궁보관",
+        "identifiedDescriptionName": [
+            "มงกุฎงดงามที่ประดับสัญลักษณ์ธนู ตัวแทนแห่งราศี Sagittarius จักรราศีลำดับที่ 9",
+            "เชื่อกันว่าประกายอัญมณีบนมงกุฎซ่อนความลับแห่งดวงดาวและพลังแห่งการผจญภัยเอาไว้",
+            "",
+            "HIT + 50,",
+            "DEX + 10, ATK + 50,",
+            "ลด Global Cooldown 20%,",
+            "เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ทุกประเภท 10%",
+            "",
+            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 35%",
+            "เมื่ออัพเกรดถึงขั้น 9 เมื่อกำจัดมอนสเตอร์ด้วยการโจมตีทางกายภาพระยะไกล ฟื้้นฟู HP 500, SP 20",
+            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 35%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "สามารถใช้งานสกิล Fear Breeze Lv.5 ได้,",
+            "ลด Damage ที่ได้รับจากมอนสเตอร์ประเภท Boss 10%",
+            "",
+            "ประเภท : Headgear พลังป้องกัน : 12",
+            "ตำแหน่ง : Upper น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 1,
+        "ClassNum": 618,
+        "costume": false,
+        "patchType": "new"
+    },
+    "491153": {
+        "unidentifiedDisplayName": "Ring",
+        "unidentifiedResourceName": "링",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Sagittarius Ring",
+        "identifiedResourceName": "Sagittarius_Ring_J",
+        "identifiedDescriptionName": [
+            "แหวนที่สลักลวดลายคันธนูและลูกศรโอบล้อมอัญมณีลึกลับ รังสรรค์ขึ้นภายใต้มนตร์เสน่ห์แห่งกลุ่มดาว Sagittarius",
+            "เป็นสัญลักษณ์แห่งคำมั่นสัญญาอันเป็นนิรันดร์",
+            "",
+            "ASPD + 1",
+            "CRI + 10",
+            "",
+            "เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+            "HIT + 30, Critical Damage + 10%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 7 ขึ้นไป, MaxHP + 10%, ASPD + 5%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 9 ขึ้นไป, เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ประเภท Boss 10%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 11 ขึ้นไป, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 20%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "เพิ่ม Damage ทางกายภาพระยะไกล 15%,",
+            "เมื่อทำการโจมตีทางกายภาพมีโอกาศ 1% ต่อระดับของสกิล Wind Walker ที่จะร่าย Blitz Beat และ Focused Arrow Strike",
+            "เมื่อเรียนสกิลในเลเวลที่สูงกว่า จะร่ายในเลเวลสูงสุด)",
+            "ประเภท : Accessory  พลังป้องกัน : 0",
+            "น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "700149": {
+        "unidentifiedDisplayName": "Bow",
+        "unidentifiedResourceName": "보우",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Sagittarius Hunter Bow",
+        "identifiedResourceName": "Sagittarius_Hunter_Bow",
+        "identifiedDescriptionName": [
+            "ธนูที่มีคันศรสง่างามดุจพลังแห่งนักล่า สร้างขึ้นภายใต้แสงแห่งกลุ่มดาว Sagittarius",
+            "ว่ากันว่าหัวศรจะเปล่งประกายเมื่อโชคชะตาของผู้ถือครองกำลังมุ่งสู่เส้นทางแห่งการเปลี่ยนแปลง",
+            "เมื่อผู้สวมใส่มีค่า DEX พื้นฐาน 110 หรือมากกว่า ยกเลิกโทษขนาดของอาวุธ",
+            "",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 7 ขึ้นไป, เพิกเฉยพลังป้องกัน (DEF) ของมอนสเตอร์ทุกเผ่า 50%",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 9 ขึ้นไป, มีโอกาส 3% ที่จะได้รับ HP 5% ของความเสียหายที่ทำได้",
+            "เมื่อขั้นอัพเกรดตั้งแต่ 11 ขึ้นไป, เพิกเฉยพลังป้องกัน (DEF) ของมอนสเตอร์ทุกเผ่าเพิ่มเติม 50%",
+            "",
+            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
+            "ทุก ๆ การอัพเกรด 1 ขั้น เพิ่ม Damage สกิล Skill Focused Arrow Strike, Blitz Beat 30%,",
+            "เพิ่ม Damage ทางกายภาพระยะไกล 3%, Critical Damage + 3%",
+            "",
+            "ประเภท : Bow พลังโจมตี : 220",
+            "น้ำหนัก : 100",
+            "เลเวล Weapon : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+        ],
+        "slotCount": 2,
+        "ClassNum": 11,
+        "costume": false,
+        "patchType": "new"
+    },
+    "490323": {
+        "unidentifiedDisplayName": "Brooch",
+        "unidentifiedResourceName": "브로치",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Falconer Claw",
+        "identifiedResourceName": "매부리의발톱",
+        "identifiedDescriptionName": [
+            "อุปกรณ์เสริมกรงเล็บสุดแหลมเฟี้ยวที่ช่วยให้นกนักล่าของคุณล่าได้อย่างมีประสิทธิภาพมากยิ่งขึ้น",
+            "",
+            "DEX +1",
+            "ทุก ๆ 1 Level ของสกิล Steel  Crow เพิ่ม Damage ของสกิล Blitz Beat 10%",
+            "เมื่อสวมใส่ร่วมกับ Frenzy Galapago เพิ่ม Damage ของสกิล Blitz Beat 200%",
+            "",
+            "^ff0000ไม่สามารถใช้ได้ในพื้นที่ GvG",
+            "ประเภท : Accessory(Left) พลังป้องกัน : 5",
+            "น้ำหนัก : 10",
+            "เลเวลที่ต้องการ : 80",
+            "อาชีพที่ใส่ได้ : Sniper"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "420137": {
+        "unidentifiedDisplayName": "Accessory",
+        "unidentifiedResourceName": "리본",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Frenzy Galapago",
+        "identifiedResourceName": "날으는갈라파고",
+        "identifiedDescriptionName": [
+            "เจ้า Galapago ที่ล่องลอยไปมาด้วยร่ม มันหวังว่าสักวันหนึ่งว่าจะสามารถบินได้ด้วยตัวมันเอง",
+            "―――――――――――――",
+            "AGI + 1",
+            "เมื่อโจมตีทางกายภาพติด, ",
+            "จะมีโอกาสร่าย Auto spell",
+            "[Blitz Beat] ตามเลเวลของสกิลที่เรียนไว้",
+            "―――――――――――――",
+            "ยิ่งเลเวลของสกิล [Blitz Beat]",
+            "ที่เรียนรู้ไว้สูงเท่าไหร่โอกาสร่ายจะยิ่งสูงขึ้น",
+            "―――――――――――――",
+            "ยิ่ง Base LUK สูงเท่าไหร่",
+            "โอกาสที่จะร่าย [Blitz Beat] จะยิ่งสูงขึ้น",
+            "―――――――――――――",
+            "ทุกๆ การเรียนรู้เลเวล1  ของสกิล",
+            "[Steel Crow]",
+            "เพิ่ม Damage ของสกิล [Blitz Beat] เพิ่มเติม +20%",
+            "^ff0000Ban Guild War&PVP",
+            "ประเภท : Helm พลังป้องกัน : 0",
+            "ตำแหน่ง : Lower น้ำหนัก : 50",
+            "เลเวลที่ต้องการ : 55",
+            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+        ],
+        "slotCount": 0,
+        "ClassNum": 1358,
+        "costume": false
+    },
+    "490503": {
+        "unidentifiedDisplayName": "Clip",
+        "unidentifiedResourceName": "클립",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Falcon Pendant",
+        "identifiedResourceName": "페어리프의기리가루",
+        "identifiedDescriptionName": [
+            "จี้บรรจุผงขี้เถ้าของนกในตำนาน",
+            "เล่าขานกันว่า หากผู้ใดที่สวมใส่สิ่งนี้ สัตว์จำพวกนกจะเชื่อฟังและมอบพลังให้",
+            "Luk+3, Int+3, Hit+10",
+            "ทุก ๆ 2 Level ของสกิล Beastbane เพิ่ม Damage ของสกิล Falcon Assault 5%",
+            "ทุก ๆ 1 Level ของสกิล Music Lessons เพิ่ม Damage สกิล Arrow Vulcan 5%",
+            "ทุก ๆ 1 Level ของสกิล Dance Lessons เพิ่ม Damage สกิล Arrow Vulcan 5%",
+            "",
+            "เมื่อสวมใส่ร่วมกับ Flaconer Claw",
+            "เพิ่ม Damage สกิล Blitz Beat 200%",
+            "เมื่อทำการโจมตีทางกายภาพ มีโอกาส 5% ที่จะได้รับพลังจากนกในตำนาน",
+            "ซึ่งจะทำให้เมื่อทำการโจมตีทางกายภาพ จะใช้งานสกิล Falcon Assault เป็นระยะเวลา 7 วินาทีและเพิ่ม Damage สกิล  Falcon Assault 100%",
+            "^ff0000ไม่สามารถใช้งานได้ในพื้นที่ Guild War",
+            "ประเภท : Accessory  พลังป้องกัน : 0",
+            "น้ำหนัก : 10",
             "เลเวลที่ต้องการ : 70",
+            "อาชีพที่ใส่ได้ : High Archer"
+        ],
+        "slotCount": 1,
+        "ClassNum": 0,
+        "costume": false
+    },
+    "28573": {
+        "unidentifiedDisplayName": "Clip",
+        "unidentifiedResourceName": "클립",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "Emerald Ring",
+        "identifiedResourceName": "Emerald_Ring",
+        "identifiedDescriptionName": [
+            "แหวนที่รวมอัญมณีมรกตขนาดใหญ่ มีประกายระยิบระยับที่สวยงาม",
+            "DEX+3, AGI+3, LUK+3",
+            "ลด Delay หลังใช้สกิล 10% ",
+            "ทุก ๆ การเรียนรู้สกิล Improve Concentration 2 เลเวล,",
+            "เพิ่ม Damage ทางกายภาพระยะไกลต่อศัตรูทั้งหมด 2%",
+            "",
+            "ทุกๆการเพิ่ม BaseLv 1 ขั้น",
+            "ดาเมจของ [Arrow Shower]และ[Focused Arrow Strike]",
+            "เพิ่มขึ้นทีละ +1% (สูงสุดถึง Lv. 90)",
+            "",
+            "ทุกๆการเรียนรู้สกิล [Focused Arrow Strike] 2 ขั้น",
+            "DEX+1, AGI+1, LUK+1, ATK+10",
+            "",
+            "ทุกๆ 3 ขั้นอัพเกรด โจมตีทางกายภาพระยะไกล CRI + 5, Critical Damage + 5%",
+            "Ban PVP, Ban Guild War",
+            "ประเภท : Accessory พลังป้องกัน : 0",
+            "น้ำหนัก : 30",
+            "เลเวลที่ต้องการ : 40",
             "อาชีพที่ใส่ได้ : ทุกอาชีพ"
         ],
         "slotCount": 1,
-        "ClassNum": 0
+        "ClassNum": 0,
+        "costume": false
     }
 }

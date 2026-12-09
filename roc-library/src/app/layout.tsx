@@ -6,7 +6,7 @@ import SidebarPage from "@/layout/sidebar/sidebar";
 import { LoadingProvider } from "@/context/LoadingContext";
 import { LoadingOverlay, NavigationOverlay } from "@/components/Loader";
 import { themeInitScript } from "@/components/ThemeToggle";
-import { ToTopButton } from "@/components/ToTopButton";
+import { ToTopButton, ScrollToStart } from "@/components/ToTopButton";
 import ArrivalEffect from "@/components/Arrival/ArrivalEffect";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
@@ -53,6 +53,7 @@ export default function RootLayout({
           {/* Everything the player can touch; Navigation feedback switches it off while a page loads. */}
           <div id="site">
             <ToTopButton />
+            <ScrollToStart />
             {/* Hidden checkbox: checked = the full-screen menu is open. CSS only, so the menu is closed on first paint. */}
             <div className="shell h-screen">
               <input
@@ -69,7 +70,8 @@ export default function RootLayout({
               </aside>
 
               {/* Content */}
-              <div className="flex flex-col h-full overflow-y-auto">
+              {/* The box the page scrolls in (not the window): the To top button and ScrollToStart work on it by this id. */}
+              <div id="scroller" className="flex flex-col h-full overflow-y-auto">
                 <NavBarPage />
 
                 {/* Page Content */}

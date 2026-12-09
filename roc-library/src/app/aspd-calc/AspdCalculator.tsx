@@ -316,6 +316,7 @@ export default function AspdCalculator() {
       {/* Mobile: the result stays in reach while the form scrolls */}
       <a
         href="#aspd-result"
+        data-bottom-bar
         className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-sky-400/60 bg-[#06121f] px-4 py-2.5 text-sky-50 shadow-[0_-4px_20px_rgb(56_189_248/0.3)] lg:hidden"
       >
         <span className="flex items-baseline gap-2">
