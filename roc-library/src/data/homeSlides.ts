@@ -1,6 +1,6 @@
 import { loadLatestMonsterX3Event } from "@/data/monsterx3";
 import { loadScrolls } from "@/data/scroll";
-import type { HomeSlide } from "@/types/homeSlide";
+import type { HomeSlide, SlideTone } from "@/types/homeSlide";
 import type { ScrollDef } from "@/types/scroll";
 
 /** Dates in Thai style (Buddhist year), in Thailand time, as the game's announcements write them. */
@@ -33,8 +33,10 @@ const ANNIVERSARY_REEL: NonNullable<Extract<HomeSlide["art"], { kind: "reel" }>[
 
 function scrollSlide(
   scroll: ScrollDef,
-  tone: "festa" | "libra",
+  tone: SlideTone,
   kicker: string,
+  /** Cover art made for this Scroll; without it the rarest Prizes are shown as a reel. */
+  cover?: string,
 ): HomeSlide {
   // Rarest Prizes first; two Prizes that share one picture count once.
   const rarest = [...scroll.prizes].sort((a, b) => a.rate - b.rate);
@@ -53,13 +55,16 @@ function scrollSlide(
     description: "จำลองการสุ่มและลุ้นรางวัลหายาก ได้ไม่จำกัดครั้ง",
     meta: `${scroll.prizes.length} รางวัล · หายากสุด ${rarest[0].rate}%`,
     cta: "ลองสุ่มเลย",
-    art: { kind: "reel", prizes },
+    art: cover
+      ? { kind: "picture", src: cover, alt: `${scroll.title} และรางวัลหายาก` }
+      : { kind: "reel", prizes },
   };
 }
 
 /**
  * The banners of the home page, in the order they are shown. Event slides are built from the
- * same files as their pages, so a new round of Monster x3 or a new Scroll needs no change here.
+ * same files as their pages, so a new round of Monster x3 needs no change here; a new Scroll
+ * takes the place of the one below.
  */
 export async function buildHomeSlides(): Promise<HomeSlide[]> {
   const [event, scrolls] = await Promise.all([
@@ -70,7 +75,36 @@ export async function buildHomeSlides(): Promise<HomeSlide[]> {
   const strongest = [...event.monsters].sort((a, b) => b.exp - a.exp).slice(0, 3);
   const areas = new Set(event.monsters.map((m) => m.group)).size;
 
-  const slides: HomeSlide[] = [
+  // Order: the Scroll on sale now, the Refine simulator, then the events.
+  // Only the Scroll on sale now gets a poster; older ones stay in the Scroll picker.
+  const current = scrolls.find((s) => s.id === "sagittarius2026");
+  const slides: HomeSlide[] = [];
+  if (current)
+    slides.push(
+      scrollSlide(
+        current,
+        "sagittarius",
+        "SCROLL SIMULATOR",
+        "/assets/images/scroll/cover/sagittarius2026.webp",
+      ),
+    );
+
+  slides.push({
+    id: "refine",
+    href: "/refine",
+    tone: "forge",
+    kicker: "REFINE SIMULATOR",
+    title: "จำลองตีบวก",
+    description: "ตีบวกอุปกรณ์และ BP ดูโอกาสสำเร็จ ของที่ต้องเตรียม และค่าใช้จ่ายเฉลี่ยก่อนตีจริง",
+    cta: "ลองตีบวก",
+    art: {
+      kind: "picture",
+      src: "/assets/images/home/refine.webp",
+      alt: "ช่างตีเหล็กเงื้อค้อนตีบวกบนทั่ง รายล้อมด้วยแร่และเตา God Furnace",
+    },
+  });
+
+  slides.push(
     {
       id: "monsterx3",
       href: "/monsterx3",
@@ -111,16 +145,7 @@ export async function buildHomeSlides(): Promise<HomeSlide[]> {
       cta: "ดูของรางวัล",
       art: { kind: "reel", prizes: ANNIVERSARY_REEL },
     },
-  ];
-
-  const libra = scrolls.find((s) => s.id === "libra2026");
-  const festa = scrolls.find((s) => s.id === "festa2026");
-  const capricorn = scrolls.find((s) => s.id === "capricorn2026");
-  const taurus = scrolls.find((s) => s.id === "taurus2026");
-  if (libra) slides.push(scrollSlide(libra, "libra", "SCROLL SIMULATOR"));
-  if (festa) slides.push(scrollSlide(festa, "festa", "SCROLL SIMULATOR"));
-  if (capricorn) slides.push(scrollSlide(capricorn, "festa", "SCROLL SIMULATOR"));
-  if (taurus) slides.push(scrollSlide(taurus, "libra", "SCROLL SIMULATOR"));
+  );
 
   return slides;
 }

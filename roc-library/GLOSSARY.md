@@ -13,7 +13,7 @@ The frame shared by every Tool: the Navbar, the Sidebar, and the content area th
 _Avoid_: Layout, wrapper, chrome
 
 **Home slider**:
-The banners at the top of the home page, one poster per event or Scroll, looping on their own and pausing under the pointer. Each poster keeps its event's own colours in both Theme modes, and its text and pictures are built from the same files as the event's page, so a new round of an event or a new Scroll needs no change to the slider. Order: Monster x3, 5th Anniversary, 5th Anniversary rewards, Libra Scroll, Festa Scroll, Zodiac Capricorn Scroll, Taurus Crown Scroll. They are never hidden by date.
+The banners at the top of the home page, one poster per event or featured Tool, looping on their own and pausing under the pointer. Of the Scrolls, only the one on sale now has a poster (the older ones stay in the Scroll picker but leave the slider). Each poster keeps its event's own colours in both Theme modes, and its text and pictures are built from the same files as the event's page, so a new round of an event needs no change to the slider. Order: Sagittarius Scroll (dark green), Refine simulator (forge black and ember), Monster x3, 5th Anniversary, 5th Anniversary rewards. They are never hidden by date.
 _Avoid_: Carousel, hero, ad
 
 **Monster x3**:

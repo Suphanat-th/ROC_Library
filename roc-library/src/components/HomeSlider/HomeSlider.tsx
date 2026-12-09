@@ -54,6 +54,22 @@ const TONES: Record<
     ctaFg: "#0b2447",
     glyph: "transparent",
   },
+  forge: {
+    bg: "linear-gradient(135deg, #0c0a09 0%, #292524 45%, #9a3412 85%, #f97316 100%)",
+    fg: "#fff7ed",
+    accent: "#fdba74",
+    cta: "#fb923c",
+    ctaFg: "#1c0a02",
+    glyph: "transparent",
+  },
+  sagittarius: {
+    bg: "linear-gradient(135deg, #052e1c 0%, #0b4a2e 55%, #15803d 100%)",
+    fg: "#ecfdf5",
+    accent: "#bbf7d0",
+    cta: "#fde68a",
+    ctaFg: "#052e1c",
+    glyph: "transparent",
+  },
 };
 
 const PARTY = "/assets/images/anvs/landing";
@@ -271,6 +287,17 @@ function Slide({ slide }: { slide: HomeSlide }) {
             <MonsterArt images={slide.art.images} />
           )}
           {slide.art.kind === "reel" && <ReelArt prizes={slide.art.prizes} />}
+          {slide.art.kind === "picture" && (
+            <div className="flex h-full w-full items-center justify-center p-2 sm:p-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={slide.art.src}
+                alt={slide.art.alt}
+                data-slide="piece"
+                className="max-h-full max-w-full object-contain drop-shadow-xl"
+              />
+            </div>
+          )}
         </div>
       </div>
     </Link>
