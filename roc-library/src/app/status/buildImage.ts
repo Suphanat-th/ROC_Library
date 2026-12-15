@@ -102,7 +102,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, max
 
 /**
  * Draws the Build image: one dark card with the logo, the job and its levels, the six stats, and the skills with points by
- * class, and the site's address with the dog logo at the foot. It is painted straight onto a canvas (not copied from the page),
+ * class, and the site's address with the logo at the foot. It is painted straight onto a canvas (not copied from the page),
  * so it looks the same on every device and in both Theme modes. Resolves to a PNG.
  */
 export async function renderBuildImage(data: BuildImageData): Promise<Blob> {

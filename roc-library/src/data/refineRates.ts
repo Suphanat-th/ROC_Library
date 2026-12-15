@@ -3,6 +3,8 @@
    and the Event rate beside it. Hand-maintained: when a new refine event is announced, add its dates to
    REFINE_EVENTS (and change EVENT_RATES if its table differs). */
 
+import type { OptionSetId } from "./bpOptions";
+
 export type Equipment = "armor" | "w1" | "w2" | "w3" | "w4";
 
 export const EQUIPMENT: { id: Equipment; name: string }[] = [
@@ -202,7 +204,7 @@ const step = (medals: number, zeny: number, rate: number, hammerRate: number, fu
   furnaces,
 });
 
-/** The Shadowed Dream Battle Pass table (Shadow Weapon, Boots Zodiac, Boots Infinity). */
+/** The Shadowed Dream Battle Pass table (Zodiac Boots, Infinity Boots, Shadow Weapon, Shadow Shield, Zodiac Manteau; the Infinity Shadows poster gives Infinity Boots the same). */
 const SHADOWED_DREAM: BpTable = {
   steps: [
     step(10, 100_000, 96, 100, 0),
@@ -228,17 +230,23 @@ const SHADOWED_DREAM: BpTable = {
   ],
 };
 
-export type BpType = "shadow-weapon" | "boots-zodiac" | "boots-infinity";
+export type BpType = "shadow-weapon" | "shadow-shield" | "zodiac-manteau" | "boots-zodiac" | "boots-infinity";
 
-/** Each BP type, with its table and the item whose picture stands for it. */
-export const BP_TYPES: { id: BpType; name: string; picture: number; table: BpTable }[] = [
-  { id: "boots-zodiac", name: "Boots Zodiac", picture: 470471, table: SHADOWED_DREAM },
-  { id: "boots-infinity", name: "Boots Infinity", picture: 470357, table: SHADOWED_DREAM },
-  { id: "shadow-weapon", name: "Shadow Weapon", picture: 24019, table: SHADOWED_DREAM },
+/** Each BP type, with its table, the item whose picture stands for it and the BP options that follow its refining
+    (none for the Shadow types: their option box has no known chances, so they are only refined). The Ghost Palace
+    poster gives the Zodiac Manteau the same refine table. */
+export const BP_TYPES: { id: BpType; name: string; picture: number; table: BpTable; options: OptionSetId | null }[] = [
+  { id: "boots-zodiac", name: "Zodiac Boots", picture: 470483, table: SHADOWED_DREAM, options: "boots" },
+  { id: "boots-infinity", name: "Infinity Boots", picture: 470356, table: SHADOWED_DREAM, options: "infinity" },
+  { id: "shadow-weapon", name: "Shadow Weapon", picture: 24019, table: SHADOWED_DREAM, options: null },
+  { id: "shadow-shield", name: "Shadow Shield", picture: 24026, table: SHADOWED_DREAM, options: null },
+  { id: "zodiac-manteau", name: "Zodiac Manteau", picture: 480892, table: SHADOWED_DREAM, options: "manteau" },
 ];
 
-/** The BP types the page offers for now (the others are kept for later). */
-export const BP_SHOWN: BpType[] = ["boots-zodiac"];
+/** The BP types the page offers, in the order of its chooser; the first is chosen when the page opens. The intended order is
+    Shadow Weapon, Shadow Shield, Infinity Boots, Zodiac Armor, Zodiac Manteau, Zodiac Boots: Zodiac Armor goes before the
+    Manteau once its table is known. */
+export const BP_SHOWN: BpType[] = ["shadow-weapon", "shadow-shield", "boots-infinity", "zodiac-manteau", "boots-zodiac"];
 
 export const bpType = (id: BpType) => BP_TYPES.find((t) => t.id === id) ?? BP_TYPES[0];
 

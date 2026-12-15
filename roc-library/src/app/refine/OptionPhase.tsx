@@ -1,28 +1,28 @@
 "use client";
 
-/* BP options (GLOSSARY: BP option, Option slot, Option roll, Option upgrade, Special option, Option reset, Enchant
-   Stone) as the second part of a BP run: once the shoes reach the Refine target, the same run carries on with the
-   options. Its plan, its summary and its estimate are kept apart from refining's. Enchant Stones are counted and priced
-   as the Oridecon or Elunium they are traded from. */
+/* BP options (GLOSSARY: BP option, Option set, Option slot, Option roll, Option upgrade, Special option, Option reset,
+   Option material) as the second part of a BP run: once the equipment reaches the Refine target, the same run carries on
+   with the options of its Option set. Its plan, its summary and its estimate are kept apart from refining's. Enchant
+   Stones are counted and priced as the Oridecon or Elunium they are traded from; other materials as themselves. */
 
 import { Check, Info } from "lucide-react";
 import { useRef, useState } from "react";
 import {
-  MAX_OPTION_LEVEL,
-  OPTION_KINDS,
-  OPTION_NEEDS,
-  RESET_ZENY,
-  SPECIAL_EFFECTS,
-  SPECIAL_ICON,
-  SPECIAL_NAME,
+  OPTION_SETS,
   STONE_ORES,
   STONE_TRADE,
   optionIconId,
   optionName,
+  optionNote,
   optionTitle,
+  ruleOf,
   type OptionKind,
+  type OptionSet,
+  type OptionSetId,
   type OptionSlot,
+  type RolledRule,
   type RolledSlot,
+  type SpecialRule,
   type StoneOre,
 } from "@/data/bpOptions";
 import { MEDAL_ID, MEDAL_NAME, itemPicture } from "@/data/refineRates";
@@ -54,7 +54,7 @@ interface StepOutcomes {
 export interface OptionRun {
   /** The step the plan is at (steps.length: done). */
   pos: number;
-  /** What the shoes hold now. */
+  /** What the equipment holds now. */
   held: OptionNow;
   attempts: number;
   successes: number;
@@ -62,7 +62,7 @@ export interface OptionRun {
   misses: number;
   resets: number;
   downgrades: number;
-  stones: number;
+  material: number;
   medals: number;
   zeny: number;
   resetZeny: number;
@@ -78,16 +78,21 @@ const freshRun = (ladder: OptionLadder, held: OptionNow): OptionRun => ({
   misses: 0,
   resets: 0,
   downgrades: 0,
-  stones: 0,
+  material: 0,
   medals: 0,
   zeny: 0,
   resetZeny: 0,
   perStep: ladder.steps.map(() => ({ success: 0, downgrade: 0, miss: 0 })),
 });
 
-/** What the shoes hold after the attempt. */
+/** What the equipment holds after the attempt. */
 const heldAfter = (held: OptionNow, r: OptionAttempt): OptionNow => {
   const { step } = r;
+  if (step.act === "roll" && r.rolled === null) {
+    // The roll gave nothing: the slot stays as it was, which is empty once a reset cleared it first.
+    if (r.reset === 0 || step.slot === 2) return held;
+    return { ...held, rolled: { ...held.rolled, [step.slot]: { kind: null, level: 0 } } };
+  }
   const level = r.success ? step.level + 1 : Math.max(1, step.level - 1);
   if (step.slot === 2) return { ...held, special: level };
   const slot = step.slot as RolledSlot;
@@ -108,7 +113,7 @@ const addTo = (run: OptionRun, r: OptionAttempt): OptionRun => {
     misses: run.misses + (outcome === "miss" ? 1 : 0),
     resets: run.resets + (r.reset > 0 ? 1 : 0),
     downgrades: run.downgrades + (outcome === "downgrade" ? 1 : 0),
-    stones: run.stones + r.stones,
+    material: run.material + r.material,
     medals: run.medals + r.medals,
     zeny: run.zeny + r.zeny,
     resetZeny: run.resetZeny + r.reset,
@@ -118,9 +123,13 @@ const addTo = (run: OptionRun, r: OptionAttempt): OptionRun => {
 
 const kindName = (kind: OptionKind | "any" | null) => (kind === null ? "ว่าง" : kind === "any" ? "อะไรก็ได้" : optionTitle(kind));
 
+const specialOf = (set: OptionSet) => ruleOf(set, 2) as SpecialRule | undefined;
+const rolledOf = (set: OptionSet, slot: RolledSlot) => ruleOf(set, slot) as RolledRule;
+const maxOf = (set: OptionSet, slot: OptionSlot) => ruleOf(set, slot)?.maxLevel ?? 1;
+
 /** A slot's option at its level, by its game name ("Attack Delay 5" is "ASPD+1"). */
-const heldName = (slot: OptionSlot, held: OptionNow) => {
-  if (slot === 2) return held.special > 0 ? `${SPECIAL_NAME} ${held.special}` : "ว่าง";
+const heldName = (slot: OptionSlot, held: OptionNow, set: OptionSet) => {
+  if (slot === 2) return held.special > 0 ? `${specialOf(set)?.name} ${held.special}` : "ว่าง";
   const s = held.rolled[slot];
   return s.kind && s.level > 0 ? optionName(s.kind, s.level) : "ว่าง";
 };
@@ -128,8 +137,8 @@ const heldName = (slot: OptionSlot, held: OptionNow) => {
 const levelOf = (slot: OptionSlot, held: OptionNow) => (slot === 2 ? held.special : held.rolled[slot].level);
 
 /** The icon of what a slot holds now (none while empty). */
-const heldIcon = (slot: OptionSlot, held: OptionNow) => {
-  if (slot === 2) return held.special > 0 ? itemPicture(SPECIAL_ICON) : null;
+const heldIcon = (slot: OptionSlot, held: OptionNow, set: OptionSet) => {
+  if (slot === 2) return held.special > 0 ? itemPicture(specialOf(set)!.icon) : null;
   const s = held.rolled[slot];
   return s.kind && s.level > 0 ? itemPicture(optionIconId(s.kind, s.level)) : null;
 };
@@ -141,19 +150,23 @@ function OptionIcon({ src, className = "h-6 w-6" }: { src: string | null; classN
   return <img src={src} alt="" className={`${className} shrink-0 [image-rendering:pixelated]`} />;
 }
 
-/** The six options (and "any") as buttons with their icons. */
+/** The set's six options (and "any", where a roll decides) as buttons with their icons. */
 function KindPicker({
+  kinds,
   value,
   onChange,
   label,
+  any,
 }: {
+  kinds: readonly OptionKind[];
   value: OptionKind | "any";
   onChange: (kind: OptionKind | "any") => void;
   label: string;
+  any: boolean;
 }) {
   const choices: { id: OptionKind | "any"; name: string }[] = [
-    { id: "any", name: "อะไรก็ได้" },
-    ...OPTION_KINDS.map((k) => ({ id: k.id, name: optionTitle(k.id) })),
+    ...(any ? [{ id: "any" as const, name: "อะไรก็ได้" }] : []),
+    ...kinds.map((k) => ({ id: k, name: optionTitle(k) })),
   ];
   return (
     <div role="radiogroup" aria-label={label} className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
@@ -165,6 +178,7 @@ function KindPicker({
             type="button"
             role="radio"
             aria-checked={chosen}
+            title={c.id === "any" ? undefined : (optionNote(c.id) ?? undefined)}
             onClick={() => onChange(c.id)}
             className={`flex min-w-0 items-center gap-1.5 rounded-lg border-2 px-2 py-1.5 text-left text-xs leading-tight transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
               chosen ? "border-primary bg-primary/10 font-semibold" : "border-base-300 hover:border-primary/50"
@@ -191,6 +205,8 @@ function KindPicker({
 /** Short and long names of a step, for the chart and the chances. */
 export const stepLabel = (ladder: OptionLadder, i: number): RowLabel => {
   const step = ladder.steps[i];
+  // A roll that draws only the wanted option is the player's own choice being put on.
+  if (step.act === "roll" && step.kinds.length === 1) return { short: `${step.slot}·Lv1`, long: `ช่อง ${step.slot} · ใส่ Lv1` };
   if (step.act === "roll") return { short: `${step.slot}·สุ่ม`, long: `ช่อง ${step.slot} · สุ่ม Option` };
   if (step.level === 0) return { short: `${step.slot}·Lv1`, long: `ช่อง ${step.slot} · ใส่ Lv1` };
   return { short: `${step.slot}·Lv${step.level + 1}`, long: `ช่อง ${step.slot} · Lv${step.level} → Lv${step.level + 1}` };
@@ -200,9 +216,9 @@ const slotDone = (s: SlotNow, wanted: OptionKind | "any", target: number) =>
   s.kind !== null && (wanted === "any" || s.kind === wanted) && s.level >= target;
 
 /** The state the plan starts from: slots after the first one not done are taken as empty (they are filled in order). */
-const usableNow = (plan: OptionPlan, now: OptionNow): OptionNow => {
+const usableNow = (plan: OptionPlan, now: OptionNow, set: OptionSet): OptionNow => {
   const out = emptyNow();
-  for (const { slot, target } of targetsOf(plan)) {
+  for (const { slot, target } of targetsOf(plan, set)) {
     if (slot === 2) {
       out.special = now.special;
       break;
@@ -213,10 +229,36 @@ const usableNow = (plan: OptionPlan, now: OptionNow): OptionNow => {
   return out;
 };
 
+/**
+ * A plan and a state fitted to a set: an option the slot does not have is wanted as "any" and held as nothing, levels
+ * stop at the slot's highest, and a last slot the set does not have becomes its last one.
+ */
+const fitPlan = (plan: OptionPlan, set: OptionSet): OptionPlan => {
+  const goal = (slot: RolledSlot): SlotGoal => {
+    const rule = ruleOf(set, slot) as RolledRule | undefined;
+    const g = plan.goals[slot];
+    if (!rule) return g;
+    const kind = g.kind === "any" || rule.kinds.includes(g.kind) ? g.kind : "any";
+    // A slot whose option the player chooses has no "any".
+    return { kind: rule.chosen && kind === "any" ? rule.kinds[0] : kind, level: Math.min(g.level, rule.maxLevel) };
+  };
+  const through = ruleOf(set, plan.through) ? plan.through : set.slots[set.slots.length - 1].slot;
+  return { through, goals: { 4: goal(4), 3: goal(3) }, special: Math.min(plan.special, maxOf(set, 2)) };
+};
+const fitNow = (now: OptionNow, set: OptionSet): OptionNow => {
+  const slot = (n: RolledSlot): SlotNow => {
+    const rule = ruleOf(set, n) as RolledRule | undefined;
+    const s = now.rolled[n];
+    if (!rule || s.kind === null || !rule.kinds.includes(s.kind)) return { kind: null, level: 0 };
+    return { kind: s.kind, level: Math.min(s.level, rule.maxLevel) };
+  };
+  return { rolled: { 4: slot(4), 3: slot(3) }, special: specialOf(set) ? Math.min(now.special, maxOf(set, 2)) : 0 };
+};
+
 /** The estimate of recent plans, kept between renders (the Stock to prepare is the heavy part). */
 const stockCache = new Map<string, OptionStock>();
 interface OptionStock {
-  stones: [number | null, number | null];
+  material: [number | null, number | null];
   medals: [number | null, number | null];
 }
 const remembered = (key: string, work: () => OptionStock) => {
@@ -237,10 +279,19 @@ const INITIAL_PLAN: OptionPlan = {
   special: 5,
 };
 
-/** Money of the options part, from the ore and Medal prices (Zeny of steps and resets is fixed by the table). */
+/** Money of the options part, from the material and Medal prices (Zeny of steps and resets is fixed by the table). */
 export interface OptionMoney {
-  oreZeny: number;
+  /** Zeny of one Option material (an Enchant Stone is 50 of its ore). */
+  materialZeny: number;
   medalZeny: number;
+}
+
+/** What the Option material is bought and priced as: itself, or the ore an Enchant Stone is traded from. */
+export interface PricedMaterial {
+  item: number;
+  name: string;
+  /** How many of it make one Option material. */
+  per: number;
 }
 
 /**
@@ -249,25 +300,33 @@ export interface OptionMoney {
  */
 export function useOptionPhase(zenyOf: (name: string) => number, onChange: (ladder: OptionLadder, held: OptionNow) => void) {
   const [enabled, setEnabled] = useState(true);
-  const [plan, setPlan] = useState<OptionPlan>(INITIAL_PLAN);
-  const [now, setNow] = useState<OptionNow>(emptyNow);
+  const [setId, setSetId] = useState<OptionSetId>("boots");
+  // Kept as the player left them, so going back to the other set brings back its choices; used fitted to the set.
+  const [rawPlan, setPlan] = useState<OptionPlan>(INITIAL_PLAN);
+  const [rawNow, setNow] = useState<OptionNow>(emptyNow);
   const [oreId, setOreId] = useState<StoneOre>("ori");
-  const [run, setRun] = useState<OptionRun>(() => freshRun(optionLadder(INITIAL_PLAN, emptyNow()), emptyNow()));
+  const [run, setRun] = useState<OptionRun>(() =>
+    freshRun(optionLadder(INITIAL_PLAN, emptyNow(), OPTION_SETS.boots), emptyNow()),
+  );
   /** The run as it stands, for the loop that drives it (state is read once per render). */
   const live = useRef(run);
 
-  const start = usableNow(plan, now);
-  const ladder = optionLadder(plan, start);
+  const set = OPTION_SETS[setId];
+  const plan = fitPlan(rawPlan, set);
+  const now = fitNow(rawNow, set);
+  const start = usableNow(plan, now, set);
+  const ladder = optionLadder(plan, start, set);
   const total = ladder.steps.length;
   const startStep = ladder.steps[ladder.start];
   const startHolds = startStep?.act === "roll" && start.rolled[startStep.slot as RolledSlot].kind !== null;
   const avg = optionAverage(ladder, startHolds);
-  const stock = remembered(JSON.stringify([plan, start]), () => ({
-    stones: [optionStock(ladder, "stones", 0.5), optionStock(ladder, "stones", 0.9)],
+  const stock = remembered(JSON.stringify([setId, plan, start]), () => ({
+    material: [optionStock(ladder, "material", 0.5), optionStock(ladder, "material", 0.9)],
     medals: [optionStock(ladder, "medals", 0.5), optionStock(ladder, "medals", 0.9)],
   }));
   const ore = STONE_ORES.find((o) => o.id === oreId)!;
-  const money: OptionMoney = { oreZeny: zenyOf(ore.name), medalZeny: zenyOf(MEDAL_NAME) };
+  const priced: PricedMaterial = set.traded ? { item: ore.item, name: ore.name, per: STONE_TRADE } : { ...set.material, per: 1 };
+  const money: OptionMoney = { materialZeny: priced.per * zenyOf(priced.name), medalZeny: zenyOf(MEDAL_NAME) };
 
   const keep = (next: OptionRun) => {
     live.current = next;
@@ -286,10 +345,11 @@ export function useOptionPhase(zenyOf: (name: string) => number, onChange: (ladd
   const noteOf = (r: OptionAttempt, held: OptionNow) => {
     const slot = r.step.slot;
     if (r.step.act === "roll") {
-      const got = optionName(r.rolled!, 1);
+      if (r.rolled === null) return `ช่อง ${slot} สุ่มไม่สำเร็จ`;
+      const got = optionName(r.rolled, 1);
       return r.success ? `ช่อง ${slot} ได้ ${got}` : `ได้ ${got} · ไม่ใช่ที่ต้องการ`;
     }
-    return r.success ? `ช่อง ${slot} → ${heldName(slot, held)}` : `ช่อง ${slot} ลดเหลือ Lv${levelOf(slot, held)}`;
+    return r.success ? `ช่อง ${slot} → ${heldName(slot, held, set)}` : `ช่อง ${slot} ลดเหลือ Lv${levelOf(slot, held)}`;
   };
   const resultOf = (r: OptionAttempt): Result => (r.success ? "success" : r.step.act === "roll" ? "protected" : "downgrade");
 
@@ -302,19 +362,30 @@ export function useOptionPhase(zenyOf: (name: string) => number, onChange: (ladd
   /** The icon beside the anvil's words: what the slot being worked holds. */
   const chipIconOf = (current: OptionRun) => {
     const slot = ladder.steps[current.pos]?.slot ?? ladder.slots[ladder.slots.length - 1].slot;
-    return heldIcon(slot, current.held) ?? undefined;
+    return heldIcon(slot, current.held, set) ?? undefined;
   };
 
   const change = (nextPlan: OptionPlan, nextNow: OptionNow) => {
     setPlan(nextPlan);
     setNow(nextNow);
-    const held = usableNow(nextPlan, nextNow);
-    onChange(optionLadder(nextPlan, held), held);
+    const held = usableNow(fitPlan(nextPlan, set), fitNow(nextNow, set), set);
+    onChange(optionLadder(fitPlan(nextPlan, set), held, set), held);
+  };
+
+  /** Turns to another set (another BP type); gives the ladder and state the run should start again from. */
+  const chooseSet = (id: OptionSetId) => {
+    setSetId(id);
+    const next = OPTION_SETS[id];
+    const nextPlan = fitPlan(rawPlan, next);
+    const held = usableNow(nextPlan, fitNow(rawNow, next), next);
+    return { ladder: optionLadder(nextPlan, held, next), held };
   };
 
   return {
     enabled,
     setEnabled,
+    set,
+    chooseSet,
     plan,
     now,
     start,
@@ -325,6 +396,7 @@ export function useOptionPhase(zenyOf: (name: string) => number, onChange: (ladd
     stock,
     ore,
     setOreId,
+    priced,
     money,
     run,
     live,
@@ -341,9 +413,9 @@ export function useOptionPhase(zenyOf: (name: string) => number, onChange: (ladd
 
 export type OptionPhase = ReturnType<typeof useOptionPhase>;
 
-/** Zeny of what the options part spent (or takes on average), with the ore and Medals at their prices. */
-export const optionZeny = (c: { stones: number; medals: number; zeny: number; resetZeny: number }, m: OptionMoney) =>
-  c.stones * STONE_TRADE * (Number.isNaN(m.oreZeny) ? 0 : m.oreZeny) +
+/** Zeny of what the options part spent (or takes on average), with the material and Medals at their prices. */
+export const optionZeny = (c: { material: number; medals: number; zeny: number; resetZeny: number }, m: OptionMoney) =>
+  c.material * (Number.isNaN(m.materialZeny) ? 0 : m.materialZeny) +
   c.medals * (Number.isNaN(m.medalZeny) ? 0 : m.medalZeny) +
   c.zeny +
   c.resetZeny;
@@ -354,16 +426,19 @@ export function optionNow(opt: OptionPhase) {
   if (!step) return null;
   return {
     rate: opt.ladder.p[opt.run.pos],
-    text: step.act === "roll" ? `สุ่มช่อง ${step.slot} ได้ ${kindName(step.wanted)}` : `โอกาส${stepLabel(opt.ladder, opt.run.pos).long}`,
+    text:
+      step.act === "roll" && step.kinds.length > 1
+        ? `สุ่มช่อง ${step.slot} ได้ ${kindName(step.wanted)}`
+        : `โอกาส${stepLabel(opt.ladder, opt.run.pos).long}`,
   };
 }
 
 /** The plan's goal in one line. */
-export const goalText = (plan: OptionPlan) =>
-  targetsOf(plan)
+export const goalText = (plan: OptionPlan, set: OptionSet) =>
+  targetsOf(plan, set)
     .map(({ slot, target }) =>
       slot === 2
-        ? `ช่อง 2 ${SPECIAL_NAME} ${target}`
+        ? `ช่อง 2 ${specialOf(set)?.name} ${target}`
         : `ช่อง ${slot} ${plan.goals[slot].kind === "any" ? `อะไรก็ได้ Lv${target}` : optionName(plan.goals[slot].kind as OptionKind, target)}`,
     )
     .join(" · ");
@@ -386,7 +461,7 @@ export const optionChartRows = (opt: OptionPhase): LevelRow[] =>
 
 // Pieces of the page ----------------------------------------------------------------------------------------------------
 
-/** The options part of the plan: what to fill, what the shoes hold now, and the ore the stones are traded from. */
+/** The options part of the plan: what to fill, what the equipment holds now, and the ore Enchant Stones are traded from. */
 export function OptionPlanFields({
   opt,
   n,
@@ -399,12 +474,13 @@ export function OptionPlanFields({
   /** Turns the options part on or off (the refining plan may have to change with it). */
   onEnabled: (on: boolean) => void;
 }) {
-  const { plan, now } = opt;
-  const planSlots = targetsOf(plan);
+  const { plan, now, set } = opt;
+  const planSlots = targetsOf(plan, set);
+  const special = specialOf(set);
   const firstOpen = planSlots.findIndex(({ slot, target }) =>
     slot === 2 ? now.special < target : !slotDone(now.rolled[slot], plan.goals[slot].kind, target),
   );
-  const tooLow = refineTarget < OPTION_NEEDS.refine;
+  const tooLow = refineTarget < set.needs.refine;
   const setGoal = (slot: RolledSlot, goal: Partial<SlotGoal>) =>
     opt.change({ ...plan, goals: { ...plan.goals, [slot]: { ...plan.goals[slot], ...goal } } }, now);
   const setHeld = (slot: RolledSlot, kind: OptionKind | null, level: number) =>
@@ -428,8 +504,8 @@ export function OptionPlanFields({
           <span className="block text-sm font-semibold">ทำ Options ต่อเมื่อตีถึงเป้า</span>
           <span className="block text-xs text-base-content/70">
             {tooLow
-              ? `ต้องตีถึง +${OPTION_NEEDS.refine} ขึ้นไปก่อน ถึงจะใส่ Options ได้`
-              : `ต้องมี Level BP ${OPTION_NEEDS.bpLevel} · ใส่ทีละช่อง 4 → 3 → 2 ช่องก่อนหน้าต้องถึง Lv5 ก่อน`}
+              ? `ต้องตีถึง +${set.needs.refine} ขึ้นไปก่อน ถึงจะใส่ Options ได้`
+              : `${set.needs.bpLevel ? `ต้องมี Level BP ${set.needs.bpLevel} · ` : ""}ใส่ทีละช่อง ${set.slots.map((r) => r.slot).join(" → ")} ช่องก่อนหน้าต้องเต็มก่อน`}
           </span>
         </span>
       </label>
@@ -438,8 +514,9 @@ export function OptionPlanFields({
         <div className="mt-4 space-y-5">
           <div>
             <p className="mb-1.5 text-sm text-base-content/70">ใส่ถึงช่อง</p>
-            <div role="radiogroup" aria-label="ใส่ถึงช่อง" className="grid grid-cols-3 gap-2">
-              {([4, 3, 2] as const).map((slot) => {
+            <div role="radiogroup" aria-label="ใส่ถึงช่อง" className={`grid gap-2 ${set.slots.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+              {set.slots.map((rule, i) => {
+                const slot = rule.slot;
                 const chosen = plan.through === slot;
                 return (
                   <button
@@ -464,7 +541,11 @@ export function OptionPlanFields({
                     </span>
                     <span className="text-lg font-bold">ช่อง {slot}</span>
                     <span className="text-[0.7rem] leading-tight text-base-content/65">
-                      {slot === 4 ? "ช่องแรก" : slot === 3 ? "4 ถึง Lv5 ก่อน" : SPECIAL_NAME}
+                      {i === 0
+                        ? "ช่องแรก"
+                        : rule.act === "special"
+                          ? rule.name
+                          : `${set.slots[i - 1].slot} ถึง Lv${set.slots[i - 1].maxLevel} ก่อน`}
                     </span>
                   </button>
                 );
@@ -476,12 +557,12 @@ export function OptionPlanFields({
             <p className="mb-1.5 text-sm text-base-content/70">Option ที่ต้องการ</p>
             <ul className="space-y-2">
               {planSlots.map(({ slot, target }) =>
-                slot === 2 ? (
+                slot === 2 && special ? (
                   <li key={slot} className="rounded-xl border border-base-300 p-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="flex items-center gap-1.5 text-sm font-semibold">
-                        <OptionIcon src={itemPicture(SPECIAL_ICON)} />
-                        ช่อง 2 · {SPECIAL_NAME}
+                        <OptionIcon src={itemPicture(special.icon)} />
+                        ช่อง 2 · {special.name}
                       </span>
                       <label className="ml-auto flex items-center gap-2 text-sm">
                         ถึง
@@ -490,7 +571,7 @@ export function OptionPlanFields({
                           value={plan.special}
                           onChange={(e) => opt.change({ ...plan, special: Number(e.target.value) }, now)}
                         >
-                          {levels(1, MAX_OPTION_LEVEL).map((l) => (
+                          {levels(1, special.maxLevel).map((l) => (
                             <option key={l} value={l}>
                               Lv{l}
                             </option>
@@ -498,49 +579,29 @@ export function OptionPlanFields({
                         </select>
                       </label>
                     </div>
-                    <p className="mt-1 text-xs text-base-content/70">{SPECIAL_EFFECTS[plan.special - 1]}</p>
+                    <p className="mt-1 text-xs text-base-content/70">{special.effects[plan.special - 1]}</p>
                   </li>
                 ) : (
-                  <li key={slot} className="rounded-xl border border-base-300 p-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="flex-1 text-sm font-semibold">ช่อง {slot}</span>
-                      {slot === plan.through ? (
-                        <select
-                          aria-label={`Lv ที่ต้องการ ช่อง ${slot}`}
-                          className="select select-bordered select-sm w-20 px-2"
-                          value={plan.goals[slot].level}
-                          onChange={(e) => setGoal(slot, { level: Number(e.target.value) })}
-                        >
-                          {levels(1, MAX_OPTION_LEVEL).map((l) => (
-                            <option key={l} value={l}>
-                              Lv{l}
-                            </option>
-                          ))}
-                        </select>
-                      ) : (
-                        <span className="rounded-lg bg-base-200 px-2 py-1 text-sm" title="ต้องถึง Lv5 ก่อนใส่ช่องถัดไป">
-                          Lv5
-                        </span>
-                      )}
-                    </div>
-                    <KindPicker label={`Option ช่อง ${slot}`} value={plan.goals[slot].kind} onChange={(kind) => setGoal(slot, { kind })} />
-                    <p className="mt-1.5 text-xs text-base-content/70">
-                      {plan.goals[slot].kind === "any"
-                        ? `สุ่มได้อะไรก็เก็บไว้ แล้วอัปถึง Lv${target}`
-                        : `ได้ ${optionName(plan.goals[slot].kind as OptionKind, target)} · สุ่มไม่ตรงต้อง Reset (${millions(RESET_ZENY[slot])}M) แล้วสุ่มใหม่`}
-                    </p>
-                  </li>
+                  <RolledGoal key={slot} opt={opt} slot={slot as RolledSlot} target={target} onGoal={setGoal} />
                 ),
               )}
             </ul>
-            <p className="mt-2 flex items-start gap-1.5 text-xs text-base-content/60">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-              สมมติว่าทั้ง {OPTION_KINDS.length} Option สุ่มออกเท่ากัน (1/{OPTION_KINDS.length}) เพราะยังไม่มีอัตราจริงจากเกม
-            </p>
+            {!rolledOf(set, 4).chosen && (
+              <p className="mt-2 flex items-start gap-1.5 text-xs text-base-content/60">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                สมมติว่าแต่ละช่องสุ่มได้ทุก Option เท่ากัน (1/{rolledOf(set, 4).kinds.length}) เพราะยังไม่มีอัตราจริงจากเกม
+              </p>
+            )}
+            {set.assumption && (
+              <p className="mt-1 flex items-start gap-1.5 text-xs text-base-content/60">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                {set.assumption}
+              </p>
+            )}
           </div>
 
           <div>
-            <p className="mb-1.5 text-sm text-base-content/70">ตอนนี้รองเท้ามี</p>
+            <p className="mb-1.5 text-sm text-base-content/70">ตอนนี้{opt.set.holder}มี</p>
             <ul className="space-y-2">
               {planSlots.map(({ slot }, i) => {
                 // A slot can hold something only once every slot before it is done.
@@ -548,7 +609,7 @@ export function OptionPlanFields({
                 return (
                   <li key={slot} className={`flex flex-wrap items-center gap-2 ${locked ? "opacity-50" : ""}`}>
                     <span className="w-14 text-sm font-semibold">ช่อง {slot}</span>
-                    <OptionIcon src={locked ? null : heldIcon(slot, now)} className="h-6 w-6 text-base-content" />
+                    <OptionIcon src={locked ? null : heldIcon(slot, now, set)} className="h-6 w-6 text-base-content" />
                     {slot === 2 ? (
                       <select
                         aria-label="ตอนนี้ ช่อง 2"
@@ -557,7 +618,7 @@ export function OptionPlanFields({
                         disabled={locked}
                         onChange={(e) => opt.change(plan, { ...now, special: Number(e.target.value) })}
                       >
-                        {levels(0, MAX_OPTION_LEVEL).map((l) => (
+                        {levels(0, maxOf(set, 2)).map((l) => (
                           <option key={l} value={l}>
                             {l === 0 ? "ว่าง" : `Lv${l}`}
                           </option>
@@ -573,12 +634,13 @@ export function OptionPlanFields({
                           onChange={(e) => setHeld(slot, (e.target.value || null) as OptionKind | null, now.rolled[slot].level)}
                         >
                           <option value="">ว่าง</option>
-                          {OPTION_KINDS.map((k) => (
-                            <option key={k.id} value={k.id}>
-                              {optionTitle(k.id)}
+                          {rolledOf(set, slot).kinds.map((k) => (
+                            <option key={k} value={k}>
+                              {optionTitle(k)}
                             </option>
                           ))}
                         </select>
+                        {maxOf(set, slot) > 1 && (
                         <select
                           aria-label={`Lv ตอนนี้ ช่อง ${slot}`}
                           className="select select-bordered select-sm w-20 px-2"
@@ -587,12 +649,13 @@ export function OptionPlanFields({
                           onChange={(e) => setHeld(slot, now.rolled[slot].kind, Number(e.target.value))}
                         >
                           {!now.rolled[slot].kind || locked ? <option value={0}>-</option> : null}
-                          {levels(1, MAX_OPTION_LEVEL).map((l) => (
+                          {levels(1, maxOf(set, slot)).map((l) => (
                             <option key={l} value={l}>
                               Lv{l}
                             </option>
                           ))}
                         </select>
+                        )}
                       </>
                     )}
                     {locked && <span className="w-full pl-24 text-xs text-base-content/60">ใส่ได้เมื่อช่องก่อนหน้าครบ</span>}
@@ -602,11 +665,12 @@ export function OptionPlanFields({
             </ul>
             {opt.startHolds && (
               <p className="mt-2 text-xs text-base-content/70">
-                ช่อง {opt.ladder.steps[opt.ladder.start].slot} มี Option ที่ไม่ต้องการอยู่ ต้อง Reset ก่อนสุ่มใหม่
+                ช่อง {opt.ladder.steps[opt.ladder.start].slot} มี Option ที่ไม่ต้องการอยู่ ต้อง Reset ก่อนใส่ Option ใหม่
               </p>
             )}
           </div>
 
+          {opt.set.traded && (
           <div>
             <p className="mb-1.5 text-sm text-base-content/70">
               แลก Enchant Stone ด้วย <span className="text-base-content/50">(1 ชิ้น = แร่ {STONE_TRADE} ชิ้น)</span>
@@ -633,6 +697,7 @@ export function OptionPlanFields({
               })}
             </div>
           </div>
+          )}
 
           <OddsLadder
             title="โอกาสแต่ละจังหวะ"
@@ -640,7 +705,7 @@ export function OptionPlanFields({
               to: i,
               label: stepLabel(opt.ladder, i).short,
               rate: opt.ladder.p[i],
-              material: `${opt.ore.name} ×${s.cost.stones * STONE_TRADE} · Medal ×${s.cost.medals}`,
+              material: `${opt.priced.name} ×${s.cost.material * opt.priced.per} · Medal ×${s.cost.medals}`,
             }))}
             showMaterial
           />
@@ -650,7 +715,67 @@ export function OptionPlanFields({
   );
 }
 
-/** The shoes' slots on the forge's dark strip: each slot's option now and its levels, the slot being worked lit. */
+/** What the player wants in a rolled slot: the option (or any) and, in the last slot, its level. */
+function RolledGoal({
+  opt,
+  slot,
+  target,
+  onGoal,
+}: {
+  opt: OptionPhase;
+  slot: RolledSlot;
+  target: number;
+  onGoal: (slot: RolledSlot, goal: Partial<SlotGoal>) => void;
+}) {
+  const { plan, set } = opt;
+  const rule = rolledOf(set, slot);
+  const kind = plan.goals[slot].kind;
+  const failing = rule.roll.rate < 1 ? " · สุ่มไม่สำเร็จก็สุ่มใหม่" : "";
+  return (
+    <li className="rounded-xl border border-base-300 p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="flex-1 text-sm font-semibold">ช่อง {slot}</span>
+        {rule.maxLevel === 1 ? null : slot === plan.through ? (
+          <select
+            aria-label={`Lv ที่ต้องการ ช่อง ${slot}`}
+            className="select select-bordered select-sm w-20 px-2"
+            value={plan.goals[slot].level}
+            onChange={(e) => onGoal(slot, { level: Number(e.target.value) })}
+          >
+            {levels(1, rule.maxLevel).map((l) => (
+              <option key={l} value={l}>
+                Lv{l}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <span className="rounded-lg bg-base-200 px-2 py-1 text-sm" title={`ต้องถึง Lv${rule.maxLevel} ก่อนใส่ช่องถัดไป`}>
+            Lv{rule.maxLevel}
+          </span>
+        )}
+      </div>
+      <KindPicker
+        kinds={rule.kinds}
+        label={`Option ช่อง ${slot}`}
+        value={kind}
+        onChange={(k) => onGoal(slot, { kind: k })}
+        any={!rule.chosen}
+      />
+      <p className="mt-1.5 text-xs text-base-content/70">
+        {rule.chosen && kind !== "any"
+          ? `เลือก Option เองได้ · ได้ ${optionName(kind, target)} · อัปพลาดลด 1 Lv`
+          : kind === "any"
+          ? rule.maxLevel === 1
+            ? `สุ่มได้อะไรก็เก็บไว้${failing}`
+            : `สุ่มได้อะไรก็เก็บไว้ แล้วอัปถึง Lv${target}`
+          : `ได้ ${optionName(kind, target)} · สุ่มไม่ตรงต้อง ${rule.resetName} (${millions(rule.resetZeny)}M) แล้วสุ่มใหม่${failing}`}
+        {kind !== "any" && optionNote(kind) && <span className="block text-base-content/60">{optionNote(kind)}</span>}
+      </p>
+    </li>
+  );
+}
+
+/** The equipment's Option slots on the forge's dark strip: each slot's option now and its levels, the slot being worked lit. */
 export function SlotLadder({ opt, working }: { opt: OptionPhase; working: boolean }) {
   const held = opt.run.held;
   const current = working ? (opt.ladder.steps[opt.run.pos]?.slot ?? null) : null;
@@ -658,7 +783,7 @@ export function SlotLadder({ opt, working }: { opt: OptionPhase; working: boolea
     <div className="flex items-center gap-3 border-t border-white/5 bg-black/20 px-3 py-2.5 sm:px-5">
       <StageTag>Options</StageTag>
       <ol className="grid min-w-0 flex-1 gap-2 sm:auto-cols-fr sm:grid-flow-col" aria-label="ช่อง Options">
-        {targetsOf(opt.plan).map(({ slot, target }) => {
+        {targetsOf(opt.plan, opt.set).map(({ slot, target }) => {
           const level = levelOf(slot, held);
           const isNow = slot === current;
           const done = level >= target && (slot === 2 || held.rolled[slot].kind !== null);
@@ -673,10 +798,10 @@ export function SlotLadder({ opt, working }: { opt: OptionPhase; working: boolea
               >
                 ช่อง {slot}
               </span>
-              <OptionIcon src={heldIcon(slot, held)} className="h-5 w-5 text-stone-400" />
-              <span className="min-w-0 flex-1 truncate text-xs text-stone-300">{heldName(slot, held)}</span>
+              <OptionIcon src={heldIcon(slot, held, opt.set)} className="h-5 w-5 text-stone-400" />
+              <span className="min-w-0 flex-1 truncate text-xs text-stone-300">{heldName(slot, held, opt.set)}</span>
               <span className="flex shrink-0 gap-0.5" aria-label={`Lv${level} จากเป้า Lv${target}`}>
-                {levels(1, MAX_OPTION_LEVEL).map((l) => (
+                {levels(1, maxOf(opt.set, slot)).map((l) => (
                   <span
                     key={l}
                     aria-hidden
@@ -702,10 +827,16 @@ export function SlotLadder({ opt, working }: { opt: OptionPhase; working: boolea
 
 /** What the options part of this run has spent. */
 export function OptionSpent({ opt }: { opt: OptionPhase }) {
-  const { run, money, ore } = opt;
+  const { run, money, priced } = opt;
   const misses = missesPossible(opt);
   const rows = [
-    { name: ore.name, icon: itemPicture(ore.item), n: run.stones * STONE_TRADE, each: money.oreZeny, note: `Stone ${count(run.stones)}` },
+    {
+      name: priced.name,
+      icon: itemPicture(priced.item),
+      n: run.material * priced.per,
+      each: money.materialZeny / priced.per,
+      note: opt.set.traded ? `Stone ${count(run.material)}` : null,
+    },
     { name: MEDAL_NAME, icon: itemPicture(MEDAL_ID), n: run.medals, each: money.medalZeny, note: null },
   ];
   return (
@@ -761,16 +892,16 @@ export function OptionSpent({ opt }: { opt: OptionPhase }) {
   );
 }
 
-/** The system's estimate for the options part: the ore and Medals to prepare, and the averages. */
+/** The system's estimate for the options part: the material and Medals to prepare, and the averages. */
 export function OptionEstimate({ opt }: { opt: OptionPhase }) {
-  const { stock, avg, ore } = opt;
+  const { stock, avg, priced } = opt;
   const rows = [
     {
-      key: "ore",
-      name: ore.name,
-      picture: itemPicture(ore.item, true),
-      q: stock.stones.map((v) => (v === null ? null : v * STONE_TRADE)),
-      note: (v: number | null) => (v === null ? "" : ` · Stone ${count(v / STONE_TRADE)}`),
+      key: "material",
+      name: priced.name,
+      picture: itemPicture(priced.item, true),
+      q: stock.material.map((v) => (v === null ? null : v * priced.per)),
+      note: (v: number | null) => (v === null || !opt.set.traded ? "" : ` · Stone ${count(v / priced.per)}`),
     },
     { key: "medals", name: MEDAL_NAME, picture: itemPicture(MEDAL_ID, true), q: stock.medals, note: () => "" },
   ];

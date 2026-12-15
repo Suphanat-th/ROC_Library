@@ -4,6 +4,7 @@ import { Calculator, Check, Coins, PartyPopper, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import LevelChart, { ChartPanel, type LevelRow } from "./components/LevelChart";
 import ModeTabs, { type Tool } from "./components/ModeTabs";
+import BpTypePicker from "./components/BpTypePicker";
 import BpStepPicker from "./components/BpStepPicker";
 import {
   OptionEstimate,
@@ -19,7 +20,7 @@ import {
   useOptionPhase,
   type OptionRun,
 } from "./OptionPhase";
-import { OPTION_NEEDS, STONE_TRADE, optionName } from "@/data/bpOptions";
+import { optionName } from "@/data/bpOptions";
 import type { OptionAttempt, OptionLadder, OptionNow } from "@/utils/bpOptionSim";
 import SmithStage, { type Result, type StageControl } from "./components/SmithStage";
 import {
@@ -76,6 +77,7 @@ import {
   HAMMER_NAME,
   bpType,
   successRate,
+  type BpType,
   type Equipment,
   type MaterialKind,
 } from "@/data/refineRates";
@@ -234,7 +236,7 @@ export default function RefineSim() {
  * with the BP options once the target is reached.
  */
 function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (tool: Tool) => void; pricing: Pricing; sound: ForgeSound }) {
-  const bpTypeId = BP_SHOWN[0];
+  const [bpTypeId, setBpTypeId] = useState<BpType>(BP_SHOWN[0]);
   const [equipment, setEquipment] = useState<Equipment>("w4");
   const [start, setStart] = useState(0);
   const [target, setTarget] = useState(mode === "bp" ? 13 : 9);
@@ -295,11 +297,13 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const fee = fees[equipment];
   const bp = mode === "bp";
   const opt = useOptionPhase(zenyOf, (l, h) => reset(start, l, h));
-  /** The BP options follow refining in this plan (they need the shoes at +9 or more). */
-  const optionsLive = bp && opt.enabled && target >= OPTION_NEEDS.refine;
+  const bpKind = bpType(bpTypeId);
+  /** BP options are offered for this plan (only BP types that have them; the switch is kept while another is chosen). */
+  const optionsOn = bp && bpKind.options !== null && opt.enabled;
+  /** The BP options follow refining in this plan (they need the equipment at +9 or more). */
+  const optionsLive = optionsOn && target >= opt.set.needs.refine;
   const phaseOf = (r: Run, o: OptionRun) => (r.level < target ? "refine" : optionsLive && o.pos < opt.total ? "option" : "done");
   const phase = phaseOf(run, opt.run);
-  const bpKind = bpType(bpTypeId);
   const bpSetup: BpSetup = {
     table: bpKind.table,
     start,
@@ -425,7 +429,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const runZeny = refineZeny + optZeny;
   const reached = phase === "done";
   const optUnpriced = optionsLive
-    ? [...(Number.isNaN(opt.money.oreZeny) ? [opt.ore.name] : []), ...(Number.isNaN(opt.money.medalZeny) && !bp ? [MEDAL_NAME] : [])]
+    ? [...(Number.isNaN(opt.money.materialZeny) ? [opt.priced.name] : []), ...(Number.isNaN(opt.money.medalZeny) && !bp ? [MEDAL_NAME] : [])]
     : [];
 
   const noteOf = (r: AttemptResult) => {
@@ -541,20 +545,32 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   // Setup ----------------------------------------------------------------------------------------------------------
 
   /** The lowest target the plan allows from `from`: the same level only when BP options follow (refining nothing). */
-  const lowestTarget = (from: number, options = bp && opt.enabled) =>
-    options && from >= OPTION_NEEDS.refine ? from : Math.min(from + 1, MAX_LEVEL);
+  const lowestTarget = (from: number, options = optionsOn) =>
+    options && from >= opt.set.needs.refine ? from : Math.min(from + 1, MAX_LEVEL);
+  /** Refining nothing is only a plan when the options follow: without them, the plan refines at least one level. */
+  const refineSomething = () => {
+    if (start >= MAX_LEVEL) {
+      setStart(MAX_LEVEL - 1);
+      reset(MAX_LEVEL - 1);
+    } else {
+      setTarget(start + 1);
+      reset();
+    }
+  };
+  const chooseBpType = (next: BpType) => {
+    setBpTypeId(next);
+    const set = bpType(next).options;
+    if (set) {
+      // The options start again on the new set's ladder (another sixth option, another material).
+      const { ladder, held } = opt.chooseSet(set);
+      reset(start, ladder, held);
+    } else if (optionsOn && target <= start) refineSomething();
+    else reset();
+  };
   const switchOptions = (on: boolean) => {
     opt.setEnabled(on);
-    if (!on && target <= start) {
-      // Refining nothing is only a plan when the options follow.
-      if (start >= MAX_LEVEL) {
-        setStart(MAX_LEVEL - 1);
-        reset(MAX_LEVEL - 1);
-      } else {
-        setTarget(start + 1);
-        reset();
-      }
-    } else reset();
+    if (!on && target <= start) refineSomething();
+    else reset();
   };
   const chooseEquipment = (next: Equipment) => {
     setEquipment(next);
@@ -663,7 +679,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
               )}
               {showOptions && (
                 <ul className="mt-1 hidden text-xs leading-snug text-stone-300 sm:block">
-                  {goalText(opt.plan)
+                  {goalText(opt.plan, opt.set)
                     .split(" · ")
                     .map((g) => (
                       <li key={g}>{g}</li>
@@ -763,6 +779,18 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
 
       <ModeTabs value={mode} onChange={onTool} disabled={busy} />
 
+      {/* The BP type: each one is refined on the same table; only Zodiac Manteau and Zodiac Boots go on to BP options. */}
+      {bp && (
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-box border border-base-300 bg-base-100 px-4 py-3">
+          <span className="text-sm font-semibold">ชนิดอุปกรณ์ BP</span>
+          <BpTypePicker value={bpTypeId} onChange={chooseBpType} disabled={busy} />
+          <p className="basis-full text-xs text-base-content/70 sm:basis-auto sm:flex-1">
+            ตีที่ Berlin Blacksmith ด้วย {MEDAL_NAME} กับ Zeny · พลาดลด 1 ขั้น ไม่แตก ไม่ต่ำกว่า{" "}
+            <b className="text-base-content">{bpKind.table.floors.map((f) => `+${f}`).join(", ")}</b> · ใช้ {FURNACE_NAME} กับ {HAMMER_NAME} แทนใบการันตีและ BSB
+          </p>
+        </div>
+      )}
+
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         {/* The plan: equipment, levels, materials, the Blessing and prices */}
         <fieldset disabled={busy} className="min-w-0 space-y-6 rounded-box border border-base-300 bg-base-100 p-4 sm:p-6">
@@ -802,29 +830,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             </label>
           )}
 
-          {bp ? (
-            <Step n={1} title="อุปกรณ์">
-              {BP_SHOWN.map((id) => {
-                const k = bpType(id);
-                return (
-                  <div key={id} className="flex gap-3 rounded-xl bg-base-200/70 p-3">
-                    <ItemFrame src={itemPicture(k.picture, true)} alt="" small />
-                    <div className="min-w-0">
-                      <p className="font-semibold">{k.name}</p>
-                      <ul className="mt-1 space-y-0.5 text-xs text-base-content/75">
-                        <li>ตีที่ NPC กิจกรรม (Berlin Blacksmith) ด้วย {MEDAL_NAME} กับ Zeny ตามตาราง</li>
-                        <li>
-                          พลาดลด 1 ขั้น ไม่แตก ไม่ต่ำกว่า{" "}
-                          <b className="text-base-content">{bpKind.table.floors.map((f) => `+${f}`).join(", ")}</b> · ใช้ใบการันตีและ BSB ไม่ได้
-                          ใช้ {FURNACE_NAME} กับ {HAMMER_NAME} แทน
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                );
-              })}
-            </Step>
-          ) : (
+          {!bp && (
             <Step n={1} title="อุปกรณ์">
               <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5">
                 {EQUIPMENT.map((e) => (
@@ -842,12 +848,12 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             </Step>
           )}
 
-          <Step n={2} title="ขั้นที่จะตี">
+          <Step n={bp ? 1 : 2} title="ขั้นที่จะตี">
             <div className="flex items-end gap-2">
               <label className="form-control flex-1">
                 <span className="mb-1 text-xs text-base-content/70">ตอนนี้</span>
                 <select className="select select-bordered w-full" value={start} onChange={(e) => chooseStart(Number(e.target.value))}>
-                  {levels(0, bp && opt.enabled ? MAX_LEVEL : MAX_LEVEL - 1).map((l) => (
+                  {levels(0, optionsOn ? MAX_LEVEL : MAX_LEVEL - 1).map((l) => (
                     <option key={l} value={l}>
                       +{l}
                     </option>
@@ -998,7 +1004,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
           )}
 
           {bp && (
-            <Step n={3} title="กันตกและเพิ่มโอกาส">
+            <Step n={2} title="กันตกและเพิ่มโอกาส">
               {start < target ? (
                 <BpStepPicker
                   table={bpKind.table}
@@ -1017,9 +1023,9 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             </Step>
           )}
 
-          {bp && <OptionPlanFields opt={opt} n={4} refineTarget={target} onEnabled={switchOptions} />}
+          {bp && bpKind.options !== null && <OptionPlanFields opt={opt} n={3} refineTarget={target} onEnabled={switchOptions} />}
 
-          <Step n={5} title="ราคา">
+          <Step n={bp ? (bpKind.options ? 4 : 3) : 5} title="ราคา">
             <div className="space-y-2">
               <label className="mb-3 flex items-center gap-2 rounded-box bg-base-200 px-3 py-2">
                 <span className="min-w-0 flex-1 text-sm font-semibold">เรท บาท / 1M Zeny</span>
@@ -1030,7 +1036,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                 ...(bp ? [{ name: MEDAL_NAME, icon: itemPicture(MEDAL_ID) }] : []),
                 ...(furnaceUsed ? [{ name: FURNACE_NAME, icon: itemPicture(FURNACE_ID) }] : []),
                 ...(hammerUsed ? [{ name: HAMMER_NAME, icon: itemPicture(HAMMER_ID) }] : []),
-                ...(optionsLive ? [{ name: opt.ore.name, icon: itemPicture(opt.ore.item) }] : []),
+                ...(optionsLive ? [{ name: opt.priced.name, icon: itemPicture(opt.priced.item) }] : []),
                 ...used.map((k) => ({ name: materialName(k, equipment), icon: itemPicture(materialId(k, equipment)) })),
                 ...(blessingUsed ? [{ name: BLESSING_NAME, icon: itemPicture(BLESSING_ID) }] : []),
               ].map((item) => (
@@ -1291,7 +1297,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             {bp
               ? `พลาดแล้วลด 1 ขั้น แต่ไม่ต่ำกว่า ${bpKind.table.floors.map((f) => `+${f}`).join(", ")} · ค่าตีตามตารางของกิจกรรม`
               : "Break นับไว้แล้วตีต่อที่ขั้นเดิม ไม่คิดราคาอุปกรณ์ที่แตก"}{" "}
-            {optionsLive && `· Options อัปไม่ผ่านลด 1 Lv · Enchant Stone คิดเป็น ${opt.ore.name} ชิ้นละ ${STONE_TRADE} `}· ราคาที่เป็นบาทแปลงด้วยเรท
+            {optionsLive && `· Options อัปไม่ผ่านลด 1 Lv ${opt.set.traded ? `· Enchant Stone คิดเป็น ${opt.priced.name} ชิ้นละ ${opt.priced.per} ` : ""}`}· ราคาที่เป็นบาทแปลงด้วยเรท
             บาท/M
           </p>
 
@@ -1315,15 +1321,17 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
                         className={`w-40 shrink-0 font-semibold ${e.success ? "text-success" : e.step.act === "roll" ? "text-info" : "text-warning"}`}
                       >
                         {e.step.act === "roll"
-                          ? `ช่อง ${e.step.slot} ได้ ${optionName(e.rolled!, 1)}`
+                          ? e.rolled === null
+                            ? `ช่อง ${e.step.slot} สุ่มไม่สำเร็จ`
+                            : `ช่อง ${e.step.slot} ได้ ${optionName(e.rolled, 1)}`
                           : e.success
                             ? `ช่อง ${e.step.slot} ขึ้น Lv${e.step.level + 1}`
                             : `ช่อง ${e.step.slot} Lv${e.step.level} ไม่ผ่าน`}
                       </span>
                       {/* eslint-disable-next-line @next/next/no-img-element -- the game's 24 px item icon */}
-                      <img src={itemPicture(opt.ore.item)} alt="" className="h-5 w-5 shrink-0 [image-rendering:pixelated]" />
+                      <img src={itemPicture(opt.priced.item)} alt="" className="h-5 w-5 shrink-0 [image-rendering:pixelated]" />
                       <span className="truncate text-xs text-base-content/60">
-                        {opt.ore.name} ×{e.stones * STONE_TRADE} · Medal ×{e.medals}
+                        {opt.priced.name} ×{e.material * opt.priced.per} · Medal ×{e.medals}
                         {e.reset > 0 && ` · Reset ${millions(e.reset)}M`}
                       </span>
                     </li>

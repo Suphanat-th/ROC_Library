@@ -1,7 +1,10 @@
 "use client";
 import { createContext, useContext } from "react";
 
-export const LOGO_SRC = "/assets/images/GuildImage/dog.jpg";
+export const LOGO_SRC = "/assets/images/GuildImage/adchi.webp";
+
+/** The channel named under the item name on every Item card. */
+export const CHANNEL_NAME = "Chi Ma Prot";
 
 /**
  * Item card banners, top to bottom. Edited by hand: a new banner goes above the

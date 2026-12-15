@@ -41,7 +41,7 @@ The bar across the top of the Shell, the full width of the screen. It stays fixe
 _Avoid_: Header, topbar, sidebar
 
 **Sidebar**:
-The full-screen menu listing every Tool (the screen itself calls them "เมนู" / "menus", since Donate, บอกเรา and Skin UI are links rather than calculators or guides), in a hi-tech look (glowing grid backdrop, a thin scan line, lit corner ticks) whose effects play even when the player's system asks to reduce motion. It is hidden until the player opens it with the Menu toggle, then covers the whole screen: a head with the logo, the support button (to the Donate page), the Theme mode control (light and dark side by side, the current one lit), the Account area, and the close button; a title ("เลือกเมนู ที่ต้องการ") with a search box (it filters by name, one-line purpose or section name as the player types, Enter opens the first match, and it is empty again each time the Sidebar opens); Home in a full-width row of its own; below it the board of numbered sections, one column each on a wide screen (Member, which holds the Member-only Tools Patch Convert, the Costume simulator, the Cast calculator and the Monster database and appears only while a Member is signed in; Events & Tools: 5th Anniversary, Monster x3, Battle Pass Calculator, Random Scroll, MVP Hunter and MUAD; Dungeon: Endless Tower, Faceworm Nest, Toy Factory, Jittlebug and Central Laboratory; Simulator: Status & Skill and The Flash Calc (ASPD); Community: Donate, บอกเรา and Skin UI). Each section has one colour, worn by its head and its modules; each Tool is a module with a full-colour picture of its own as icon, its name and one-line purpose, cut at two corners like its icon's frame, the current Tool marked "ที่นี่" (on a phone the modules sit two to a row and leave the purpose out, except Home's); and a foot with the Supporters and the copyright line (at the end of the list on a phone). It closes itself when a Tool is chosen, or on Esc or the close button. Patch Convert is listed only while a Member is signed in on that device; everyone else reaches it by its link and a key.
+The full-screen menu listing every Tool (the screen itself calls them "เมนู" / "menus", since Donate, บอกเรา and Skin UI are links rather than calculators or guides), in a hi-tech look (glowing grid backdrop, a thin scan line, lit corner ticks) whose effects play even when the player's system asks to reduce motion. It is hidden until the player opens it with the Menu toggle, then covers the whole screen: a head with the logo, the support button (to the Donate page), the Theme mode control (light and dark side by side, the current one lit), the Account area, and the close button; a title ("เลือกเมนู ที่ต้องการ") with a search box (it filters by name, one-line purpose or section name as the player types, Enter opens the first match, and it is empty again each time the Sidebar opens); Home in a full-width row of its own; below it the board of numbered sections, one column each on a wide screen (Member, which holds the Member-only Tools Patch Convert, the Costume simulator and the Monster database and appears only while a Member is signed in; Events & Tools: 5th Anniversary, Monster x3, Battle Pass Calculator, Random Scroll, MVP Hunter and MUAD; Dungeon: Endless Tower, Faceworm Nest, Toy Factory, Jittlebug and Central Laboratory; Simulator: Refine Simulator, Status & Skill, the Cast calculator and The Flash Calc (ASPD); Community: Donate, บอกเรา and Skin UI). Each section has one colour, worn by its head and its modules; each Tool is a module with a full-colour picture of its own as icon, its name and one-line purpose, cut at two corners like its icon's frame, the current Tool marked "ที่นี่" (on a phone the modules sit two to a row and leave the purpose out, except Home's); and a foot with the Supporters and the copyright line (at the end of the list on a phone). It closes itself when a Tool is chosen, or on Esc or the close button. Patch Convert is listed only while a Member is signed in on that device; everyone else reaches it by its link and a key.
 _Avoid_: Drawer, side menu, navbar
 
 **Menu toggle**:
@@ -49,7 +49,7 @@ The hamburger button at the far left of the Navbar that opens the Sidebar (the S
 _Avoid_: Hamburger, burger, drawer button
 
 **Item card**:
-One item's tooltip (name, picture, options, description) laid out as a card that the player can download as a PNG to share. It always uses the light look, whichever Theme mode the player has chosen, so the downloaded picture looks the same whichever mode they browse in. When the item has an Item change, its description carries the Change note marks, and the download shows them too.
+One item's tooltip (name, picture, options, description) laid out as a card that the player can download as a PNG to share. Its heading carries the Chi Ma Prot logo before the item name and the channel name "Chi Ma Prot" under it, both kept in the download. It always uses the light look, whichever Theme mode the player has chosen, so the downloaded picture looks the same whichever mode they browse in. When the item has an Item change, its description carries the Change note marks, and the download shows them too.
 _Avoid_: Tooltip, item sheet
 
 **Card illustration**:
@@ -73,7 +73,7 @@ The second key that opens Patch Convert, given to Members. It never changes, so 
 _Avoid_: Bypass key, master key
 
 **Item card banner**:
-An advertisement picture at the foot of an Item card, which players call "สปอน". The card shows every banner in the current list, one under another in a fixed order, so the picture a player downloads always matches the screen. The ad-space picture ("พื้นที่สำหรับโฆษณา") is always the last one, and a new banner goes above it. Together with the logo before the item name it always comes with the downloaded picture, on every device. It is not a Supporter or a Donor. A banner that fails to load is left out rather than stopping the download.
+An advertisement picture at the foot of an Item card, which players call "สปอน". The card shows every banner in the current list, one under another in a fixed order, so the picture a player downloads always matches the screen. The ad-space picture ("พื้นที่สำหรับโฆษณา") is always the last one, and a new banner goes above it. Together with the logo and channel name in the heading it always comes with the downloaded picture, on every device. It is not a Supporter or a Donor. A banner that fails to load is left out rather than stopping the download.
 _Avoid_: Sponsor, ad, Supporter
 
 **Costume preview**:
@@ -109,7 +109,7 @@ A garment costume such as a cape or wings, worn on the back. It moves frame for 
 _Avoid_: Cape (for the whole kind), wing sprite
 
 **Custom Costume**:
-A costume the game does not have, made from a designer's own artwork (such as Chizendaisu.Mb, a death-cross worn in the Garment place) and shown in the Costume simulator beside the game's own (and worn all the time by the Novice of the Novice swing in the Cast calculator, where it plays its Idle whatever he does, since it has no casting or attacking motion). It has no game item number and no game files; its pictures come from the design, and its animation plays on its own clock instead of following the body's frames. It is previewed locally before it goes to the Asset host.
+A costume the game does not have, made from a designer's own artwork (such as Chizendaisu.Mb, a death-cross worn in the Garment place) and shown in the Costume simulator beside the game's own (and worn all the time by the Novice of the Novice swing in the Cast calculator, where it plays its Idle whatever he does, since it has no casting or attacking motion, but moves with his body as he casts and swings). It has no game item number and no game files; its pictures come from the design, and its animation plays on its own clock instead of following the body's frames. It is previewed locally before it goes to the Asset host.
 _Avoid_: Fake item, mod
 
 **Hat effect**:
@@ -159,6 +159,10 @@ _Avoid_: Cooldown, countdown (alone)
 **Extra time**:
 The 0, 5, 10 or 15 seconds a player chooses to add to every Stage's Wait time before starting its timer. With 15 seconds, Stage 1 counts down from 2:45. The choice is the same for all three Stages and is remembered in the player's own browser.
 _Avoid_: Delay, buffer, lead-in
+
+**Stage alarm**:
+The sound played when a Stage's timer reaches zero, telling the player they may enter the next Stage. It names the Stage that is ready, so the player knows which one without looking. It plays for a few seconds and stops by itself. Its loudness, including off, is the player's choice for all three Stages, remembered in their own browser, and can be heard beforehand with a test button.
+_Avoid_: Beep, sound, notification, alert
 
 **Server Info**:
 The panel on the home page that tells the player the state of the server right now: whether it is on or in maintenance, and the current Rate for EXP, DROP and DEATH with the Rate events behind each.
@@ -229,11 +233,11 @@ The Tool at /aspd-calc where a player picks a Main job, then a job under it, a w
 _Avoid_: The Flash Calc, speed calculator
 
 **Cast calculator**:
-The Tool at /cast-calc (it replaces the old VCT calculator) where a player enters one skill's own Base numbers (Fixed cast, VCT, Global CD and Skill CD) in one card, kept apart from what reduces them (the reductions, DEX, INT and ASPD, in a group for each part), and sees how the parts fit together on the Cast bar: when any other skill can be used again and when the same skill can. It shows how far each part still is from reaching 0 (the shortfall). It follows the Renewal rules of the game (not the old Pre-renewal DEX/150 rule), and the ROC patch notes list the same five columns per skill (FCT, VCT, Skill CD, Global CD, Cost SP). For now it is for Members only, like the Costume simulator: its Sidebar tile appears only while a Member is signed in, and the page itself refuses anyone who is not.
+The Tool at /cast-calc (it replaces the old VCT calculator) where a player enters one skill's own Base numbers (Fixed cast, VCT, Global CD and Skill CD) in one card, kept apart from what reduces them (the reductions, DEX, INT and ASPD, in a group for each part), and sees how the parts fit together on the Cast bar: when any other skill can be used again and when the same skill can. It shows how far each part still is from reaching 0 (the shortfall). It follows the Renewal rules of the game (not the old Pre-renewal DEX/150 rule), and the ROC patch notes list the same five columns per skill (FCT, VCT, Skill CD, Global CD, Cost SP). It is open to everyone, with no sign-in; its Sidebar tile is in Simulator, under Status & Skill.
 _Avoid_: VCT calculator, cast time calculator
 
 **Monster database**:
-The Tool at /monsters, shown to players as "Monsters", where a player searches and filters the monsters the game's own files list and opens one to see its details beside the list. It is built only from the game's monster table (MonsterDetail.json): for each monster the game's job code (such as JT_ZOMBIE_DRAGON), the name of its sprite, its drawing size and its effect codes. It has no real names, levels, HP, races, elements or Spawn maps, because the game's files do not hold them; the name shown is the job code made readable ("Zombie Dragon"), with the code itself in the details. An entry that has no job code is not listed. Both its small picture (on each card) and its large picture (in the details) are the monster's own sprite playing the chosen Monster pose, one drawn small and one large, with the monster's Monster effect where the game has a file for it; where the sprite cannot be loaded a card shows the monster's old GIF if there is one, else a placeholder. Its pictures always play, whatever the player's system says about reduced motion, as the GIFs they replace did. For now it is for Members only, like the Costume simulator and the Cast calculator. It does not use the site's own monster table (the one behind the MVP Hunter and Monster x3).
+The Tool at /monsters, shown to players as "Monsters", where a player searches and filters the monsters the game's own files list and opens one to see its details beside the list. It is built only from the game's monster table (MonsterDetail.json): for each monster the game's job code (such as JT_ZOMBIE_DRAGON), the name of its sprite, its drawing size and its effect codes. It has no real names, levels, HP, races, elements or Spawn maps, because the game's files do not hold them; the name shown is the job code made readable ("Zombie Dragon"), with the code itself in the details. An entry that has no job code is not listed. Both its small picture (on each card) and its large picture (in the details) are the monster's own sprite playing the chosen Monster pose, one drawn small and one large, with the monster's Monster effect where the game has a file for it; where the sprite cannot be loaded a card shows the monster's old GIF if there is one, else a placeholder. Its pictures always play, whatever the player's system says about reduced motion, as the GIFs they replace did. For now it is for Members only, like the Costume simulator. It does not use the site's own monster table (the one behind the MVP Hunter and Monster x3).
 _Avoid_: Monster list, Monster DB
 
 **Monster pose**:
@@ -253,24 +257,36 @@ The variable part of a skill's casting time. It starts from the skill's Base VCT
 _Avoid_: Cast time (alone), variable cast
 
 **Global CD**:
-The pause after a skill's cast finishes during which the player cannot use any skill, in seconds, lowered by its % reduction (the ROC patch notes' name; the same as the older After-cast delay). The wait the player actually has is the longer of this and the delay set by ASPD ((200 − ASPD) / 50 seconds, an estimate from the attack interval that the game does not confirm). It starts at the same moment as the Skill CD.
-_Avoid_: After-cast delay, Delay (alone), Cast delay
+The pause after a skill's cast finishes during which the player cannot use any skill, in seconds, lowered by its % reduction (the ROC patch notes' name; the same as the older After-cast delay). The wait the player actually has is the longer of this and the ASPD delay. It starts at the same moment as the Skill CD.
+_Avoid_: After-cast delay, ACD, Delay (alone), Cast delay
+
+**ASPD delay**:
+The time after a skill's cast during which the character is still finishing its motion and cannot use any skill, set only by ASPD: (200 − ASPD) / 50 seconds (0.14 at ASPD 193). It runs at the same moment as the Global CD; whichever is longer is the wait.
+_Avoid_: Motion delay, ASPD wait
+
+**Balance point**:
+Shown to players as "จุดสมดุล". The point where a skill's Global CD, after its reductions, equals the ASPD delay. Below it, more ASPD shortens the wait; above it, more Global CD reduction does. Past it on either side, more of the other does nothing for that skill: extra Global CD reduction once ASPD is the longer, or extra ASPD once Global CD is the longer.
+_Avoid_: Break-even, sweet spot
 
 **Skill CD**:
 The time after a skill's cast finishes during which the same skill cannot be used again, in seconds; other skills can be used once the Global CD is over. ASPD, DEX and INT do not shorten it; only its own reductions do (the seconds reduction is taken off first, then the % reduction applied to what is left). It starts at the same moment as the Global CD, so it only slows the same skill down when it is longer than the wait.
 _Avoid_: Cooldown (alone), Skill delay
 
 **Cast bar**:
-The picture in the Cast calculator, the largest thing on its page, with the time when any other skill can be used again in large type and the time when the same skill can be used again beside it. It has two lanes on one time axis. The cast lane has three stretches in time order (Fixed cast, VCT, the wait after the cast), each sized to its real seconds, and the wait shows whether Global CD or ASPD set it. The Skill CD lane starts exactly where the cast ends, at the same moment as the wait, and a dashed line marks when other skills become usable. It runs by itself in real time, filling left to right with the current part named above it, and starts again at once when it reaches the end (the time the same skill can be used again), with no rest, so one round lasts exactly that many seconds. Each part has its own colour and its own group of fields, and the group ends with the part's result, the steps that led to it and a Shortfall line saying how much of what the player can change (seconds off, DEX×2 + INT points, ASPD) is still missing for it to reach 0. The four groups sit under the bar (in a row on a wide screen, stacked on a phone); once the bar has scrolled out of view, a slim copy of it stays pinned under the Navbar. Changing any number restarts it with the new values. It keeps running even when the player's device asks for less motion.
+The picture in the Cast calculator, the largest thing on its page, with the time when any other skill can be used again in large type and the time when the same skill can be used again beside it. It has lanes on one time axis. The cast lane holds Fixed cast then VCT, each sized to its real seconds. Where the cast ends three lanes start at the same moment, each as long as its own seconds: Global CD, ASPD delay and Skill CD. Of Global CD and ASPD delay the longer is drawn strong and the shorter faint, with a mark at the Balance point, and a dashed line marks when other skills become usable (the end of the longer of the two). A lane whose time is 0 is not drawn. It runs by itself in real time, filling left to right with the current part named above it, and starts again at once when it reaches the end (the time the same skill can be used again), with no rest, so one round lasts exactly that many seconds. Each part has its own colour and its own group of fields, and the group ends with the part's result, the steps that led to it and a Shortfall line saying how much of what the player can change (seconds off, DEX×2 + INT points, ASPD) is still missing for it to reach 0; the Global CD / ASPD group's line also gives the Balance point (the total Global CD % reduction that would match the ASPD delay, or the ASPD that would match the Global CD) and, faintly, what is spent past it. The four groups sit under the bar (in a row on a wide screen, stacked on a phone); once the bar has scrolled out of view, a slim copy of it stays pinned under the Navbar. Changing any number restarts it with the new values. It keeps running even when the player's device asks for less motion.
 _Avoid_: Cast timeline, cast gauge (that is the small one over the Novice's head)
 
 **Cast gauge**:
 The small bar over the head of the Novice in the Novice swing, as the game hangs one over a character that is casting. It shows only while the cast runs (Fixed cast and VCT), fills left to right across the whole cast, and goes the moment the cast ends; a skill with no cast shows none. It is split in the colours of the Cast bar (Fixed cast, then VCT), and the word above it names the part being cast now ("FCT", then "VCT"), where the game writes the skill's name (the Cast calculator has no skill name). It hangs over the Novice's own head, not over what he wears.
-_Avoid_: Cast bar (that is the large two-lane picture), skill name bar
+_Avoid_: Cast bar (that is the large picture with its lanes), skill name bar
 
 **Skill slot**:
-A small round tile over the head of the Novice in the Novice swing, drawn like a slot of the game's hotbar: a game skill's icon, a ring, the seconds left in the middle and its name under it. Two exist, in place of the Cast gauge once the cast has ended: **Global CD** (a skill other than the one cast, held only by Global CD or ASPD, in the Cast bar's green) and **Skill CD** (the skill cast itself, held by its own Skill CD, in the Cast bar's red). Both start together when the cast ends, each goes when its own time is up, and a skill with no Skill CD shows only the first. The icons are fixed samples, not named skills, like the fixed damage; the Cast bar keeps all of its parts and is not replaced by them.
+A small round tile over the head of the Novice in the Novice swing, drawn like a slot of the game's hotbar: a game skill's icon, a ring, the seconds left in the middle and its name under it. Three exist, in place of the Cast gauge once the cast has ended, each counting only its own time: **Global CD** (a skill other than the one cast, in the Cast bar's green), **ASPD** (the ASPD delay, with a motion picture rather than a skill icon, in the ASPD delay's own colour) and **Skill CD** (the skill cast itself, in the Cast bar's red). All start together when the cast ends, each goes when its own time is up, and one with no time is not shown. When both the Global CD and ASPD slots are gone, a short Ready flash shows over the head. The icons are fixed samples, not named skills, like the fixed damage; the Cast bar keeps all of its parts and is not replaced by them.
 _Avoid_: Skill button, hotbar, circle
+
+**Ready flash**:
+The word "READY" that flashes for 0.3 seconds over the head of the Novice in the Novice swing at the moment other skills can be used again (both the Global CD and ASPD Skill slots gone), the same moment as the Cast bar's dashed line.
+_Avoid_: Ready icon, done
 
 **Cooldown sweep**:
 The dark wipe over a Skill slot's icon that clears clockwise from the top as its time passes, until the whole icon is lit, as the game shows a skill that cannot be used yet.
@@ -281,7 +297,7 @@ How many times a second a player can use the same skill over and over, shown in 
 _Avoid_: Hit rate, DPS, Hit (alone)
 
 **Novice swing**:
-The small scene under the Cast bar's labels in the Cast calculator: a bare-handed male Novice in his default look wearing the Custom Costume Chizendaisu.Mb all the time (no switch), drawn from the same game sprites as the Costume simulator, hitting a Poring that stands facing him. He casts (the game's casting motion) while Fixed cast and VCT run, makes one swing when the cast ends, and stands for the rest of the wait and Skill CD; when nothing but ASPD sets the time he swings again and again. The swing is stretched over the time ASPD gives one attack ((200 − ASPD) / 50 seconds, the same estimate as the wait). When a swing lands the Poring flinches, a damage number floats up and fades above it, and the game's bare-handed hit sound plays. The damage is a fixed example, 999,999, the same for every skill, and a Poring has no HP here: it never dies. The sound can be switched off (the choice is kept on the device), and a browser may keep it silent until the player has touched the page once. If the sprites do not load the scene is hidden; if only the Poring or the costume is missing the rest still plays. He keeps moving when the device asks for less motion, and is not one of the Costume simulator's three Poses.
+The small scene under the Cast bar's labels in the Cast calculator: a bare-handed male Novice in his default look wearing the Custom Costume Chizendaisu.Mb all the time (no switch), drawn from the same game sprites as the Costume simulator, hitting a Poring that stands facing him. He casts (the game's casting motion) while Fixed cast and VCT run, makes one swing when the cast ends, and stands for the rest of the wait and Skill CD; when nothing but ASPD sets the time he swings again and again. The swing is stretched over the ASPD delay. When a swing lands the Poring flinches, a damage number floats up and fades above it, and the game's bare-handed hit sound plays. The damage is a fixed example, 999,999, the same for every skill, and a Poring has no HP here: it never dies. The sound can be switched off (the choice is kept on the device), and a browser may keep it silent until the player has touched the page once. If the sprites do not load the scene is hidden; if only the Poring or the costume is missing the rest still plays. He keeps moving when the device asks for less motion, and is not one of the Costume simulator's three Poses.
 _Avoid_: Attack pose, animation (alone), DPS (for the damage per second line, which is only the example damage times the Cast rate)
 
 **Main job**:
@@ -401,8 +417,8 @@ Equipment from a Battle Pass that is refined only at the event's own smith, with
 _Avoid_: Refine BP item, pass gear
 
 **BP type**:
-A group of BP equipment refined with the same table, such as Shadow Weapon, Boots Zodiac or Boots Infinity. The simulator offers only Boots Zodiac for now.
-_Avoid_: BP category, BP class
+A group of BP equipment refined with the same table, such as Shadow Weapon, Shadow Shield, Infinity Boots, Zodiac Manteau or Zodiac Boots. The simulator offers those five, in that order (all on the Shadowed Dream table); Infinity Boots, Zodiac Manteau and Zodiac Boots have BP options, the Shadow types do not, since their only extra is an option box whose chances are unknown.
+_Avoid_: BP category, BP class, Boots Zodiac (say Zodiac Boots), Boots Infinity (say Infinity Boots)
 
 **Mysterious Medal**:
 The material BP equipment is refined with; each step takes its own number of them.
@@ -421,32 +437,48 @@ An item spent beside the Mysterious Medals that gives a BP attempt the step's Go
 _Avoid_: Rate up, BP hammer
 
 **BP option**:
-Enchanting a pair of BP shoes (for now Boots Zodiac only) at the event's Enchant Machine: filling Option slots 4, 3 and 2 in that order, each slot raised to its highest level before the next can be started. It needs the shoes at +9 or higher, so in the simulator it follows refining in the same run (refine to the target, then the options), while its summary is kept apart from refining's.
+Enchanting Infinity Boots, a Zodiac Manteau or Zodiac Boots at the event's Enchant Machine: filling the Option slots of its Option set in order, each slot raised to its highest level before the next can be started. The Zodiac ones need the equipment at +9 or higher, so in the simulator it follows refining in the same run (refine to the target, then the options), while its summary is kept apart from refining's.
 _Avoid_: Shoes enchant, random option (that is one Option roll)
 
+**Option set**:
+The Option slots a BP type has, in the order they are filled, with what each can hold and costs, and its Option material. Zodiac Boots and Zodiac Manteau: slots 4 and 3 (six options each, levels 1-5) then slot 2 (Spirit of Knight); they differ only in the material and the sixth option. Infinity Boots: slot 4 (one of six options the player chooses, levels 1-4) then slot 3 (one of six Special options).
+_Avoid_: Enchant table
+
 **Option slot**:
-One of the places on BP shoes that holds an option: slot 4 and slot 3 take an option chosen by an Option roll, slot 2 takes the Special option.
+One of the places on BP equipment that holds an option: on Zodiac, slots 4 and 3 take an option chosen by an Option roll and slot 2 the Special option; on Infinity Boots, slot 4 an option the player chooses and slot 3 a Special option chosen by an Option roll.
 _Avoid_: Socket, card slot
 
 **Option roll**:
-Drawing one of six options (Expert Archer, Fighting Spirit, Expert Magician, Spell, Attack Delay, Critical) at level 1 into an empty Option slot; it always succeeds. The simulator takes each option as equally likely, since the event does not say.
+Drawing one of the slot's six options at level 1 into an empty Option slot (Zodiac: Expert Archer, Fighting Spirit, Expert Magician, Spell, Attack Delay, and Critical on the Boots or LUK+1 on the Manteau; Infinity Boots slot 3: the six Special options). On Zodiac it always gives an option; on Infinity Boots it may give nothing, leaving the slot as it was. The simulator takes each option as equally likely, since the events do not say. Infinity Boots slot 4 has no roll: the player chooses its option (Fighting Spirit, Expert Archer, Spell, Vitality, ASPD, Lucky) and it is put on at level 1.
 _Avoid_: Random enchant, gacha
 
 **Option upgrade**:
-Raising the option in an Option slot one level (up to 5) for Enchant Stones, Mysterious Medals and Zeny; a failure spends them and drops it one level, never under level 1.
+Raising the option in an Option slot one level (up to 5) for its Option material, Mysterious Medals and Zeny; a failure spends them and drops it one level, never under level 1.
 _Avoid_: Enchant level up, refine option
 
 **Special option**:
-Spirit of Knight, the option slot 2 holds, raised from level 1 to 5 with its own table.
+The option of the last slot that is not one of the ordinary ones: on Zodiac, Spirit of Knight in slot 2, raised from level 1 to 5 with its own table; on Infinity Boots, one of six (Bear's Power, Muscle Fool, Hawkeye, Runaway Magic, Lucky Day, Speed of Light) drawn into slot 3, with no levels.
 _Avoid_: Slot 2 enchant, special enchant
 
 **Option reset**:
-Clearing slot 4 or slot 3 for Zeny so it can be rolled again; the simulator resets a slot whenever an Option roll gives an option the player did not want.
+Clearing an Option slot for Zeny so it can be rolled again (on Infinity Boots slot 4 is cleared only by clearing every slot, needed only to change the option it holds); the simulator resets a slot whenever an Option roll gives an option the player did not want.
 _Avoid_: Reroll (that is the roll after it)
 
+**Option material**:
+What every Option roll, Option upgrade and Special option step takes besides Mysterious Medals and Zeny: Enchant Stones for Zodiac Boots, Gray Shards for a Zodiac Manteau, Shattered Magic Stones for Infinity Boots.
+_Avoid_: Enchant cost
+
 **Enchant Stone**:
-Enchant Stone (Battle Pass), the material every Option roll and Option upgrade takes besides Mysterious Medals. One is traded for 50 Oridecon or 50 Elunium, so the simulator counts and prices it as that ore.
+Enchant Stone (Battle Pass), the Option material of Zodiac Boots. One is traded for 50 Oridecon or 50 Elunium, so the simulator counts and prices it as that ore.
 _Avoid_: Enchant gem, BP stone
+
+**Gray Shard**:
+The Option material of a Zodiac Manteau, priced as itself. The event poster does not give a Manteau's Option upgrade costs and chances, so the simulator takes those of Zodiac Boots and says so.
+_Avoid_: Grey shard, shard
+
+**Shattered Magic Stone**:
+The Option material of Infinity Boots, priced as itself. Its costs and chances come from the Moonlight Battle Pass poster; only which Special option a roll gives is assumed (equally likely).
+_Avoid_: Magic stone, shard
 
 **Event rate**:
 The higher chance of success the game gives during a refine event, shown in the event's table beside the usual chance. The Refine simulator uses it by itself during the event's dates, and the player can switch it on or off.

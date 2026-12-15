@@ -1,19 +1,11 @@
-/* The maths of BP options (GLOSSARY: BP option, Option roll, Option upgrade, Special option, Option reset). The whole
-   plan is one ladder of steps, slot by slot: in slot 4 and 3 an Option roll (until it gives the wanted option; each
-   roll into a slot that already holds an option pays an Option reset first), then one step per level; slot 2 one step
-   per level of the Special option. A failed upgrade drops one level, never under level 1. */
+/* The maths of BP options (GLOSSARY: BP option, Option set, Option roll, Option upgrade, Special option, Option
+   reset). The whole plan is one ladder of steps, slot by slot in the set's order: in a rolled slot an Option roll
+   (where the player chooses the option, as Infinity Boots' slot 4, the roll is putting it on and never misses it;
+   otherwise until it gives the wanted option; a roll can also give nothing, and each roll into a slot that holds an unwanted
+   option pays an Option reset first), then one step per level; in the Zodiac slot 2 one step per level of the Special
+   option. A failed upgrade drops one level, never under level 1. */
 
-import {
-  OPTION_KINDS,
-  RESET_ZENY,
-  ROLL,
-  SPECIAL,
-  UPGRADES,
-  type OptionCost,
-  type OptionKind,
-  type OptionSlot,
-  type RolledSlot,
-} from "@/data/bpOptions";
+import { type OptionCost, type OptionKind, type OptionSet, type OptionSlot, type RolledSlot } from "@/data/bpOptions";
 import { ladderStock, ladderVisits, type Ladder } from "@/utils/refineSim";
 
 /** What the player wants in slot 4 or 3: one option, or whichever the roll gives. */
@@ -23,7 +15,7 @@ export interface SlotGoal {
 }
 
 export interface OptionPlan {
-  /** The last slot to fill: 4, 3 or 2. Every slot before it is taken to level 5. */
+  /** The last slot to fill: 4, 3 or 2. Every slot before it is taken to its highest level. */
   through: OptionSlot;
   goals: Record<RolledSlot, SlotGoal>;
   /** The Special option's wanted level (slot 2). */
@@ -51,6 +43,10 @@ export interface OptionStep {
   cost: OptionCost;
   /** The option a roll must give (slot 4 and 3). */
   wanted: OptionKind | "any" | null;
+  /** Zeny of the Option reset paid before a roll into a slot that holds an unwanted option (0 for upgrades). */
+  reset: number;
+  /** The options a roll draws from (only the wanted one when the player chooses it; empty for upgrades). */
+  kinds: readonly OptionKind[];
 }
 
 export interface OptionLadder extends Ladder {
@@ -61,44 +57,51 @@ export interface OptionLadder extends Ladder {
   slots: { slot: OptionSlot; target: number; from: number; to: number }[];
 }
 
-/** The wanted level of each slot in the plan (slots before the last one go to level 5). */
-export function targetsOf(plan: OptionPlan): { slot: OptionSlot; target: number }[] {
-  const out: { slot: OptionSlot; target: number }[] = [{ slot: 4, target: plan.through === 4 ? plan.goals[4].level : 5 }];
-  if (plan.through !== 4) out.push({ slot: 3, target: plan.through === 3 ? plan.goals[3].level : 5 });
-  if (plan.through === 2) out.push({ slot: 2, target: plan.special });
+/** The wanted level of each slot in the plan (slots before the last one go to their highest level). */
+export function targetsOf(plan: OptionPlan, set: OptionSet): { slot: OptionSlot; target: number }[] {
+  const out: { slot: OptionSlot; target: number }[] = [];
+  for (const rule of set.slots) {
+    const last = rule.slot === plan.through;
+    const wanted = rule.act === "special" ? plan.special : plan.goals[rule.slot].level;
+    out.push({ slot: rule.slot, target: last ? Math.min(Math.max(wanted, 1), rule.maxLevel) : rule.maxLevel });
+    if (last) break;
+  }
   return out;
 }
 
 const fits = (now: SlotNow, wanted: OptionKind | "any") => now.kind !== null && (wanted === "any" || now.kind === wanted);
 
-export function optionLadder(plan: OptionPlan, now: OptionNow): OptionLadder {
+export function optionLadder(plan: OptionPlan, now: OptionNow, set: OptionSet): OptionLadder {
   const steps: OptionStep[] = [];
   const p: number[] = [];
   const failTo: number[] = [];
   const slots: OptionLadder["slots"] = [];
   let start = -1;
 
-  for (const { slot, target } of targetsOf(plan)) {
+  for (const { slot, target } of targetsOf(plan, set)) {
+    const rule = set.slots.find((r) => r.slot === slot)!;
     const from = steps.length;
-    if (slot === 2) {
+    if (rule.act === "special") {
       // Level 0 -> 1 always succeeds; after that a failure drops one level, never under 1.
       for (let level = 0; level < target; level++) {
-        steps.push({ slot, act: "up", level, cost: SPECIAL[level], wanted: null });
-        p.push(SPECIAL[level].rate);
+        steps.push({ slot, act: "up", level, cost: rule.steps[level], wanted: null, reset: 0, kinds: [] });
+        p.push(rule.steps[level].rate);
         failTo.push(from + Math.max(1, level - 1));
       }
       if (start < 0 && now.special < target) start = from + now.special;
     } else {
-      const wanted = plan.goals[slot].kind;
-      steps.push({ slot, act: "roll", level: 0, cost: ROLL, wanted });
-      p.push(wanted === "any" ? 1 : 1 / OPTION_KINDS.length);
-      failTo.push(from); // a wrong option: reset and roll again
+      const wanted = plan.goals[rule.slot].kind;
+      // A chosen option is put on as itself: the step draws only from it.
+      const kinds = rule.chosen && wanted !== "any" ? [wanted] : rule.kinds;
+      steps.push({ slot, act: "roll", level: 0, cost: rule.roll, wanted, reset: rule.resetZeny, kinds });
+      p.push(rule.roll.rate * (wanted === "any" || rule.chosen ? 1 : 1 / rule.kinds.length));
+      failTo.push(from); // nothing, or a wrong option: (reset and) roll again
       for (let level = 1; level < target; level++) {
-        steps.push({ slot, act: "up", level, cost: UPGRADES[level - 1], wanted: null });
-        p.push(UPGRADES[level - 1].rate);
+        steps.push({ slot, act: "up", level, cost: rule.upgrades[level - 1], wanted: null, reset: 0, kinds: [] });
+        p.push(rule.upgrades[level - 1].rate);
         failTo.push(from + Math.max(1, level - 1));
       }
-      const held = now.rolled[slot];
+      const held = now.rolled[rule.slot];
       if (start < 0 && !(fits(held, wanted) && held.level >= target)) start = fits(held, wanted) ? from + held.level : from;
     }
     slots.push({ slot, target, from, to: steps.length });
@@ -112,9 +115,10 @@ export interface OptionAttempt {
   to: number;
   step: OptionStep;
   success: boolean;
-  /** The option a roll gave. */
+  /** The option a roll gave (null when the roll gave nothing). */
   rolled: OptionKind | null;
-  stones: number;
+  /** Option material spent. */
+  material: number;
   medals: number;
   zeny: number;
   /** Zeny of the Option reset paid before this roll (0 when the slot was empty). */
@@ -124,11 +128,12 @@ export interface OptionAttempt {
 /** One step of the plan from step `index`; `holds` says whether the step's slot holds an option now. */
 export function optionAttempt(ladder: OptionLadder, index: number, holds: boolean, random = Math.random): OptionAttempt {
   const step = ladder.steps[index];
-  const base = { from: index, step, stones: step.cost.stones, medals: step.cost.medals, zeny: step.cost.zeny };
+  const base = { from: index, step, material: step.cost.material, medals: step.cost.medals, zeny: step.cost.zeny };
   if (step.act === "roll") {
-    const rolled = OPTION_KINDS[Math.floor(random() * OPTION_KINDS.length)].id;
+    const reset = holds ? step.reset : 0;
+    if (random() >= step.cost.rate) return { ...base, to: index, success: false, rolled: null, reset };
+    const rolled = step.kinds[Math.floor(random() * step.kinds.length)];
     const success = step.wanted === "any" || rolled === step.wanted;
-    const reset = holds ? RESET_ZENY[step.slot as RolledSlot] : 0;
     return { ...base, to: success ? index + 1 : index, success, rolled, reset };
   }
   const success = random() < step.cost.rate;
@@ -143,7 +148,7 @@ export interface OptionAverage {
   /** Rolls that gave an option the player did not want, and upgrades that failed. */
   misses: number;
   downgrades: number;
-  stones: number;
+  material: number;
   medals: number;
   /** Zeny of the steps, and of the Option resets. */
   zeny: number;
@@ -160,7 +165,7 @@ export function optionAverage(ladder: OptionLadder, startHolds: boolean): Option
     upgrades: 0,
     misses: 0,
     downgrades: 0,
-    stones: 0,
+    material: 0,
     medals: 0,
     zeny: 0,
     resetZeny: 0,
@@ -171,16 +176,17 @@ export function optionAverage(ladder: OptionLadder, startHolds: boolean): Option
   visits.forEach((v, i) => {
     const step = ladder.steps[i];
     result.attempts += v;
-    result.stones += v * step.cost.stones;
+    result.material += v * step.cost.material;
     result.medals += v * step.cost.medals;
     result.zeny += v * step.cost.zeny;
     if (step.act === "roll") {
       result.rolls += v;
       result.misses += v * (1 - ladder.p[i]);
-      // Every roll but the first into an empty slot pays a reset.
-      const resets = v === 0 ? 0 : v - (i === ladder.start && startHolds ? 0 : 1);
+      // Each roll that gives an unwanted option is followed by a reset (and one more first when the slot already holds one).
+      const kindP = ladder.p[i] / step.cost.rate;
+      const resets = v === 0 ? 0 : v * step.cost.rate * (1 - kindP) + (i === ladder.start && startHolds ? 1 : 0);
       result.resets += resets;
-      result.resetZeny += resets * RESET_ZENY[step.slot as RolledSlot];
+      result.resetZeny += resets * step.reset;
     } else {
       result.upgrades += v;
       result.downgrades += v * (1 - ladder.p[i]);
@@ -190,8 +196,8 @@ export function optionAverage(ladder: OptionLadder, startHolds: boolean): Option
   return result;
 }
 
-/** How many Enchant Stones or Mysterious Medals the plan needs with chance `q`. */
-export const optionStock = (ladder: OptionLadder, what: "stones" | "medals", q: number) =>
+/** How much Option material or how many Mysterious Medals the plan needs with chance `q`. */
+export const optionStock = (ladder: OptionLadder, what: "material" | "medals", q: number) =>
   ladderStock(
     ladder,
     ladder.start,

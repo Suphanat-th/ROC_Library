@@ -11,7 +11,7 @@ export type Tool = "normal" | "bp";
 
 const MAIN: { id: Tool; name: string; note: string; picture: number }[] = [
   { id: "normal", name: "อุปกรณ์ทั่วไป", note: "แร่ · BSB · กิจกรรม", picture: 984 },
-  { id: "bp", name: "อุปกรณ์ BP", note: "Boots Zodiac · Options", picture: 805 },
+  { id: "bp", name: "อุปกรณ์ BP", note: "Shadow · Infinity · Zodiac", picture: 805 },
 ];
 
 export default function ModeTabs({ value, onChange, disabled }: { value: Tool; onChange: (tool: Tool) => void; disabled: boolean }) {

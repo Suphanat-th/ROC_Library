@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Pause, Play, RotateCcw, Timer } from "lucide-react";
+import { Pause, Play, RotateCcw, Timer, Volume2, VolumeX } from "lucide-react";
+import { playStageAlarm, prepareStageAlarm, setStageAlarmVolume, stopStageAlarm } from "./stageAlarm";
 
 const STORAGE_KEY = "roc-cenlab-extra-time";
+const VOLUME_KEY = "roc-cenlab-alarm-volume";
+const DEFAULT_VOLUME = 80;
 const TICK_MS = 200;
 const EXTRA_TIME_OPTIONS = [0, 5, 10, 15];
 const STAGES = [
@@ -42,24 +45,22 @@ function loadExtraTime(): number {
   return 0;
 }
 
+function loadVolume(): number {
+  try {
+    const raw = localStorage.getItem(VOLUME_KEY);
+    const saved = Number(raw);
+    if (raw !== null && Number.isFinite(saved) && saved >= 0 && saved <= 100) return saved;
+  } catch {
+    // storage unavailable: keep the default
+  }
+  return DEFAULT_VOLUME;
+}
+
 const formatClock = (totalSeconds: number) =>
   `${String(Math.floor(totalSeconds / 60)).padStart(2, "0")}:${String(totalSeconds % 60).padStart(2, "0")}`;
 
 const formatWaitTime = (totalSeconds: number) =>
   `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, "0")}`;
-
-async function playAlarmSound() {
-  for (let i = 0; i < 3; i++) {
-    const audio = new Audio("/assets/sound/beep.mp3");
-    audio.volume = 0.8;
-    await new Promise((resolve) => {
-      audio.onended = resolve;
-      audio.onerror = resolve;
-      audio.play().catch(resolve);
-    });
-    await new Promise((resolve) => setTimeout(resolve, 300));
-  }
-}
 
 function toggledTimer(timer: TimerState, remaining: number): TimerState {
   const now = Date.now();
@@ -84,6 +85,7 @@ export default function StageTimers() {
 function StageTimersBody() {
   const [extraTime, setExtraTime] = useState(loadExtraTime);
   const [timers, setTimers] = useState<TimerState[]>(STAGES.map(() => IDLE_TIMER));
+  const [volume, setVolume] = useState(loadVolume);
 
   const remainingMs = (index: number) =>
     timers[index].status === "idle"
@@ -99,7 +101,19 @@ function StageTimersBody() {
     }
   };
 
+  const chooseVolume = (value: number) => {
+    setVolume(value);
+    setStageAlarmVolume(value);
+    try {
+      localStorage.setItem(VOLUME_KEY, String(value));
+    } catch {
+      // ignore
+    }
+  };
+
   const toggleTimer = (index: number) => {
+    // Pressing Start is what lets the browser play the alarm later, even with the game in front.
+    prepareStageAlarm();
     const remaining = remainingMs(index);
     setTimers((prev) =>
       prev.map((timer, i) => (i === index ? toggledTimer(timer, remaining) : timer)),
@@ -107,6 +121,7 @@ function StageTimersBody() {
   };
 
   const resetTimer = (index: number) => {
+    if (timers[index].status === "done") stopStageAlarm();
     setTimers((prev) => prev.map((timer, i) => (i === index ? IDLE_TIMER : timer)));
   };
 
@@ -118,7 +133,9 @@ function StageTimersBody() {
       const isFinished = (timer: TimerState) =>
         timer.status === "running" && timer.endsAt <= now;
 
-      if (timers.some(isFinished)) playAlarmSound();
+      // Stages are played one after another, so two never finish together.
+      const finished = timers.findIndex(isFinished);
+      if (finished >= 0) void playStageAlarm(finished + 1, volume);
       setTimers(
         timers.map((timer) => {
           if (isFinished(timer)) return { ...timer, status: "done", remainingMs: 0 };
@@ -129,7 +146,7 @@ function StageTimersBody() {
     }, TICK_MS);
 
     return () => clearTimeout(timeout);
-  }, [timers]);
+  }, [timers, volume]);
 
   return (
     <section aria-labelledby="stage-timers-title" className="space-y-4">
@@ -165,6 +182,39 @@ function StageTimersBody() {
           <p className="mt-1 text-xs text-base-content/70 lg:text-right">
             ตัวที่เริ่มไปแล้วจะใช้ค่าใหม่หลังกด Reset
           </p>
+
+          <div className="mt-3 flex flex-wrap items-center gap-3 lg:justify-end">
+            <label htmlFor="alarm-volume" className="text-sm font-semibold text-base-content">
+              เสียงเตือน
+            </label>
+            {volume === 0 ? (
+              <VolumeX aria-hidden="true" className="h-5 w-5 text-base-content/60" />
+            ) : (
+              <Volume2 aria-hidden="true" className="h-5 w-5 text-primary" />
+            )}
+            <input
+              id="alarm-volume"
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              value={volume}
+              onChange={(event) => chooseVolume(Number(event.target.value))}
+              aria-valuetext={volume === 0 ? "ปิดเสียง" : `${volume}%`}
+              className="range range-primary range-sm w-36"
+            />
+            <span className="w-12 text-sm tabular-nums text-base-content/70">
+              {volume === 0 ? "ปิด" : `${volume}%`}
+            </span>
+            <button
+              type="button"
+              onClick={() => void playStageAlarm(1, volume, 1)}
+              disabled={volume === 0}
+              className="btn btn-outline min-h-11 border-base-300"
+            >
+              ทดลองเสียง
+            </button>
+          </div>
         </div>
       </div>
 
