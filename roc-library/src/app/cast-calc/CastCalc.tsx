@@ -27,14 +27,17 @@ type FieldDef = {
 };
 
 type GroupId = "fix" | "vct" | "wait" | "cd";
+/** A part on the Cast bar: the groups' parts, plus the ASPD delay (its field sits in the Global CD group). */
+type PartId = GroupId | "aspd";
 
 /* Each part of a skill has one colour, on the Cast bar and on its group of fields, so a player can see
    which numbers feed which part. */
-const TONE: Record<GroupId, { bar: string; text: string }> = {
-  fix: { bar: "bg-warning", text: "text-warning" },
-  vct: { bar: "bg-primary", text: "text-primary" },
-  wait: { bar: "bg-success", text: "text-success" },
-  cd: { bar: "bg-error", text: "text-error" },
+const TONE: Record<PartId, { bar: string; text: string; border: string }> = {
+  fix: { bar: "bg-warning", text: "text-warning", border: "border-warning" },
+  vct: { bar: "bg-primary", text: "text-primary", border: "border-primary" },
+  wait: { bar: "bg-success", text: "text-success", border: "border-success" },
+  aspd: { bar: "bg-info", text: "text-info", border: "border-info" },
+  cd: { bar: "bg-error", text: "text-error", border: "border-error" },
 };
 
 type GroupDef = {
@@ -51,46 +54,46 @@ const GROUPS: GroupDef[] = [
   {
     id: "fix",
     title: "FCT",
-    note: "Fixed cast: สถิติลดไม่ได้",
+    note: "สเตตัสลดไม่ได้ ลดได้แค่วินาทีกับ %",
     base: { key: "fixedCast", label: "FCT", hint: "Fixed cast ของสกิล", unit: "วิ", step: "0.1" },
     fields: [
-      { key: "fixedReductionSeconds", label: "ลด FCT แบบวินาที", hint: "ลบก่อน รวมกันได้", unit: "วิ", step: "0.1" },
-      { key: "fixedReduction", label: "ลด FCT แบบ %", hint: "ใส่ค่าสูงสุดตัวเดียว ไม่รวมกัน", unit: "%", step: "1", max: 100 },
+      { key: "fixedReductionSeconds", label: "ลด FCT แบบวินาที", hint: "หลายชิ้นรวมกัน หักก่อน %", unit: "วิ", step: "0.1" },
+      { key: "fixedReduction", label: "ลด FCT แบบ %", hint: "ใช้ชิ้นที่สูงสุดชิ้นเดียว ไม่รวมกัน", unit: "%", step: "1", max: 100 },
     ],
   },
   {
     id: "vct",
     title: "VCT",
-    note: "DEX/INT กรอกตามหน้าต่างสเตตัส: ตัวเลขหน้า + ตัวเลขหลัง",
-    base: { key: "baseVct", label: "VCT", hint: "Base VCT ของสกิล", unit: "วิ", step: "0.1" },
+    note: "DEX/INT ตามหน้าสเตตัส · DEX×2 + INT ถึง 530 แล้ว VCT หมด",
+    base: { key: "baseVct", label: "VCT", hint: "VCT ของสกิล ก่อนลด", unit: "วิ", step: "0.1" },
     fields: [
-      { key: "dex", pair: true, label: "DEX หน้า", hint: "ตัวเลขหน้า +", unit: "แต้ม", step: "1" },
-      { key: "dexBonus", pair: true, label: "DEX หลัง", hint: "ตัวเลขหลัง +", unit: "แต้ม", step: "1" },
-      { key: "int", pair: true, label: "INT หน้า", hint: "ตัวเลขหน้า +", unit: "แต้ม", step: "1" },
-      { key: "intBonus", pair: true, label: "INT หลัง", hint: "ตัวเลขหลัง +", unit: "แต้ม", step: "1" },
-      { key: "vctReductionSeconds", label: "ลด VCT แบบวินาที", hint: "ลบก่อน รวมกันได้", unit: "วิ", step: "0.1" },
-      { key: "gearVctReduction", label: "ลด VCT จากเกียร์", hint: "รวมของในกลุ่มนี้", unit: "%", step: "1", max: 100 },
-      { key: "skillVctReduction", label: "ลด VCT จากสกิล", hint: "รวมของในกลุ่มนี้", unit: "%", step: "1", max: 100 },
+      { key: "dex", pair: true, label: "DEX", hint: "เลขก่อน +", unit: "แต้ม", step: "1" },
+      { key: "dexBonus", pair: true, label: "DEX โบนัส", hint: "เลขหลัง +", unit: "แต้ม", step: "1" },
+      { key: "int", pair: true, label: "INT", hint: "เลขก่อน +", unit: "แต้ม", step: "1" },
+      { key: "intBonus", pair: true, label: "INT โบนัส", hint: "เลขหลัง +", unit: "แต้ม", step: "1" },
+      { key: "vctReductionSeconds", label: "ลด VCT แบบวินาที", hint: "หลายชิ้นรวมกัน หักก่อนอย่างอื่น", unit: "วิ", step: "0.1" },
+      { key: "gearVctReduction", label: "ลด VCT จากเกียร์", hint: "รวม % ของเกียร์และการ์ดทุกชิ้น", unit: "%", step: "1", max: 100 },
+      { key: "skillVctReduction", label: "ลด VCT จากสกิล", hint: "รวม % ของสกิลและบัฟทุกตัว", unit: "%", step: "1", max: 100 },
     ],
   },
   {
     id: "wait",
-    title: "Global CD",
-    note: "รอหลังร่ายเสร็จ: Global CD หรือ ASPD ตัวที่นานกว่า ใช้สกิลไหนไม่ได้",
-    base: { key: "globalCd", label: "Global CD", hint: "ของสกิล", unit: "วิ", step: "0.1" },
+    title: "Global CD / ASPD",
+    note: "นับพร้อมกันหลังร่าย ตัวที่นานกว่าคือเวลารอ",
+    base: { key: "globalCd", label: "Global CD", hint: "Global CD ของสกิล", unit: "วิ", step: "0.1" },
     fields: [
-      { key: "globalCdReduction", label: "ลด Global CD แบบ %", hint: "รวมของที่ลด", unit: "%", step: "1", max: 100 },
-      { key: "aspd", label: "ASPD", hint: `สูงสุด ${MAX_ASPD}`, unit: `/ ${MAX_ASPD}`, step: "1", max: MAX_ASPD },
+      { key: "globalCdReduction", label: "ลด Global CD แบบ %", hint: "รวมทุกชิ้น เช่น การ์ด Kiel-D-01", unit: "%", step: "1", max: 100 },
+      { key: "aspd", label: "ASPD", hint: `ตามหน้าสเตตัส สูงสุด ${MAX_ASPD}`, unit: `/ ${MAX_ASPD}`, step: "1", max: MAX_ASPD },
     ],
   },
   {
     id: "cd",
     title: "Skill CD",
-    note: "เริ่มนับพร้อม Global CD ใช้สกิลอื่นได้ แต่สกิลเดิมต้องรอ",
-    base: { key: "skillCd", label: "Skill CD", hint: "ของสกิล", unit: "วิ", step: "0.1" },
+    note: "รอเฉพาะสกิลเดิม สกิลอื่นใช้ได้",
+    base: { key: "skillCd", label: "Skill CD", hint: "Skill CD ของสกิล", unit: "วิ", step: "0.1" },
     fields: [
-      { key: "skillCdReductionSeconds", label: "ลด Skill CD แบบวินาที", hint: "ลบก่อน", unit: "วิ", step: "0.1" },
-      { key: "skillCdReduction", label: "ลด Skill CD แบบ %", hint: "คูณทีหลัง", unit: "%", step: "1", max: 100 },
+      { key: "skillCdReductionSeconds", label: "ลด Skill CD แบบวินาที", hint: "หักก่อน %", unit: "วิ", step: "0.1" },
+      { key: "skillCdReduction", label: "ลด Skill CD แบบ %", hint: "คิดหลังหักวินาที", unit: "%", step: "1", max: 100 },
     ],
   },
 ];
@@ -125,20 +128,21 @@ const parse = (field: FieldDef, text: string) => {
   return field.max !== undefined ? Math.min(value, field.max) : value;
 };
 
-type Seg = { id: GroupId; name: string; value: number; start: number };
+type Seg = { id: PartId; name: string; /** The name on a phone, where the label column is narrow. */ short?: string; value: number; start: number; faint?: boolean };
 
-/* The Cast bar: two lanes on one time axis. The cast lane runs Fixed cast → VCT → the wait (Global CD or ASPD).
-   The Skill CD lane starts when the cast finishes, at the same moment as the wait. The axis ends when the same
-   skill can be used again; a dashed line marks when any other skill can be used. */
+/** One row of the Cast bar: its name (and seconds) at the left, its parts placed on the shared time axis. */
+type Lane = { key: string; label: Seg[]; segs: Seg[]; height: string };
+
+/* The Cast bar: lanes on one time axis that ends when the same skill can be used again.
+   The large one: the cast lane (Fixed cast → VCT), then three lanes that all start where the cast ends: Global CD,
+   ASPD delay and Skill CD. Of Global CD and ASPD delay the longer is strong and the shorter faint, with a tick on the
+   longer at the Balance point. The slim one keeps a single lane (Fixed cast → VCT → the longer of the two) and a thin
+   Skill CD line. A dashed line marks when any other skill can be used. */
 function Bar({
-  segs,
-  cd,
   r,
   elapsed,
   size,
 }: {
-  segs: Seg[];
-  cd: Seg;
   r: CastResult;
   elapsed: number | null;
   size: "hero" | "slim";
@@ -161,99 +165,123 @@ function Bar({
     );
   }
 
-  return (
-    <div className="relative w-full">
-      {/* Cast lane */}
-      <div className={`flex w-full overflow-hidden bg-base-200 ${hero ? "h-16 rounded-box sm:h-20 lg:h-28" : "h-4 rounded-md"}`}>
-        {segs.map((s) =>
-          s.value > 0 ? (
-            <div key={s.id} style={{ width: at(s.value) }} className="relative min-w-0 overflow-hidden" title={`${s.name} ${fmt(s.value)} วิ`}>
-              <div className={`absolute inset-0 opacity-25 ${TONE[s.id].bar}`} />
-              <div className={`absolute inset-y-0 left-0 ${TONE[s.id].bar}`} style={{ width: `${fillOf(s.start, s.value) * 100}%` }} />
-            </div>
-          ) : null,
-        )}
-      </div>
+  const lanes = laneOf(r, size);
+  // The Balance point on the longer of Global CD and ASPD delay: where it would end if it were cut to the shorter.
+  const shorter = Math.min(r.globalCd, r.aspdDelay);
+  const balanceTick = hero && r.globalCd > 0 && Math.abs(r.globalCd - r.aspdDelay) > 0.005 ? r.castEnd + shorter : null;
+  const longerKey = r.waitSource === "global" ? "global" : "aspd";
 
-      {/* Skill CD lane: begins where the cast ends */}
-      {cd.value > 0 && (
-        <div className={`relative w-full overflow-hidden bg-base-200 ${hero ? "mt-1.5 h-8 rounded-box sm:h-10 lg:h-12" : "mt-1 h-2 rounded-sm"}`}>
-          <div
-            style={{ left: at(cd.start), width: at(cd.value) }}
-            className="absolute inset-y-0 overflow-hidden"
-            title={`${cd.name} ${fmt(cd.value)} วิ`}
-          >
-            <div className={`absolute inset-0 opacity-25 ${TONE.cd.bar}`} />
-            <div className={`absolute inset-y-0 left-0 ${TONE.cd.bar}`} style={{ width: `${fillOf(cd.start, cd.value) * 100}%` }} />
-          </div>
+  return (
+    <div className={hero ? "grid grid-cols-[6.75rem_minmax(0,1fr)] gap-x-2 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-x-3" : ""}>
+      {hero && (
+        <div className="space-y-1.5">
+          {lanes.map((lane) => (
+            <div key={lane.key} className={`flex flex-col justify-center ${lane.height}`}>
+              {lane.label.map((l) => (
+                <p
+                  key={l.id}
+                  className={`flex items-center gap-1.5 whitespace-nowrap text-xs leading-tight sm:text-sm ${l.faint ? "opacity-50" : ""}`}
+                  title={`${l.name} ${fmt(l.value)} วิ`}
+                >
+                  <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${TONE[l.id].bar}`} />
+                  <span className="truncate font-semibold">
+                    {l.short ? (
+                      <>
+                        <span className="sm:hidden">{l.short}</span>
+                        <span className="hidden sm:inline">{l.name}</span>
+                      </>
+                    ) : (
+                      l.name
+                    )}
+                  </span>
+                  <span className="ml-auto font-mono">{fmt(l.value)}</span>
+                </p>
+              ))}
+            </div>
+          ))}
         </div>
       )}
 
-      {/* When any other skill can be used, if the same skill has to wait longer */}
-      {r.reuse > r.total && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-y-0 border-l-2 border-dashed border-base-content/60"
-          style={{ left: at(r.total) }}
-        />
-      )}
+      <div className={`relative w-full ${hero ? "space-y-1.5" : "space-y-1"}`}>
+        {lanes.map((lane) => (
+          <div key={lane.key} className={`relative w-full overflow-hidden bg-base-200 ${lane.height} ${hero ? "rounded-box" : "rounded-md"}`}>
+            {lane.segs.map((s) =>
+              s.value > 0 ? (
+                <div
+                  key={s.id}
+                  style={{ left: at(s.start), width: at(s.value) }}
+                  className={`absolute inset-y-0 overflow-hidden ${s.faint ? "opacity-45" : ""}`}
+                  title={`${s.name} ${fmt(s.value)} วิ`}
+                >
+                  <div className={`absolute inset-0 opacity-25 ${TONE[s.id].bar}`} />
+                  <div className={`absolute inset-y-0 left-0 ${TONE[s.id].bar}`} style={{ width: `${fillOf(s.start, s.value) * 100}%` }} />
+                </div>
+              ) : null,
+            )}
+            {balanceTick !== null && lane.key === longerKey && (
+              <div
+                aria-hidden="true"
+                title="จุดสมดุล"
+                className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-base-content"
+                style={{ left: at(balanceTick) }}
+              />
+            )}
+          </div>
+        ))}
 
-      {/* Playhead across both lanes */}
-      {elapsed !== null && (
-        <div
-          className="absolute inset-y-0 w-1 -translate-x-1/2 rounded-full bg-base-content"
-          style={{ left: at(elapsed) }}
-        />
-      )}
+        {/* When any other skill can be used, if the same skill has to wait longer */}
+        {r.reuse > r.total && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 border-l-2 border-dashed border-base-content/60"
+            style={{ left: at(r.total) }}
+          />
+        )}
+
+        {/* Playhead across every lane */}
+        {elapsed !== null && (
+          <div
+            className="absolute inset-y-0 w-1 -translate-x-1/2 rounded-full bg-base-content"
+            style={{ left: at(elapsed) }}
+          />
+        )}
+      </div>
     </div>
   );
 }
 
-/* The name and seconds of each part, under the bar, placed where the part sits on the time axis. */
-function BarLabels({ segs, cd, r }: { segs: Seg[]; cd: Seg; r: CastResult }) {
-  if (r.reuse <= 0) return null;
-  const at = (seconds: number) => `${(seconds / r.reuse) * 100}%`;
-  const visible = segs.filter((s) => s.value > 0);
-  const lastId = visible[visible.length - 1]?.id;
+/* The lanes of the Cast bar, for the large picture or the slim copy; a lane with no time is left out. */
+function laneOf(r: CastResult, size: "hero" | "slim"): Lane[] {
+  const fix: Seg = { id: "fix", name: "FCT", value: r.fixed, start: 0 };
+  const vct: Seg = { id: "vct", name: "VCT", value: r.vct, start: r.fixed };
+  const cd: Seg = { id: "cd", name: "Skill CD", value: r.skillCd, start: r.castEnd };
+  const cdLane: Lane[] = cd.value > 0 ? [{ key: "cd", label: [cd], segs: [cd], height: size === "hero" ? "h-6 sm:h-8 lg:h-9" : "h-1.5" }] : [];
 
-  return (
-    <div className="mt-2 space-y-1">
-      <div className="flex">
-        {visible.map((s) => (
-          <div
-            key={s.id}
-            style={{ width: at(s.value) }}
-            className={`flex min-w-0 flex-col ${s.id === lastId ? "items-end" : "items-start pr-1"}`}
-            title={`${s.name} ${fmt(s.value)} วิ`}
-          >
-            {/* The last part is often the shortest: its label is right-aligned so it grows leftwards, not off the page. */}
-            <p className="flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold sm:text-sm">
-              <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${TONE[s.id].bar}`} />
-              {s.name}
-            </p>
-            <p className="whitespace-nowrap font-mono text-sm opacity-80 sm:text-base">{fmt(s.value)}</p>
-          </div>
-        ))}
-      </div>
-      {cd.value > 0 && (
-        <div className="flex">
-          <div style={{ width: at(cd.start) }} className="shrink-0" />
-          {/* Under the start of the Skill CD; right-aligned only when it is too short to hold the label. */}
-          <div
-            style={{ width: at(cd.value) }}
-            className={`flex min-w-0 flex-col ${cd.value / r.reuse < 0.15 ? "items-end" : "items-start"}`}
-            title={`${cd.name} ${fmt(cd.value)} วิ`}
-          >
-            <p className="flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold sm:text-sm">
-              <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${TONE.cd.bar}`} />
-              {cd.name}
-            </p>
-            <p className="whitespace-nowrap font-mono text-sm opacity-80 sm:text-base">{fmt(cd.value)}</p>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+  if (size === "slim") {
+    const wait: Seg = { id: r.waitSource === "global" ? "wait" : "aspd", name: "", value: r.wait, start: r.castEnd };
+    return [{ key: "cast", label: [], segs: [fix, vct, wait], height: "h-4" }, ...cdLane];
+  }
+
+  const post = "h-6 sm:h-8 lg:h-9";
+  const global: Seg = { id: "wait", name: "Global CD", value: r.globalCd, start: r.castEnd, faint: r.waitSource !== "global" };
+  const aspd: Seg = { id: "aspd", name: "ASPD delay", short: "ASPD", value: r.aspdDelay, start: r.castEnd, faint: r.waitSource !== "aspd" };
+  const cast = [fix, vct].filter((s) => s.value > 0);
+  return [
+    ...(cast.length > 0 ? [{ key: "cast", label: cast, segs: cast, height: "h-12 sm:h-14 lg:h-16" }] : []),
+    ...(global.value > 0 ? [{ key: "global", label: [global], segs: [global], height: post }] : []),
+    { key: "aspd", label: [aspd], segs: [aspd], height: post },
+    ...cdLane,
+  ];
+}
+
+/* One line under the large bar about the Balance point between Global CD and the ASPD delay. */
+function balanceNote(r: CastResult) {
+  if (r.globalCd <= 0) return null;
+  const gap = Math.abs(r.globalCd - r.aspdDelay);
+  if (gap <= 0.005) return "Global CD เท่ากับ ASPD delay พอดี: อยู่ที่จุดสมดุล";
+  return r.waitSource === "global"
+    ? `Global CD นานกว่า ASPD delay ${fmt(gap)} วิ · ขีดในเลนคือจุดสมดุล (ลด Global CD รวม ${fmt(r.globalCdReductionNeeded, 0)}%)`
+    : `ASPD delay นานกว่า Global CD ${fmt(gap)} วิ · ขีดในเลนคือจุดสมดุล (ASPD ${fmt(r.aspdBalance, 0)})`;
 }
 
 export default function CastCalc() {
@@ -303,24 +331,18 @@ export default function CastCalc() {
   // null = static preview (no motion)
   const elapsed = animate ? tick : null;
 
-  let start = 0;
-  const segs: Seg[] = [
-    { id: "fix" as const, name: "FCT", value: r.fixed },
-    { id: "vct" as const, name: "VCT", value: r.vct },
-    { id: "wait" as const, name: r.waitSource === "global" ? "Global CD" : "ASPD", value: r.wait },
-  ].map((s) => {
-    const seg = { ...s, start };
-    start += s.value;
-    return seg;
-  });
-  const cd: Seg = { id: "cd", name: "Skill CD", value: r.skillCd, start: r.castEnd };
-
+  const waitName = r.waitSource === "global" ? "Global CD" : "ASPD delay";
   const stage =
     elapsed === null
       ? "ไม่มีเวลาร่าย"
       : elapsed >= r.total
         ? "รอ Skill CD (ใช้สกิลอื่นได้แล้ว)"
-        : (segs.find((s) => s.value > 0 && elapsed < s.start + s.value)?.name ?? segs[segs.length - 1].name);
+        : elapsed < r.fixed
+          ? "FCT"
+          : elapsed < r.castEnd
+            ? "VCT"
+            : `รอ ${waitName}`;
+  const balance = balanceNote(r);
 
   return (
     <main className="mx-auto max-w-7xl px-4 pb-10 pt-4 text-base-content sm:px-6 lg:pt-8">
@@ -329,7 +351,7 @@ export default function CastCalc() {
           <Hourglass aria-hidden="true" className="size-6" />
           <h1 className="text-2xl font-bold sm:text-3xl">Cast Calculator</h1>
         </div>
-        <p className="text-sm opacity-70">1 สกิล = FCT + VCT แล้ว Global CD กับ Skill CD นับพร้อมกัน กรอกข้างล่าง ดูผลที่หลอด</p>
+        <p className="text-sm opacity-70">1 สกิล = FCT + VCT แล้ว Global CD, ASPD delay กับ Skill CD นับพร้อมกัน กรอกข้างล่าง ดูผลที่หลอด</p>
       </header>
 
       {/* Once the big bar is out of view, a slim copy stays under the Navbar so the result is never lost. */}
@@ -347,7 +369,7 @@ export default function CastCalc() {
               </p>
               <p className="truncate text-xs font-semibold opacity-80">{stage}</p>
             </div>
-            <Bar segs={segs} cd={cd} r={r} elapsed={elapsed} size="slim" />
+            <Bar r={r} elapsed={elapsed} size="slim" />
           </div>
         </div>
       )}
@@ -376,12 +398,21 @@ export default function CastCalc() {
           </div>
         </div>
         <div className="mt-4">
-          <Bar segs={segs} cd={cd} r={r} elapsed={elapsed} size="hero" />
-          <BarLabels segs={segs} cd={cd} r={r} />
+          <Bar r={r} elapsed={elapsed} size="hero" />
+          {balance && <p className="mt-2 text-xs opacity-75 sm:text-sm">{balance}</p>}
         </div>
 
         {/* The Novice acts out the bar: casts, then swings at the speed ASPD allows */}
-        <NoviceSwing elapsed={elapsed} fct={r.fixed} castEnd={r.castEnd} wait={r.wait} skillCd={r.skillCd} swing={r.aspdDelay} cycle={r.reuse} damage={SAMPLE_DAMAGE} />
+        <NoviceSwing
+          elapsed={elapsed}
+          fct={r.fixed}
+          castEnd={r.castEnd}
+          globalCd={r.globalCd}
+          skillCd={r.skillCd}
+          swing={r.aspdDelay}
+          cycle={r.reuse}
+          damage={SAMPLE_DAMAGE}
+        />
 
         {/* How many times a second the same skill can be used over and over, and what a maxed ASPD would change */}
         <div className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-base-300 pt-3">
@@ -407,7 +438,7 @@ export default function CastCalc() {
       <BaseCard raw={raw} onChange={onChange} onNormalize={onNormalize} />
 
       {/* What reduces them: one group per part of the skill, each ending in its own result */}
-      <h2 className="mt-6 text-lg font-bold">ข้อมูลของสวมใส่และสเตตัสที่ใช้สำหรับคำนวณ</h2>
+      <h2 className="mt-6 text-lg font-bold">สิ่งที่ลดเวลา: สเตตัส เกียร์ และบัฟ</h2>
       <div className="mt-2 grid gap-4 lg:grid-cols-2 xl:grid-cols-4">
         {GROUPS.map((g) => (
           <GroupCard key={g.id} group={g} raw={raw} onChange={onChange} onNormalize={onNormalize} r={r} input={input} />
@@ -421,7 +452,9 @@ export default function CastCalc() {
           <p>
             VCT = max(BaseVCT − วินาทีที่ลด, 0) × (1 − √((DEX×2 + INT) / {VCT_STAT_CAP})) × (1 − %เกียร์) × (1 − %สกิล)
           </p>
-          <p>รอหลังร่าย = max(Global CD × (1 − %ลด), (200 − ASPD) / 50) · ส่วนของ ASPD เป็นค่าประมาณ ยังไม่ยืนยันกับเกม</p>
+          <p>ASPD delay = (200 − ASPD) / 50</p>
+          <p>รอหลังร่าย = max(Global CD × (1 − %ลด), ASPD delay)</p>
+          <p>จุดสมดุล: Global CD × (1 − %ลด) = ASPD delay → %ลดที่ต้องมี = 1 − ASPD delay / Global CD</p>
           <p>Skill CD = max(Skill CD − วินาทีที่ลด, 0) × (1 − %ลด)</p>
           <p>ใช้สกิลอื่นได้ = FCT + VCT + รอหลังร่าย</p>
           <p>ใช้สกิลเดิมซ้ำได้ = FCT + VCT + max(รอหลังร่าย, Skill CD)</p>
@@ -445,7 +478,7 @@ function UnitInput({
   onNormalize: (field: FieldDef) => void;
 }) {
   return (
-    <span className="input input-bordered w-full items-stretch gap-0 overflow-hidden pr-0 font-mono text-base">
+    <span className="input input-bordered h-11 w-full items-stretch gap-0 overflow-hidden pr-0 font-mono text-lg font-semibold tabular-nums">
       <input
         type="number"
         inputMode="decimal"
@@ -461,7 +494,7 @@ function UnitInput({
       />
       <span
         aria-hidden="true"
-        className="flex min-w-14 shrink-0 items-center justify-center border-l border-base-300 bg-base-200 px-3 font-sans text-base font-bold text-base-content"
+        className="flex min-w-14 shrink-0 items-center justify-center border-l border-base-300 bg-base-200 px-3 font-sans text-sm font-semibold text-base-content/75"
       >
         {field.unit}
       </span>
@@ -489,7 +522,7 @@ function FieldInput({
         {tone && <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${TONE[tone].bar}`} />}
         {field.label}
       </span>
-      <span className="mb-1 block text-xs opacity-75">{field.hint}</span>
+      <span className="mb-1.5 block text-[0.8125rem] leading-snug text-base-content/70">{field.hint}</span>
       <UnitInput field={field} raw={raw} onChange={onChange} onNormalize={onNormalize} />
     </label>
   );
@@ -512,8 +545,8 @@ function FieldRow({
       {/* The name stays on one line. Where the row is wide the box sits beside it; in a narrow column (four groups across) the box goes under it and takes the full width. */}
       <span className="grid items-center gap-x-3 gap-y-1.5 @md:grid-cols-[minmax(0,1fr)_13rem]">
         <span className="min-w-0">
-          <span className="block whitespace-nowrap text-sm font-semibold sm:text-base">{field.label}</span>
-          <span className="block text-xs opacity-75">{field.hint}</span>
+          <span className="block text-sm font-semibold sm:text-base">{field.label}</span>
+          <span className="block text-[0.8125rem] leading-snug text-base-content/70">{field.hint}</span>
         </span>
         <UnitInput field={field} raw={raw} onChange={onChange} onNormalize={onNormalize} />
       </span>
@@ -535,7 +568,7 @@ function BaseCard({
     <section aria-label="สกิลที่ใช้งาน" className="mt-4 rounded-box border border-base-300 bg-base-100 p-4 sm:p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-lg font-bold">สกิลที่ใช้งาน</h2>
-        <p className="text-xs opacity-60">ค่าของสกิลเอง ก่อนลดทุกอย่าง (ดูจาก patch หรือในเกม)</p>
+        <p className="text-[0.8125rem] text-base-content/70">ค่าของสกิลก่อนลด ดูจาก patch หรือในเกม</p>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-4 lg:grid-cols-4">
         {GROUPS.map((g) => (
@@ -546,7 +579,8 @@ function BaseCard({
   );
 }
 
-/* One part of the skill: what reduces it (stats, gear, buffs), then its result, the steps that led to it, and how far it is from 0. */
+/* One part of the skill: what reduces it (stats, gear, buffs), then its result: the steps from its base, and how far it
+   still is from 0, led by the one number the player has to find (seconds, points, % or ASPD). */
 function GroupCard({
   group,
   raw,
@@ -563,7 +597,7 @@ function GroupCard({
   input: CastInput;
 }) {
   const tone = TONE[group.id];
-  const { value, steps, shortfall } = summaryOf(group.id, r, input);
+  const { value, steps, need, done, detail, excess } = summaryOf(group.id, r, input);
   // Each reduction has a line to itself; the number in front and the number behind of DEX / INT share one.
   const lines: (FieldDef | FieldDef[])[] = [];
   for (const f of group.fields) {
@@ -573,19 +607,17 @@ function GroupCard({
   }
 
   return (
-    <section className="rounded-box border border-base-300 bg-base-100 p-4 sm:p-5">
-      <div className="flex items-baseline justify-between gap-3">
-        <div>
-          <h2 className={`flex items-center gap-2 text-lg font-bold ${tone.text}`}>
-            <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${tone.bar}`} />
-            {group.title}
-          </h2>
-          <p className="text-xs opacity-60">{group.note}</p>
-        </div>
-        <p className="shrink-0 whitespace-nowrap font-mono text-2xl font-bold" aria-label={`${group.title} ${fmt(value)} วินาที`}>
-          {fmt(value)} <span className="text-sm font-semibold opacity-70">วิ</span>
+    <section className="flex flex-col rounded-box border border-base-300 bg-base-100 p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <h2 className={`flex items-center gap-2 text-base font-bold leading-tight sm:text-lg ${tone.text}`}>
+          <span aria-hidden="true" className={`h-2.5 w-2.5 shrink-0 rounded-full ${tone.bar}`} />
+          {group.title}
+        </h2>
+        <p className="shrink-0 whitespace-nowrap font-mono text-xl font-bold tabular-nums" aria-label={`${group.title} ${fmt(value)} วินาที`}>
+          {fmt(value)} <span className="font-sans text-sm font-semibold text-base-content/70">วิ</span>
         </p>
       </div>
+      <p className="mt-1 text-[0.8125rem] leading-snug text-base-content/70">{group.note}</p>
 
       <div className="mt-3 divide-y divide-base-300">
         {lines.map((line) =>
@@ -601,39 +633,66 @@ function GroupCard({
         )}
       </div>
 
-      <div className="mt-4 space-y-1.5 border-t border-base-300 pt-3 text-sm">
-        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-xs opacity-80">
+      {/* The result sits at the foot of the card, so the four cards line their results up on a wide screen. */}
+      <div className="mt-auto pt-4">
+        <ol className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 border-t border-base-300 pt-3 text-xs">
           {steps.map((s, i) => (
-            <span key={s.label} className="inline-flex items-center gap-1.5">
-              {i > 0 && <span aria-hidden="true">→</span>}
-              <span>
-                {s.label} <span className="font-semibold">{s.value}</span>
-              </span>
-            </span>
+            <li key={s.label} className="inline-flex items-baseline gap-1.5">
+              {i > 0 && <span aria-hidden="true" className="text-base-content/40">→</span>}
+              <span className="text-base-content/65">{s.label}</span>
+              <span className="font-mono font-semibold tabular-nums">{s.value}</span>
+            </li>
           ))}
-        </p>
-        <p>
-          <span className="font-semibold">ขาดอีก:</span> <span className="opacity-80">{shortfall}</span>
-        </p>
+        </ol>
+
+        <div className={`mt-2.5 rounded-field border-l-4 bg-base-200 px-3 py-2.5 ${need === null ? "border-success" : tone.border}`}>
+          {need === null ? (
+            <p className="flex items-center gap-1.5 text-sm font-semibold">
+              <span aria-hidden="true" className="text-success">✓</span> {done ?? "ถึง 0 แล้ว"}
+            </p>
+          ) : (
+            <p className="flex flex-wrap items-baseline gap-x-2">
+              <span className="text-xs font-semibold text-base-content/70">ยังขาด</span>
+              <span className="font-mono text-lg font-bold tabular-nums">{need}</span>
+            </p>
+          )}
+          {detail && <p className="mt-1 text-[0.8125rem] leading-snug text-base-content/80">{detail}</p>}
+        </div>
+        {excess && (
+          <p className="mt-2 text-xs leading-snug text-base-content/65">
+            <span className="font-semibold">เกินจุดสมดุล:</span> {excess}
+          </p>
+        )}
       </div>
     </section>
   );
 }
 
+type Summary = {
+  value: number;
+  steps: { label: string; value: string }[];
+  /** The one thing still missing for the part to reach 0, short ("0.50 วิ", "530 แต้ม"); null when it is 0 already. */
+  need: string | null;
+  /** What to say when `need` is null; "ถึง 0 แล้ว" when not given. */
+  done?: string;
+  /** One sentence on how to get there, or why it cannot. */
+  detail?: string;
+  /** What is spent past the Balance point. */
+  excess?: string;
+};
+
 /* The result of one part, the steps from its base to that result, and what is still missing for it to reach 0. */
-function summaryOf(id: GroupId, r: CastResult, input: CastInput) {
+function summaryOf(id: GroupId, r: CastResult, input: CastInput): Summary {
   if (id === "fix") {
     return {
       value: r.fixed,
       steps: [
         { label: "Base", value: fmt(input.fixedCast) },
-        { label: "หลังลดวินาที", value: fmt(r.fixedAfterSeconds) },
-        { label: "หลังลด %", value: fmt(r.fixed) },
+        { label: "หักวินาที", value: fmt(r.fixedAfterSeconds) },
+        { label: "ลด %", value: fmt(r.fixed) },
       ],
-      shortfall:
-        r.fixed <= 0
-          ? "เหลือ 0 แล้ว"
-          : `ลดเป็นวินาทีอีก ${fmt(r.fixedAfterSeconds)} วิ หรือมี % ลดสูงสุด 100% (DEX/INT ช่วยไม่ได้)`,
+      need: r.fixed <= 0 ? null : `${fmt(r.fixedAfterSeconds)} วิ`,
+      detail: r.fixed <= 0 ? undefined : "ลดแบบวินาทีเพิ่ม หรือใช้ % ลด 100% · DEX/INT ช่วยไม่ได้",
     };
   }
 
@@ -642,36 +701,53 @@ function summaryOf(id: GroupId, r: CastResult, input: CastInput) {
       value: r.vct,
       steps: [
         { label: "Base", value: fmt(input.baseVct) },
-        { label: "หลังลดวินาที", value: fmt(r.vctAfterSeconds) },
-        { label: `DEX/INT (ลด ${fmt((1 - r.statMultiplier) * 100, 1)}%)`, value: fmt(r.vctAfterStats) },
+        { label: "หักวินาที", value: fmt(r.vctAfterSeconds) },
+        { label: `DEX/INT −${fmt((1 - r.statMultiplier) * 100, 1)}%`, value: fmt(r.vctAfterStats) },
         { label: "เกียร์", value: fmt(r.vctAfterGear) },
         { label: "สกิล", value: fmt(r.vct) },
       ],
-      shortfall:
+      need: r.vct <= 0 ? null : `${fmt(r.statPointsMissing, 0)} แต้ม`,
+      detail:
         r.vct <= 0
-          ? "เหลือ 0 แล้ว"
-          : `DEX ${fmt(input.dex + input.dexBonus, 0)} · INT ${fmt(input.int + input.intBonus, 0)} → DEX×2 + INT = ${fmt(r.statPoints, 0)} / ${VCT_STAT_CAP} ขาดอีก ${fmt(r.statPointsMissing, 0)} แต้ม (เช่น DEX อีก ${fmt(r.statPointsMissing / 2, 1)}) หรือลดเป็นวินาที / % เพิ่ม`,
+          ? undefined
+          : `DEX×2 + INT ตอนนี้ ${fmt(r.statPoints, 0)} / ${VCT_STAT_CAP} (เท่ากับ DEX อีก ${fmt(r.statPointsMissing / 2, 1)}) หรือลดแบบวินาที / % เพิ่ม`,
     };
   }
 
   if (id === "wait") {
+    const longer = r.waitSource === "global" ? "Global CD" : "ASPD delay";
+    let need: string | null;
+    let detail: string;
+    if (r.waitSource === "aspd" && r.aspdMissing <= 0) {
+      need = null;
+      detail = `ASPD ${MAX_ASPD} สูงสุดแล้ว ASPD delay ต่ำสุดได้ ${fmt(r.aspdDelay)} วิ`;
+    } else if (r.waitSource === "aspd") {
+      need = `ASPD ${fmt(r.aspdMissing, 0)}`;
+      detail = `ต้องถึง ASPD ${fmt(r.aspdNeeded, 0)} จึงถึงจุดสมดุล${r.globalCd > 0 ? ` แล้ว Global CD ${fmt(r.globalCd)} วิ จะเป็นตัวกำหนด` : ""}`;
+    } else {
+      need = r.globalCdReductionMissing > 0 ? `${fmt(r.globalCdReductionMissing, 0)}%` : null;
+      detail = `ลด Global CD รวม ${fmt(r.globalCdReductionNeeded, 0)}% จะเท่ากับ ASPD delay ${fmt(r.aspdDelay)} วิ (ASPD ${fmt(input.aspd, 0)})`;
+    }
+
+    const excess =
+      r.waitSource === "aspd" && r.globalCdReductionWasted > 0
+        ? `ลด Global CD เกินไป ${fmt(r.globalCdReductionWasted, 0)}% (พอที่ ${fmt(r.globalCdReductionNeeded, 0)}%)`
+        : r.waitSource === "global" && r.aspdExcess > 0
+          ? `ASPD เกินที่สกิลนี้ใช้ ${fmt(r.aspdExcess, 0)} (พอที่ ASPD ${fmt(r.aspdBalance, 0)}) อาจยังช่วยการตีปกติ`
+          : undefined;
+
     return {
       value: r.wait,
       steps: [
-        { label: "Global CD หลังลด", value: fmt(r.globalCd) },
-        { label: "ASPD (ประมาณ)", value: fmt(r.aspdDelay) },
-        { label: r.waitSource === "global" ? "ใช้ค่า Global CD" : "ใช้ค่า ASPD", value: fmt(r.wait) },
+        { label: "Global CD", value: fmt(r.globalCd) },
+        { label: "ASPD delay", value: fmt(r.aspdDelay) },
+        { label: `ใช้ ${longer}`, value: fmt(r.wait) },
       ],
-      shortfall:
-        r.wait <= 0
-          ? "เหลือ 0 แล้ว"
-          : r.waitSource === "aspd" && r.aspdMissing <= 0
-            ? `ASPD สูงสุดแล้ว (${MAX_ASPD}) เวลารอจาก ASPD ต่ำสุดได้ ${fmt(r.aspdDelay)} วิ ลดต่อไม่ได้`
-            : r.waitSource === "aspd"
-              ? `ASPD ขาดอีก ${fmt(r.aspdMissing, 0)} (ต้องถึง ${fmt(r.aspdNeeded, 0)}) ถึงจะไม่เป็นคอขวด${
-                  r.globalCd > 0 ? ` จากนั้น Global CD ${fmt(r.globalCd)} วิ เป็นตัวกำหนด` : ""
-                }`
-              : `Global CD ${fmt(r.globalCd)} วิ เป็นตัวกำหนด ASPD ไม่ใช่คอขวด`,
+      need,
+      // The wait never reaches 0 (the ASPD delay is always there): done here means nothing more can shorten it.
+      done: r.waitSource === "aspd" ? "ลดต่อไม่ได้แล้ว" : "ถึงจุดสมดุลแล้ว",
+      detail,
+      excess,
     };
   }
 
@@ -679,16 +755,15 @@ function summaryOf(id: GroupId, r: CastResult, input: CastInput) {
     value: r.skillCd,
     steps: [
       { label: "Base", value: fmt(input.skillCd) },
-      { label: "หลังลดวินาที", value: fmt(r.skillCdAfterSeconds) },
-      { label: "หลังลด %", value: fmt(r.skillCd) },
+      { label: "หักวินาที", value: fmt(r.skillCdAfterSeconds) },
+      { label: "ลด %", value: fmt(r.skillCd) },
     ],
-    shortfall:
+    need: r.skillCd <= 0 ? null : `${fmt(r.skillCdAfterSeconds)} วิ`,
+    detail:
       r.skillCd <= 0
-        ? "เหลือ 0 แล้ว"
-        : `ลดอีก ${fmt(r.skillCdAfterSeconds)} วิ ถึงจะเหลือ 0 (DEX/INT/ASPD ช่วยไม่ได้) · ${
-            r.skillCd > r.wait
-              ? `นานกว่าเวลารอหลังร่าย ${fmt(r.skillCd - r.wait)} วิ สกิลเดิมจึงต้องรอเพิ่ม`
-              : "ไม่เกินเวลารอหลังร่าย จึงไม่ทำให้ใช้สกิลเดิมช้าลง"
-          }`,
+        ? undefined
+        : r.skillCd > r.wait
+          ? `นานกว่าเวลารอ ${fmt(r.skillCd - r.wait)} วิ สกิลเดิมจึงต้องรอเพิ่ม · ลดได้ด้วยของที่ระบุชื่อสกิลเท่านั้น`
+          : "ไม่นานกว่าเวลารอ จึงไม่ทำให้ใช้สกิลเดิมช้าลง · ลดได้ด้วยของที่ระบุชื่อสกิลเท่านั้น",
   };
 }

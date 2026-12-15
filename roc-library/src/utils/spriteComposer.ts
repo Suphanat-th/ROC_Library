@@ -290,7 +290,17 @@ function placeParts(character: Character, moment: Moment): Part[] {
       const own = costumeActionFor(gear.asset, action)
       const run = gear.asset.act.actions[own]
       if (!run?.frames.length) continue
-      const part = { asset: gear.asset, action: own, frame: Math.floor(moment.elapsed / Math.max(run.delay, 1)) % run.frames.length, x: 0, y: 0 }
+      // Where the design has no set for the body's motion (casting, attacking) it plays its Idle, so it follows the
+      // body instead: shifted by how far the body's neck anchor has moved from where it is in the Idle of that direction.
+      const idle = own === action ? undefined : anchorOf(body, own, 0)
+      const now = idle ? bodyAnchor : undefined
+      const part = {
+        asset: gear.asset,
+        action: own,
+        frame: Math.floor(moment.elapsed / Math.max(run.delay, 1)) % run.frames.length,
+        x: idle && now ? now.x - idle.x : 0,
+        y: idle && now ? now.y - idle.y : 0,
+      }
       // Like a Robe: behind the body but where the character faces away (directions 3, 4 and 5), where it hangs in front.
       ;([3, 4, 5].includes(own % 8) ? inFront : behind).push(part)
       continue

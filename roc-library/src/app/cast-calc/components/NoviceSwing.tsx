@@ -86,6 +86,8 @@ function layout(character: Character, mob: SpriteAsset | undefined): Loaded {
 }
 
 /** `value` brought into 0 up to (not including) `cycle`: a time can run a hair below 0 or past the loop. */
+/** Seconds the Ready flash lasts. */
+const READY_FLASH = 0.3;
 const within = (value: number, cycle: number) => (((value % cycle) + cycle) % cycle) || 0;
 
 /**
@@ -98,7 +100,7 @@ export default function NoviceSwing({
   elapsed,
   fct,
   castEnd,
-  wait,
+  globalCd,
   skillCd,
   swing,
   cycle,
@@ -108,9 +110,10 @@ export default function NoviceSwing({
   /** Seconds of Fixed cast; the rest of the cast, up to `castEnd`, is VCT. */
   fct: number;
   castEnd: number;
-  /** Seconds after the cast that nothing else can be used (Global CD or ASPD), and that the same skill must wait (Skill CD). */
-  wait: number;
+  /** Seconds after the cast of the Global CD (after its reductions) and of the Skill CD; all start when the cast ends. */
+  globalCd: number;
   skillCd: number;
+  /** The ASPD delay: one swing lasts this long, and it holds every skill as long as the Global CD does. */
   swing: number;
   cycle: number;
   damage: number;
@@ -270,22 +273,24 @@ export default function NoviceSwing({
       ctx.restore();
     }
 
-    // Once the cast is over, two Skill slots hang over his head as the game's hotbar shows a skill that waits: its icon
-    // with a dark Cooldown sweep that clears clockwise from the top, and the seconds left in the middle. Global CD
-    // holds every skill (the first slot, a skill other than the one cast), Skill CD only the one cast (the second).
+    // Once the cast is over, three Skill slots hang over his head as the game's hotbar shows a skill that waits: an icon
+    // with a dark Cooldown sweep that clears clockwise from the top, and the seconds left in the middle. Each counts only
+    // its own time: Global CD (a skill other than the one cast), the ASPD delay (his motion, drawn as a clock rather than a
+    // skill) and Skill CD (the skill cast). Other skills are usable once the first two are both gone.
+    const css = getComputedStyle(document.documentElement);
+    const font = getComputedStyle(document.body).fontFamily;
+    const size = Math.max(34 * scale, 60);
+    const labelSize = Math.round(Math.max(16, scale * 8));
+    const centreY = loaded.head.top - 12 - labelSize - 6 - size / 2;
     if (elapsed !== null && t >= castEnd) {
-      const css = getComputedStyle(document.documentElement);
       const since = t - castEnd;
       const slots = [
-        { name: "Global CD", seconds: wait, icon: ICON_OTHER, colour: css.getPropertyValue("--color-success").trim() || "#16a34a" },
+        { name: "Global CD", seconds: globalCd, icon: ICON_OTHER, colour: css.getPropertyValue("--color-success").trim() || "#16a34a" },
+        { name: "ASPD", seconds: swing, icon: null, colour: css.getPropertyValue("--color-info").trim() || "#0ea5e9" },
         { name: "Skill CD", seconds: skillCd, icon: ICON_THIS, colour: css.getPropertyValue("--color-error").trim() || "#dc2626" },
       ].filter((slot) => slot.seconds > 0 && since < slot.seconds);
-      const size = Math.max(34 * scale, 60);
-      const gap = size * 0.55;
-      const labelSize = Math.round(Math.max(16, scale * 8));
+      const gap = size * 0.45;
       const first = loaded.head.x - (slots.length * size + (slots.length - 1) * gap) / 2 + size / 2;
-      const centreY = loaded.head.top - 12 - labelSize - 6 - size / 2;
-      const font = getComputedStyle(document.body).fontFamily;
       slots.forEach((slot, i) => {
         const cx = first + i * (size + gap);
         const lit = Math.min(Math.max(since / slot.seconds, 0), 1);
@@ -295,7 +300,19 @@ export default function NoviceSwing({
         ctx.clip();
         ctx.fillStyle = "#1c2433";
         ctx.fillRect(cx - size / 2, centreY - size / 2, size, size);
-        if (icons) {
+        if (slot.icon === null) {
+          // The ASPD slot: a clock face, since it is his motion that holds him, not a skill.
+          ctx.strokeStyle = slot.colour;
+          ctx.lineCap = "round";
+          ctx.lineWidth = Math.max(2, size * 0.06);
+          ctx.beginPath();
+          ctx.arc(cx, centreY, size * 0.3, 0, Math.PI * 2);
+          ctx.moveTo(cx, centreY);
+          ctx.lineTo(cx, centreY - size * 0.2);
+          ctx.moveTo(cx, centreY);
+          ctx.lineTo(cx + size * 0.14, centreY + size * 0.08);
+          ctx.stroke();
+        } else if (icons) {
           ctx.imageSmoothingEnabled = false;
           const column = slot.icon % ICON_COLUMNS;
           const row = Math.floor(slot.icon / ICON_COLUMNS);
@@ -334,6 +351,29 @@ export default function NoviceSwing({
       });
     }
 
+    // The Ready flash: "READY" for 0.3 s the moment other skills can be used again (Global CD and ASPD slots both
+    // gone). When that moment is the end of the round it shows at the start of the next. Left out when a whole round is
+    // so short it would never stop flashing.
+    if (elapsed !== null && cycle >= READY_FLASH * 2) {
+      const readyAge = within(t - (castEnd + Math.max(globalCd, swing)), cycle);
+      if (readyAge < READY_FLASH) {
+        const fade = 1 - readyAge / READY_FLASH;
+        ctx.save();
+        ctx.globalAlpha = fade;
+        ctx.font = `800 ${Math.round(size * 0.5 * (1 + 0.15 * (1 - fade)))}px ${font}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = "rgba(0, 0, 0, 0.9)";
+        ctx.fillStyle = css.getPropertyValue("--color-success").trim() || "#16a34a";
+        const y = centreY - size / 2 - 10;
+        ctx.strokeText("READY", loaded.head.x, y);
+        ctx.fillText("READY", loaded.head.x, y);
+        ctx.restore();
+      }
+    }
+
     // Damage numbers: one for the last swing, and for earlier ones that still float when swings come faster than they fade.
     if (Number.isFinite(age)) {
       const text = damage.toLocaleString("en-US");
@@ -356,7 +396,7 @@ export default function NoviceSwing({
       }
       ctx.restore();
     }
-  }, [loaded, icons, elapsed, fct, castEnd, wait, skillCd, swing, cycle, hitAt, damage]);
+  }, [loaded, icons, elapsed, fct, castEnd, globalCd, skillCd, swing, cycle, hitAt, damage]);
 
   // The sprites did not come (no Asset host, offline): leave no empty box, the rest of the page works without him.
   if (failed) return null;
@@ -373,7 +413,7 @@ export default function NoviceSwing({
       />
       <figcaption className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs opacity-80">
         <span>
-          Novice ใส่ Chizendaisu.Mb · มือเปล่า · ร่ายระหว่าง FCT/VCT แล้วตี 1 ครั้งใช้เวลา {swing.toFixed(2)} วิ ตาม ASPD (ค่าประมาณ) · ดาเมจตัวอย่าง{" "}
+          Novice ใส่ Chizendaisu.Mb · มือเปล่า · ร่ายระหว่าง FCT/VCT แล้วตี 1 ครั้งใช้เวลา {swing.toFixed(2)} วิ ตาม ASPD · ดาเมจตัวอย่าง{" "}
           {damage.toLocaleString("en-US")}
         </span>
         <button

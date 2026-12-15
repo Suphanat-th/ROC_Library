@@ -1,6 +1,6 @@
-import CastGate from "./CastGate";
+import CastCalc from "./CastCalc";
 
-// The Member check runs in the browser (see CastGate), so this page has no server code and can be a static file.
+// Open to everyone.
 export default function CastCalcPage() {
-  return <CastGate />;
+  return <CastCalc />;
 }

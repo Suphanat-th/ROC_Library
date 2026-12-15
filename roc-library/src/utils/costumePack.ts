@@ -4,8 +4,15 @@
  * ignores Range and sends the whole pack, that is kept and the file is cut out of it.
  */
 
-/** The Asset host when one is set (NEXT_PUBLIC_ASSET_HOST), else the site itself. */
-const BASE = `${(process.env.NEXT_PUBLIC_ASSET_HOST ?? "").replace(/\/$/, "")}/assets/costume/`;
+/**
+ * The Asset host when one is set (NEXT_PUBLIC_ASSET_HOST), else the site itself. Under `npm run dev` it is always this
+ * machine's public/assets/costume/ (written by the extract scripts, gitignored): the Asset host lets only
+ * localhost:3000 read it, so a dev server on any other port would lose every sprite.
+ */
+const BASE =
+  process.env.NODE_ENV === "production"
+    ? `${(process.env.NEXT_PUBLIC_ASSET_HOST ?? "").replace(/\/$/, "")}/assets/costume/`
+    : "/assets/costume/";
 
 /** The address of a file under the Asset host's costume folder (loose files such as effects). */
 export const costumeFileUrl = (path: string) => BASE + path;

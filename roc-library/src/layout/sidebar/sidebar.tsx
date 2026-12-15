@@ -58,7 +58,6 @@ const menu: Section[] = [
     items: [
       { id: "patch-convert", name: "Patch Convert", icon: "patch-convert", href: "/patch-convert", membersOnly: true, desc: "แปลงข้อมูลแพตช์" },
       { id: "costume", name: "Simulator Costume ROC", icon: "costume", href: "/costume", membersOnly: true, desc: "ลองแต่งตัวละคร อาชีพ ผม สี และ Costume" },
-      { id: "cast-calc", name: "Cast Calculator", icon: "cast-calc", href: "/cast-calc", membersOnly: true, desc: "คำนวณเวลาร่ายและ Delay ของสกิล" },
       { id: "monsters", name: "Monsters", icon: "monsters", href: "/monsters", membersOnly: true, desc: "มอนสเตอร์ทั้งหมดของเกม พร้อมภาพ Sprite" },
     ],
   },
@@ -94,6 +93,7 @@ const menu: Section[] = [
     items: [
       { id: "refine", name: "Refine Simulator", icon: "refine", href: "/refine", desc: "จำลองการตีบวก อุปกรณ์ทั่วไปและ BP พร้อม Options" },
       { id: "status-sim", name: "Status & Skill", icon: "status-sim", href: "/status", alsoAt: ["/skill"], desc: "จำลองการอัพสเตตัสและสกิลของทุกอาชีพ" },
+      { id: "cast-calc", name: "Cast Calculator", icon: "cast-calc", href: "/cast-calc", desc: "คำนวณเวลาร่ายและ Delay ของสกิล" },
       { id: "aspd", name: "The Flash Calc (ASPD)", icon: "aspd", href: "/aspd-calc", desc: "คำนวณความเร็วโจมตี (ASPD)" },
     ],
   },
