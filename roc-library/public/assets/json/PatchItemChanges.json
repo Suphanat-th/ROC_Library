@@ -1,101 +1,167 @@
 {
-  "25176": {
-    "name": "Blue Aura Effect (Middle)",
+  "23289": {
+    "name": "Candy Bag Blessing Scroll (Physical)",
     "changes": [
       {
         "field": "unidentifiedDescriptionName",
         "before": [
-          "<NAVI>[Gurgio Gulmani]<INFO>mal_in01,24,121,0,100,0,0</INFO></NAVI>"
-        ],
-        "after": []
-      },
-      {
-        "field": "identifiedDescriptionName",
-        "before": [
-          "<NAVI>[Gurgio Gulmani]<INFO>mal_in01,24,121,0,100,0,0</INFO></NAVI>"
-        ],
-        "after": []
-      }
-    ]
-  },
-  "401017": {
-    "name": "Costume Lude Hood",
-    "changes": [
-      {
-        "field": "identifiedDescriptionName",
-        "before": [
-          "[Designer Heidam]"
-        ],
-        "after": []
-      }
-    ]
-  },
-  "420598": {
-    "name": "Costume Jack Castle Bat",
-    "changes": [
-      {
-        "field": "identifiedDescriptionName",
-        "before": [
-          "[Designer Heidam]"
-        ],
-        "after": []
-      }
-    ]
-  },
-  "440026": {
-    "name": "Costume Cat Ears Whisper Cloth",
-    "changes": [
-      {
-        "field": "identifiedDescriptionName",
-        "before": [
-          "[Designer Heidam]"
-        ],
-        "after": []
-      }
-    ]
-  },
-  "480645": {
-    "name": "Costume Bloody Murderer Knife",
-    "changes": [
-      {
-        "field": "identifiedDescriptionName",
-        "before": [
-          "[Designer Heidam]"
-        ],
-        "after": []
-      }
-    ]
-  },
-  "1000923": {
-    "name": "Sagittarius Coin",
-    "changes": [
-      {
-        "field": "unidentifiedDisplayName",
-        "before": [
-          "Scorpio Coin"
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Physical)"
         ],
         "after": [
-          "Sagittarius Coin"
-        ]
-      },
-      {
-        "field": "identifiedDisplayName",
-        "before": [
-          "Scorpio Coin"
-        ],
-        "after": [
-          "Sagittarius Coin"
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Physical) และ [NFS] Candy Bag Backpack (Physical)"
         ]
       },
       {
         "field": "identifiedDescriptionName",
         "before": [
-          "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 25 พฤศจิกายน 2569)"
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Physical)"
         ],
         "after": [
-          "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิฟเวอร์วันที่ 13  มกราคม 2569)"
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Physical) และ [NFS] Candy Bag Backpack (Physical)"
         ]
       }
     ]
+  },
+  "23290": {
+    "name": "Candy Bag Blessing Scroll (Range)",
+    "changes": [
+      {
+        "field": "unidentifiedDescriptionName",
+        "before": [
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Range)"
+        ],
+        "after": [
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Range) และ [NFS] Candy Bag Backpack (Range)"
+        ]
+      },
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Range)"
+        ],
+        "after": [
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Range) และ [NFS] Candy Bag Backpack (Range)"
+        ]
+      }
+    ]
+  },
+  "23291": {
+    "name": "Candy Bag Blessing Scroll (Magical)",
+    "changes": [
+      {
+        "field": "unidentifiedDescriptionName",
+        "before": [
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Magical)"
+        ],
+        "after": [
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Magical) และ [NFS] Candy Bag Backpack (Magical)"
+        ]
+      },
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Magical)"
+        ],
+        "after": [
+          "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Magical) และ [NFS] Candy Bag Backpack (Magical)"
+        ]
+      }
+    ]
+  },
+  "23549": {
+    "name": "Snow Cookie",
+    "changes": [
+      {
+        "field": "unidentifiedDescriptionName",
+        "before": [
+          "(ไอเทมนี้จะถูกลบหลังจากจบกิจกรรม)"
+        ],
+        "after": [
+          "(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)"
+        ]
+      },
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "(ไอเทมนี้จะถูกลบหลังจากจบกิจกรรม)"
+        ],
+        "after": [
+          "(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)"
+        ]
+      }
+    ]
+  },
+  "23550": {
+    "name": "Winter Cookie",
+    "changes": [
+      {
+        "field": "unidentifiedDescriptionName",
+        "before": [
+          "(ไอเทมนี้จะถูกลบหลังจากจบกิจกรรม)"
+        ],
+        "after": [
+          "(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)"
+        ]
+      },
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "(ไอเทมนี้จะถูกลบหลังจากจบกิจกรรม)"
+        ],
+        "after": [
+          "(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)"
+        ]
+      }
+    ]
+  },
+  "23551": {
+    "name": "Pestie Cookie",
+    "changes": [
+      {
+        "field": "unidentifiedDescriptionName",
+        "before": [
+          "(ไอเทมนี้จะถูกลบหลังจากจบกิจกรรม)"
+        ],
+        "after": [
+          "(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)"
+        ]
+      },
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "(ไอเทมนี้จะถูกลบหลังจากจบกิจกรรม)"
+        ],
+        "after": [
+          "(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)"
+        ]
+      }
+    ]
+  },
+  "23552": {
+    "name": "Flora Cookie",
+    "changes": [
+      {
+        "field": "unidentifiedDescriptionName",
+        "before": [
+          "(ไอเทมนี้จะถูกลบหลังจากจบกิจกรรม)"
+        ],
+        "after": [
+          "(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)"
+        ]
+      },
+      {
+        "field": "identifiedDescriptionName",
+        "before": [
+          "(ไอเทมนี้จะถูกลบหลังจากจบกิจกรรม)"
+        ],
+        "after": [
+          "(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)"
+        ]
+      }
+    ]
+  },
+  "491153": {
+    "name": "Sagittarius Ring",
+    "changes": []
   }
 }
