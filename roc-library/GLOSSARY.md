@@ -181,7 +181,7 @@ The Rate the server always has, 100% for each of EXP, DROP and DEATH, before any
 _Avoid_: Default rate, normal rate
 
 **Maintenance window**:
-The period when the server is down for maintenance, so the player cannot log in. It repeats every Wednesday 06:00–14:00 (Thailand time); one-off windows can be added for special dates.
+The period when the server is down for maintenance, so the player cannot log in. It comes about once a week and always starts at 06:00 Thailand time; the day (usually Wednesday) and the time the server comes back change from week to week, as the game announces them.
 _Avoid_: Downtime, server off
 
 **Donate page**:

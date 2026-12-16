@@ -3,20 +3,76 @@
  * ROC Classic Server (Baphomet/Moonlight)
  *
  * Timezone: Asia/Bangkok (GMT+7)
- * Regular: Every Wednesday 06:00 - 14:00
+ * Regular: one day a week, from the Build variables NEXT_PUBLIC_MAINTENANCE_* (see readWindow)
  * Special: Add custom dates for events, closures, etc.
  */
 
 const THAILAND_OFFSET_MS = 7 * 60 * 60 * 1000;
 
-export const MAINTENANCE_WINDOW = {
-  // Weekly maintenance, in Thailand time (GMT+7)
+// Used when the Build variables below are not set or cannot be read.
+const DEFAULT_WINDOW = {
   weekday: 3, // 0 = Sunday ... 3 = Wednesday
   startHour: 6,
   startMinute: 0,
   endHour: 12,
   endMinute: 0,
 };
+
+// "HH:MM" -> [hour, minute], or null when it is not a valid time.
+function parseClock(value: string | undefined): [number, number] | null {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(value?.trim() ?? "");
+  if (!match) return null;
+  const hour = Number(match[1]);
+  const minute = Number(match[2]);
+  return hour <= 23 && minute <= 59 ? [hour, minute] : null;
+}
+
+/**
+ * The weekly window from the Build variables (Thailand time), changed and rebuilt as the game
+ * announces each week's maintenance:
+ *   NEXT_PUBLIC_MAINTENANCE_WEEKDAY  0 = Sunday ... 6 = Saturday
+ *   NEXT_PUBLIC_MAINTENANCE_START    HH:MM, when the server closes
+ *   NEXT_PUBLIC_MAINTENANCE_END      HH:MM, when it opens again (same day)
+ * Unset or unreadable -> DEFAULT_WINDOW.
+ */
+function readWindow(): typeof DEFAULT_WINDOW {
+  // Each variable is written out in full so Next.js can inline it in the static export.
+  const weekdayRaw = process.env.NEXT_PUBLIC_MAINTENANCE_WEEKDAY;
+  const startRaw = process.env.NEXT_PUBLIC_MAINTENANCE_START;
+  const endRaw = process.env.NEXT_PUBLIC_MAINTENANCE_END;
+  if (weekdayRaw === undefined && startRaw === undefined && endRaw === undefined) {
+    return DEFAULT_WINDOW;
+  }
+
+  const weekday = Number(weekdayRaw?.trim());
+  const start = parseClock(startRaw);
+  const end = parseClock(endRaw);
+  const valid =
+    weekdayRaw?.trim() !== "" &&
+    Number.isInteger(weekday) &&
+    weekday >= 0 &&
+    weekday <= 6 &&
+    start !== null &&
+    end !== null &&
+    start[0] * 60 + start[1] < end[0] * 60 + end[1];
+  if (!valid) {
+    console.warn(
+      `[maintenanceWindow] NEXT_PUBLIC_MAINTENANCE_WEEKDAY/START/END are not valid ` +
+        `(${weekdayRaw}, ${startRaw}, ${endRaw}); using Wednesday 06:00-12:00.`,
+    );
+    return DEFAULT_WINDOW;
+  }
+  return {
+    weekday,
+    startHour: start[0],
+    startMinute: start[1],
+    endHour: end[0],
+    endMinute: end[1],
+  };
+}
+
+// Weekly maintenance, in Thailand time (GMT+7)
+export const MAINTENANCE_WINDOW = readWindow();
 
 export interface SpecialSchedule {
   startDate: Date;
