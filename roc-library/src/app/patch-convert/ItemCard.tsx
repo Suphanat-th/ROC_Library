@@ -14,6 +14,8 @@ interface ItemCardProps {
   showSponsor?: boolean;
   /** The patch's change to the description, drawn as marks in its text. */
   change?: FieldChange;
+  /** Shown under the card's body (the Orrivane Shop puts its Move rules there); Patch Convert gives none. */
+  footer?: ReactNode;
 }
 
 /**
@@ -27,32 +29,35 @@ export default function ItemCard({
   image,
   showSponsor = false,
   change,
+  footer,
 }: ItemCardProps) {
   return (
     <div className="@container mx-auto w-full max-w-5xl">
-    <article
-      id={id}
-      data-theme="roc-light"
-      className="flex w-full scroll-mt-20 flex-col gap-6 rounded-3xl border border-orange-200 bg-linear-to-tr from-[#fd6c01] to-[#f0d29c] p-4 text-base-content shadow-lg @lg:p-6"
-    >
-      <div className="grid gap-4 @2xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] @2xl:items-start">
-        <HeaderConvertPage item={item} />
+      <article
+        id={id}
+        data-theme="roc-light"
+        className="flex w-full scroll-mt-20 flex-col gap-6 rounded-3xl border border-orange-200 bg-linear-to-tr from-[#fd6c01] to-[#f0d29c] p-4 text-base-content shadow-lg @lg:p-6"
+      >
+        <div className="grid gap-4 @2xl:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] @2xl:items-start">
+          <HeaderConvertPage item={item} />
 
-        <div className="flex flex-col items-center gap-3 rounded-2xl bg-base-100/90 p-4 shadow-inner">
-          {image}
-          <OptionConvertPage
-            identifiedDescriptionName={item.identifiedDescriptionName}
+          <div className="flex flex-col items-center gap-3 rounded-2xl bg-base-100/90 p-4 shadow-inner">
+            {image}
+            <OptionConvertPage
+              identifiedDescriptionName={item.identifiedDescriptionName}
+            />
+          </div>
+
+          <DetailConvertPage
+            identifiedDescription={item.identifiedDescriptionName}
+            change={change}
           />
         </div>
 
-        <DetailConvertPage
-          identifiedDescription={item.identifiedDescriptionName}
-          change={change}
-        />
-      </div>
+        {footer}
 
-      {showSponsor && <SponserConvert />}
-    </article>
+        {showSponsor && <SponserConvert />}
+      </article>
     </div>
   );
 }

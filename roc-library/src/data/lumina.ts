@@ -78,6 +78,8 @@ export interface LuminaItem {
   name: string;
   /** false when the site has no picture of it */
   icon?: boolean;
+  /** another item whose picture it shares (every Orrivane Crown has the same one), in place of its own id */
+  picture?: number;
   /** a card's illustration in public/assets/images/lumina/items (300 x 400 WebP), shown large in place of an icon */
   card?: string;
 }

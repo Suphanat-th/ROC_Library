@@ -1,0 +1,531 @@
+{
+ "106548": {
+  "unidentifiedDisplayName": "Orrivane Essence",
+  "unidentifiedResourceName": "Gluttony_Essence",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Essence",
+  "identifiedResourceName": "Gluttony_Essence",
+  "identifiedDescriptionName": [
+   "ก้อนพลังซึ่งเชื่อกันว่าเป็นส่วนหนึ่งของห่วงโซ่แห่งการเวียนว่าย",
+   "เมื่อบีบอัดด้วยแรงอันแน่วแน่ มันจะร่วงแตกเป็นเศษเล็กละเอียด และมอบบางสิ่งที่ซ่อนเร้นอยู่ภายในให้แก่ผู้ครอบครอง",
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "น้ำหนัก : 1"
+  ],
+  "slotCount": 0,
+  "ClassNum": 0,
+  "costume": false
+ },
+ "106549": {
+  "unidentifiedDisplayName": "Orrivane Piece",
+  "unidentifiedResourceName": "Gluttony_Stone_2",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Piece",
+  "identifiedResourceName": "Gluttony_Stone_2",
+  "identifiedDescriptionName": [
+   "เศษชิ้นส่วนอันหายากที่กล่าวกันว่าซ่อนอยู่ภายใน Orrivane Essence",
+   "สามารถใช้มอบ Enchant ให้แก่ Orrivane Crown +11 ขึ้นไปได้",
+   "น้ำหนัก : 1",
+   "เลเวลที่ต้องการ : 110"
+  ],
+  "slotCount": 0,
+  "ClassNum": 0,
+  "costume": false
+ },
+ "106553": {
+  "unidentifiedDisplayName": "Orrivane Box",
+  "unidentifiedResourceName": "RO_Arena_Box",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Box",
+  "identifiedResourceName": "RO_Arena_Box",
+  "identifiedDescriptionName": [
+   "เมื่อนำOrrivane Crownมาใส่ จะมีโอกาสได้รับ ขั้นอัพเกรดแบบสุ่ม +6-11",
+   "น้ำหนัก : 1",
+   "เลเวลที่ต้องการ : 110"
+  ],
+  "slotCount": 0,
+  "ClassNum": 0,
+  "costume": false,
+  "EffectID": 1869
+ },
+ "401265": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Lord Knight)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Lord Knight ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Bowling Bash, Brandish Spear 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Lord Knight"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401266": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Paladin)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Paladin ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Shield Chain, Grand Cross 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะไกล 5%, เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK,MATK + 25, ATK/MATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Paladin"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401267": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Whitesmith)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Mastersmith ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Mammonite, Hammerfall 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Whitesmith"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401268": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Creator)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Creator ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Acid Demonstration, Mammonite 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Creator"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401269": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Assassin Cross)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Assassin Cross ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15.",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Sonic Blow, Soul Destroyer 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Assassin Cross"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401270": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Stalker)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Stalker ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Raid, Back Stab 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Stalker"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401271": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (High Priest)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken High Priest ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Magnus Exorcismus, Sanctuary 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางเวทมนตร์ธาตุแสง 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, MATK + 25, MATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage เวทมนตร์ต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken High Priest"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401272": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Champion)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Champion ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Asura Strike, Finger Offensive 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Champion"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401273": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (High Wizard)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken High Wizard ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15.",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Gravitational Field, Napalm Vulcan 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, MATK + 25, MATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken High Wizard"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401274": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Professor)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Professor ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Heaven&#39;s Drive, Fire Bolt, Cold Bolt, Lighterming Bolt 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, MATK + 25, MATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Professor"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401275": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Sniper)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Sniper ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP +15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะไกล 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Sniper"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401276": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Clown & Gypsy)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Awaken Crown, Awaken Gypsy ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Arrow Vulcan, Dart Arrow 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้และระยะไกล 5%, เพิ่ม Damage ทางเวทมนตร์ธาตุไฟ น้ำ ลม ดิน 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK & MATK + 25, ATK & MATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Awaken Crown, Awaken Gypsy"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401279": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Rebelion)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Rebelion ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP +15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Round Trip, Fire Rain 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะไกล 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Rebelion"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401280": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Kagerou & Oboro)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Kagerou & Oboro ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP +15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Swirling Petal, Cross Slash 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้และระยะไกล 5% , เพิ่ม Damage ทางเวทมนตร์ธาตุไฟ น้ำ ลม ดิน 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK & MATK + 25, ATK & MATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Kagerou & Oboro"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401281": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Crown (Super Novice)",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
+   "เป็นสัญลักษณ์ของ Super Novice ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+   "",
+   "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
+   "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Mammonite, Storm Gust 5%",
+   "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้และระยะไกล 5% , เพิ่ม Damage ทางเวทมนตร์ธาตุไฟ น้ำ ลม ดิน 5%",
+   "เมื่ออัพเกรดถึงขั้น 9, ATK & MATK + 25, ATK & MATK + 5%",
+   "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
+   "",
+   "ประเภท : Headgear พลังป้องกัน : 35",
+   "ตำแหน่ง : Upper น้ำหนัก : 50",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : Super Novice"
+  ],
+  "slotCount": 1,
+  "ClassNum": 2662,
+  "costume": false
+ },
+ "401283": {
+  "unidentifiedDisplayName": "Cap",
+  "unidentifiedResourceName": "캡",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Costume Orrivane Crown",
+  "identifiedResourceName": "Gluttony_Crown",
+  "identifiedDescriptionName": [
+   "อาภรณ์ศีรษะรูปมงกุฎ ซึ่งถือกำเนิดจากความทรงจำแห่งสนามรบที่หวนซ้ำไม่รู้จบ",
+   "",
+   "เพิ่มอัตรา Drop ไอเท็ม 3%",
+   "ประเภท : Costume พลังป้องกัน : 0",
+   "ตำแหน่ง : Upper น้ำหนัก : 0",
+   "เลเวลที่ต้องการ : 110",
+   "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+  ],
+  "slotCount": 0,
+  "ClassNum": 2662,
+  "costume": true
+ },
+ "1002792": {
+  "unidentifiedDisplayName": "Orrivane Fragment",
+  "unidentifiedResourceName": "Gluttony_Stone_1",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Fragment",
+  "identifiedResourceName": "Gluttony_Stone_1",
+  "identifiedDescriptionName": [
+   "เศษเสี้ยว Orrivane ที่แตกสลายเป็นเม็ดเล็กจำนวนนับไม่ถ้วน",
+   "ว่ากันว่าผู้ที่หยั่งถึงความหมายแห่งการเวียนว่าย ย่อมสามารถย้อนคืนมันกลับสู่สภาพก่อนที่จะแตกสลายเป็นเศษผงได้",
+   "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+   "น้ำหนัก : 0"
+  ],
+  "slotCount": 0,
+  "ClassNum": 0,
+  "costume": false
+ },
+ "1002793": {
+  "unidentifiedDisplayName": "Orrivane Jewel",
+  "unidentifiedResourceName": "Gluttony_Stone_3",
+  "unidentifiedDescriptionName": [
+   "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+  ],
+  "identifiedDisplayName": "Orrivane Jewel",
+  "identifiedResourceName": "Gluttony_Stone_3",
+  "identifiedDescriptionName": [
+   "อัญมณีที่หลอมกลั่นขึ้นจาก Orrivane Piece",
+   "สามารถใช้ Costume Orrivane Crown และ Orrivance Essence 8 ea เพื่อเลือกรับ Orrivance Crown ได้",
+   "น้ำหนัก : 100"
+  ],
+  "slotCount": 0,
+  "ClassNum": 0,
+  "costume": false
+ }
+}

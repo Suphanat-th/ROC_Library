@@ -72,6 +72,10 @@ _Avoid_: Password, token
 The second key that opens Patch Convert, given to Members. It never changes, so a Member can look at any week's patch on any day. It opens only that page, nothing in the dev tools.
 _Avoid_: Bypass key, master key
 
+**Move rules**:
+What the game lets a player do with an item: drop it, trade it, put it in Storage, put it in a Cart, sell it to an NPC, enchant it. Each is allowed or not; one the site does not know is shown as unknown, never guessed.
+_Avoid_: Restrictions, flags, trade flags
+
 **Item card banner**:
 An advertisement picture at the foot of an Item card, which players call "สปอน". The card shows every banner in the current list, one under another in a fixed order, so the picture a player downloads always matches the screen. The ad-space picture ("พื้นที่สำหรับโฆษณา") is always the last one, and a new banner goes above it. Together with the logo and channel name in the heading it always comes with the downloaded picture, on every device. It is not a Supporter or a Donor. A banner that fails to load is left out rather than stopping the download.
 _Avoid_: Sponsor, ad, Supporter
@@ -538,6 +542,22 @@ _Avoid_: Quest page, event guide, Hint map (the guide, not the map, is what an E
 **Reached step**:
 How far the player has come in an Episode's story quest: the steps are done in order, so ticking a step marks every step before it as done too, and unticking one undoes it and every step after it. No step is ever done while an earlier one is not.
 _Avoid_: Checked steps, progress list
+
+**Orrivane Shop**:
+The trade NPC (Somchai, Ayothaya) that opens once Project Lumina Episode 1's story quest is done, where Orrivane Fragments from the Daily quest are traded up into Essence, Piece, Jewel, Orrivane Box and the Orrivane Crown of each job. It has its own page beside the Episode guide.
+_Avoid_: Lumina Shop (alone), Lumina exchange
+
+**Daily character**:
+One character that does all of an Episode's Daily quests every day to collect Orrivane Fragments. A player may run several; since Fragments and Essence cannot leave the character that holds them, several Daily characters shorten only what is made from Pieces upward, and the character that trades for a Crown still makes its own Essence.
+_Avoid_: Alt, ตัวรอง, account
+
+**Crown enchant**:
+Enchanting an Orrivane Crown at Elenor (Ayothaya): slot 4 first, then slot 3, each option starting at its lowest level and raised to a higher one, paid in Orrivane Fragments and Zeny. A reset clears both slots at once.
+_Avoid_: BP option (that is BP equipment's), Orrivane enchant
+
+**Crown random option**:
+The two random bonuses (Option 1 and Option 2, each a stat between a minimum and a maximum) that an Orrivane Piece gives an Orrivane Crown at +11 or higher. It is not part of the Crown enchant.
+_Avoid_: Random option (alone), Option roll (that is BP equipment's)
 
 **Road Map**:
 The server's published plan of what each quarter of a year brings, as announced by the game's operator and shown as one banner per item (Episodes, Memorial Dungeons, class updates, Season events, anniversary events), with a Battle Pass season named on some. It gives names and quarters, not details. The one the site follows is 2027's, 13 banners over Q1 to Q4.

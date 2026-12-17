@@ -17,11 +17,13 @@ import {
   stepPins,
 } from "@/data/lumina";
 import { useRevealOnScroll } from "@/utils/useEffects";
+import { readReached } from "./progress";
 import MapOnDemand from "@/components/MapViewer/MapOnDemand";
 import Minimap, { type Pin } from "./components/Minimap";
 import StepCard from "./components/StepCard";
 import Map3dDialog, { type View3d } from "./components/Map3dDialog";
 import ThanatosCard from "./components/ThanatosCard";
+import ShopTeaser from "./components/ShopTeaser";
 import {
   ChapterHead,
   Coords,
@@ -54,27 +56,6 @@ const CHAPTERS = [
     steps: STEPS.slice(8),
   },
 ];
-
-/** The Reached step (see GLOSSARY): how many steps are done, from the first. An older save listed the ids done;
-    the furthest of them counts, as the steps are done in order. */
-const readReached = (): number => {
-  try {
-    const saved: unknown = JSON.parse(
-      localStorage.getItem(LUMINA_PROGRESS_KEY) ?? "0",
-    );
-    const count = Array.isArray(saved)
-      ? Math.max(
-          0,
-          ...saved.map((id) => STEPS.findIndex((s) => s.id === id) + 1),
-        )
-      : Number(saved);
-    return Number.isInteger(count)
-      ? Math.min(Math.max(count, 0), STEPS.length)
-      : 0;
-  } catch {
-    return 0;
-  }
-};
 
 const scrollToStep = (id: string) =>
   document
@@ -219,69 +200,72 @@ export default function LuminaGuide() {
               </nav>
             </div>
 
-            {/* Progress */}
-            <div className="rounded-2xl bg-(--lm-paper) p-5 text-(--lm-ink) shadow-lg">
-              <div className="flex items-baseline justify-between">
-                <h2 className="text-sm font-bold text-(--lm-muted)">
-                  ความคืบหน้า
-                </h2>
-                <p className="font-serif text-3xl font-bold tabular-nums">
-                  {reached}
-                  <span className="text-lg text-(--lm-muted)">
-                    /{STEPS.length}
-                  </span>
-                </p>
+            <div className="space-y-4">
+              {/* Progress */}
+              <div className="rounded-2xl bg-(--lm-paper) p-5 text-(--lm-ink) shadow-lg">
+                <div className="flex items-baseline justify-between">
+                  <h2 className="text-sm font-bold text-(--lm-muted)">
+                    ความคืบหน้า
+                  </h2>
+                  <p className="font-serif text-3xl font-bold tabular-nums">
+                    {reached}
+                    <span className="text-lg text-(--lm-muted)">
+                      /{STEPS.length}
+                    </span>
+                  </p>
+                </div>
+                <ol aria-hidden className="mt-3 grid grid-cols-9 gap-1">
+                  {STEPS.map((s) => (
+                    <li
+                      key={s.id}
+                      className={`h-2 rounded-full transition-colors duration-300 ${
+                        isDone(s)
+                          ? "bg-(--lm-gold)"
+                          : s === next
+                            ? "bg-(--lm-maroon)"
+                            : "bg-(--lm-line)"
+                      }`}
+                    />
+                  ))}
+                </ol>
+                {next ? (
+                  <button
+                    type="button"
+                    onClick={() => scrollToStep(next.id)}
+                    className="mt-4 flex w-full items-center justify-between gap-2 rounded-xl bg-(--lm-maroon) px-4 py-2.5 text-left text-sm font-bold text-(--lm-on-maroon) transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lm-gold)"
+                  >
+                    <span>
+                      ขั้นต่อไป {nextIndex + 1} · {next.npc}
+                    </span>
+                    <ArrowDown className="h-4 w-4 shrink-0" aria-hidden />
+                  </button>
+                ) : (
+                  <p className="mt-4 rounded-xl bg-(--lm-gold)/25 px-4 py-2.5 text-center text-sm font-bold text-(--lm-gold-ink)">
+                    จบเควสหลักแล้ว · ไปทำ Daily ต่อได้
+                  </p>
+                )}
+                <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-(--lm-line) pt-3 text-sm">
+                  <div>
+                    <dt className="text-xs text-(--lm-muted)">EXP รวม</dt>
+                    <dd className="font-bold tabular-nums">{num(TOTAL_EXP)}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-(--lm-muted)">Job รวม</dt>
+                    <dd className="font-bold tabular-nums">{num(TOTAL_JOB)}</dd>
+                  </div>
+                </dl>
+                {reached > 0 && (
+                  <button
+                    type="button"
+                    className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-(--lm-muted) hover:text-(--lm-ink)"
+                    onClick={() => save(0)}
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+                    ล้างแล้วเริ่มใหม่
+                  </button>
+                )}
               </div>
-              <ol aria-hidden className="mt-3 grid grid-cols-9 gap-1">
-                {STEPS.map((s) => (
-                  <li
-                    key={s.id}
-                    className={`h-2 rounded-full transition-colors duration-300 ${
-                      isDone(s)
-                        ? "bg-(--lm-gold)"
-                        : s === next
-                          ? "bg-(--lm-maroon)"
-                          : "bg-(--lm-line)"
-                    }`}
-                  />
-                ))}
-              </ol>
-              {next ? (
-                <button
-                  type="button"
-                  onClick={() => scrollToStep(next.id)}
-                  className="mt-4 flex w-full items-center justify-between gap-2 rounded-xl bg-(--lm-maroon) px-4 py-2.5 text-left text-sm font-bold text-(--lm-on-maroon) transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--lm-gold)"
-                >
-                  <span>
-                    ขั้นต่อไป {nextIndex + 1} · {next.npc}
-                  </span>
-                  <ArrowDown className="h-4 w-4 shrink-0" aria-hidden />
-                </button>
-              ) : (
-                <p className="mt-4 rounded-xl bg-(--lm-gold)/25 px-4 py-2.5 text-center text-sm font-bold text-(--lm-gold-ink)">
-                  จบเควสหลักแล้ว · ไปทำ Daily ต่อได้
-                </p>
-              )}
-              <dl className="mt-4 grid grid-cols-2 gap-2 border-t border-(--lm-line) pt-3 text-sm">
-                <div>
-                  <dt className="text-xs text-(--lm-muted)">EXP รวม</dt>
-                  <dd className="font-bold tabular-nums">{num(TOTAL_EXP)}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs text-(--lm-muted)">Job รวม</dt>
-                  <dd className="font-bold tabular-nums">{num(TOTAL_JOB)}</dd>
-                </div>
-              </dl>
-              {reached > 0 && (
-                <button
-                  type="button"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-(--lm-muted) hover:text-(--lm-ink)"
-                  onClick={() => save(0)}
-                >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-                  ล้างแล้วเริ่มใหม่
-                </button>
-              )}
+              <ShopTeaser place="cover" />
             </div>
           </div>
         </header>
@@ -467,6 +451,17 @@ export default function LuminaGuide() {
               </b>
             </p>
           </div>
+        </section>
+
+        {/* Where the Fragments go: the shop has its own page */}
+        <section aria-labelledby="lm-shop" className="space-y-6">
+          <ChapterHead
+            id="lm-shop"
+            mark="♛"
+            title="Orrivane Shop · เอา Fragment ไปแลกอะไรได้บ้าง"
+            sub="หน้าร้านแยกต่างหาก · กดการ์ดด้านล่างเพื่อเข้าไปดู"
+          />
+          <ShopTeaser place="section" />
         </section>
 
         <footer className="flex items-center gap-3 text-sm text-(--lm-muted)">

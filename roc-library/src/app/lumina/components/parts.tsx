@@ -26,7 +26,7 @@ export function ItemTag({
         {item.icon ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={`/assets/images/lumina/items/${item.id}.png`}
+            src={`/assets/images/lumina/items/${item.picture ?? item.id}.png`}
             alt=""
             loading="lazy"
             className="max-h-full max-w-full object-contain"
