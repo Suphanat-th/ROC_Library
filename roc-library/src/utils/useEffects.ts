@@ -35,8 +35,10 @@ export function useRevealOnScroll<T extends HTMLElement>(selector: string) {
       playWhenSeen(el, [
         el.animate(
           [
-            { opacity: 0, translate: "0 44px", clipPath: "inset(0 0 60% 0)" },
-            { opacity: 1, translate: "0 0", clipPath: "inset(-40px)" },
+            // no clip-path: the browser counts only the unclipped part as seen, so a tall element jumped into
+            // (a link, the page's own scroll) would stay hidden until its top came back on screen
+            { opacity: 0, translate: "0 44px" },
+            { opacity: 1, translate: "0 0" },
           ],
           { duration: 360, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" },
         ),

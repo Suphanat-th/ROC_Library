@@ -26,6 +26,7 @@ const SHAPES: Record<string, Shape> = {
   "/costume": "map",
   "/endless-tower": "list",
   "/central-lab": "list",
+  "/lumina": "list",
   "/5thAnvs": "list",
   "/random-scroll": "list",
   "/donate": "form",

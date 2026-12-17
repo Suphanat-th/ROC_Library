@@ -711,6 +711,61 @@ body {
   --key-silver-soft: #28303b;
 }
 
+/* Project Lumina Episode guide: the event's own maroon, gold and cream (storybook pages on a maroon cover).
+   Text pairs checked at 4.9:1 or more in both Theme modes. */
+.lumina {
+  --lm-canvas: #f3ead9;
+  --lm-paper: #fbf6ec;
+  --lm-cream: #f4e9d4;
+  --lm-ink: #3b1a12;
+  --lm-muted: #6e5146;
+  --lm-line: #e3d0ad;
+  --lm-gold: #c9a24a;
+  --lm-gold-ink: #8a5a14;
+  --lm-maroon: #7a1a1e;
+  --lm-on-maroon: #f4e9d4;
+  --lm-hero: #5a0f14;
+  --lm-hero-2: #8a1f24;
+  --lm-hero-gold: #e2bf6e;
+  --lm-done: #3f7d3a;
+  /* Theme tokens inside the page take its palette, so shared pieces (the monster card, the Map viewer's
+     controls) are dressed in cream and gold without knowing the page */
+  --color-base-100: var(--lm-paper);
+  --color-base-200: var(--lm-cream);
+  --color-base-300: var(--lm-line);
+  --color-base-content: var(--lm-ink);
+}
+
+[data-theme=roc-dark] .lumina {
+  --lm-canvas: #170c0d;
+  --lm-paper: #1f1112;
+  --lm-cream: #2b1718;
+  --lm-ink: #f3e6cf;
+  --lm-muted: #c4ab95;
+  --lm-line: #4a2a26;
+  --lm-gold: #b8913f;
+  --lm-gold-ink: #e2bf6e;
+  --lm-maroon: #f08a8f;
+  --lm-on-maroon: #2b0a0c;
+  --lm-hero: #3a0a0d;
+  --lm-hero-2: #5e1317;
+  --lm-done: #8fd18a;
+}
+
+/* The cover: maroon with the event's faint gold diamond lattice */
+.lumina-cover {
+  background-color: var(--lm-hero);
+  background-image:
+    radial-gradient(120% 90% at 85% 10%, color-mix(in oklab, var(--lm-hero-2) 90%, transparent), transparent 70%),
+    repeating-linear-gradient(45deg, color-mix(in oklab, var(--lm-hero-gold) 10%, transparent) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, color-mix(in oklab, var(--lm-hero-gold) 10%, transparent) 0 1px, transparent 1px 22px);
+  color: var(--lm-on-maroon);
+}
+
+[data-theme=roc-dark] .lumina-cover {
+  color: var(--lm-ink);
+}
+
 /* Poster dots: static confetti on the hero, no motion */
 .anvs-dots {
   background-image: radial-gradient(rgb(255 255 255 / 0.35) 2px, transparent 2.5px);

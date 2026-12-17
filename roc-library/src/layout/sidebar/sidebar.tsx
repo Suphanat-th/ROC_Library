@@ -83,6 +83,7 @@ const menu: Section[] = [
       { id: "facewormnest", name: "Faceworm Nest Guide", icon: "facewormnest", href: "/facewormnest-guide", desc: "คู่มือดันเจี้ยน Faceworm Nest" },
       { id: "toyfactory", name: "Toy Factory Guide", icon: "toyfactory", href: "/toyfactory-guide", desc: "คู่มือดันเจี้ยน Toy Factory" },
       { id: "jittlebug", name: "Jittlebug", icon: "jittlebug", href: "/jittlebug", desc: "แผนที่ดันเจี้ยน Jittlebug" },
+      { id: "lumina", name: "Project Lumina Ep.1", icon: "lumina", href: "/lumina", desc: "เควส Episode 1, Daily และ Thanatos" },
       { id: "lab", name: "Central Laboratory", icon: "lab", href: "/central-lab", desc: "รหัสเข้าห้องแล็บกลางประจำวัน" },
     ],
   },

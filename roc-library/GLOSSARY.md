@@ -380,6 +380,10 @@ _Avoid_: Expected cost, estimate
 How many of each Refine material a player should have to reach the wanted Refine level with a 50% and with a 90% chance. Shown as "ควรเตรียม".
 _Avoid_: Safe amount, budget
 
+**Summary range**:
+The part of a refining run, from one Refine level to a higher one, that the summary of what was actually used is shown for ("ช่วงที่ดู"), such as +9 → +13 of a run from +0 to +13. It counts everything spent from the first time the run reached the lower level until it reached the higher one, Downgrades below the lower level and the climb back included. In a BP run that goes on to BP options, "Options" is one more point after the wanted level, so a range can take in the options or be the options alone. The whole run ("ทั้งหมด") is shown until the player picks a range, and a range can be picked at any time: one the run has not reached yet says so, and one it is still in shows what it has used so far. The estimate is always for the whole plan.
+_Avoid_: Filter, segment, sub-plan
+
 **Refine attempt**:
 One strike of the smith: one Refine material spent and either a Success (the Refine level rises by one) or a Fail.
 _Avoid_: Try, hit
@@ -524,8 +528,16 @@ A way to move the player to another place, either in the same map or to another 
 _Avoid_: Portal, teleport
 
 **Memorial Dungeon**:
-An instanced dungeon that the game itself titles "Memorial Dungeon": for 2027 Airship Raid, Edda: Fall of Glast Heim, Sky Fortress: Vicious Mind and The Last Room. Faceworm Nest, Toy Factory and Jittlebug are ordinary instanced dungeons, not Memorial Dungeons.
+An instanced dungeon that the game itself titles "Memorial Dungeon": Shrine of Memory (Project Lumina Episode 1, Thanatos), and for 2027 Airship Raid, Edda: Fall of Glast Heim, Sky Fortress: Vicious Mind and The Last Room. Faceworm Nest, Toy Factory and Jittlebug are ordinary instanced dungeons, not Memorial Dungeons.
 _Avoid_: Instance, MD (alone)
+
+**Episode guide**:
+A Tool that walks the player through one Episode's story quest a step at a time, then its Daily quest and its Memorial Dungeon. Each step says only who to talk to and where, what to bring and where it drops, and what it gives; the story itself is left out. Every step stays readable ahead of time. The page remembers how far the player has come (the Reached step) in that browser, for every character alike, and the Daily quest shows as open only once the last step is done. Its Memorial Dungeon can be seen in the Map viewer, loaded only when asked for, without pins until positions are recorded. Each step can also open its own map in the Map viewer, one map at a time, pinned where its NPC stands, and, for a step that sends the player to collect items, the map where they are collected; a step whose NPC has no known position opens no map, and a map the site does not have yet is shown as not available. Monsters on the page are shown the same way as in the Triple Experience list. Project Lumina Episode 1 is the first.
+_Avoid_: Quest page, event guide, Hint map (the guide, not the map, is what an Episode guide is about)
+
+**Reached step**:
+How far the player has come in an Episode's story quest: the steps are done in order, so ticking a step marks every step before it as done too, and unticking one undoes it and every step after it. No step is ever done while an earlier one is not.
+_Avoid_: Checked steps, progress list
 
 **Road Map**:
 The server's published plan of what each quarter of a year brings, as announced by the game's operator and shown as one banner per item (Episodes, Memorial Dungeons, class updates, Season events, anniversary events), with a Battle Pass season named on some. It gives names and quarters, not details. The one the site follows is 2027's, 13 banners over Q1 to Q4.

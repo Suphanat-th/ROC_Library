@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { useEventEntrance } from "./useEventEntrance";
-import { ChevronDown, Search, X } from "lucide-react";
-import { ElementDot, MonsterElementLists, Stat } from "@/components/MonsterStats";
+import { Search, X } from "lucide-react";
+import SharedMonsterCard from "@/components/MonsterCard/MonsterCard";
 import MonstersDb from "@/services/mosters/mostersDb";
 import { Monster } from "@/types/monster";
 import type { MonsterX3Event } from "@/types/monsterx3";
@@ -307,45 +307,8 @@ function MonsterCard({
   jobShare,
   group,
 }: MonsterCardProps) {
-  const [open, setOpen] = useState(false);
-  const detailsId = `monster-${m.id}-details`;
-
   return (
-    <article className="flex flex-col rounded-box border border-base-300 bg-base-100 p-4 transition-shadow hover:shadow-md">
-      {/* The picture gets the full width of the card. A fixed-height flex box makes a tall
-          sprite shrink to fit instead of spilling over the numbers below. */}
-      <div className="relative flex h-44 items-center justify-center overflow-hidden rounded-field bg-base-200 p-3 sm:h-52">
-        {rank !== undefined && (
-          <span className="absolute left-3 top-2 text-xs font-bold tabular-nums text-base-content/50">
-            #{rank}
-          </span>
-        )}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={m.image}
-          alt=""
-          loading="lazy"
-          onError={(e) => {
-            e.currentTarget.style.visibility = "hidden";
-          }}
-          className="max-h-full max-w-full object-contain"
-        />
-      </div>
-
-      <div className="mt-3">
-        <h2 className="truncate text-xl font-bold text-base-content">{m.name}</h2>
-        <p className="text-sm text-base-content/70">
-          Lv {m.lv} · {m.race} · {m.scale}
-        </p>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-base-content/60">
-          <span className="inline-flex items-center gap-1.5">
-            <ElementDot element={m.property.split(" ")[0]} />
-            {m.property}
-          </span>
-          {group && <span>{group}</span>}
-        </p>
-      </div>
-
+    <SharedMonsterCard monster={m} rank={rank} group={group}>
       <dl className="mt-4 grid grid-cols-2 gap-4">
         <Reward
           label={`EXP ×${multiplier}`}
@@ -364,33 +327,7 @@ function MonsterCard({
           bar="bg-accent"
         />
       </dl>
-
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={detailsId}
-        className="btn btn-ghost btn-sm mt-3 min-h-11 justify-between border-base-300"
-      >
-        {open ? "ซ่อนรายละเอียด" : "รายละเอียดสถานะ"}
-        <ChevronDown
-          aria-hidden="true"
-          className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-
-      {open && (
-        <div id={detailsId} className="mt-3 space-y-3 border-t border-base-300 pt-3">
-          <dl className="grid grid-cols-4 gap-2 text-center">
-            <Stat label="HP" value={m.hp.toLocaleString()} />
-            <Stat label="DEF" value={m.def} />
-            <Stat label="MDEF" value={m.mdef} />
-            <Stat label="HIT" value={m.hit} />
-          </dl>
-          <MonsterElementLists element={m.element} />
-        </div>
-      )}
-    </article>
+    </SharedMonsterCard>
   );
 }
 

@@ -130,6 +130,51 @@ interface Run {
   hammers: number;
   /** Attempts made from each level, by outcome. */
   perLevel: Outcomes[];
+  /** The totals at the moment the run first reached each level (for the Summary range). */
+  reachedAt: (Totals | undefined)[];
+}
+
+/** What a run has spent and how its attempts went, without where it stands. */
+type Totals = Omit<Run, "level" | "perLevel" | "reachedAt">;
+
+const totalsOf = (run: Run): Totals => ({
+  attempts: run.attempts,
+  successes: run.successes,
+  breaks: run.breaks,
+  downgrades: run.downgrades,
+  protected: run.protected,
+  blessings: run.blessings,
+  byKind: run.byKind,
+  medals: run.medals,
+  fees: run.fees,
+  furnaces: run.furnaces,
+  hammers: run.hammers,
+});
+
+/** What was spent between two moments of a run: `to` minus `from`. */
+const between = (to: Totals, from: Totals): Totals => ({
+  attempts: to.attempts - from.attempts,
+  successes: to.successes - from.successes,
+  breaks: to.breaks - from.breaks,
+  downgrades: to.downgrades - from.downgrades,
+  protected: to.protected - from.protected,
+  blessings: to.blessings - from.blessings,
+  byKind: {
+    ore: to.byKind.ore - from.byKind.ore,
+    hi: to.byKind.hi - from.byKind.hi,
+    enriched: to.byKind.enriched - from.byKind.enriched,
+    hd: to.byKind.hd - from.byKind.hd,
+  },
+  medals: to.medals - from.medals,
+  fees: to.fees - from.fees,
+  furnaces: to.furnaces - from.furnaces,
+  hammers: to.hammers - from.hammers,
+});
+
+/** A Summary range: from a Refine level to a higher one, or to the end of the BP options. */
+interface SummaryRange {
+  from: number;
+  to: number | "options";
 }
 
 /** What is paid for: a run so far, or the average. */
@@ -154,13 +199,21 @@ const freshRun = (level: number): Run => ({
   furnaces: 0,
   hammers: 0,
   perLevel: Array.from({ length: MAX_LEVEL }, noOutcomes),
+  reachedAt: [],
 });
+
+/** A new run at `level`, which it has reached with nothing spent. */
+const startRun = (level: number): Run => {
+  const run = freshRun(level);
+  run.reachedAt[level] = totalsOf(run);
+  return run;
+};
 
 const addTo = (run: Run, r: AttemptResult): Run => {
   const outcome = r.fail ?? "success";
   const perLevel = run.perLevel.slice();
   perLevel[r.from] = { ...perLevel[r.from], [outcome]: perLevel[r.from][outcome] + 1 };
-  return {
+  const next: Run = {
     level: r.to,
     attempts: run.attempts + 1,
     successes: run.successes + (r.success ? 1 : 0),
@@ -174,7 +227,14 @@ const addTo = (run: Run, r: AttemptResult): Run => {
     furnaces: run.furnaces + r.furnaces,
     hammers: run.hammers + r.hammers,
     perLevel,
+    reachedAt: run.reachedAt,
   };
+  // The first time the run reaches a level, its totals are kept: a Summary range starts or ends there.
+  if (!run.reachedAt[r.to]) {
+    next.reachedAt = run.reachedAt.slice();
+    next.reachedAt[r.to] = totalsOf(next);
+  }
+  return next;
 };
 
 const eventDay = new Intl.DateTimeFormat("th-TH", {
@@ -256,9 +316,11 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const [auto, setAuto] = useState(true);
   const [speed, setSpeed] = useState<Speed>("normal");
   const [fees, setFees] = useState<Record<Equipment, number>>(DEFAULT_FEES);
-  const [run, setRun] = useState<Run>(() => freshRun(0));
+  const [run, setRun] = useState<Run>(() => startRun(0));
   const [log, setLog] = useState<LogEntry[]>([]);
   const [busy, setBusy] = useState(false);
+  /** The Summary range the player picked (null: the whole run); kept only while the page is open. */
+  const [range, setRange] = useState<SummaryRange | null>(null);
 
   const stage = useRef<StageControl | null>(null);
   const stop = useRef(false);
@@ -424,8 +486,31 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
         ]
       : []),
   ]);
-  const refineZeny = zenyFor(run);
-  const optZeny = optionsLive ? optionZeny(opt.run, opt.money) : 0;
+  // The Summary range (BP only for now): shown while it fits the plan, else the whole run.
+  const rangeFits = (r: SummaryRange) =>
+    r.from >= start && (r.to === "options" ? optionsLive && r.from <= target : r.from < r.to && r.to <= target);
+  const shownRange = bp && start < target && range && rangeFits(range) ? range : null;
+  const rangeFromTotals = shownRange ? run.reachedAt[shownRange.from] : undefined;
+  const rangeToTotals = shownRange && shownRange.to !== "options" ? run.reachedAt[shownRange.to] : undefined;
+  /** What the summary counts: the whole run, or what was spent from the first time it reached the range's start. */
+  const spent: Totals = !shownRange
+    ? totalsOf(run)
+    : rangeFromTotals
+      ? between(rangeToTotals ?? totalsOf(run), rangeFromTotals)
+      : totalsOf(freshRun(0));
+  /** Where the run stands against the range: not at its start yet, still in it, or past its end. */
+  const rangeState = !shownRange
+    ? null
+    : !rangeFromTotals
+      ? "before"
+      : (shownRange.to === "options" ? phase !== "done" : !rangeToTotals)
+        ? "within"
+        : "done";
+  const showRefinePart = !shownRange || shownRange.to !== "options" || shownRange.from < target;
+  const showOptionPart = optionsLive && (!shownRange || shownRange.to === "options");
+  const rangeName = (r: SummaryRange) => `+${r.from} → ${r.to === "options" ? "Options" : `+${r.to}`}`;
+  const refineZeny = showRefinePart ? zenyFor(spent) : 0;
+  const optZeny = showOptionPart ? optionZeny(opt.run, opt.money) : 0;
   const runZeny = refineZeny + optZeny;
   const reached = phase === "done";
   const optUnpriced = optionsLive
@@ -449,7 +534,7 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
   const reset = (level = start, optLadder?: OptionLadder, held?: OptionNow) => {
     stop.current = true;
     generation.current++;
-    live.current = freshRun(level);
+    live.current = startRun(level);
     setRun(live.current);
     opt.resetWith(optLadder, held);
     setLog([]);
@@ -1092,9 +1177,11 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             </p>
           </div>
 
-          {/* The whole sum, the number the player came for */}
+          {bp && start < target && <RangePicker range={shownRange} start={start} target={target} options={optionsLive} onChange={setRange} />}
+
+          {/* The whole sum, the number the player came for (or the Summary range's) */}
           <div className="mt-4 rounded-box bg-primary/10 px-4 py-4 sm:px-5">
-            <p className="text-sm text-base-content/70">รวมทั้งหมด</p>
+            <p className="text-sm text-base-content/70">{shownRange ? `รวมช่วง ${rangeName(shownRange)}` : "รวมทั้งหมด"}</p>
             <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
               <span className="tabular-nums">
                 <span className="text-4xl font-bold text-primary sm:text-5xl">{millions(runZeny)}</span>{" "}
@@ -1114,61 +1201,74 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
             <p className="mt-0.5 text-xs tabular-nums text-base-content/60">
               {allAttempts === 0 ? "กดตีบนเตาด้านบน แล้วจะนับให้ตรงนี้" : `${count(runZeny)} z`}
             </p>
+            {shownRange && allAttempts > 0 && rangeState !== "done" && (
+              <p className="mt-1 text-xs text-warning">
+                {rangeState === "before"
+                  ? `ยังไม่ถึง +${shownRange.from} จึงยังไม่มีอะไรในช่วงนี้`
+                  : shownRange.to === "options"
+                    ? "ยังไม่ครบ Options นับเท่าที่ใช้ไปถึงตอนนี้"
+                    : `ยังไม่ถึง +${shownRange.to} นับเท่าที่ใช้ไปถึงตอนนี้`}
+              </p>
+            )}
           </div>
 
           {/* Each thing spent: how many, and what it cost; with BP options, refining and the options apart */}
-          {optionsLive && <PartHead title="ตีบวก" zeny={refineZeny} />}
-          <ul className="mt-3 divide-y divide-base-200">
-            {priced.map((p) => {
-              const n = (p.shown ?? p.of)(run);
-              return (
-                <li key={p.name} className="flex items-center gap-3 py-2.5">
-                  {p.icon ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- the game's 24 px item icon
-                    <img src={p.icon} alt="" className="h-6 w-6 shrink-0 [image-rendering:pixelated]" />
-                  ) : (
-                    <Coins className="h-6 w-6 shrink-0 p-0.5 text-base-content/60" aria-hidden />
-                  )}
-                  <span className="min-w-0 flex-1 truncate text-sm">{p.name}</span>
-                  <span className="tabular-nums">
-                    <b className="text-lg">{count(n)}</b> <span className="text-xs text-base-content/60">{p.unit}</span>
-                  </span>
-                  <span className="w-24 text-right text-sm tabular-nums text-base-content/70">
-                    {Number.isNaN(p.each) ? (
-                      <span className="text-xs text-warning">ไม่มีเรท</span>
-                    ) : p.each === 0 ? (
-                      <span className="text-xs text-base-content/40">ไม่ใส่ราคา</span>
-                    ) : (
-                      `${millions(p.of(run) * p.each)} M`
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm tabular-nums text-base-content/70">
-            <span>
-              สำเร็จ <b className="text-success">{count(run.successes)}</b>
-            </span>
-            {breaksUsed && (
-              <span>
-                Break <b className="text-error">{count(run.breaks)}</b>
-              </span>
-            )}
-            {downgradesUsed && (
-              <span>
-                Downgrade <b className="text-warning">{count(run.downgrades)}</b>
-              </span>
-            )}
-            {protectedUsed && (
-              <span>
-                Protected <b className="text-info">{count(run.protected)}</b>
-              </span>
-            )}
-          </p>
-          {optionsLive && (
+          {showRefinePart && (
             <>
-              <PartHead title="Options" zeny={optZeny} />
+            {showOptionPart && <PartHead title="ตีบวก" zeny={refineZeny} />}
+            <ul className="mt-3 divide-y divide-base-200">
+              {priced.map((p) => {
+                const n = (p.shown ?? p.of)(spent);
+                return (
+                  <li key={p.name} className="flex items-center gap-3 py-2.5">
+                    {p.icon ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- the game's 24 px item icon
+                      <img src={p.icon} alt="" className="h-6 w-6 shrink-0 [image-rendering:pixelated]" />
+                    ) : (
+                      <Coins className="h-6 w-6 shrink-0 p-0.5 text-base-content/60" aria-hidden />
+                    )}
+                    <span className="min-w-0 flex-1 truncate text-sm">{p.name}</span>
+                    <span className="tabular-nums">
+                      <b className="text-lg">{count(n)}</b> <span className="text-xs text-base-content/60">{p.unit}</span>
+                    </span>
+                    <span className="w-24 text-right text-sm tabular-nums text-base-content/70">
+                      {Number.isNaN(p.each) ? (
+                        <span className="text-xs text-warning">ไม่มีเรท</span>
+                      ) : p.each === 0 ? (
+                        <span className="text-xs text-base-content/40">ไม่ใส่ราคา</span>
+                      ) : (
+                        `${millions(p.of(spent) * p.each)} M`
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm tabular-nums text-base-content/70">
+              <span>
+                สำเร็จ <b className="text-success">{count(spent.successes)}</b>
+              </span>
+              {breaksUsed && (
+                <span>
+                  Break <b className="text-error">{count(spent.breaks)}</b>
+                </span>
+              )}
+              {downgradesUsed && (
+                <span>
+                  Downgrade <b className="text-warning">{count(spent.downgrades)}</b>
+                </span>
+              )}
+              {protectedUsed && (
+                <span>
+                  Protected <b className="text-info">{count(spent.protected)}</b>
+                </span>
+              )}
+            </p>
+            </>
+          )}
+          {showOptionPart && (
+            <>
+              {showRefinePart && <PartHead title="Options" zeny={optZeny} />}
               <div className="mt-1">
                 <OptionSpent opt={opt} />
               </div>
@@ -1401,6 +1501,68 @@ function RefineTool({ mode, onTool, pricing, sound }: { mode: Tool; onTool: (too
         />
       )}
     </>
+  );
+}
+
+/**
+ * The Summary range: the whole run ("ทั้งหมด"), or from one Refine level to a higher one, or to the end of the BP
+ * options. The end list starts above the chosen start; a start at the target can only end with the options.
+ */
+function RangePicker({
+  range,
+  start,
+  target,
+  options,
+  onChange,
+}: {
+  range: SummaryRange | null;
+  start: number;
+  target: number;
+  options: boolean;
+  onChange: (range: SummaryRange | null) => void;
+}) {
+  const froms = levels(start, options ? target : target - 1);
+  const tos = range ? levels(range.from + 1, target) : [];
+  const chooseFrom = (value: string) => {
+    if (value === "") return onChange(null);
+    const from = Number(value);
+    const keep = range && (range.to === "options" || range.to > from) ? range.to : null;
+    onChange({ from, to: from >= target ? "options" : (keep ?? target) });
+  };
+  const select = "select select-bordered select-sm w-28";
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+      <span className="text-base-content/70">ช่วงที่ดู</span>
+      <select aria-label="ช่วงที่ดู ตั้งแต่" className={select} value={range ? range.from : ""} onChange={(e) => chooseFrom(e.target.value)}>
+        <option value="">ทั้งหมด</option>
+        {froms.map((l) => (
+          <option key={l} value={l}>
+            +{l}
+          </option>
+        ))}
+      </select>
+      {range && (
+        <>
+          <span aria-hidden>→</span>
+          <select
+            aria-label="ช่วงที่ดู ถึง"
+            className={select}
+            value={range.to}
+            onChange={(e) => onChange({ from: range.from, to: e.target.value === "options" ? "options" : Number(e.target.value) })}
+          >
+            {tos.map((l) => (
+              <option key={l} value={l}>
+                +{l}
+              </option>
+            ))}
+            {options && <option value="options">Options</option>}
+          </select>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange(null)}>
+            <X className="h-4 w-4" aria-hidden /> ดูทั้งหมด
+          </button>
+        </>
+      )}
+    </div>
   );
 }
 
