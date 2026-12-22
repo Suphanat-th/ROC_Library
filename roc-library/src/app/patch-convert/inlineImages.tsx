@@ -12,7 +12,7 @@ export const CHANNEL_NAME = "Chi Ma Prot";
  */
 export const BANNERS: readonly { src: string; alt: string }[] = [
   { src: "/assets/images/PatchTemplate/vip1039.webp", alt: "VIP 1039 — Sudrich การบิน" },
-  { src: "/assets/images/PatchTemplate/vip30000.webp", alt: "VIP 30000 — ตีบินมังกร 50 ตัว World Quest" },
+  { src: "/assets/images/PatchTemplate/vip33333.webp", alt: "หมูกรอบหน้าแหลม" },
   { src: "/assets/images/PatchTemplate/wantad.png", alt: "พื้นที่สำหรับโฆษณา" },
 ];
 
