@@ -1,616 +1,58 @@
 {
-    "9038": {
-        "unidentifiedDisplayName": "Winter Maiden Egg",
-        "unidentifiedResourceName": "풍속성알",
+    "7000": {
+        "unidentifiedDisplayName": "Event Stone Coin",
+        "unidentifiedResourceName": "포링코인",
         "unidentifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ไข่ที่มี Q-Pet New Year Doll หลับไหลอยู่ สามารถปลุกให้ตื่นขึ้นมาได้ด้วย [Pet Incubator]",
-            "",
-            "หากความสัมพันธ์อยู่ในระดับไม่คุ้นเคยหรือเขินอาย, เพิ่มอัตราดรอปไอเท็ม 1%",
-            "หากความสัมพันธ์อยู่ในระดับปกติ, เพิ่มอัตราดรอปไอเท็ม 2%",
-            "หากความสัมพันธ์อยู่ในระดับเป็นมิตร, เพิ่มอัตราดรอปไอเท็ม 3%",
-            "หากความสัมพันธ์อยู่ในระดับสนิทสนม, เพิ่มอัตราดรอปไอเท็ม 4%"
-        ],
-        "identifiedDisplayName": "Winter Maiden Egg",
-        "identifiedResourceName": "풍속성알",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ไข่ที่มี Q-Pet New Year Doll หลับไหลอยู่ สามารถปลุกให้ตื่นขึ้นมาได้ด้วย [Pet Incubator]",
-            "",
-            "หากความสัมพันธ์อยู่ในระดับไม่คุ้นเคยหรือเขินอาย, เพิ่มอัตราดรอปไอเท็ม 1%",
-            "หากความสัมพันธ์อยู่ในระดับปกติ, เพิ่มอัตราดรอปไอเท็ม 2%",
-            "หากความสัมพันธ์อยู่ในระดับเป็นมิตร, เพิ่มอัตราดรอปไอเท็ม 3%",
-            "หากความสัมพันธ์อยู่ในระดับสนิทสนม, เพิ่มอัตราดรอปไอเท็ม 4%",
-            "ประเภท : Monster Egg"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "20546": {
-        "unidentifiedDisplayName": "Hood",
-        "unidentifiedResourceName": "후드",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Back Ribbon Bell",
-        "identifiedResourceName": "Backside_Ribbon_Bell",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "ริบบิ้นตกแต่งกระดิ่งขนาดใหญ่ที่ใช้ผูกห้อยไว้ที่หลัง",
-            "ประเภท: Costume พลังป้องกัน: 0",
-            "ตำแหน่ง : Garment น้ำหนัก: 0",
-            "เลเวลที่ต้องการ: 1",
-            "อาชีพที่ใส่ได้: ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 46,
-        "costume": true,
-        "patchType": "new"
-    },
-    "23289": {
-        "unidentifiedDisplayName": "Candy Bag Blessing Scroll (Physical)",
-        "unidentifiedResourceName": "염의주문서",
-        "unidentifiedDescriptionName": [
-            "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Physical) และ [NFS] Candy Bag Backpack (Physical)",
-            "สามารถติดตั้ง Random Option 2 ประเภทให้กับ [Candy Bag Backpack (Physical)] ได้",
-            "^ff0000คำเตือน! - กรุณาอัพเกรดกับ BS Christmas Refine ก่อนที่จะทำการ Random option",
-            " น้ำหนัก : 1"
-        ],
-        "identifiedDisplayName": "Candy Bag Blessing Scroll (Physical)",
-        "identifiedResourceName": "염의주문서",
-        "identifiedDescriptionName": [
-            "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Physical) และ [NFS] Candy Bag Backpack (Physical)",
-            "สามารถติดตั้ง Random Option 2 ประเภทให้กับ [Candy Bag Backpack (Physical)] ได้",
-            "^ff0000คำเตือน! - กรุณาอัพเกรดกับ BS Christmas Refine ก่อนที่จะทำการ Random option",
-            " น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "23290": {
-        "unidentifiedDisplayName": "Candy Bag Blessing Scroll (Range)",
-        "unidentifiedResourceName": "대지의주문서",
-        "unidentifiedDescriptionName": [
-            "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Range) และ [NFS] Candy Bag Backpack (Range)",
-            "สามารถติดตั้ง Random Option 2 ประเภทให้กับ [Candy Bag Backpack (Range)] ได้",
-            "^ff0000คำเตือน! - กรุณาอัพเกรดกับ BS Christmas Refine ก่อนที่จะทำการ Random option",
-            " น้ำหนัก : 1"
-        ],
-        "identifiedDisplayName": "Candy Bag Blessing Scroll (Range)",
-        "identifiedResourceName": "대지의주문서",
-        "identifiedDescriptionName": [
-            "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Range) และ [NFS] Candy Bag Backpack (Range)",
-            "สามารถติดตั้ง Random Option 2 ประเภทให้กับ [Candy Bag Backpack (Range)] ได้",
-            "^ff0000คำเตือน! - กรุณาอัพเกรดกับ BS Christmas Refine ก่อนที่จะทำการ Random option",
-            " น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "23291": {
-        "unidentifiedDisplayName": "Candy Bag Blessing Scroll (Magical)",
-        "unidentifiedResourceName": "물의주문서",
-        "unidentifiedDescriptionName": [
-            "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Magical) และ [NFS] Candy Bag Backpack (Magical)",
-            "สามารถติดตั้ง Random Option 2 ประเภทให้กับ[Candy Bag Backpack (Magical)] ได้",
-            "^ff0000คำเตือน! - กรุณาอัพเกรดกับ BS Christmas Refine ก่อนที่จะทำการ Random option"
-        ],
-        "identifiedDisplayName": "Candy Bag Blessing Scroll (Magical)",
-        "identifiedResourceName": "물의주문서",
-        "identifiedDescriptionName": [
-            "Scoll ศักดิ์สิทธิ์ ที่จะให้พรดีๆ แก่ Candy Bag Backpack (Magical) และ [NFS] Candy Bag Backpack (Magical)",
-            "สามารถติดตั้ง Random Option 2 ประเภทให้กับ[Candy Bag Backpack (Magical)] ได้",
-            "^ff0000คำเตือน! - กรุณาอัพเกรดกับ BS Christmas Refine ก่อนที่จะทำการ Random option",
-            " น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "23549": {
-        "unidentifiedDisplayName": "Snow Cookie",
-        "unidentifiedResourceName": "Snow_Cookie",
-        "unidentifiedDescriptionName": [
-            "คุกกี้ที่ถูกทำขึ้นมาเป็นรูปตุ๊กตาหิมะ เมื่อทานเข้าไปจะรู้สึกได้ถึงรถชาติพิเศษ",
-            "เมื่อใช้งาน จะช่วยฟื้นฟู HP 5% และ HIT+ 30 เป็นระยะเวลา 10 นาที",
-            "^ff0000(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)",
-            "น้ำหนัก : 5"
-        ],
-        "identifiedDisplayName": "Snow Cookie",
-        "identifiedResourceName": "Snow_Cookie",
-        "identifiedDescriptionName": [
-            "คุกกี้ที่ถูกทำขึ้นมาเป็นรูปตุ๊กตาหิมะ เมื่อทานเข้าไปจะรู้สึกได้ถึงรถชาติพิเศษ",
-            "เมื่อใช้งาน จะช่วยฟื้นฟู HP 5% และ HIT+ 30 เป็นระยะเวลา 10 นาที",
-            "^ff0000(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)",
-            "น้ำหนัก : 5"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "23550": {
-        "unidentifiedDisplayName": "Winter Cookie",
-        "unidentifiedResourceName": "Winter_Cookie",
-        "unidentifiedDescriptionName": [
-            "คุกกี้ที่ถูกทำขึ้นมาเป็นรูปตุ๊กตาหิมะ Winter เมื่อทานเข้าไปจะรู้สึกได้ถึงรถชาติพิเศษ",
-            "เมื่อใช้งาน จะช่วยฟื้นฟู HP 5% และ ATK + 3% เป็นระยะเวลา 10 นาที",
-            "^ff0000(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)",
-            "น้ำหนัก : 5"
-        ],
-        "identifiedDisplayName": "Winter Cookie",
-        "identifiedResourceName": "Winter_Cookie",
-        "identifiedDescriptionName": [
-            "คุกกี้ที่ถูกทำขึ้นมาเป็นรูปตุ๊กตาหิมะ Winter เมื่อทานเข้าไปจะรู้สึกได้ถึงรถชาติพิเศษ",
-            "เมื่อใช้งาน จะช่วยฟื้นฟู HP 5% และ ATK + 3% เป็นระยะเวลา 10 นาที",
-            "^ff0000(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)",
-            "น้ำหนัก : 5"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "23551": {
-        "unidentifiedDisplayName": "Pestie Cookie",
-        "unidentifiedResourceName": "Festi_Cookie",
-        "unidentifiedDescriptionName": [
-            "คุกกี้ที่ถูกทำขึ้นมาเป็นรูปตุ๊กตาหิมะ Pestie เมื่อทานเข้าไปจะรู้สึกได้ถึงรถชาติพิเศษ",
-            "เมื่อใช้งาน จะช่วยฟื้นฟู HP 5% และเพิ่มความเร็วในการโจมตีเป็นระยะเวลา 10 นาที (ลดดีเลย์หลังจากโจมตี 10%)",
-            "^ff0000(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)",
-            "น้ำหนัก : 5"
-        ],
-        "identifiedDisplayName": "Pestie Cookie",
-        "identifiedResourceName": "Festi_Cookie",
-        "identifiedDescriptionName": [
-            "คุกกี้ที่ถูกทำขึ้นมาเป็นรูปตุ๊กตาหิมะ Pestie เมื่อทานเข้าไปจะรู้สึกได้ถึงรถชาติพิเศษ",
-            "เมื่อใช้งาน จะช่วยฟื้นฟู HP 5% และเพิ่มความเร็วในการโจมตีเป็นระยะเวลา 10 นาที (ลดดีเลย์หลังจากโจมตี 10%)",
-            "^ff0000(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)",
-            "น้ำหนัก : 5"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "23552": {
-        "unidentifiedDisplayName": "Flora Cookie",
-        "unidentifiedResourceName": "Flora_Cookie",
-        "unidentifiedDescriptionName": [
-            "คุกกี้ที่ถูกทำขึ้นมาเป็นรูปตุ๊กตาหิมะ Flora เมื่อทานเข้าไปจะรู้สึกได้ถึงรถชาติพิเศษ",
-            "เมื่อใช้งาน จะช่วยฟื้นฟู HP 5% และเพิ่ม MATK+ 3% เป็นระยะเวลา 10 นาที",
-            "^ff0000(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)",
-            "น้ำหนัก : 5"
-        ],
-        "identifiedDisplayName": "Flora Cookie",
-        "identifiedResourceName": "Flora_Cookie",
-        "identifiedDescriptionName": [
-            "คุกกี้ที่ถูกทำขึ้นมาเป็นรูปตุ๊กตาหิมะ Flora เมื่อทานเข้าไปจะรู้สึกได้ถึงรถชาติพิเศษ",
-            "เมื่อใช้งาน จะช่วยฟื้นฟู HP 5% และเพิ่ม MATK+ 3% เป็นระยะเวลา 10 นาที",
-            "^ff0000(ไอเทมนี้จะถูกลบออกวันที่ 3 กุมภาพันธ์ 2570 หลังปิดปรับปรุงเซิร์ฟเวอร์)",
-            "น้ำหนัก : 5"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "patchType": "modified"
-    },
-    "29706": {
-        "unidentifiedDisplayName": "Tenacity Lv. 1",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 4%, Perfect Hit + 1%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 1",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 4%, Perfect Hit + 1%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29707": {
-        "unidentifiedDisplayName": "Tenacity Lv. 2",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 8%, Perfect Hit + 2%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 2",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 8%, Perfect Hit + 2%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29708": {
-        "unidentifiedDisplayName": "Tenacity Lv. 3",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 12%, Perfect Hit + 3%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 3",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 12%, Perfect Hit + 3%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29709": {
-        "unidentifiedDisplayName": "Tenacity Lv. 4",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 16%, Perfect Hit + 4%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 4",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 16%, Perfect Hit + 4%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29710": {
-        "unidentifiedDisplayName": "Tenacity Lv. 5",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 20%, Perfect Hit + 5%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 5",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 20%, Perfect Hit + 5%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29711": {
-        "unidentifiedDisplayName": "Tenacity Lv. 6",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 24%, Perfect Hit + 6%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 6",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 24%, Perfect Hit + 6%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29712": {
-        "unidentifiedDisplayName": "Tenacity Lv. 7",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 28%, Perfect Hit + 7%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 7",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 28%, Perfect Hit + 7%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29713": {
-        "unidentifiedDisplayName": "Tenacity Lv. 8",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 32%, Perfect Hit + 8%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 8",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 32%, Perfect Hit + 8%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29714": {
-        "unidentifiedDisplayName": "Tenacity Lv. 9",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 36%, Perfect Hit + 9%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 9",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 36%, Perfect Hit + 9%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "29715": {
-        "unidentifiedDisplayName": "Tenacity Lv. 10",
-        "unidentifiedResourceName": "Crystal_Piece_BL",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 44%, Perfect Hit + 10%"
-        ],
-        "identifiedDisplayName": "Tenacity Lv. 10",
-        "identifiedResourceName": "Crystal_Piece_BL",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 44%, Perfect Hit + 10%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "106548": {
-        "unidentifiedDisplayName": "Orrivane Essence",
-        "unidentifiedResourceName": "Gluttony_Essence",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Essence",
-        "identifiedResourceName": "Gluttony_Essence",
-        "identifiedDescriptionName": [
-            "ก้อนพลังซึ่งเชื่อกันว่าเป็นส่วนหนึ่งของห่วงโซ่แห่งการเวียนว่าย",
-            "เมื่อบีบอัดด้วยแรงอันแน่วแน่ มันจะร่วงแตกเป็นเศษเล็กละเอียด และมอบบางสิ่งที่ซ่อนเร้นอยู่ภายในให้แก่ผู้ครอบครอง",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "106549": {
-        "unidentifiedDisplayName": "Orrivane Piece",
-        "unidentifiedResourceName": "Gluttony_Stone_2",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Piece",
-        "identifiedResourceName": "Gluttony_Stone_2",
-        "identifiedDescriptionName": [
-            "เศษชิ้นส่วนอันหายากที่กล่าวกันว่าซ่อนอยู่ภายใน Orrivane Essence",
-            "สามารถใช้มอบ Enchant ให้แก่ Orrivane Crown +11 ขึ้นไปได้",
-            "น้ำหนัก : 1",
-            "เลเวลที่ต้องการ : 110"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "106553": {
-        "unidentifiedDisplayName": "Orrivane Box",
-        "unidentifiedResourceName": "RO_Arena_Box",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Box",
-        "identifiedResourceName": "RO_Arena_Box",
-        "identifiedDescriptionName": [
-            "เมื่อนำOrrivane Crownมาใส่ จะมีโอกาสได้รับ ขั้นอัพเกรดแบบสุ่ม +6-11",
-            "น้ำหนัก : 1",
-            "เลเวลที่ต้องการ : 110"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "EffectID": 1869,
-        "patchType": "new"
-    },
-    "108867": {
-        "unidentifiedDisplayName": "Winter Costume Box",
-        "unidentifiedResourceName": "23th_Present_Box",
-        "unidentifiedDescriptionName": [
-            "กล่องสุ่ม Costume ต้อนรับฤดูหนาว",
-            "เมื่อเปิดมีโอกาสได้รับไอเท็ม 1 ชิ้น จากรายชื่อดังนี้",
-            "<ITEM>Santa Teddy Bear Doll Bag<INFO>480405</INFO></ITEM>",
-            "<ITEM>White Fox Hood Twin Tail<INFO>400757</INFO></ITEM>",
-            "<ITEM>Window of Contemplation<INFO>480865</INFO></ITEM>",
+            "เหรียญสุดพิเศษที่สามารถใช้ได้ในช่วงเวลากิจกรรมเท่านั้น",
+            "ถ้าเก็บสะสมไว้เยอะๆจะสามารถนำไปแลกเป็นคอสตูมสุดพิเศษหรือหิน Enchant ได้",
+            "(ไอเท็มดังกล่าวจะถูกลบออกในวันที่ 6 มกราคม 2570 หลังปิดปรับปรุงประจำสัปดาห์ )",
+            "^ff0000ไม่สามารถแลกเปลี่ยนได้",
             "น้ำหนัก : 0"
         ],
-        "identifiedDisplayName": "Winter Costume Box",
-        "identifiedResourceName": "23th_Present_Box",
+        "identifiedDisplayName": "Event Stone Coin",
+        "identifiedResourceName": "포링코인",
         "identifiedDescriptionName": [
-            "กล่องสุ่ม Costume ต้อนรับฤดูหนาว",
-            "เมื่อเปิดมีโอกาสได้รับไอเท็ม 1 ชิ้น จากรายชื่อดังนี้",
-            "<ITEM>Santa Teddy Bear Doll Bag<INFO>480405</INFO></ITEM>",
-            "<ITEM>White Fox Hood Twin Tail<INFO>400757</INFO></ITEM>",
-            "<ITEM>Window of Contemplation<INFO>480865</INFO></ITEM>",
+            "เหรียญสุดพิเศษที่สามารถใช้ได้ในช่วงเวลากิจกรรมเท่านั้น",
+            "ถ้าเก็บสะสมไว้เยอะๆจะสามารถนำไปแลกเป็นคอสตูมสุดพิเศษหรือหิน Enchant ได้",
+            "(ไอเท็มดังกล่าวจะถูกลบออกในวันที่ 6 มกราคม 2570 หลังปิดปรับปรุงประจำสัปดาห์ )",
+            "^ff0000ไม่สามารถแลกเปลี่ยนได้",
             "น้ำหนัก : 0"
         ],
         "slotCount": 0,
-        "ClassNum": 46,
-        "costume": true,
-        "patchType": "new"
-    },
-    "108925": {
-        "unidentifiedDisplayName": "Christmas Costume Scroll",
-        "unidentifiedResourceName": "Xmas_Scroll",
-        "unidentifiedDescriptionName": [
-            "คัมภีร์แห่งเทศกาลฤดูหนาวที่เปล่งประกายด้วยมนตร์เสน่ห์แห่งคริสต์มาส ภายในบรรจุช่วงเวลาแห่งการเฉลิมฉลองไว้",
-            "",
-            "(หากเปิดใช้งานวันที่ 6 มกราคม 2570 หลังปิดปรับปรุงประจำสัปดาห์ จะไม่ได้รับ Event Stone Coin)"
-        ],
-        "identifiedDisplayName": "Christmas Costume Scroll",
-        "identifiedResourceName": "Xmas_Scroll",
-        "identifiedDescriptionName": [
-            "คัมภีร์แห่งเทศกาลฤดูหนาวที่เปล่งประกายด้วยมนตร์เสน่ห์แห่งคริสต์มาส ภายในบรรจุช่วงเวลาแห่งการเฉลิมฉลองไว้",
-            "",
-            "(หากเปิดใช้งานวันที่ 6 มกราคม 2570 หลังปิดปรับปรุงประจำสัปดาห์ จะไม่ได้รับ Event Stone Coin)",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
         "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
+        "patchType": "modified"
     },
-    "311384": {
-        "unidentifiedDisplayName": "Expert Fighter 1Lv",
-        "unidentifiedResourceName": "용의보주_홍",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 2%"
-        ],
-        "identifiedDisplayName": "Expert Fighter 1Lv",
-        "identifiedResourceName": "용의보주_홍",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 2%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "311385": {
-        "unidentifiedDisplayName": "Expert Fighter 2Lv",
-        "unidentifiedResourceName": "용의보주_홍",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 4%"
-        ],
-        "identifiedDisplayName": "Expert Fighter 2Lv",
-        "identifiedResourceName": "용의보주_홍",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 4%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "311386": {
-        "unidentifiedDisplayName": "Expert Fighter 3Lv",
-        "unidentifiedResourceName": "용의보주_홍",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 6%"
-        ],
-        "identifiedDisplayName": "Expert Fighter 3Lv",
-        "identifiedResourceName": "용의보주_홍",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 6%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "311387": {
-        "unidentifiedDisplayName": "Expert Fighter 4Lv",
-        "unidentifiedResourceName": "용의보주_홍",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 8%"
-        ],
-        "identifiedDisplayName": "Expert Fighter 4Lv",
-        "identifiedResourceName": "용의보주_홍",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 8%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "311388": {
-        "unidentifiedDisplayName": "Expert Fighter 5Lv",
-        "unidentifiedResourceName": "용의보주_홍",
-        "unidentifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 10%"
-        ],
-        "identifiedDisplayName": "Expert Fighter 5Lv",
-        "identifiedResourceName": "용의보주_홍",
-        "identifiedDescriptionName": [
-            "เพิ่ม Damage ทางกายภาพระยะใกล้ 10%"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "313724": {
-        "unidentifiedDisplayName": "Melody Notes Effect",
-        "unidentifiedResourceName": "블루크리스탈조각",
-        "unidentifiedDescriptionName": [
-            "Melody Notes Effect"
-        ],
-        "identifiedDisplayName": "Melody Notes Effect",
-        "identifiedResourceName": "블루크리스탈조각",
-        "identifiedDescriptionName": [
-            "Melody Notes Effect"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "400157": {
+    "31588": {
         "unidentifiedDisplayName": "Hat",
         "unidentifiedResourceName": "햇",
         "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+            "ไอเทมปริศนา สามารถตรวจสอบได้ด้วยไอเทม [Magnifier]"
         ],
-        "identifiedDisplayName": "Costume Astrologer Hat",
-        "identifiedResourceName": "C_Astrologer_T_Hat",
+        "identifiedDisplayName": "Costume Snow Flower",
+        "identifiedResourceName": "SnowFlake_Tiara",
         "identifiedDescriptionName": [
-            "หมวกทรงสามเหลี่ยมสำหรับสวมใส่ ซึ่งเล่าขานกันว่ามีพลังเวทมนตร์อันลึกลับสถิตอยู่",
-            "ด้านหน้าประดับลวดลายพระจันทร์เสี้ยว ส่วนด้านหลังประทับตราสัญลักษณ์แห่งดวงอาทิตย์",
-            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 19 ได้",
+            "ผงหิมะโปรยปรายอยู่บนศรีษะ มันดูระยิบระยับคล้ายกับดวงดาว",
+            "^ff0000ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
             "ประเภท : Costume พลังป้องกัน : 0",
             "ตำแหน่ง : Upper น้ำหนัก : 0",
             "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+            "อาชีพ : ทุกอาชีพ"
         ],
         "slotCount": 0,
-        "ClassNum": 2125,
+        "ClassNum": 1799,
         "costume": true,
-        "patchType": "new"
+        "patchType": "modified"
     },
-    "400373": {
-        "unidentifiedDisplayName": "Hairband",
-        "unidentifiedResourceName": "머리띠",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Frozen Laurel Crown",
-        "identifiedResourceName": "엘더크라운",
-        "identifiedDescriptionName": [
-            "มงกุฎใบลอเรลที่ถูกแช่แข็งจากความหนาวเย็น",
-            "มีพลังงานหนาวเย็นหมุนเวียนอยู่ภายใน",
-            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 18 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Upperน้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 933,
-        "costume": true,
-        "patchType": "new"
-    },
-    "400757": {
+    "31626": {
         "unidentifiedDisplayName": "Ribbon",
         "unidentifiedResourceName": "리본",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Costume White Fox Hood Twin Tail",
-        "identifiedResourceName": "C_WH_Fox_Hood_Twin",
+        "identifiedDisplayName": "Costume Fluffy Wings",
+        "identifiedResourceName": "FluffyWing",
         "identifiedDescriptionName": [
-            "เส้นผมสีขาวบริสุทธิ์ดุจจิ้งจอกหิมะบนยอดเขา",
-            "ฮู้ดที่คลุมศีรษะช่วยเพิ่มทั้งความเท่และความอบอุ่น",
-            "พร้อมหูสีขาวที่โผล่ออกมาจากฮู้ดอย่างน่ารัก เป็นจุดเด่นที่ใครเห็นก็ต้องเหลียวมอง",
+            "ปีกนางฟ้าที่ลอยอยู่กลางอากาศ หากจ้องมองอย่างนิ่งสงบจะรู้สึกถึงความสงบใจ",
             "",
             "ประเภท : Costume พลังป้องกัน : 0",
             "ตำแหน่ง : Lower น้ำหนัก : 0",
@@ -618,914 +60,436 @@
             "อาชีพที่ใส่ได้ : ทุกอาชีพ"
         ],
         "slotCount": 0,
-        "ClassNum": 2646,
+        "ClassNum": 1826,
         "costume": true,
         "patchType": "new"
     },
-    "401265": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
+    "100362": {
+        "unidentifiedDisplayName": "Madogum Modification Cube",
+        "unidentifiedResourceName": "RemodelCube",
         "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+            "ลูกบาศก์ที่ช่วยอัพเกรด Madogum ให้กลายเป็น Awakened Madogum",
+            "ใช้วัตถุดิบเป็น Madogum ตั้งแต่ +9 ขึ้นไป",
+            "และจะได้รับ Awakened Madogum +7 ออกมา",
+            "",
+            "^ff0000คำเตือน! - เมื่ออัพเกรดแล้ว การ์ดและ Random Option ที่ใช้อยู่จะสูญหาย",
+            "<ITEM>ข้อมูลไอเทมใหม่<INFO>510019</INFO></ITEM>"
         ],
-        "identifiedDisplayName": "Orrivane Crown (Lord Knight)",
-        "identifiedResourceName": "Gluttony_Crown",
+        "identifiedDisplayName": "Madogum Modification Cube",
+        "identifiedResourceName": "RemodelCube",
         "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Lord Knight ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
+            "ลูกบาศก์ที่ช่วยอัพเกรด Madogum ให้กลายเป็น Awakened Madogum",
+            "ใช้วัตถุดิบเป็น Madogum ตั้งแต่ +9 ขึ้นไป",
+            "และจะได้รับ Awakened Madogum +7 ออกมา",
             "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Bowling Bash, Brandish Spear 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Lord Knight"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401266": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Paladin)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Paladin ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Shield Chain, Grand Cross 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะไกล 5%, เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK,MATK + 25, ATK/MATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Paladin"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401267": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Whitesmith)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Mastersmith ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Mammonite, Hammerfall 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Whitesmith"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401268": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Creator)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Creator ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Acid Demonstration, Mammonite 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Creator"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401269": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Assassin Cross)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Assassin Cross ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15.",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Sonic Blow, Soul Destroyer 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Assassin Cross"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401270": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Stalker)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Stalker ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Raid, Back Stab 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Stalker"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401271": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (High Priest)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken High Priest ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Magnus Exorcismus, Sanctuary 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางเวทมนตร์ธาตุแสง 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, MATK + 25, MATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage เวทมนตร์ต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken High Priest"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401272": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Champion)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Champion ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Asura Strike, Finger Offensive 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Champion"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401273": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (High Wizard)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken High Wizard ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15.",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Gravitational Field, Napalm Vulcan 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, MATK + 25, MATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken High Wizard"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401274": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Professor)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Professor ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Heaven&#39;s Drive, Fire Bolt, Cold Bolt, Lighterming Bolt 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, MATK + 25, MATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางเวทมนตร์ต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Professor"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401275": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Sniper)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Sniper ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP +15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะไกล 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Sniper"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401276": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Clown & Gypsy)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Awaken Crown, Awaken Gypsy ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Arrow Vulcan, Dart Arrow 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้และระยะไกล 5%, เพิ่ม Damage ทางเวทมนตร์ธาตุไฟ น้ำ ลม ดิน 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK & MATK + 25, ATK & MATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Awaken Crown, Awaken Gypsy"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401279": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Rebelion)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Rebelion ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP +15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Round Trip, Fire Rain 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะไกล 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK + 25, ATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Rebelion"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401280": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Kagerou & Oboro)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Kagerou & Oboro ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP +15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Swirling Petal, Cross Slash 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้และระยะไกล 5% , เพิ่ม Damage ทางเวทมนตร์ธาตุไฟ น้ำ ลม ดิน 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK & MATK + 25, ATK & MATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Kagerou & Oboro"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401281": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Crown (Super Novice)",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "มงกุฎเกราะซึ่งถือกำเนิดจากเศษเสี้ยวความทรงจำแห่งสมรภูมิที่เวียนวนไม่รู้จบ",
-            "เป็นสัญลักษณ์ของ Super Novice ผู้ตัดขาดห่วงโซ่แห่งการเวียนว่าย ทอดทิ้งอดีตอันซ้ำซาก และก้าวสู่รุ่งอรุณของจุดเริ่มต้นใหม่",
-            "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, MHP + 100, MSP + 15",
-            "ทุก ๆ การอัพเกรด 4 ขั้น, เพิ่ม Damage สกิล Mammonite, Storm Gust 5%",
-            "เมื่ออัพเกรดถึงขั้น 7, เพิ่ม Damage ทางกายภาพระยะใกล้และระยะไกล 5% , เพิ่ม Damage ทางเวทมนตร์ธาตุไฟ น้ำ ลม ดิน 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, ATK & MATK + 25, ATK & MATK + 5%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "",
-            "ประเภท : Headgear พลังป้องกัน : 35",
-            "ตำแหน่ง : Upper น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : Super Novice"
-        ],
-        "slotCount": 1,
-        "ClassNum": 2662,
-        "costume": false,
-        "patchType": "new"
-    },
-    "401283": {
-        "unidentifiedDisplayName": "Cap",
-        "unidentifiedResourceName": "캡",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Orrivane Crown",
-        "identifiedResourceName": "Gluttony_Crown",
-        "identifiedDescriptionName": [
-            "อาภรณ์ศีรษะรูปมงกุฎ ซึ่งถือกำเนิดจากความทรงจำแห่งสนามรบที่หวนซ้ำไม่รู้จบ",
-            "",
-            "เพิ่มอัตรา Drop ไอเท็ม 3%",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Upper น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+            "^ff0000คำเตือน! - เมื่ออัพเกรดแล้ว การ์ดและ Random Option ที่ใช้อยู่จะสูญหาย",
+            "<ITEM>ข้อมูลไอเทมใหม่<INFO>510019</INFO></ITEM>",
+            "น้ำหนัก : 1"
         ],
         "slotCount": 0,
-        "ClassNum": 2662,
-        "costume": true,
+        "ClassNum": 0,
+        "costume": false,
         "patchType": "new"
     },
-    "410229": {
+    "100363": {
+        "unidentifiedDisplayName": "Fatalist Modification Cube",
+        "unidentifiedResourceName": "RemodelCube",
+        "unidentifiedDescriptionName": [
+            "ลูกบาศก์ที่ช่วยอัพเกรดFatalist ให้กลายเป็นAwakened Fatalist",
+            "ใช้วัตถุดิบเป็Fatalist ตั้งแต่ +9 ขึ้นไป",
+            "และจะได้รับAwakened Fatalist +7 ออกมา",
+            "",
+            "^ff0000คำเตือน! - เมื่ออัพเกรดแล้ว การ์ดและ Random Option ที่ใช้อยู่จะสูญหาย",
+            "<ITEM>ข้อมูลไอเทมใหม่<INFO>510020</INFO></ITEM>"
+        ],
+        "identifiedDisplayName": "Fatalist Modification Cube",
+        "identifiedResourceName": "RemodelCube",
+        "identifiedDescriptionName": [
+            "ลูกบาศก์ที่ช่วยอัพเกรด Fatalist ให้กลายเป็น Awakened Fatalist",
+            "ใช้วัตถุดิบเป็น Fatalist ตั้งแต่ +9 ขึ้นไป",
+            "และจะได้รับ Awakened Fatalist +7 ออกมา",
+            "",
+            "^ff0000คำเตือน! - เมื่ออัพเกรดแล้ว การ์ดและ Random Option ที่ใช้อยู่จะสูญหาย",
+            "<ITEM>ข้อมูลไอเทมใหม่<INFO>510020</INFO></ITEM>",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "105532": {
+        "unidentifiedDisplayName": "Starter Package",
+        "unidentifiedResourceName": "최하급직업박스",
+        "unidentifiedDescriptionName": [
+            "เมื่อเปิดออกจะได้รับไอเทมดังต่อไปนี้",
+            "Battle Manual75 10 EA - เพิ่มค่าประสบการณ์ 75% ให้ทั้ง Base & Job EXP เป็นเวลา 30 นาที",
+            "JOB Battle Manual 10 EA -  Job Exp เพิ่มขึ้น 50% เป็นเวลา 30 นาที",
+            "[NFS] Experience Potion 50% 1 EA - ไอเทมกดใช้ระยะเวลา 1 วัน",
+            "เพิ่ม EXP, Job EXP 50% เป็นเวลา 30 นาที, เพิ่มอัตราดรอปไอเทม 20% เป็นเวลา 30 นาที",
+            "(สามารถทับซ้อนกับไอเท็มเพิ่ม EXP อื่น ๆ ได้ และใช้ได้เฉพาะเมื่อล่ามอนสเตอร์เท่านั้น)"
+        ],
+        "identifiedDisplayName": "Starter Package",
+        "identifiedResourceName": "최하급직업박스",
+        "identifiedDescriptionName": [
+            "เมื่อเปิดออกจะได้รับไอเทมดังต่อไปนี้",
+            "Battle Manual75 10 EA - เพิ่มค่าประสบการณ์ 75% ให้ทั้ง Base & Job EXP เป็นเวลา 30 นาที",
+            "JOB Battle Manual 10 EA -  Job Exp เพิ่มขึ้น 50% เป็นเวลา 30 นาที",
+            "[NFS] Experience Potion 50% 1 EA - ไอเทมกดใช้ระยะเวลา 1 วัน",
+            "เพิ่ม EXP, Job EXP 50% เป็นเวลา 30 นาที, เพิ่มอัตราดรอปไอเทม 20% เป็นเวลา 30 นาที",
+            "(สามารถทับซ้อนกับไอเท็มเพิ่ม EXP อื่น ๆ ได้ และใช้ได้เฉพาะเมื่อล่ามอนสเตอร์เท่านั้น)",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "modified"
+    },
+    "108976": {
+        "unidentifiedDisplayName": "Last Glory Scroll",
+        "unidentifiedResourceName": "Thrones_Egg",
+        "unidentifiedDescriptionName": [
+            "คัมภีร์ที่รวบรวมสุดยอดไอเทมแห่งปี พร้อมให้คุณได้ครอบครองไอเทมสุดพิเศษส่งท้ายปี!",
+            "",
+            "(หากเปิดใช้งานหลังวันที่ 13 มกราคม 2570 (หลังปิดปรับปรุงประจำสัปดาห์) จะไม่ได้รับ Last Glory Coin)"
+        ],
+        "identifiedDisplayName": "Last Glory Scroll",
+        "identifiedResourceName": "Thrones_Egg",
+        "identifiedDescriptionName": [
+            "คัมภีร์ที่รวบรวมสุดยอดไอเทมแห่งปี พร้อมให้คุณได้ครอบครองไอเทมสุดพิเศษส่งท้ายปี!",
+            "",
+            "(หากเปิดใช้งานหลังวันที่ 13 มกราคม 2570 (หลังปิดปรับปรุงประจำสัปดาห์) จะไม่ได้รับ Last Glory Coin)",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "108986": {
+        "unidentifiedDisplayName": "[NFS] Madogum Modification Cube",
+        "unidentifiedResourceName": "RemodelCube",
+        "unidentifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ลูกบาศก์ที่ช่วยอัพเกรด [NFS] Madogum ให้กลายเป็น [NFS] Awakened Madogum",
+            "ใช้วัตถุดิบเป็น [NFS] Madogum ตั้งแต่ +9 ขึ้นไป",
+            "และจะได้รับ  [NFS] Awakened Madogum +7 ออกมา",
+            "",
+            "^ff0000คำเตือน! - เมื่ออัพเกรดแล้ว การ์ดและ Random Option ที่ใช้อยู่จะสูญหาย",
+            "<ITEM>ข้อมูลไอเทมใหม่<INFO>510243</INFO></ITEM>"
+        ],
+        "identifiedDisplayName": "[NFS] Madogum Modification Cube",
+        "identifiedResourceName": "RemodelCube",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ลูกบาศก์ที่ช่วยอัพเกรด [NFS] Madogum ให้กลายเป็น [NFS] Awakened Madogum",
+            "ใช้วัตถุดิบเป็น [NFS] Madogum ตั้งแต่ +9 ขึ้นไป",
+            "และจะได้รับ  [NFS] Awakened Madogum +7 ออกมา",
+            "",
+            "^ff0000คำเตือน! - เมื่ออัพเกรดแล้ว การ์ดและ Random Option ที่ใช้อยู่จะสูญหาย",
+            "<ITEM>ข้อมูลไอเทมใหม่<INFO>510243</INFO></ITEM>",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "108987": {
+        "unidentifiedDisplayName": "[NFS] Fatalist Modification Cube",
+        "unidentifiedResourceName": "RemodelCube",
+        "unidentifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ลูกบาศก์ที่ช่วยอัพเกรด [NFS] Fatalist ให้กลายเป็น [NFS] Awakened Fatalist",
+            "ใช้วัตถุดิบเป็น [NFS] Fatalist ตั้งแต่ +9 ขึ้นไป",
+            "และจะได้รับ [NFS] Awakened Fatalist +7 ออกมา",
+            "",
+            "^ff0000คำเตือน! - เมื่ออัพเกรดแล้ว การ์ดและ Random Option ที่ใช้อยู่จะสูญหาย",
+            "<ITEM>ข้อมูลไอเทมใหม่<INFO>510244</INFO></ITEM>"
+        ],
+        "identifiedDisplayName": "[NFS] Fatalist Modification Cube",
+        "identifiedResourceName": "RemodelCube",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ลูกบาศก์ที่ช่วยอัพเกรด [NFS] Fatalist ให้กลายเป็น [NFS] Awakened Fatalist",
+            "ใช้วัตถุดิบเป็น [NFS] Fatalist ตั้งแต่ +9 ขึ้นไป",
+            "และจะได้รับ [NFS] Awakened Fatalist +7 ออกมา",
+            "",
+            "^ff0000คำเตือน! - เมื่ออัพเกรดแล้ว การ์ดและ Random Option ที่ใช้อยู่จะสูญหาย",
+            "<ITEM>ข้อมูลไอเทมใหม่<INFO>510244</INFO></ITEM>",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "108992": {
+        "unidentifiedDisplayName": "New Year27 Select Pack",
+        "unidentifiedResourceName": "1st_Present_Box_WH",
+        "unidentifiedDescriptionName": [
+            "แพ็กเกจพิเศษที่จัดทำขึ้นเพื่อเฉลิมฉลองเทศกาลปีใหม่ และต้อนรับการมาถึงของปี 2027",
+            "ผู้เล่นสามารถทำการเลือกได้ 1 ใน 3 Set ดังนี้",
+            "",
+            "Dark Satan Scroll Set ประกอบด้วย",
+            "Dark Satan Scroll 50 ชิ้น",
+            "",
+            "Spirit Cat Scroll Set ประกอบด้วย",
+            "Spirit Cat Scroll 50 ชิ้น",
+            "",
+            "Jaow Pirun Scroll Set ประกอบด้วย",
+            "Jaow Pirun Scroll 50 ชิ้น",
+            "",
+            "ทุกเซ็ทแถมฟรี! Costume BlinkingWhite Sand Eye 1 ชิ้น"
+        ],
+        "identifiedDisplayName": "New Year27 Select Pack",
+        "identifiedResourceName": "1st_Present_Box_WH",
+        "identifiedDescriptionName": [
+            "แพ็กเกจพิเศษที่จัดทำขึ้นเพื่อเฉลิมฉลองเทศกาลปีใหม่ และต้อนรับการมาถึงของปี 2027",
+            "ผู้เล่นสามารถทำการเลือกได้ 1 ใน 3 Set ดังนี้",
+            "",
+            "Dark Satan Scroll Set ประกอบด้วย",
+            "Dark Satan Scroll 50 ชิ้น",
+            "",
+            "Spirit Cat Scroll Set ประกอบด้วย",
+            "Spirit Cat Scroll 50 ชิ้น",
+            "",
+            "Jaow Pirun Scroll Set ประกอบด้วย",
+            "Jaow Pirun Scroll 50 ชิ้น",
+            "",
+            "ทุกเซ็ทแถมฟรี! Costume BlinkingWhite Sand Eye 1 ชิ้น",
+            "",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "108993": {
+        "unidentifiedDisplayName": "New Year27 Select Pack",
+        "unidentifiedResourceName": "1st_Present_Box_RD",
+        "unidentifiedDescriptionName": [
+            "แพ็กเกจพิเศษที่จัดทำขึ้นเพื่อเฉลิมฉลองเทศกาลปีใหม่ และต้อนรับการมาถึงของปี 2027",
+            "ผู้เล่นสามารถทำการเลือกได้ 1 ใน 3 Set ดังนี้",
+            "",
+            "Fallen Heaven Scroll Set ประกอบด้วย",
+            "Fallen Heaven Scroll 50 ชิ้น",
+            "",
+            "Golden Mesarthim Scroll Set ประกอบด้วย",
+            "Golden Mesarthim Scroll 50 ชิ้น",
+            "",
+            "Necromancer Scroll Set ประกอบด้วย",
+            "Necromancer Scroll 50 ชิ้น",
+            "",
+            "ทุกเซ็ทแถมฟรี! Costume BlinkingWhite Sand Eye 1 ชิ้น"
+        ],
+        "identifiedDisplayName": "New Year27 Select Pack",
+        "identifiedResourceName": "1st_Present_Box_RD",
+        "identifiedDescriptionName": [
+            "แพ็กเกจพิเศษที่จัดทำขึ้นเพื่อเฉลิมฉลองเทศกาลปีใหม่ และต้อนรับการมาถึงของปี 2027",
+            "ผู้เล่นสามารถทำการเลือกได้ 1 ใน 3 Set ดังนี้",
+            "",
+            "Fallen Heaven Scroll Set ประกอบด้วย",
+            "Fallen Heaven Scroll 50 ชิ้น",
+            "",
+            "Golden Mesarthim Scroll Set ประกอบด้วย",
+            "Golden Mesarthim Scroll 50 ชิ้น",
+            "",
+            "Necromancer Scroll Set ประกอบด้วย",
+            "Necromancer Scroll 50 ชิ้น",
+            "",
+            "ทุกเซ็ทแถมฟรี! Costume BlinkingWhite Sand Eye 1 ชิ้น",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "410384": {
         "unidentifiedDisplayName": "Ribbon",
         "unidentifiedResourceName": "리본",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Costume Serpent Crystal",
-        "identifiedResourceName": "Serpent_Crystal",
+        "identifiedDisplayName": "Costume Blinking White Sand Eyes",
+        "identifiedResourceName": "C_Blink_Eyes_WH_Serpent",
         "identifiedDescriptionName": [
-            "เศษผลึกคริสตัลที่ส่องประกายระยิบระยับช่วยเสริมความสง่างามและบารมีให้แก่ผู้สวมใส่",
-            "เพียงสวมใส่ก็ให้ความรู้สึกราวกับได้กลายเป็นผู้ยิ่งใหญ่เหนือสามัญชน",
+            "คอนแทคเลนส์แฟชั่นที่เมื่อสวมใส่แล้วดวงตาจะกระพริบวิบวับอย่างมีชีวิตชีวา",
+            "ส่วนคำถามที่ว่า &#39;ทำไมปกติถึงไม่กระพริบล่ะ?’&#39; ...ขอแกล้งทำเป็นไม่รู้ก็แล้วกันนะ",
+            "",
+            "^ff0000คุณสมบัติในช่วงเวลากิจกรรม",
+            "^ff0000สามารถเสริมคุณสมบัติ Enchant Stone (Middle) ได้ 100%  ",
+            "^ff0000ที่ NPC Aver De Dosh  พิกัด Itemmall  ",
+            "^ff0000คุณสมบัตินี้จะหมดลงในวันที่ 3 กุมภาพันธ์ 2570 (ก่อนปิดปรับปรุงเซิร์ฟเวอร์)  ",
+            "",
             "ประเภท : Costume พลังป้องกัน : 0",
             "ตำแหน่ง : Middle น้ำหนัก : 0",
             "เลเวลที่ต้องการ : 1",
             "อาชีพที่ใส่ได้ : ทุกอาชีพ"
         ],
         "slotCount": 0,
-        "ClassNum": 2355,
+        "ClassNum": 2649,
         "costume": true,
         "patchType": "new"
     },
-    "420909": {
-        "unidentifiedDisplayName": "Ribbon",
-        "unidentifiedResourceName": "리본",
+    "510019": {
+        "unidentifiedDisplayName": "Knife",
+        "unidentifiedResourceName": "나이프",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Costume Decorated Aqua Marin",
-        "identifiedResourceName": "C_Aqua_Marin",
+        "identifiedDisplayName": "Awakened Madogum",
+        "identifiedResourceName": "Up_Magic_Sword",
         "identifiedDescriptionName": [
-            "วิกผมคอสตูมที่ทำให้คุณรู้สึกราวกับได้เปลี่ยนทรงผมเป็นสไตล์ใหม่ที่ไม่คุ้นเคย",
-            "ทรงผมประดับด้วยลวดลายมารีน ให้ความรู้สึกราวกับอยู่ใต้ท้องทะเล",
-            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 21 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Lower น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 2866,
-        "costume": true,
-        "patchType": "new"
-    },
-    "420974": {
-        "unidentifiedDisplayName": "Ribbon",
-        "unidentifiedResourceName": "리본",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Wild Rose Wig",
-        "identifiedResourceName": "C_Wildrose_Wig",
-        "identifiedDescriptionName": [
-            "เครื่องประดับผมสำหรับสวมใส่ ที่ช่วยให้คุณสัมผัสกับทรงผมที่แตกต่างไปจากปกติ",
-            "ได้รับการออกแบบเลียนแบบทรงผมของ Wild Rose",
-            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 20 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Lower น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 2889,
-        "costume": true,
-        "patchType": "new"
-    },
-    "480136": {
-        "unidentifiedDisplayName": "Hood",
-        "unidentifiedResourceName": "후드",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Magic Swordsman Thanatos's Sword",
-        "identifiedResourceName": "Thanatos_Sword",
-        "identifiedDescriptionName": [
-            "ดาบเวทมนตร์ที่เล่าขานกันว่าเคยถูกใช้โดยนักดาบเวทผู้ทรงพลังในอดีต",
-            "พลังบางส่วนของเขายังคงสถิตอยู่ภายในอาวุธนี้",
-            "เมื่อ Base Lv.100 ขึ้นไป, ATK + 10, MATK + 10",
-            "เมื่อ Base Lv.120 ขึ้นไป, ATK + 20, MATK + 20 เพิ่มเติม",
+            "มีดสั้นที่ว่ากันว่าจอมเวทผู้ปรารถนาจะเป็นนักดาบเวทเคยใช้",
+            "พลังมนตราที่เผยออกมา ราวกับว่าอาวุธจะเริ่มแสดงพลังอันแท้จริงออกมา",
             "",
-            "ทุก ๆ การอัพเกรด 3 ขั้น, เพิ่ม Damage ทางกายภาพระยะใกล้/ไกล 2%, เพิ่ม Damage ทางเวทมนตร์ทุกธาตุ 2%",
-            "ทุก ๆ การอัพเกรด 5 ขั้น, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูขนาดกลาง/ใหญ่ 5%",
-            "เมื่ออัพเกรดถึงขั้น 9, เพิกเฉยต่อพลังป้องกันทางกายภาพ/เวทมนตร์ของมอนสเตอร์เผ่า Dragon, Angel 20%",
-            "เมื่ออัพเกรดถึงขั้น 11, เพิกเฉยต่อพลังป้องกันทางกายภาพ/เวทมนตร์ของมอนสเตอร์เผ่า Dragon, Angel ขึ้นอีก 10%",
+            "ทุกๆ การอัพเกรด 2 ขั้น ATK +20",
+            "ทุกๆ การอัพเกรด 3 ลดปริมาณการใช้ SP สกิล Raid,Soul Destroyer 15%",
+            "เมื่ออัพเกรดถึงขั้น 7  ทุกๆ Base 1 Lv เพิ่ม Damage สกิล Raid 4%",
+            "เมื่ออัพเกรดถึงขั้น 9 ยกเลิกโทษขนาดของอาวุธ",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่มความเสียหายกับศัตรูทุกขนาด 15% ",
             "",
-            "เมื่อสวมใส่ร่วมกับ Drooping Thanatos&#39;s Dolor, ลดระยะเวลาร่ายแบบแปรผัน 10%,",
-            "เมื่ออัพเกรด Headgear ถึงขั้น 7, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูธาตุ Holy, Shadow 15%",
-            "เมื่ออัพเกรด Headgear ถึงขั้น 9, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อมอนสเตอร์เผ่า Dragon, Angel 15%",
-            "เมื่ออัพเกรด Headgear ถึงขั้น 11, เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูขนาดกลาง/ใหญ่ 15%",
+            "เมื่อสวมใส่โดย Awakened Stalker จะได้รับสกิล Flying Kick Lv.7",
+            "เมื่อสวมใส่โดย Awakened Assassin Cross จะได้รับสกิล Falcon Eyes Lv 7",
             "",
-            "เมื่อสวมใส่ร่วมกับ Red Force Pendant หรือ Blue Mental Pendant, ATK + 50, MATK + 50, ",
-            "เพิ่ม Damage ทางกายภาพ/เวทมนตร์ต่อศัตรูขนาดกลาง/ใหญ่ 15%",
-            "",
-            "ประเภท : Garment  พลังป้องกัน : 60",
-            "น้ำหนัก : 50",
-            "เลเวลที่ต้องการ : 110",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
+            "ประเภท : Dagger พลังโจมตี : 210",
+            "น้ำหนัก : 100",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Thief Classes"
         ],
-        "slotCount": 1,
-        "ClassNum": 23,
+        "slotCount": 2,
+        "ClassNum": 1,
         "costume": false,
         "patchType": "new"
     },
-    "480282": {
-        "unidentifiedDisplayName": "Hood",
-        "unidentifiedResourceName": "후드",
+    "510020": {
+        "unidentifiedDisplayName": "Knife",
+        "unidentifiedResourceName": "나이프",
         "unidentifiedDescriptionName": [
             "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
         ],
-        "identifiedDisplayName": "Costume Ancient Dragon Spear",
-        "identifiedResourceName": "C_Ancient_Dragon_Spear",
+        "identifiedDisplayName": "Awakened Fatalist",
+        "identifiedResourceName": "Up_Fatalist",
         "identifiedDescriptionName": [
-            "หอกในตำนานที่ถูกใช้เป็นเครื่องผนึกมังกรโบราณ",
-            "ตำนานเล่าขานกันว่าพลังมังกรจะแข็งแกร่งยิ่งขึ้นเมื่อปีแห่งมังกรเวียนมาบรรจบ",
-            "หากผู้ใดที่ครอบครองจะมีแต่ความรุ่งโรจน์ และได้รับการศรัทธาอันสูงส่ง",
-            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 21 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Garment น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 163,
-        "costume": true,
-        "patchType": "new"
-    },
-    "480405": {
-        "unidentifiedDisplayName": "Hood",
-        "unidentifiedResourceName": "후드",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Santa Teddy Bear Doll Bag",
-        "identifiedResourceName": "SantaTeddyBear",
-        "identifiedDescriptionName": [
-            "กระเป๋าตุ๊กตาที่ออกแบบโดยได้แรงบันดาลใจจากตุ๊กตาหมีสวมหมวกซานต้าแสนน่ารัก",
+            "ดาบของนักเดินทางโบราณเหมาะสำหรับการแทง",
+            "ด้วยประสบการณ์และความรู้ของนักเดินทางในอดีต มันจึงเริ่มเผยพลังอันแท้จริงออกมา",
             "",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Garment น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 202,
-        "costume": true,
-        "patchType": "new"
-    },
-    "480501": {
-        "unidentifiedDisplayName": "Hood",
-        "unidentifiedResourceName": "후드",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Popcorn Bucket",
-        "identifiedResourceName": "C_Popcorn_Bucket",
-        "identifiedDescriptionName": [
-            "ป็อปคอร์นบักเก็ตสำหรับสวมใส่",
-            "ประดับด้วย Angeling และ Deviling",
-            "สามารถแลกเปลี่ยนเป็น Costume Enchant Stone Box 20 ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Garment น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใช้ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 244,
-        "costume": true,
-        "patchType": "new"
-    },
-    "480801": {
-        "unidentifiedDisplayName": "Hood",
-        "unidentifiedResourceName": "후드",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Garm Baby Bag",
-        "identifiedResourceName": "C_Garmbebe_Bag",
-        "identifiedDescriptionName": [
-            "กระเป๋าเป้ที่ได้รับแรงบันดาลใจจาก Garm Baby สุดน่ารัก",
-            "ไอเทมสะสมสุดพิเศษที่นักผจญภัยผู้ชื่นชอบ Garm Baby ไม่ควรพลาด",
+            "ถ้าผู้สวมใส่มีค่า STR พื้นฐาน 110 หรือมากกว่า ยกเลิกโทษขนาดของอาวุธ",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +25",
+            "ทุก ๆ การอัพเกรด 3 ขั้น ASPD +3% , ลด Delay Skill 2%",
+            "เมื่ออัพเกรดถึงขั้น 7 ทุกๆ Base 1 Lv เพิ่ม Damage สกิล Back Stab 4%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่มความเสียหายกับศัตรูทุกขนาด 15%",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage ทางกายภาพระยะใกล้ 15%,",
             "",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Garment น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 306,
-        "costume": true,
-        "patchType": "new"
-    },
-    "480865": {
-        "unidentifiedDisplayName": "Hood",
-        "unidentifiedResourceName": "후드",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Costume Window of Contemplation",
-        "identifiedResourceName": "C_Thoughts_Window",
-        "identifiedDescriptionName": [
-            "หน้าต่างที่มีขอบเรืองแสงระยิบระยับราวกับแสงออโรรา",
-            "จุดเด่นคือสามารถมองเห็นท้องฟ้ายามค่ำคืนอันลึกลับที่ทอดยาวอยู่ในทางเดินแห่งกาลเวลาผ่านหน้าต่างบานนี้ได้",
-            "ประเภท : Costume พลังป้องกัน : 0",
-            "ตำแหน่ง : Garment น้ำหนัก : 0",
-            "เลเวลที่ต้องการ : 1",
-            "อาชีพที่ใส่ได้ : ทุกอาชีพ"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": true,
-        "patchType": "new"
-    },
-    "491153": {
-        "unidentifiedDisplayName": "Ring",
-        "unidentifiedResourceName": "링",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Sagittarius Ring",
-        "identifiedResourceName": "Sagittarius_Ring_J",
-        "identifiedDescriptionName": [
-            "แหวนที่สลักลวดลายคันธนูและลูกศรโอบล้อมอัญมณีลึกลับ รังสรรค์ขึ้นภายใต้มนตร์เสน่ห์แห่งกลุ่มดาว Sagittarius",
-            "เป็นสัญลักษณ์แห่งคำมั่นสัญญาอันเป็นนิรันดร์",
+            "เมื่อสวมใส่โดย Awakened Stalker Classes ขึ้นไป",
+            "ได้รับ Skill Flying Kick Lv.7",
+            "เมื่อใช้งานสกิล Flying Kick จะใช้งานสกิล Back Stab Lv.1 โดยอัตโนมัติ",
+            "(เมื่อเรียนสกิลในเลเวลที่สูงกว่า จะร่ายในเลเวลสูงสุด)",
             "",
-            "ASPD + 1",
-            "CRI + 10",
-            "",
-            "เพิ่ม Damage ทางกายภาพต่อศัตรูทุกขนาด 5%",
-            "HIT + 30, Critical Damage + 10%",
-            "เมื่อขั้นอัพเกรดตั้งแต่ 7 ขึ้นไป, MaxHP + 10%, ASPD + 5%",
-            "เมื่อขั้นอัพเกรดตั้งแต่ 9 ขึ้นไป, เพิ่ม Damage ทางกายภาพต่อมอนสเตอร์ประเภท Boss 10%",
-            "เมื่อขั้นอัพเกรดตั้งแต่ 11 ขึ้นไป, เพิ่ม Damage สกิล Blitz Beat, Focused Arrow Strike 20%",
-            "",
-            "เมื่อสวมใส่โดย Awakened Sniper Classes ขึ้นไป,",
-            "เพิ่ม Damage ทางกายภาพระยะไกล 15%,",
-            "เมื่อทำการโจมตีทางกายภาพมีโอกาศ 1% ต่อระดับของสกิล Wind Walker ที่จะร่าย Blitz Beat และ Focused Arrow Strike",
-            "เมื่อเรียนสกิลในเลเวลที่สูงกว่า จะร่ายในเลเวลสูงสุด)",
-            "ประเภท : Accessory  พลังป้องกัน : 0",
-            "น้ำหนัก : 10",
+            "ประเภท : Dagger พลังโจมตี : 210",
+            "น้ำหนัก : 110",
+            "เลเวลของอาวุธ : 4",
             "เลเวลที่ต้องการ : 100",
-            "อาชีพที่ใส่ได้ : Awakened Sniper Classes"
+            "อาชีพที่ใส่ได้ : Awakened Stalker"
         ],
-        "slotCount": 1,
+        "slotCount": 2,
+        "ClassNum": 1,
+        "costume": false,
+        "patchType": "new"
+    },
+    "510243": {
+        "unidentifiedDisplayName": "Knife",
+        "unidentifiedResourceName": "나이프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Awakened Madogum",
+        "identifiedResourceName": "Up_Magic_Sword",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "มีดสั้นที่ว่ากันว่าจอมเวทผู้ปรารถนาจะเป็นนักดาบเวทเคยใช้",
+            "พลังมนตราที่เผยออกมา ราวกับว่าอาวุธจะเริ่มแสดงพลังอันแท้จริงออกมา",
+            "",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK + 20",
+            "ทุก ๆ การอัพเกรด 3 ลดปริมาณการใช้ SP สกิล Raid, Soul Destroyer 15%",
+            "เมื่ออัพเกรดถึงขั้น 7 ทุก ๆ Base 1 Lv เพิ่ม Damage สกิล Raid 4%",
+            "เมื่ออัพเกรดถึงขั้น 9 ยกเลิกโทษขนาดของอาวุธ",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่มความเสียหายกับศัตรูทุกขนาด 15% ",
+            "",
+            "เมื่อสวมใส่โดย Awakened Stalker จะได้รับสกิล Flying Kick Lv.7",
+            "เมื่อสวมใส่โดย Awakened Assassin Cross จะได้รับสกิล Falcon Eyes Lv.7",
+            "ประเภท : Dagger พลังโจมตี : 210",
+            "น้ำหนัก : 100",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Thief Classes"
+        ],
+        "slotCount": 2,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "510244": {
+        "unidentifiedDisplayName": "Knife",
+        "unidentifiedResourceName": "나이프",
+        "unidentifiedDescriptionName": [
+            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
+        ],
+        "identifiedDisplayName": "[NFS] Awakened Fatalist",
+        "identifiedResourceName": "Up_Fatalist",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "ดาบของนักเดินทางโบราณเหมาะสำหรับการแทง",
+            "ด้วยประสบการณ์และความรู้ของนักเดินทางในอดีต มันจึงเริ่มเผยพลังอันแท้จริงออกมา",
+            "",
+            "ถ้าผู้สวมใส่มีค่า STR พื้นฐาน 110 หรือมากกว่า ยกเลิกโทษขนาดของอาวุธ",
+            "",
+            "ทุก ๆ การอัพเกรด 2 ขั้น ATK +25",
+            "ทุก ๆ การอัพเกรด 3 ขั้น ASPD +3% , ลด Delay Skill 2%",
+            "เมื่ออัพเกรดถึงขั้น 7 ทุกๆ Base 1 Lv เพิ่ม Damage สกิล Back Stab 4%",
+            "เมื่ออัพเกรดถึงขั้น 9 เพิ่มความเสียหายกับศัตรูทุกขนาด 15%",
+            "เมื่ออัพเกรดถึงขั้น 11 เพิ่ม Damage ทางกายภาพระยะใกล้ 15%,",
+            "",
+            "เมื่อสวมใส่โดย Awakened Stalker Classes ขึ้นไป",
+            "ได้รับ Skill Flying Kick Lv.7, เมื่อใช้งานสกิล Flying Kick จะใช้งานสกิล Back Stab Lv.1 โดยอัตโนมัติ (เมื่อเรียนรู้สกิลในเลเวลที่สูงกว่า จะร่ายในเลเวลสูงสุด)",
+            "ประเภท : Dagger พลังโจมตี : 210",
+            "น้ำหนัก : 110",
+            "เลเวลของอาวุธ : 4",
+            "เลเวลที่ต้องการ : 100",
+            "อาชีพที่ใส่ได้ : Awakened Stalker"
+        ],
+        "slotCount": 2,
+        "ClassNum": 0,
+        "costume": false,
+        "patchType": "new"
+    },
+    "1003225": {
+        "unidentifiedDisplayName": "Last Glory Coin",
+        "unidentifiedResourceName": "터보트랙코인",
+        "unidentifiedDescriptionName": [
+            "^ff0000ไอเท็มชื้นนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "[Guarantee Gacha]",
+            "เหรียญสีทองแวววาวระยิบระยับลองเอาไปหยอดที่พิกัดแผนที่กิจกรรมกันเถอะ",
+            "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570)"
+        ],
+        "identifiedDisplayName": "Last Glory Coin",
+        "identifiedResourceName": "터보트랙코인",
+        "identifiedDescriptionName": [
+            "^ff0000ไอเท็มชื้นนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
+            "",
+            "[Guarantee Gacha]",
+            "เหรียญสีทองแวววาวระยิบระยับลองเอาไปหยอดที่พิกัดแผนที่กิจกรรมกันเถอะ",
+            "(ไอเท็มดังกล่าวจะถูกลบออกหลังจากปิดปรับปรุงเซิร์ฟเวอร์วันที่ 13 มกราคม 2570)",
+            "น้ำหนัก : 1"
+        ],
+        "slotCount": 0,
         "ClassNum": 0,
         "costume": false,
         "patchType": "modified"
-    },
-    "1001927": {
-        "unidentifiedDisplayName": "Melody Notes Effect (Lower)",
-        "unidentifiedResourceName": "블루크리스탈조각",
-        "unidentifiedDescriptionName": [
-            "Enchant Slot ช่องที่ 4 ของอุปกรณ์ Costume Lower เพื่อติดตั้งเอฟเฟกต์",
-            "^ff0000Melody Notes"
-        ],
-        "identifiedDisplayName": "Melody Notes Effect (Lower)",
-        "identifiedResourceName": "블루크리스탈조각",
-        "identifiedDescriptionName": [
-            "Enchant Slot ช่องที่ 4 ของอุปกรณ์ Costume Lower เพื่อติดตั้งเอฟเฟกต์",
-            "^ff0000Melody Notes",
-            "น้ำหนัก : 10"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002665": {
-        "unidentifiedDisplayName": "Somchai's Steel Fragment",
-        "unidentifiedResourceName": "단단한철조각",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Somchai's Steel Fragment",
-        "identifiedResourceName": "단단한철조각",
-        "identifiedDescriptionName": [
-            "เศษเหล็กกล้าที่จำเป็นต่อการซ่อมแซมหอกของสมชาย",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 10"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002666": {
-        "unidentifiedDisplayName": "Nim's Shining Object",
-        "unidentifiedResourceName": "반짝반짝작은별",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Nim's Shining Object",
-        "identifiedResourceName": "반짝반짝작은별",
-        "identifiedDescriptionName": [
-            "เมล็ดเล็ก ๆ ที่ส่องประกายที่นิ่มต้องการ",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 0.1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002667": {
-        "unidentifiedDisplayName": "Mulila's Thread Fragment",
-        "unidentifiedResourceName": "칼장식용실",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Mulila's Thread Fragment",
-        "identifiedResourceName": "칼장식용실",
-        "identifiedDescriptionName": [
-            "เศษปมที่หลวงพ่อมุลิลาต้องใช้",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 0.1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002668": {
-        "unidentifiedDisplayName": "Ratcha's Toy Part",
-        "unidentifiedResourceName": "톱니바퀴",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Ratcha's Toy Part",
-        "identifiedResourceName": "톱니바퀴",
-        "identifiedDescriptionName": [
-            "ชิ้นส่วนหนึ่งของอุปกรณ์ที่จำเป็นสำหรับของเล่นของลูกสาวรัชชา",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002669": {
-        "unidentifiedDisplayName": "Ancient Shrine Moving Ticket",
-        "unidentifiedResourceName": "보스니아입장권",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Ancient Shrine Moving Ticket",
-        "identifiedResourceName": "보스니아입장권",
-        "identifiedDescriptionName": [
-            "ตั๋วที่สามารถช่วยพาไปยัง Ayothaya Ancient Shrine Inside ได้",
-            "เมื่อใช้งานแล้ว ตั๋วจะหายไป",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002670": {
-        "unidentifiedDisplayName": "Bio Laboratory 4F Moving Ticket",
-        "unidentifiedResourceName": "보스니아입장권",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Bio Laboratory 4F Moving Ticket",
-        "identifiedResourceName": "보스니아입장권",
-        "identifiedDescriptionName": [
-            "ตั๋วที่สามารถช่วยพาไปยัง Bio Laboratory 4F ได้",
-            "เมื่อใช้งานแล้ว ตั๋วจะหายไป",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002671": {
-        "unidentifiedDisplayName": "Magma Dungeon 3F Moving Ticket",
-        "unidentifiedResourceName": "보스니아입장권",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Magma Dungeon 3F Moving Ticket",
-        "identifiedResourceName": "보스니아입장권",
-        "identifiedDescriptionName": [
-            "ตั๋วที่สามารถช่วยพาไปยัง Magma Dungeon 3F ได้",
-            "เมื่อใช้งานแล้ว ตั๋วจะหายไป",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002672": {
-        "unidentifiedDisplayName": "Abyss Glast Heim 1st Moving Ticket",
-        "unidentifiedResourceName": "보스니아입장권",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Abyss Glast Heim 1st Moving Ticket",
-        "identifiedResourceName": "보스니아입장권",
-        "identifiedDescriptionName": [
-            "ตั๋วที่สามารถช่วยพาไปยัง Abyss Glast Heim 1st Floor ได้",
-            "เมื่อใช้งานแล้ว ตั๋วจะหายไป",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 1"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002792": {
-        "unidentifiedDisplayName": "Orrivane Fragment",
-        "unidentifiedResourceName": "Gluttony_Stone_1",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Fragment",
-        "identifiedResourceName": "Gluttony_Stone_1",
-        "identifiedDescriptionName": [
-            "เศษเสี้ยว Orrivane ที่แตกสลายเป็นเม็ดเล็กจำนวนนับไม่ถ้วน",
-            "ว่ากันว่าผู้ที่หยั่งถึงความหมายแห่งการเวียนว่าย ย่อมสามารถย้อนคืนมันกลับสู่สภาพก่อนที่จะแตกสลายเป็นเศษผงได้",
-            "^ff0000ไอเท็มนี้ไม่สามารถแลกเปลี่ยนกับผู้เล่นคนอื่นได้",
-            "น้ำหนัก : 0"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
-    },
-    "1002793": {
-        "unidentifiedDisplayName": "Orrivane Jewel",
-        "unidentifiedResourceName": "Gluttony_Stone_3",
-        "unidentifiedDescriptionName": [
-            "ไอเท็มปริศนา จำเป็นต้องใช้ [Magnifier] ในการตรวจสอบ"
-        ],
-        "identifiedDisplayName": "Orrivane Jewel",
-        "identifiedResourceName": "Gluttony_Stone_3",
-        "identifiedDescriptionName": [
-            "อัญมณีที่หลอมกลั่นขึ้นจาก Orrivane Piece",
-            "สามารถใช้ Costume Orrivane Crown และ Orrivance Essence 8 ea เพื่อเลือกรับ Orrivance Crown ได้",
-            "น้ำหนัก : 100"
-        ],
-        "slotCount": 0,
-        "ClassNum": 0,
-        "costume": false,
-        "patchType": "new"
     }
 }
