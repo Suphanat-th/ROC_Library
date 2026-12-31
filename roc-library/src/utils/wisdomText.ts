@@ -4,10 +4,11 @@
 /** Lines that are the dialog's own buttons or the NPC's name, not part of the sentence. */
 const CHROME_LINE = /^\s*(\[[^\]]*\]|next|close|ok|cancel|ถัดไป|ปิด)\s*$/i;
 
-/** What OCR reads unreliably on the game's font: tone marks, the silent mark, spaces and punctuation. Letters it
-    confuses most (ด/ต, บ/ป, ฎ/ฏ/ฐ) are folded together. */
-const DROP = /[\u0E47-\u0E4E\s.,!?'"“”‘’`:;()[\]{}\-_~…|/\\*+=<>]/g;
-const FOLD: Record<string, string> = { ต: "ด", ป: "บ", ฏ: "ฎ", ฐ: "ฎ", ฃ: "ข", ฅ: "ค", ซ: "ช", ฆ: "ม", ศ: "ส", ษ: "ส" };
+/** What the key keeps: Thai letters and vowels, Latin letters and digits. Tone marks, the silent mark, spaces,
+    punctuation and stray symbols OCR makes of the game's font (α, •) are dropped. Letters it confuses most
+    (ด/ต, บ/ป, ฎ/ฏ/ฐ) are folded together. */
+const KEEP = /[\u0E01-\u0E3A\u0E40-\u0E46a-z0-9]/;
+const FOLD: Record<string, string> = { ต: "ด", ป: "บ", ฏ: "ฎ", ฐ: "ฎ", ฃ: "ข", ฅ: "ค", ซ: "ช", ฆ: "ม", ศ: "ส", ษ: "ส", "0": "o", "1": "i", l: "i" };
 
 /** The sentence as shown: chrome lines dropped, lines joined with one space. */
 export function cleanText(raw: string) {
@@ -22,44 +23,42 @@ export function cleanText(raw: string) {
 
 /** One character as the key keeps it, or "" when the key drops it. */
 const keyChar = (c: string) => {
-  const low = c.toLowerCase().replace(DROP, "");
-  if (!low) return "";
-  return (FOLD[low] ?? low).replace(/0/g, "o").replace(/[1l|]/g, "i");
+  const low = c.toLowerCase();
+  return KEEP.test(low) ? (FOLD[low] ?? low) : "";
 };
 
 const baseKey = (text: string) => [...text].map(keyChar).join("");
 
-/** The words every Wisdom Book page starts with; only what follows them tells one page from another. */
+/** The words every Wisdom Book page starts with, and the question it ends with; only the prophecy between them
+    tells one page from another. */
 export const PROPHECY_LEAD = "คำพยากรณ์ของเจ้าคือ";
-const LEAD_KEY = baseKey(PROPHECY_LEAD);
-/** How many letters of the lead OCR may get wrong and still be taken for it. */
-const LEAD_SLACK = Math.floor(LEAD_KEY.length * 0.3);
+export const PROPHECY_ASK = "ต้องการที่อ่านมันหรือไม่";
 /** Marks a key made from the prophecy alone. */
 const PROPHECY_MARK = "#";
 
-/** The prophecy: what follows "คำพยากรณ์ของเจ้าคือ", found even when OCR misreads a few of its letters; null when
-    the sentence does not have it. */
-export function prophecyOf(raw: string): string | null {
-  const text = cleanText(raw);
-  // the key's letters, each with where it stands in the text
+/** The text's key letters, each with where it stands in the text. */
+function lettersOf(text: string) {
   const chars: string[] = [];
   const at: number[] = [];
   let i = 0;
   for (const c of text) {
-    const k = keyChar(c);
-    for (const kc of k) {
+    for (const kc of keyChar(c)) {
       chars.push(kc);
       at.push(i);
     }
     i += c.length;
   }
-  // the lead anywhere in the text, fewest edits (Sellers): row j = edits for the lead's first i letters ending at j
-  const m = LEAD_KEY.length;
+  return { chars, at };
+}
+
+/** Where a pattern ends in the letters with the fewest edits, anywhere in them (Sellers), if it is near enough: at
+    most 30% of its letters wrong. */
+function findNear(pattern: string, chars: string[]): number {
   let prev = new Array<number>(chars.length + 1).fill(0);
-  for (let r = 1; r <= m; r++) {
+  for (let r = 1; r <= pattern.length; r++) {
     const row = [r];
     for (let j = 1; j <= chars.length; j++) {
-      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (LEAD_KEY[r - 1] === chars[j - 1] ? 0 : 1));
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (pattern[r - 1] === chars[j - 1] ? 0 : 1));
     }
     prev = row;
   }
@@ -71,12 +70,29 @@ export function prophecyOf(raw: string): string | null {
       end = j;
     }
   });
-  if (end < 0 || best > LEAD_SLACK) return null;
-  // cut after the last letter of the lead, and after any marks that still belong to it
-  const from = end < chars.length ? at[end] : text.length;
-  return text
-    .slice(from)
+  return best <= Math.floor(pattern.length * 0.3) ? end : -1;
+}
+
+const LEAD_KEY = baseKey(PROPHECY_LEAD);
+/** the question, backwards: found from the end, so where it starts is known */
+const ASK_BACK = [...baseKey(PROPHECY_ASK)].reverse().join("");
+
+/** The prophecy: what follows "คำพยากรณ์ของเจ้าคือ" and comes before "ต้องการที่อ่านมันหรือไม่", both found even
+    when OCR misreads a few of their letters (words before the lead are left out); null when the sentence has no
+    lead. Stray marks OCR leaves at its end ("- α , 4 .") are cut too. */
+export function prophecyOf(raw: string): string | null {
+  const text = cleanText(raw);
+  const { chars, at } = lettersOf(text);
+  const leadEnd = findNear(LEAD_KEY, chars);
+  if (leadEnd < 0) return null;
+  let rest = text.slice(leadEnd < chars.length ? at[leadEnd] : text.length);
+  const tail = lettersOf(rest);
+  const askBack = findNear(ASK_BACK, [...tail.chars].reverse());
+  if (askBack > 0) rest = rest.slice(0, tail.at[tail.chars.length - askBack]);
+  return rest
     .replace(/^[\s\u0E47-\u0E4E:：\-–—"“”']+/, "")
+    .replace(/(\s+[^\u0E00-\u0E7F\s]{1,2})+\s*$/, "")
+    .replace(/[\s\-–—.,:;]+$/, "")
     .trim();
 }
 
@@ -108,9 +124,12 @@ export function similarity(a: string, b: string) {
   return 1 - prev[b.length] / Math.max(a.length, b.length);
 }
 
-/** At or above: the same sentence. Below UNSURE_BELOW: a new one. Between: the player decides. */
+/** At or above: the same sentence, when collecting and saving (one row per sentence). */
 export const SAME_AT = 0.92;
-export const UNSURE_BELOW = 0.8;
+/** Answering in the game: a wrong answer costs a Darkness Essence, so the tool answers by itself only when it is
+    sure (REPEAT_AT or more is "...", under UNSURE_BELOW is "อ่าน") and asks the player in the wide band between. */
+export const REPEAT_AT = 0.95;
+export const UNSURE_BELOW = 0.6;
 /** A key shorter than this is too little to judge or to save (a stray button, an empty crop). */
 export const MIN_KEY_LENGTH = 6;
 
@@ -126,13 +145,50 @@ export function closest(key: string, earlier: string[]): { index: number; score:
   return best;
 }
 
-/** Whether a key repeats the closest earlier one. Prophecies are short, so they go by letters rather than by
-    share: the same letters repeat, one letter off (in three or more) is the player's call, more is new. */
+/** A prophecy this many letters long or more is a sentence, judged by share. */
+const LONG_PROPHECY = 12;
+
+/** Whether a key repeats the closest earlier one. A short prophecy goes by letters rather than by share: the same
+    letters repeat, one or two letters off (in three or more) is the player's call, more is new. */
 export function verdictOf(key: string, other: string, score: number): Verdict {
   if (isProphecyKey(key) && isProphecyKey(other)) {
-    const edits = Math.round((1 - score) * Math.max(key.length, other.length));
     const letters = Math.max(key.length, other.length) - PROPHECY_MARK.length;
-    return edits === 0 ? "repeat" : edits === 1 && letters >= 3 ? "unsure" : "new";
+    // a sentence-long prophecy is judged by share, like any sentence
+    if (letters >= LONG_PROPHECY) return byShare(score);
+    const edits = Math.round((1 - score) * Math.max(key.length, other.length));
+    return edits === 0 ? "repeat" : edits <= 2 && letters >= 3 ? "unsure" : "new";
   }
-  return score >= SAME_AT ? "repeat" : score < UNSURE_BELOW ? "new" : "unsure";
+  return byShare(score);
+}
+
+const byShare = (score: number): Verdict => (score >= REPEAT_AT ? "repeat" : score < UNSURE_BELOW ? "new" : "unsure");
+
+/** Two readings split into letters as shown (a Thai letter with its marks is one), each marked where it differs
+    from the other: the parts the key keeps are lined up (longest common run), and those left over are the
+    differences. Spaces and punctuation are never marked. */
+export function differences(a: string, b: string): [Array<{ text: string; differs: boolean }>, Array<{ text: string; differs: boolean }>] {
+  const split = (t: string) => [...new Intl.Segmenter("th", { granularity: "grapheme" }).segment(t)].map((s) => s.segment);
+  const ca = split(a);
+  const cb = split(b);
+  const ka = ca.map(baseKey);
+  const kb = cb.map(baseKey);
+  // longest common subsequence over the letters the key keeps
+  const n = ca.length;
+  const m = cb.length;
+  const len = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      len[i][j] = ka[i] && ka[i] === kb[j] ? len[i + 1][j + 1] + 1 : Math.max(len[i + 1][j], len[i][j + 1]);
+    }
+  }
+  const da = ka.map((k) => k !== "");
+  const db = kb.map((k) => k !== "");
+  for (let i = 0, j = 0; i < n && j < m; ) {
+    if (ka[i] && ka[i] === kb[j]) {
+      da[i++] = false;
+      db[j++] = false;
+    } else if (len[i + 1][j] >= len[i][j + 1]) i++;
+    else j++;
+  }
+  return [ca.map((text, i) => ({ text, differs: da[i] })), cb.map((text, j) => ({ text, differs: db[j] }))];
 }

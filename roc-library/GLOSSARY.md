@@ -866,7 +866,7 @@ One of the two sets of five lights in the Glast Heim church that the Stone of Li
 _Avoid_: Light route, จุดแสง (alone)
 
 **Wisdom quiz**:
-The Awakening quest's question part, answered to the Wisdom Book NPC. Each try costs one Darkness Essence; a score too low means gathering another Essence and trying again. Each Quiz try shows Wisdom pages one at a time (how many is not known for sure, so the guide does not assume a number); for each the player answers "อ่าน" when it has not been shown earlier in that Quiz try and "..." when it has, within about 15 seconds or it is missed.
+The Awakening quest's question part, answered to the Wisdom Book NPC. Each try costs one Darkness Essence; a score too low means gathering another Essence and trying again. Each Quiz try shows Wisdom pages one at a time (how many is not known for sure, so the guide does not assume a number); for each the player answers "อ่าน" when it has not been shown earlier in that Quiz try and "..." when it has, within about 15 seconds or it is missed. A wrong answer wastes the Essence (about 50 baht), so the guide answers only when it is sure and otherwise asks the player to compare the two pages.
 _Avoid_: Quiz event, ตอบคำถาม (alone)
 
 **Quiz try**:
@@ -874,7 +874,7 @@ One go at the Wisdom quiz, paid with one Darkness Essence: a run of Wisdom pages
 _Avoid_: Round, รอบ (alone), attempt
 
 **Wisdom page**:
-One sentence the Wisdom Book shows in a Quiz try. Every page reads "คำพยากรณ์ของเจ้าคือ" followed by its prophecy, and only the prophecy tells one page from another. The game draws them from a pool of its own whose size is not published; the site gathers the Wisdom pages players paste to learn that pool. A pasted page is only kept in the player's browser until the player checks the readings (correcting or leaving out a wrong one) and saves them; a page already gathered (92% alike or more) is only counted again, never added twice.
+One sentence the Wisdom Book shows in a Quiz try. Every page reads "คำพยากรณ์ของเจ้าคือ", then its prophecy, then the question "ต้องการที่อ่านมันหรือไม่"; only the prophecy tells one page from another. The game draws them from a pool of its own whose size is not published; the site gathers the Wisdom pages players paste to learn that pool. A pasted page is only kept in the player's browser until the player checks the readings (correcting or leaving out a wrong one) and saves them; a page already gathered (92% alike or more) is only counted again, never added twice.
 _Avoid_: Question, คำถาม (alone)
 
 **Seal**:

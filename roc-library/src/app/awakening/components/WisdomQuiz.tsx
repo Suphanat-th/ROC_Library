@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Undo2 } from "lucide-react";
 import { AWAKENING_WISDOM_DRAFTS_KEY, QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
 import { prepareOcr, readPicture } from "@/utils/wisdomOcr";
-import { cleanText, closest, prophecyOf, textKey, usableKey, verdictOf } from "@/utils/wisdomText";
+import { cleanText, closest, differences, prophecyOf, textKey, usableKey, verdictOf } from "@/utils/wisdomText";
 import WisdomDrafts, { withDraft, type Draft, type SaveState } from "./WisdomDrafts";
 
 /** One Wisdom page of the current Quiz try, as it was judged. */
@@ -46,6 +46,26 @@ function Reading({ text, className = "" }: { text: string; className?: string })
       <strong className="font-black text-base-content">{prophecy || "?"}</strong>
     </span>
   );
+}
+
+/** The part of a page that is compared: its prophecy, or the whole sentence. */
+const compared = (text: string) => prophecyOf(text) ?? text;
+
+/** Two pages side by side, the letters where they differ underlined, so the player sees at once what to look at. */
+function compareMarks(a: string, b: string) {
+  const [ma, mb] = differences(compared(a), compared(b));
+  const marked = (parts: typeof ma) =>
+    parts.map((p, i) =>
+      p.differs ? (
+        <mark key={i} className="rounded-sm bg-error/20 text-base-content underline decoration-error decoration-2 underline-offset-[0.35em]">
+          {p.text}
+        </mark>
+      ) : (
+        <span key={i}>{p.text}</span>
+      ),
+    );
+  const count = ma.filter((p) => p.differs).length + mb.filter((p) => p.differs).length;
+  return { a: marked(ma), b: marked(mb), count };
 }
 
 /** The Wisdom quiz tool: paste a picture of the Wisdom Book's sentence, read it in the browser, and say whether it
@@ -445,21 +465,27 @@ function AnswerPanel({
 
   if (pending) {
     const near = entries[pending.match];
+    const diff = near ? compareMarks(pending.text, near.text) : null;
     return (
       <div className={`${frame} items-stretch border-info bg-base-200 text-left`} aria-live="assertive">
         <p className="text-center text-xl font-black text-base-content">ไม่แน่ใจ ช่วยดูหน่อย</p>
         <p className="text-center text-sm text-base-content/70">
           เหมือนข้อ {pending.match + 1} อยู่ {Math.round(pending.score * 100)}%
+          {diff && diff.count > 0 && (
+            <>
+              {" "}· ตัวที่ต่าง<mark className="mx-1 rounded-sm bg-error/20 px-1 text-base-content underline decoration-error decoration-2 underline-offset-[0.35em]">ขีดเส้นใต้</mark>ไว้
+            </>
+          )}
         </p>
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <p className="rounded-lg bg-base-100 p-2.5 text-sm text-base-content">
             <span className="block text-xs font-bold text-base-content/60">ข้อนี้</span>
-            <Reading text={pending.text} />
+            <span className="text-base leading-loose font-bold">{diff ? diff.a : compared(pending.text)}</span>
           </p>
           {near && (
             <p className="rounded-lg bg-base-100 p-2.5 text-sm text-base-content">
               <span className="block text-xs font-bold text-base-content/60">ข้อ {pending.match + 1}</span>
-              <Reading text={near.text} />
+              <span className="text-base leading-loose font-bold">{diff?.b}</span>
             </p>
           )}
         </div>
