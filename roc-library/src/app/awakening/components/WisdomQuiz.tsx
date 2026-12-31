@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Undo2 } from "lucide-react";
-import { QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
+import { AWAKENING_WISDOM_DRAFTS_KEY, QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
 import { prepareOcr, readPicture } from "@/utils/wisdomOcr";
 import { MIN_KEY_LENGTH, cleanText, closest, textKey, verdictOf } from "@/utils/wisdomText";
+import WisdomDrafts, { withDraft, type Draft, type SaveState } from "./WisdomDrafts";
 
 /** One Wisdom page of the current Quiz try, as it was judged. */
 interface Entry {
@@ -28,8 +29,6 @@ interface KnownPage {
 
 type OcrState = "idle" | "loading" | "ready" | "error";
 
-/** Below this confidence a reading is judged but not sent to the shared list. */
-const SAVE_CONFIDENCE = 55;
 const API = "/api/wisdom-pages";
 
 const post = (body: Record<string, unknown>) =>
@@ -38,8 +37,9 @@ const post = (body: Record<string, unknown>) =>
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} วิ`;
 
 /** The Wisdom quiz tool: paste a picture of the Wisdom Book's sentence, read it in the browser, and say whether it
-    repeats one earlier in this Quiz try ("...") or is new ("อ่าน"). The judging never waits for the server; each
-    sentence is also sent, in the background, to the shared list every player builds. */
+    repeats one earlier in this Quiz try ("...") or is new ("อ่าน"). The judging never waits for the server. Each new
+    sentence is also collected (once) for the shared list every player builds, and sent only when the player has
+    checked the readings and pressed save. */
 export default function WisdomQuiz({
   open,
   onPaste,
@@ -64,6 +64,31 @@ export default function WisdomQuiz({
   const [dragging, setDragging] = useState(false);
   /** when the last picture came in: a page long after it starts a new Quiz try */
   const lastAt = useRef(0);
+  /** the pages collected for the shared list, not saved yet (kept in this browser) */
+  const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [saveState, setSaveState] = useState<SaveState>({ kind: "idle" });
+  /** the stored list has been read: only then is it written back, or the first (empty) render would wipe it */
+  const [draftsLoaded, setDraftsLoaded] = useState(false);
+
+  // The collected pages outlive a reload: read once after hydration, written back on every change
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(AWAKENING_WISDOM_DRAFTS_KEY) ?? "[]");
+      if (Array.isArray(saved)) setDrafts(saved.filter((d) => d && typeof d.text === "string" && typeof d.key === "string"));
+    } catch {
+      /* a broken or blocked store: start empty */
+    }
+    setDraftsLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!draftsLoaded) return;
+    try {
+      if (drafts.length) localStorage.setItem(AWAKENING_WISDOM_DRAFTS_KEY, JSON.stringify(drafts));
+      else localStorage.removeItem(AWAKENING_WISDOM_DRAFTS_KEY);
+    } catch {
+      /* private mode: the list lasts until the page is closed */
+    }
+  }, [drafts, draftsLoaded]);
 
   const last = entries.at(-1);
 
@@ -114,16 +139,35 @@ export default function WisdomQuiz({
     };
   }, []);
 
-  /** Sends one sentence to the shared list; a failure only leaves it out of the list. */
-  const share = (text: string) => {
-    post({ action: "save", text })
+  const loadKnown = () =>
+    post({ action: "list" })
       .then(async (res) => {
         const body = await res.json().catch(() => ({}));
-        if (res.ok && body.added) {
-          setKnown((list) => (list ? [...list, { id: -Date.now(), text, seen: 1 }] : list));
-        }
+        if (!res.ok || !Array.isArray(body.pages)) throw new Error();
+        setKnown(body.pages as KnownPage[]);
+        setKnownError(false);
       })
-      .catch(() => {});
+      .catch(() => setKnownError(true));
+
+  /** Sends the ticked pages together; the server counts again any it gathered already and adds the rest. */
+  const saveDrafts = async () => {
+    const chosen = drafts.filter((d) => d.include && d.key.length >= MIN_KEY_LENGTH);
+    if (!chosen.length) return;
+    setSaveState({ kind: "saving" });
+    try {
+      const res = await post({ action: "saveMany", texts: chosen.map((d) => d.text) });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || !body.ok) {
+        setSaveState({ kind: "error", message: typeof body.message === "string" ? body.message : "บันทึกไม่สำเร็จ" });
+        return;
+      }
+      const sent = new Set(chosen.map((d) => d.id));
+      setDrafts((list) => list.filter((d) => !sent.has(d.id)));
+      setSaveState({ kind: "saved", added: Number(body.added) || 0, counted: Number(body.counted) || 0 });
+      void loadKnown();
+    } catch {
+      setSaveState({ kind: "error", message: "ส่งไม่ถึงเซิร์ฟเวอร์" });
+    }
   };
 
   const add = (entry: Pending, repeat: boolean) => {
@@ -161,7 +205,8 @@ export default function WisdomQuiz({
       const entry: Pending = { text, key, match: near.index, score: near.score, ms: result.ms };
       if (verdict === "unsure") setPending(entry);
       else setEntries([...earlier, { ...entry, repeat: verdict === "repeat" }]);
-      if (result.confidence >= SAVE_CONFIDENCE) share(text);
+      setDrafts((list) => withDraft(list, text, key, result.confidence));
+      setSaveState((st) => (st.kind === "saved" ? { kind: "idle" } : st));
     } catch {
       setOcr("error");
       setProblem("อ่านภาพไม่สำเร็จ ลองใหม่อีกครั้ง หรือรีเฟรชหน้า");
@@ -297,6 +342,14 @@ export default function WisdomQuiz({
         </ol>
       )}
 
+      <WisdomDrafts
+        drafts={drafts}
+        knownKeys={known ? known.map((p) => textKey(p.text)) : null}
+        state={saveState}
+        onChange={setDrafts}
+        onSave={() => void saveDrafts()}
+      />
+
       <details className="group rounded-xl border border-base-300 bg-base-100 px-3 py-2.5">
         <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-base-content">
           <BookOpen aria-hidden className="h-4 w-4 text-(--stone-ink)" />
@@ -319,7 +372,7 @@ export default function WisdomQuiz({
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-base-content/60">
         <p>
-          ภาพอ่านในเครื่องคุณ ส่งออกไปแค่ข้อความ · ไม่มีภาพใหม่เกิน {QUIZ_GAP_SECONDS} วิ จะนับเป็นรอบใหม่
+          ภาพอ่านในเครื่องคุณ ส่งออกไปแค่ข้อความ และเฉพาะตอนกดบันทึก · ไม่มีภาพใหม่เกิน {QUIZ_GAP_SECONDS} วิ จะนับเป็นรอบใหม่
         </p>
         <OcrStatus state={shownState} onRetry={startOcr} />
       </div>

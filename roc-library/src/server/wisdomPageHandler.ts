@@ -1,7 +1,11 @@
 import { checkWisdomText, listWisdomPages, saveWisdomPage, wisdomConfigured } from "@/utils/wisdomPageRecord";
 import { clientAddress, createLimiter, json } from "@/server/http";
 
-/** The Wisdom quiz tool's sentences: "list" reads the shown ones, "save" keeps one more. Open to everyone with no
+/** Most sentences one "saveMany" may carry: more than any Quiz try or two would gather. */
+const SAVE_MANY_MAX = 30;
+
+/** The Wisdom quiz tool's sentences: "list" reads the shown ones, "save" keeps one more, "saveMany" keeps the ones a
+    player checked and saved together (one at a time, so two alike in the same batch are kept once). Open to everyone with no
     Human check (the owner's choice: those gathering them know each other), so it is only limited per address. */
 const saves = createLimiter(60, 10 * 60 * 1000);
 const lists = createLimiter(30, 10 * 60 * 1000);
@@ -31,6 +35,27 @@ export async function handleWisdomPage(request: Request): Promise<Response> {
     const saved = await saveWisdomPage(input.text, input.key);
     if (!saved) return json({ message: "บันทึกไม่สำเร็จ" }, 502);
     return json({ ok: true, added: saved.added });
+  }
+
+  if (body.action === "saveMany") {
+    if (saves.hit(address)) return json({ message: "ส่งบ่อยเกินไป กรุณารอสักครู่" }, 429);
+    const texts = Array.isArray(body.texts) ? body.texts : [];
+    if (texts.length === 0 || texts.length > SAVE_MANY_MAX) return json({ message: "จำนวนประโยคไม่ถูกต้อง" }, 400);
+    let added = 0;
+    let counted = 0;
+    let skipped = 0;
+    for (const text of texts) {
+      const input = checkWisdomText({ text });
+      if (!input.ok) {
+        skipped++;
+        continue;
+      }
+      const saved = await saveWisdomPage(input.text, input.key);
+      if (!saved) return json({ message: "บันทึกไม่สำเร็จ", added, counted }, 502);
+      if (saved.added) added++;
+      else counted++;
+    }
+    return json({ ok: true, added, counted, skipped });
   }
 
   return json({ message: "ไม่รู้จักคำสั่งนี้" }, 400);

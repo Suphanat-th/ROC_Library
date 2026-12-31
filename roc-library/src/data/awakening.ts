@@ -8,6 +8,8 @@ export const AWAKENING_PROGRESS_KEY = "roc-awakening-progress";
 export const AWAKENING_LIGHT_SET_KEY = "roc-awakening-light-set";
 /** How many lights of the chosen set are collected, from the first. */
 export const AWAKENING_LIGHTS_KEY = "roc-awakening-lights";
+/** The Wisdom pages pasted but not saved yet (the player checks them first), kept across reloads. */
+export const AWAKENING_WISDOM_DRAFTS_KEY = "roc-awakening-wisdom-drafts";
 
 export interface AwakeningMap {
   code: string;
