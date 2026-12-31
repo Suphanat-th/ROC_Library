@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Undo2 } from "lucide-react";
-import { AWAKENING_OCR_ENGINE_KEY, AWAKENING_WISDOM_DRAFTS_KEY, QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
-import { OCR_ENGINES, OCR_ENGINE_INFO, prepareOcr, readPicture, type OcrEngine } from "@/utils/wisdomOcr";
+import { AWAKENING_WISDOM_DRAFTS_KEY, QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
+import { OCR_NAME, OCR_SIZE, prepareOcr, readPicture } from "@/utils/wisdomOcr";
 import { cleanText, closest, differences, prophecyOf, textKey, usableKey, verdictOf } from "@/utils/wisdomText";
 import WisdomDrafts, { withDraft, type Draft, type SaveState } from "./WisdomDrafts";
 
@@ -85,8 +85,6 @@ export default function WisdomQuiz({
   const verdictBox = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [ocr, setOcr] = useState<OcrState>("idle");
-  /** the reader the player chose, kept in this browser */
-  const [engine, setEngine] = useState<OcrEngine>("tesseract");
   const [entries, setEntries] = useState<Entry[]>([]);
   const [pending, setPending] = useState<Pending | null>(null);
   const [reading, setReading] = useState(false);
@@ -113,12 +111,6 @@ export default function WisdomQuiz({
       /* a broken or blocked store: start empty */
     }
     setDraftsLoaded(true);
-    try {
-      const saved = localStorage.getItem(AWAKENING_OCR_ENGINE_KEY);
-      if (saved === "paddle" || saved === "tesseract") setEngine(saved);
-    } catch {
-      /* blocked store: the default reader */
-    }
   }, []);
   useEffect(() => {
     if (!draftsLoaded) return;
@@ -135,35 +127,24 @@ export default function WisdomQuiz({
   const startOcr = () => {
     if (ocr === "loading" || ocr === "ready") return;
     setOcr("loading");
-    prepareOcr(engine).then(
+    prepareOcr().then(
       () => setOcr("ready"),
       () => setOcr("error"),
     );
   };
 
-  // Load the chosen reader once the part is opened, and again when the player picks another
+  // Load the reader once the part is opened
   useEffect(() => {
     if (!open) return;
     let alive = true;
-    setOcr("loading");
-    prepareOcr(engine).then(
+    prepareOcr().then(
       () => alive && setOcr("ready"),
       () => alive && setOcr("error"),
     );
     return () => {
       alive = false;
     };
-  }, [open, engine]);
-
-  const chooseEngine = (next: OcrEngine) => {
-    if (next === engine || reading) return;
-    setEngine(next);
-    try {
-      localStorage.setItem(AWAKENING_OCR_ENGINE_KEY, next);
-    } catch {
-      /* private mode: kept until the page is closed */
-    }
-  };
+  }, [open]);
   const shownState: OcrState = open && ocr === "idle" ? "loading" : ocr;
 
   // Every answer is brought into sight, wherever the page was scrolled
@@ -242,7 +223,7 @@ export default function WisdomQuiz({
     setReading(true);
     if (ocr !== "ready") startOcr();
     try {
-      const result = await readPicture(image, engine);
+      const result = await readPicture(image);
       setOcr("ready");
       const text = cleanText(result.text);
       const key = textKey(text);
@@ -351,37 +332,6 @@ export default function WisdomQuiz({
         )}
       </div>
 
-      {/* which reader turns the picture into text: the player may try the other on the same pictures */}
-      <fieldset className="flex flex-wrap items-center gap-2 text-xs text-base-content/70">
-        <legend className="sr-only">ตัวอ่านภาพ</legend>
-        <span aria-hidden>ตัวอ่านภาพ</span>
-        {OCR_ENGINES.map((e) => {
-          const info = OCR_ENGINE_INFO[e];
-          const on = e === engine;
-          return (
-            <label
-              key={e}
-              className={`flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 ${
-                on ? "border-(--stone) bg-(--stone-soft) text-base-content" : "border-base-300 bg-base-100"
-              } ${reading ? "cursor-not-allowed opacity-60" : ""}`}
-            >
-              <input
-                type="radio"
-                name="wisdom-ocr-engine"
-                className="radio radio-xs"
-                checked={on}
-                disabled={reading}
-                onChange={() => chooseEngine(e)}
-              />
-              <span className="font-bold">{info.name}</span>
-              <span className="text-base-content/60">
-                {info.note} · โหลดครั้งแรก {info.size}
-              </span>
-            </label>
-          );
-        })}
-      </fieldset>
-
       {/* this try at a glance, and what can be done to it (hidden until its first page: the panel says how to start) */}
       <div className={`flex flex-wrap items-center gap-2 ${number === 0 ? "hidden" : ""}`}>
         <p className="mr-auto text-sm text-base-content/80" aria-live="polite">
@@ -462,7 +412,7 @@ export default function WisdomQuiz({
         <p>
           ภาพอ่านในเครื่องคุณ ส่งออกไปแค่ข้อความ และเฉพาะตอนกดบันทึก · ไม่มีภาพใหม่เกิน {QUIZ_GAP_SECONDS} วิ จะนับเป็นรอบใหม่
         </p>
-        <OcrStatus state={shownState} engine={engine} onRetry={startOcr} />
+        <OcrStatus state={shownState} onRetry={startOcr} />
       </div>
     </div>
   );
@@ -658,9 +608,8 @@ function Keys({ keys }: { keys: string[] }) {
   );
 }
 
-function OcrStatus({ state, engine, onRetry }: { state: OcrState; engine: OcrEngine; onRetry: () => void }) {
-  const info = OCR_ENGINE_INFO[engine];
-  if (state === "ready") return <span className="text-success">● {info.name} พร้อม</span>;
+function OcrStatus({ state, onRetry }: { state: OcrState; onRetry: () => void }) {
+  if (state === "ready") return <span className="text-success">● ตัวอ่าน {OCR_NAME} พร้อม</span>;
   if (state === "error") {
     return (
       <button type="button" className="btn btn-link btn-xs px-0" onClick={onRetry}>
@@ -670,7 +619,7 @@ function OcrStatus({ state, engine, onRetry }: { state: OcrState; engine: OcrEng
   }
   return (
     <span className="flex items-center gap-1">
-      <Loader2 aria-hidden className="h-3 w-3 animate-spin" /> กำลังเตรียม {info.name} (ครั้งแรกราว {info.size})
+      <Loader2 aria-hidden className="h-3 w-3 animate-spin" /> กำลังเตรียมตัวอ่าน {OCR_NAME} (ครั้งแรกราว {OCR_SIZE})
     </span>
   );
 }

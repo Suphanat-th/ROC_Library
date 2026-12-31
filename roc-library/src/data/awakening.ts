@@ -10,8 +10,6 @@ export const AWAKENING_LIGHT_SET_KEY = "roc-awakening-light-set";
 export const AWAKENING_LIGHTS_KEY = "roc-awakening-lights";
 /** The Wisdom pages pasted but not saved yet (the player checks them first), kept across reloads. */
 export const AWAKENING_WISDOM_DRAFTS_KEY = "roc-awakening-wisdom-drafts";
-/** which reader the Wisdom quiz uses ("tesseract" or "paddle") */
-export const AWAKENING_OCR_ENGINE_KEY = "roc-awakening-ocr-engine";
 
 export interface AwakeningMap {
   code: string;
