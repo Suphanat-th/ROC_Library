@@ -6,9 +6,9 @@ const CHROME_LINE = /^\s*(\[[^\]]*\]|next|close|ok|cancel|ถัดไป|ปิ
 
 /** What the key keeps: Thai letters and vowels, Latin letters and digits. Tone marks, the silent mark, spaces,
     punctuation and stray symbols OCR makes of the game's font (α, •) are dropped. Letters it confuses most
-    (ด/ต, บ/ป, ฎ/ฏ/ฐ) are folded together. */
+    (ด/ต, บ/ป, ฎ/ฏ/ฐ, ำ/่า) are folded together. */
 const KEEP = /[\u0E01-\u0E3A\u0E40-\u0E46a-z0-9]/;
-const FOLD: Record<string, string> = { ต: "ด", ป: "บ", ฏ: "ฎ", ฐ: "ฎ", ฃ: "ข", ฅ: "ค", ซ: "ช", ฆ: "ม", ศ: "ส", ษ: "ส", "0": "o", "1": "i", l: "i" };
+const FOLD: Record<string, string> = { ต: "ด", ป: "บ", ฏ: "ฎ", ฐ: "ฎ", ฃ: "ข", ฅ: "ค", ซ: "ช", ฆ: "ม", ศ: "ส", ษ: "ส", ำ: "า", "0": "o", "1": "i", l: "i" };
 
 /** The sentence as shown: chrome lines dropped, lines joined with one space. */
 export function cleanText(raw: string) {
