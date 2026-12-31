@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Undo2 } from "lucide-react";
 import { AWAKENING_WISDOM_DRAFTS_KEY, QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
 import { prepareOcr, readPicture } from "@/utils/wisdomOcr";
-import { MIN_KEY_LENGTH, cleanText, closest, textKey, verdictOf } from "@/utils/wisdomText";
+import { cleanText, closest, prophecyOf, textKey, usableKey, verdictOf } from "@/utils/wisdomText";
 import WisdomDrafts, { withDraft, type Draft, type SaveState } from "./WisdomDrafts";
 
 /** One Wisdom page of the current Quiz try, as it was judged. */
@@ -35,6 +35,18 @@ const post = (body: Record<string, unknown>) =>
   fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} วิ`;
+
+/** What a page is told apart by: its prophecy, or the whole sentence when OCR lost the lead. */
+function Reading({ text, className = "" }: { text: string; className?: string }) {
+  const prophecy = prophecyOf(text);
+  if (prophecy === null) return <span className={className}>{text}</span>;
+  return (
+    <span className={className}>
+      <span className="text-base-content/60">คำพยากรณ์ของเจ้าคือ </span>
+      <strong className="font-black text-base-content">{prophecy || "?"}</strong>
+    </span>
+  );
+}
 
 /** The Wisdom quiz tool: paste a picture of the Wisdom Book's sentence, read it in the browser, and say whether it
     repeats one earlier in this Quiz try ("...") or is new ("อ่าน"). The judging never waits for the server. Each new
@@ -151,7 +163,7 @@ export default function WisdomQuiz({
 
   /** Sends the ticked pages together; the server counts again any it gathered already and adds the rest. */
   const saveDrafts = async () => {
-    const chosen = drafts.filter((d) => d.include && d.key.length >= MIN_KEY_LENGTH);
+    const chosen = drafts.filter((d) => d.include && usableKey(d.key));
     if (!chosen.length) return;
     setSaveState({ kind: "saving" });
     try {
@@ -195,13 +207,13 @@ export default function WisdomQuiz({
       setOcr("ready");
       const text = cleanText(result.text);
       const key = textKey(text);
-      if (key.length < MIN_KEY_LENGTH) {
+      if (!usableKey(key)) {
         setProblem("อ่านข้อความไม่ออก ลองครอปเฉพาะกล่องข้อความของ Wisdom Book ให้ชัดขึ้น");
         return;
       }
       const earlier = newTry ? [] : entries;
       const near = closest(key, earlier.map((e) => e.key));
-      const verdict = earlier.length ? verdictOf(near.score) : "new";
+      const verdict = near.index >= 0 ? verdictOf(key, earlier[near.index].key, near.score) : "new";
       const entry: Pending = { text, key, match: near.index, score: near.score, ms: result.ms };
       if (verdict === "unsure") setPending(entry);
       else setEntries([...earlier, { ...entry, repeat: verdict === "repeat" }]);
@@ -259,6 +271,7 @@ export default function WisdomQuiz({
   const number = entries.length + (reading || pending !== null ? 1 : 0);
 
   const busy = reading || pending !== null;
+  const repeats = entries.filter((e) => e.repeat).length;
   // a key that changes with every new answer, so the answer panel pops in each time
   const answerKey = `${entries.length}-${pending ? "p" : ""}-${reading ? "r" : ""}-${problem ? "x" : ""}`;
 
@@ -303,6 +316,11 @@ export default function WisdomQuiz({
       <div className={`flex flex-wrap items-center gap-2 ${number === 0 ? "hidden" : ""}`}>
         <p className="mr-auto text-sm text-base-content/80" aria-live="polite">
           รอบนี้ข้อที่ <span className="text-lg font-black tabular-nums text-base-content">{number}</span>
+          {repeats > 0 && (
+            <>
+              {" "}· ซ้ำ <span className="font-black tabular-nums text-base-content">{repeats}</span>
+            </>
+          )}
         </p>
         <button type="button" className="btn btn-ghost btn-sm min-h-10 gap-1" onClick={undo} disabled={reading || (!pending && !entries.length)}>
           <Undo2 aria-hidden className="h-4 w-4" /> ลบข้อล่าสุด
@@ -334,7 +352,7 @@ export default function WisdomQuiz({
               <span className="mt-0.5 w-5 shrink-0 text-right text-sm font-black tabular-nums text-base-content/50">{i + 1}</span>
               <AnswerChip repeat={e.repeat} />
               <span className="min-w-0 flex-1 break-words text-sm text-base-content">
-                {e.text}
+                <Reading text={e.text} />
                 {e.repeat && <span className="ml-2 text-xs text-base-content/60">ซ้ำกับข้อ {e.match + 1}</span>}
               </span>
             </li>
@@ -436,12 +454,12 @@ function AnswerPanel({
         <div className="mt-3 grid gap-2 sm:grid-cols-2">
           <p className="rounded-lg bg-base-100 p-2.5 text-sm text-base-content">
             <span className="block text-xs font-bold text-base-content/60">ข้อนี้</span>
-            {pending.text}
+            <Reading text={pending.text} />
           </p>
           {near && (
             <p className="rounded-lg bg-base-100 p-2.5 text-sm text-base-content">
               <span className="block text-xs font-bold text-base-content/60">ข้อ {pending.match + 1}</span>
-              {near.text}
+              <Reading text={near.text} />
             </p>
           )}
         </div>
@@ -495,6 +513,7 @@ function AnswerPanel({
     );
   }
 
+  const prophecy = prophecyOf(last.text);
   return (
     <div
       className={`${frame} ${last.repeat ? "border-warning bg-warning/15" : "border-(--stone) bg-(--stone-soft)"}`}
@@ -523,9 +542,15 @@ function AnswerPanel({
       <p className="mt-2 text-sm font-bold text-base-content">
         {last.repeat ? `ซ้ำกับข้อ ${last.match + 1}` : "ประโยคใหม่ในรอบนี้"}
       </p>
-      <p className="mt-2 line-clamp-2 max-w-2xl text-xs text-base-content/60">
-        อ่านได้ว่า “{last.text}” · {seconds(last.ms)}
-      </p>
+      {prophecy !== null ? (
+        <p className="mt-3 max-w-2xl text-sm text-base-content/70">
+          คำพยากรณ์ <strong className="text-lg font-black text-base-content">{prophecy || "?"}</strong> · {seconds(last.ms)}
+        </p>
+      ) : (
+        <p className="mt-2 line-clamp-2 max-w-2xl text-xs text-base-content/60">
+          อ่านได้ว่า “{last.text}” · {seconds(last.ms)}
+        </p>
+      )}
       <p className="mt-3 text-xs text-base-content/60">
         วางข้อถัดไปได้เลย <Keys keys={["Ctrl", "V"]} />
       </p>

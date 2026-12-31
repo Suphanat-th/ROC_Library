@@ -874,7 +874,7 @@ One go at the Wisdom quiz, paid with one Darkness Essence: a run of Wisdom pages
 _Avoid_: Round, รอบ (alone), attempt
 
 **Wisdom page**:
-One sentence the Wisdom Book shows in a Quiz try. The game draws them from a pool of its own whose size is not published; the site gathers the Wisdom pages players paste to learn that pool. A pasted page is only kept in the player's browser until the player checks the readings (correcting or leaving out a wrong one) and saves them; a page already gathered (92% alike or more) is only counted again, never added twice.
+One sentence the Wisdom Book shows in a Quiz try. Every page reads "คำพยากรณ์ของเจ้าคือ" followed by its prophecy, and only the prophecy tells one page from another. The game draws them from a pool of its own whose size is not published; the site gathers the Wisdom pages players paste to learn that pool. A pasted page is only kept in the player's browser until the player checks the readings (correcting or leaving out a wrong one) and saves them; a page already gathered (92% alike or more) is only counted again, never added twice.
 _Avoid_: Question, คำถาม (alone)
 
 **Seal**:

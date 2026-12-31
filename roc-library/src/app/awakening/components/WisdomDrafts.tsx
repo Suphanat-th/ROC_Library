@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Loader2, Pencil, Save, Trash2 } from "lucide-react";
-import { MIN_KEY_LENGTH, SAME_AT, cleanText, closest, textKey } from "@/utils/wisdomText";
+import { SAME_AT, usableKey, cleanText, closest, textKey } from "@/utils/wisdomText";
 
 /** A Wisdom page pasted but not saved yet: the player checks its reading, corrects it or leaves it out, then saves. */
 export interface Draft {
@@ -60,7 +60,7 @@ export default function WisdomDrafts({
     const text = cleanText(draftText);
     const key = textKey(text);
     // a correction that leaves too little to compare is left out rather than saved
-    update(d.id, { text, key, include: key.length >= MIN_KEY_LENGTH && d.include, confidence: 100 });
+    update(d.id, { text, key, include: usableKey(key) && d.include, confidence: 100 });
     setEditing(null);
   };
 
@@ -95,7 +95,7 @@ export default function WisdomDrafts({
                 type="checkbox"
                 className="checkbox checkbox-sm mt-0.5"
                 checked={d.include}
-                disabled={saving || d.key.length < MIN_KEY_LENGTH}
+                disabled={saving || !usableKey(d.key)}
                 aria-label={`บันทึกประโยค ${d.text}`}
                 onChange={(e) => update(d.id, { include: e.target.checked })}
               />

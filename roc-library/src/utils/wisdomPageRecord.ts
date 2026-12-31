@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { listBoardRows, setBoardRowDone } from "@/utils/devBoardRecord";
 import type { BoardStatus } from "@/utils/devBoard";
-import { MIN_KEY_LENGTH, SAME_AT, cleanText, closest, textKey } from "@/utils/wisdomText";
+import { SAME_AT, usableKey, cleanText, closest, textKey } from "@/utils/wisdomText";
 
 /** The Wisdom page table: every sentence players have pasted into the Wisdom quiz tool. Server-side only. */
 const TABLE = "wisdom_pages";
@@ -49,7 +49,7 @@ export function checkWisdomText(body: Record<string, unknown>): { ok: true; text
   const text = typeof body.text === "string" ? cleanText(body.text) : "";
   if (text.length > WISDOM_TEXT_MAX) return { ok: false, message: "ข้อความยาวเกินไป" };
   const key = textKey(text);
-  if (key.length < MIN_KEY_LENGTH) return { ok: false, message: "ข้อความสั้นเกินไป" };
+  if (!usableKey(key)) return { ok: false, message: "ข้อความสั้นเกินไป" };
   return { ok: true, text, key };
 }
 
