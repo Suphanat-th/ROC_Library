@@ -15,6 +15,7 @@ export interface BoardPage<T> {
 export const DEV_BOARDS = [
   { href: "/dev/mvp-reports", label: "รายงานข้อมูลบอส" },
   { href: "/dev/feedback", label: "ข้อความจากผู้เล่น" },
+  { href: "/dev/wisdom-pages", label: "คำถาม Wisdom quiz" },
 ] as const;
 
 /** Dev boards open only from this computer, even when the dev server is reachable from the network. */

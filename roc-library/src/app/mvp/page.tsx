@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
 import { ChevronDown, Clock, Flag, MapPin, RotateCcw, Route as RouteIcon, Search, Skull, StickyNote, Trash2, X } from "lucide-react";
 import { MonsterElementLists, Stat } from "@/components/MonsterStats";
 import MonstersDb from "@/services/mosters/mostersDb";
@@ -114,13 +115,27 @@ function loadTown(): string {
   }
 }
 
-function loadKind(): BossKind {
+function loadKind(linkedSearch: string): BossKind {
+  // a link that names a boss opens the kind that boss is
+  const linked = linkedBoss(linkedSearch);
+  if (linked) return linked.miniBoss ? "mini" : "mvp";
   try {
     return localStorage.getItem(KIND_KEY) === "mini" ? "mini" : "mvp";
   } catch {
     return "mvp";
   }
 }
+
+/** The boss a link's search (`/mvp?q=Eddga`, as the Awakening quest links) names by its whole name (so `?q=Angeling`
+    is not also Arc Angeling), or the first whose name holds the search when none is named exactly. */
+function linkedBoss(linkedSearch: string): Mvp | undefined {
+  const q = linkedSearch.toLowerCase();
+  if (!q) return undefined;
+  return mvps.find((mvp) => mvp.name.toLowerCase() === q) ?? mvps.find((mvp) => mvp.name.toLowerCase().includes(q));
+}
+
+const exactBoss = (q: string) => mvps.some((mvp) => mvp.name.toLowerCase() === q);
+const bossAnchor = (mvp: Mvp) => `boss-${mvp.id}`;
 
 function save(key: string, value: string) {
   try {
@@ -146,9 +161,14 @@ function MvpTracker() {
   const [times, setTimes] = useState(loadTimes);
   const [memos, setMemos] = useState(loadMemos);
   const [town, setTown] = useState(loadTown);
-  const [kind, setKind] = useState(loadKind);
+  // read from the router, not `window.location`: after a link inside the site the page is drawn before the address
+  // bar changes
+  const linkedSearch = useSearchParams().get("q")?.trim() ?? "";
+  const [kind, setKind] = useState(() => loadKind(linkedSearch));
   const [now, setNow] = useState(Date.now);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(linkedSearch);
+  /** the search still is the one a link brought: then a whole name shows that boss alone */
+  const [fromLink, setFromLink] = useState(linkedSearch !== "");
   const [links, setLinks] = useState<MapLinks>();
   const [route, setRoute] = useState<{ mvp: Mvp; spawn: MapSpawn }>();
   const [report, setReport] = useState<{ mvp: Mvp; spawn: MapSpawn }>();
@@ -215,7 +235,30 @@ function MvpTracker() {
 
   const query = search.trim().toLowerCase();
   const ofKind = (id: BossKind) => mvps.filter((mvp) => (mvp.miniBoss ? "mini" : "mvp") === id);
-  const shown = ofKind(kind).filter((mvp) => !query || mvp.name.toLowerCase().includes(query));
+  const exact = fromLink && exactBoss(query);
+  const shown = ofKind(kind).filter(
+    (mvp) => !query || (exact ? mvp.name.toLowerCase() === query : mvp.name.toLowerCase().includes(query)),
+  );
+
+  // A link to a boss goes past the bosses being timed straight to its card, and marks it for a moment
+  useEffect(() => {
+    const boss = linkedBoss(linkedSearch);
+    if (!boss) return;
+    const timer = window.setTimeout(() => {
+      const card = document.getElementById(bossAnchor(boss));
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      card.animate(
+        [
+          { boxShadow: "0 0 0 0 var(--color-primary)" },
+          { boxShadow: "0 0 0 4px var(--color-primary)", offset: 0.25 },
+          { boxShadow: "0 0 0 0 transparent" },
+        ],
+        { duration: 1800, easing: "ease-out" },
+      );
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [linkedSearch]);
 
 
   const counts = {
@@ -321,7 +364,10 @@ function MvpTracker() {
               placeholder="ค้นหาชื่อบอส"
               aria-label="ค้นหาชื่อบอส"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setFromLink(false);
+              }}
             />
           </label>
           {query && (
@@ -338,7 +384,11 @@ function MvpTracker() {
         ) : (
           <ul className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
             {shown.map((mvp) => (
-              <li key={mvp.id} className="min-w-0 overflow-hidden rounded-xl border border-base-300 bg-base-100">
+              <li
+                key={mvp.id}
+                id={bossAnchor(mvp)}
+                className="min-w-0 scroll-mt-20 overflow-hidden rounded-xl border border-base-300 bg-base-100"
+              >
                 <BossHeader mvp={mvp} />
                 <div className="divide-y divide-base-300">
                   {mvp.mapspawn.map((spawn) => (

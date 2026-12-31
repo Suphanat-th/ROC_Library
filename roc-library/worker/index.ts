@@ -4,6 +4,7 @@ import { handleFeedback } from "@/server/feedbackHandler";
 import { handleMember } from "@/server/memberHandler";
 import { handleMemberAdmin } from "@/server/memberAdminHandler";
 import { handlePatchKey } from "@/server/patchKeyHandler";
+import { handleWisdomPage } from "@/server/wisdomPageHandler";
 
 /**
  * The Cloudflare Worker. Static files (the exported site) are served by Cloudflare itself without
@@ -21,6 +22,7 @@ const routes: Record<string, (request: Request) => Promise<Response>> = {
   "/api/patch-key": handlePatchKey,
   "/api/member": handleMember,
   "/api/admin": handleMemberAdmin,
+  "/api/wisdom-pages": handleWisdomPage,
 };
 
 export default {

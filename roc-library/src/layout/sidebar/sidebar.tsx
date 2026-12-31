@@ -59,6 +59,7 @@ const menu: Section[] = [
       { id: "patch-convert", name: "Patch Convert", icon: "patch-convert", href: "/patch-convert", membersOnly: true, desc: "แปลงข้อมูลแพตช์" },
       { id: "costume", name: "Simulator Costume ROC", icon: "costume", href: "/costume", membersOnly: true, desc: "ลองแต่งตัวละคร อาชีพ ผม สี และ Costume" },
       { id: "monsters", name: "Monsters", icon: "monsters", href: "/monsters", membersOnly: true, desc: "มอนสเตอร์ทั้งหมดของเกม พร้อมภาพ Sprite" },
+      { id: "awakening", name: "Awakening Quest", icon: "awakening", href: "/awakening", membersOnly: true, desc: "เควสปลดผนึก Awakened พร้อมตัวช่วยตอบ Wisdom quiz" },
     ],
   },
   {

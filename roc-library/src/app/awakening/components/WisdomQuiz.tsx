@@ -1,0 +1,521 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Undo2 } from "lucide-react";
+import { QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
+import { prepareOcr, readPicture } from "@/utils/wisdomOcr";
+import { MIN_KEY_LENGTH, cleanText, closest, textKey, verdictOf } from "@/utils/wisdomText";
+
+/** One Wisdom page of the current Quiz try, as it was judged. */
+interface Entry {
+  text: string;
+  key: string;
+  repeat: boolean;
+  /** the earlier page (index in the try) it repeats, or the closest one */
+  match: number;
+  score: number;
+  ms: number;
+}
+
+/** A reading too close to call: the player says which it is. */
+type Pending = Omit<Entry, "repeat">;
+
+interface KnownPage {
+  id: number;
+  text: string;
+  seen: number;
+}
+
+type OcrState = "idle" | "loading" | "ready" | "error";
+
+/** Below this confidence a reading is judged but not sent to the shared list. */
+const SAVE_CONFIDENCE = 55;
+const API = "/api/wisdom-pages";
+
+const post = (body: Record<string, unknown>) =>
+  fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} วิ`;
+
+/** The Wisdom quiz tool: paste a picture of the Wisdom Book's sentence, read it in the browser, and say whether it
+    repeats one earlier in this Quiz try ("...") or is new ("อ่าน"). The judging never waits for the server; each
+    sentence is also sent, in the background, to the shared list every player builds. */
+export default function WisdomQuiz({
+  open,
+  onPaste,
+}: {
+  /** whether its part is open: the reader starts loading then, so the first paste does not wait for it */
+  open: boolean;
+  /** a picture came in while the tool may be folded: the page opens its part */
+  onPaste: () => void;
+}) {
+  const root = useRef<HTMLDivElement>(null);
+  const verdictBox = useRef<HTMLDivElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [ocr, setOcr] = useState<OcrState>("idle");
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [pending, setPending] = useState<Pending | null>(null);
+  const [reading, setReading] = useState(false);
+  const [problem, setProblem] = useState("");
+  const [known, setKnown] = useState<KnownPage[] | null>(null);
+  const [knownError, setKnownError] = useState(false);
+  /** said when a long gap made the page that just came the first of a new Quiz try */
+  const [notice, setNotice] = useState("");
+  const [dragging, setDragging] = useState(false);
+  /** when the last picture came in: a page long after it starts a new Quiz try */
+  const lastAt = useRef(0);
+
+  const last = entries.at(-1);
+
+  const startOcr = () => {
+    if (ocr === "loading" || ocr === "ready") return;
+    setOcr("loading");
+    prepareOcr().then(
+      () => setOcr("ready"),
+      () => setOcr("error"),
+    );
+  };
+
+  // Load the reader once the part is opened
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    prepareOcr().then(
+      () => alive && setOcr("ready"),
+      () => alive && setOcr("error"),
+    );
+    return () => {
+      alive = false;
+    };
+  }, [open]);
+  const shownState: OcrState = open && ocr === "idle" ? "loading" : ocr;
+
+  // Every answer is brought into sight, wherever the page was scrolled
+  const answerCount = entries.length + (pending ? 1 : 0);
+  useEffect(() => {
+    const box = verdictBox.current;
+    if (!box || answerCount === 0) return;
+    const r = box.getBoundingClientRect();
+    if (r.top < 72 || r.bottom > window.innerHeight) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [answerCount, problem]);
+
+  // The shared list, read once
+  useEffect(() => {
+    let alive = true;
+    post({ action: "list" })
+      .then(async (res) => {
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || !Array.isArray(body.pages)) throw new Error();
+        if (alive) setKnown(body.pages as KnownPage[]);
+      })
+      .catch(() => alive && setKnownError(true));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  /** Sends one sentence to the shared list; a failure only leaves it out of the list. */
+  const share = (text: string) => {
+    post({ action: "save", text })
+      .then(async (res) => {
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.added) {
+          setKnown((list) => (list ? [...list, { id: -Date.now(), text, seen: 1 }] : list));
+        }
+      })
+      .catch(() => {});
+  };
+
+  const add = (entry: Pending, repeat: boolean) => {
+    setPending(null);
+    setEntries((list) => [...list, { ...entry, repeat }]);
+  };
+
+  const judge = async (image: Blob) => {
+    if (reading) return;
+    onPaste();
+    setProblem("");
+    // the game's count of pages is not known: a long gap since the last picture means a new Quiz try
+    const now = Date.now();
+    const newTry = (entries.length > 0 || pending !== null) && now - lastAt.current > QUIZ_GAP_SECONDS * 1000;
+    lastAt.current = now;
+    if (newTry) {
+      setEntries([]);
+      setPending(null);
+      setNotice(`เริ่มรอบใหม่ให้แล้ว (ไม่มีภาพใหม่เกิน ${QUIZ_GAP_SECONDS} วินาที)`);
+    } else setNotice("");
+    setReading(true);
+    if (ocr !== "ready") startOcr();
+    try {
+      const result = await readPicture(image);
+      setOcr("ready");
+      const text = cleanText(result.text);
+      const key = textKey(text);
+      if (key.length < MIN_KEY_LENGTH) {
+        setProblem("อ่านข้อความไม่ออก ลองครอปเฉพาะกล่องข้อความของ Wisdom Book ให้ชัดขึ้น");
+        return;
+      }
+      const earlier = newTry ? [] : entries;
+      const near = closest(key, earlier.map((e) => e.key));
+      const verdict = earlier.length ? verdictOf(near.score) : "new";
+      const entry: Pending = { text, key, match: near.index, score: near.score, ms: result.ms };
+      if (verdict === "unsure") setPending(entry);
+      else setEntries([...earlier, { ...entry, repeat: verdict === "repeat" }]);
+      if (result.confidence >= SAVE_CONFIDENCE) share(text);
+    } catch {
+      setOcr("error");
+      setProblem("อ่านภาพไม่สำเร็จ ลองใหม่อีกครั้ง หรือรีเฟรชหน้า");
+    } finally {
+      setReading(false);
+    }
+  };
+
+  // Ctrl+V anywhere on the page, but not into a text field
+  const judgeRef = useRef(judge);
+  useEffect(() => {
+    judgeRef.current = judge;
+  });
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const target = e.target;
+      if (target instanceof Element && target.closest("input, textarea, [contenteditable='true']")) return;
+      const file = [...(e.clipboardData?.items ?? [])].find((i) => i.type.startsWith("image/"))?.getAsFile();
+      if (!file) return;
+      e.preventDefault();
+      void judgeRef.current(file);
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  }, []);
+
+  // While a reading is too close to call: 1 = new, 2 = repeat
+  useEffect(() => {
+    if (!pending) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "1") add(pending, false);
+      else if (e.key === "2") add(pending, true);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [pending]);
+
+  const restart = () => {
+    setEntries([]);
+    setPending(null);
+    setProblem("");
+    setNotice("");
+  };
+  const undo = () => {
+    if (pending) setPending(null);
+    else setEntries((list) => list.slice(0, -1));
+  };
+
+  // the page being read counts as the next one
+  const number = entries.length + (reading || pending !== null ? 1 : 0);
+
+  const busy = reading || pending !== null;
+  // a key that changes with every new answer, so the answer panel pops in each time
+  const answerKey = `${entries.length}-${pending ? "p" : ""}-${reading ? "r" : ""}-${problem ? "x" : ""}`;
+
+  return (
+    <div ref={root} className="space-y-4">
+      {/* the answer panel: what to press in the game, as large as the page allows; also where a picture can be dropped */}
+      <div
+        ref={verdictBox}
+        className="scroll-my-24"
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          const file = [...e.dataTransfer.files].find((f) => f.type.startsWith("image/"));
+          if (file) void judge(file);
+        }}
+      >
+        <div key={answerKey} className="aw-answer-in">
+          <AnswerPanel
+            reading={reading}
+            pending={pending}
+            last={last}
+            entries={entries}
+            problem={problem}
+            dragging={dragging}
+            onDecide={add}
+            onChoose={() => fileInput.current?.click()}
+          />
+        </div>
+        {notice && (
+          <p className="mt-2 flex items-center gap-2 text-sm text-base-content/80" role="status">
+            <RotateCcw aria-hidden className="h-4 w-4 shrink-0 text-(--stone-ink)" /> {notice}
+          </p>
+        )}
+      </div>
+
+      {/* this try at a glance, and what can be done to it (hidden until its first page: the panel says how to start) */}
+      <div className={`flex flex-wrap items-center gap-2 ${number === 0 ? "hidden" : ""}`}>
+        <p className="mr-auto text-sm text-base-content/80" aria-live="polite">
+          รอบนี้ข้อที่ <span className="text-lg font-black tabular-nums text-base-content">{number}</span>
+        </p>
+        <button type="button" className="btn btn-ghost btn-sm min-h-10 gap-1" onClick={undo} disabled={reading || (!pending && !entries.length)}>
+          <Undo2 aria-hidden className="h-4 w-4" /> ลบข้อล่าสุด
+        </button>
+        <button type="button" className="btn btn-ghost btn-sm min-h-10 gap-1" onClick={restart} disabled={reading || (!pending && !entries.length)}>
+          <RotateCcw aria-hidden className="h-4 w-4" /> เริ่มรอบใหม่
+        </button>
+        <button type="button" className="btn btn-sm min-h-10 gap-1" onClick={() => fileInput.current?.click()} disabled={busy}>
+          <ImagePlus aria-hidden className="h-4 w-4" /> เลือกภาพ
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (file) void judge(file);
+          }}
+        />
+      </div>
+
+      {/* the pages of this try, so a wrong reading can be spotted and taken back */}
+      {entries.length > 0 && (
+        <ol className="divide-y divide-base-300 overflow-hidden rounded-xl border border-base-300" aria-label="ข้อในรอบนี้">
+          {entries.map((e, i) => (
+            <li key={i} className="flex items-start gap-3 bg-base-100 px-3 py-2.5">
+              <span className="mt-0.5 w-5 shrink-0 text-right text-sm font-black tabular-nums text-base-content/50">{i + 1}</span>
+              <AnswerChip repeat={e.repeat} />
+              <span className="min-w-0 flex-1 break-words text-sm text-base-content">
+                {e.text}
+                {e.repeat && <span className="ml-2 text-xs text-base-content/60">ซ้ำกับข้อ {e.match + 1}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      <details className="group rounded-xl border border-base-300 bg-base-100 px-3 py-2.5">
+        <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-base-content">
+          <BookOpen aria-hidden className="h-4 w-4 text-(--stone-ink)" />
+          {known ? `คลังประโยคที่เคยเจอ · ${known.length} ประโยค` : knownError ? "โหลดคลังประโยคไม่ได้" : "กำลังโหลดคลังประโยค..."}
+          <ChevronDown aria-hidden className="ml-auto h-4 w-4 text-base-content/60 transition-transform group-open:rotate-180" />
+        </summary>
+        <p className="mt-2 text-xs text-base-content/70">
+          ผู้เล่นช่วยกันเก็บไว้ดูว่าเกมมีคำถามกี่แบบ ไม่ได้ใช้ตัดสินคำตอบ (ตัดสินจากข้อก่อนหน้าในรอบเดียวกันเท่านั้น)
+        </p>
+        {known && known.length > 0 && (
+          <ol className="mt-2 list-decimal space-y-1 pl-6 text-sm text-base-content">
+            {known.map((p) => (
+              <li key={p.id}>
+                {p.text} <span className="text-xs text-base-content/60">· เจอ {p.seen} ครั้ง</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </details>
+
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-base-content/60">
+        <p>
+          ภาพอ่านในเครื่องคุณ ส่งออกไปแค่ข้อความ · ไม่มีภาพใหม่เกิน {QUIZ_GAP_SECONDS} วิ จะนับเป็นรอบใหม่
+        </p>
+        <OcrStatus state={shownState} onRetry={startOcr} />
+      </div>
+    </div>
+  );
+}
+
+/** "อ่าน" or "...", the two answers the Wisdom Book takes, each in one colour everywhere on the tool. */
+function AnswerChip({ repeat }: { repeat: boolean }) {
+  return (
+    <span
+      className={`inline-flex h-6 min-w-12 shrink-0 items-center justify-center rounded-md px-2 text-sm font-black ${
+        repeat ? "bg-warning text-warning-content" : "bg-(--stone) text-(--stone-on)"
+      }`}
+    >
+      {repeat ? "..." : "อ่าน"}
+    </span>
+  );
+}
+
+/** The panel that says what to press: how to start, the reading, the answer, or the question when it is too close. */
+function AnswerPanel({
+  reading,
+  pending,
+  last,
+  entries,
+  problem,
+  dragging,
+  onDecide,
+  onChoose,
+}: {
+  reading: boolean;
+  pending: Pending | null;
+  last: Entry | undefined;
+  entries: Entry[];
+  problem: string;
+  dragging: boolean;
+  onDecide: (entry: Pending, repeat: boolean) => void;
+  onChoose: () => void;
+}) {
+  const frame = "relative flex min-h-48 flex-col items-center justify-center overflow-hidden rounded-2xl border-2 p-5 text-center";
+
+  if (reading) {
+    return (
+      <div className={`${frame} border-(--stone) bg-(--stone-soft)`}>
+        <span aria-hidden className="aw-scan absolute inset-x-0 top-0 h-1/3 bg-linear-to-b from-transparent via-(--stone)/25 to-transparent" />
+        <Loader2 aria-hidden className="h-8 w-8 animate-spin text-(--stone-ink)" />
+        <p className="mt-2 font-bold text-base-content">กำลังอ่านประโยค...</p>
+      </div>
+    );
+  }
+
+  if (pending) {
+    const near = entries[pending.match];
+    return (
+      <div className={`${frame} items-stretch border-info bg-base-200 text-left`} aria-live="assertive">
+        <p className="text-center text-xl font-black text-base-content">ไม่แน่ใจ ช่วยดูหน่อย</p>
+        <p className="text-center text-sm text-base-content/70">
+          เหมือนข้อ {pending.match + 1} อยู่ {Math.round(pending.score * 100)}%
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <p className="rounded-lg bg-base-100 p-2.5 text-sm text-base-content">
+            <span className="block text-xs font-bold text-base-content/60">ข้อนี้</span>
+            {pending.text}
+          </p>
+          {near && (
+            <p className="rounded-lg bg-base-100 p-2.5 text-sm text-base-content">
+              <span className="block text-xs font-bold text-base-content/60">ข้อ {pending.match + 1}</span>
+              {near.text}
+            </p>
+          )}
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            className="btn min-h-16 flex-col gap-0 border-0 bg-(--stone) text-(--stone-on) hover:bg-(--stone) hover:brightness-105"
+            onClick={() => onDecide(pending, false)}
+          >
+            <span className="text-2xl font-black">อ่าน</span>
+            <span className="text-xs font-normal">ไม่เหมือน · กด 1</span>
+          </button>
+          <button type="button" className="btn btn-warning min-h-16 flex-col gap-0" onClick={() => onDecide(pending, true)}>
+            <span className="text-2xl font-black">...</span>
+            <span className="text-xs font-normal">ซ้ำ · กด 2</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (problem) {
+    return (
+      <div className={`${frame} border-error/60 bg-error/10`} role="alert">
+        <p className="font-bold text-base-content">{problem}</p>
+        <p className="mt-1 text-sm text-base-content/70">วางภาพใหม่ได้เลย</p>
+      </div>
+    );
+  }
+
+  if (!last) {
+    return (
+      <div
+        className={`${frame} border-dashed ${dragging ? "border-(--stone) bg-(--stone-soft)" : "border-base-300 bg-base-200"}`}
+      >
+        <ClipboardPaste aria-hidden className="h-8 w-8 text-(--stone-ink)" />
+        <p className="mt-2 text-lg font-black text-base-content">วางภาพคำถามข้อแรก</p>
+        <ol className="mt-4 grid w-full max-w-2xl gap-2 text-left text-sm text-base-content sm:grid-cols-3">
+          <Step n={1}>
+            ครอปกล่องข้อความใน Wisdom Book <Keys keys={["Win", "Shift", "S"]} />
+          </Step>
+          <Step n={2}>
+            วางที่ไหนก็ได้ในหน้านี้ <Keys keys={["Ctrl", "V"]} />
+          </Step>
+          <Step n={3}>กดในเกมตามคำที่ขึ้นตรงนี้ มีเวลาราว {QUIZ_SECONDS} วิ</Step>
+        </ol>
+        <button type="button" className="btn btn-ghost btn-sm mt-3 gap-1" onClick={onChoose}>
+          <ImagePlus aria-hidden className="h-4 w-4" /> หรือเลือกภาพจากเครื่อง
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`${frame} ${last.repeat ? "border-warning bg-warning/15" : "border-(--stone) bg-(--stone-soft)"}`}
+      aria-live="assertive"
+    >
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/60">ข้อ {entries.length} ตอบ</p>
+      <p
+        className="mt-4 text-7xl font-black leading-none sm:text-8xl"
+        style={{
+          color: last.repeat
+            ? "color-mix(in oklab, var(--color-warning) 55%, var(--color-base-content))"
+            : "var(--stone-ink)",
+        }}
+      >
+        {last.repeat ? (
+          // three dots as large as the word "อ่าน", centred: the font sets "..." on its baseline, small and low
+          <span className="flex h-[1em] items-center justify-center gap-[0.18em]" role="img" aria-label="...">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-[0.24em] w-[0.24em] rounded-full bg-current" />
+            ))}
+          </span>
+        ) : (
+          "อ่าน"
+        )}
+      </p>
+      <p className="mt-2 text-sm font-bold text-base-content">
+        {last.repeat ? `ซ้ำกับข้อ ${last.match + 1}` : "ประโยคใหม่ในรอบนี้"}
+      </p>
+      <p className="mt-2 line-clamp-2 max-w-2xl text-xs text-base-content/60">
+        อ่านได้ว่า “{last.text}” · {seconds(last.ms)}
+      </p>
+      <p className="mt-3 text-xs text-base-content/60">
+        วางข้อถัดไปได้เลย <Keys keys={["Ctrl", "V"]} />
+      </p>
+    </div>
+  );
+}
+
+function Step({ n, children }: { n: number; children: ReactNode }) {
+  return (
+    <li className="flex items-start gap-2 rounded-xl bg-base-100 p-2.5">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-(--stone) text-xs font-black text-(--stone-on)">
+        {n}
+      </span>
+      <span className="leading-relaxed">{children}</span>
+    </li>
+  );
+}
+
+function Keys({ keys }: { keys: string[] }) {
+  return (
+    <span className="inline-flex items-center gap-0.5 whitespace-nowrap align-middle">
+      {keys.map((k, i) => (
+        <span key={k} className="inline-flex items-center gap-0.5">
+          {i > 0 && <span className="text-base-content/50">+</span>}
+          <kbd className="kbd kbd-xs">{k}</kbd>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function OcrStatus({ state, onRetry }: { state: OcrState; onRetry: () => void }) {
+  if (state === "ready") return <span className="text-success">● ตัวอ่านพร้อม</span>;
+  if (state === "error") {
+    return (
+      <button type="button" className="btn btn-link btn-xs px-0" onClick={onRetry}>
+        โหลดตัวอ่านไม่สำเร็จ ลองอีกครั้ง
+      </button>
+    );
+  }
+  return (
+    <span className="flex items-center gap-1">
+      <Loader2 aria-hidden className="h-3 w-3 animate-spin" /> กำลังเตรียมตัวอ่านภาษาไทย (ครั้งแรกไม่กี่ MB)
+    </span>
+  );
+}
