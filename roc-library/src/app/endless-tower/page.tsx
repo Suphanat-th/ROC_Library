@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { ChevronDown, Flag, RotateCcw, SkipForward } from "lucide-react";
 import { useRevealOnScroll } from "@/utils/useEffects";
 import Image from "next/image";
 import MonstersDb from "@/services/mosters/mostersDb";
 import type { ElementMonster, Monster } from "@/types/monster";
+import { floorData1to100, type BossFloor } from "@/data/endlessTower";
 
 const monsterDbMap: Record<number, Monster> = MonstersDb().reduce(
   (acc, monster) => {
@@ -14,112 +16,8 @@ const monsterDbMap: Record<number, Monster> = MonstersDb().reduce(
   {} as Record<number, Monster>,
 );
 
-interface BossFloor {
-  floor: number;
-  bosses: {
-    name: string;
-    monsterIds: number[];
-  }[];
-}
-
-const floorData1to100: BossFloor[] = [
-  { floor: 5, bosses: [{ name: "Mistress", monsterIds: [1059] }] },
-  { floor: 10, bosses: [{ name: "Doppelganger", monsterIds: [1046] }] },
-  {
-    floor: 15,
-    bosses: [
-      { name: "Eddga", monsterIds: [1115] },
-      { name: "Orc Lord", monsterIds: [1190] },
-    ],
-  },
-  { floor: 20, bosses: [{ name: "Orc Hero", monsterIds: [1087] }] },
-  { floor: 25, bosses: [{ name: "Lord of the Dead", monsterIds: [1373] }] },
-  { floor: 30, bosses: [{ name: "Dracula", monsterIds: [1389] }] },
-  { floor: 35, bosses: [{ name: "Turtle General", monsterIds: [1312] }] },
-  { floor: 40, bosses: [{ name: "Lady Tanee", monsterIds: [1688] }] },
-  { floor: 45, bosses: [{ name: "Drake", monsterIds: [1112] }] },
-  {
-    floor: 50,
-    bosses: [
-      { name: "White Lady", monsterIds: [1630] },
-      { name: "Evil Snake Lord", monsterIds: [1418] },
-    ],
-  },
-  {
-    floor: 55,
-    bosses: [
-      { name: "Stormy Knight", monsterIds: [1251] },
-      { name: "Garm", monsterIds: [1252] },
-    ],
-  },
-  {
-    floor: 60,
-    bosses: [{ name: "Tao Gunka", monsterIds: [1583] }],
-  },
-  { floor: 65, bosses: [{ name: "Valkyrie Randgris", monsterIds: [1751] }] },
-  {
-    floor: 70,
-    bosses: [
-      { name: "Dark Lord", monsterIds: [1272] },
-      { name: "Baphomet", monsterIds: [1039] },
-    ],
-  },
-  { floor: 75, bosses: [{ name: "Nightmare Amon Ra", monsterIds: [2362] }] },
-  { floor: 80, bosses: [{ name: "Gloom Under Night", monsterIds: [1768] }] },
-  { floor: 85, bosses: [{ name: "Thanatos Phantom", monsterIds: [1708] }] },
-  { floor: 90, bosses: [{ name: "Golden Thief Bug", monsterIds: [1086] }] },
-  { floor: 95, bosses: [{ name: "Fallen Bishop", monsterIds: [1871] }] },
-  { floor: 100, bosses: [{ name: "Entweihen Crothen", monsterIds: [1957] }] },
-];
-
-// Floor 101-200 dataset kept for when the enhanced-tier tab switch is re-enabled
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const floorData101to200: BossFloor[] = [
-  { floor: 105, bosses: [{ name: "Mistress", monsterIds: [1150] }] },
-  { floor: 110, bosses: [{ name: "Golden Thief Bug", monsterIds: [1086] }] },
-  { floor: 115, bosses: [{ name: "Ifrit", monsterIds: [1832] }] },
-  { floor: 120, bosses: [{ name: "Gloom Under Night", monsterIds: [1768] }] },
-  { floor: 125, bosses: [{ name: "Ktullanux", monsterIds: [1719] }] },
-  {
-    floor: 130,
-    bosses: [
-      { name: "Dark Lord", monsterIds: [1272] },
-      { name: "Baphomet", monsterIds: [1039] },
-    ],
-  },
-  { floor: 135, bosses: [{ name: "Valkyrie Randgris", monsterIds: [1765] }] },
-  { floor: 140, bosses: [{ name: "Vesper", monsterIds: [1734] }] },
-  {
-    floor: 145,
-    bosses: [
-      { name: "Stormy Knight", monsterIds: [1251] },
-      { name: "Garm", monsterIds: [1252] },
-    ],
-  },
-  {
-    floor: 150,
-    bosses: [
-      { name: "White Lady", monsterIds: [1630] },
-      { name: "Evil Snake Lord", monsterIds: [1708] },
-    ],
-  },
-  { floor: 155, bosses: [{ name: "Gopinich", monsterIds: [1184] }] },
-  { floor: 160, bosses: [{ name: "Osiris", monsterIds: [1038] }] },
-  { floor: 165, bosses: [{ name: "Turtle General", monsterIds: [1259] }] },
-  { floor: 170, bosses: [{ name: "Dracula", monsterIds: [1399] }] },
-  { floor: 175, bosses: [{ name: "Lord of the Dead", monsterIds: [1373] }] },
-  { floor: 180, bosses: [{ name: "Orc Hero", monsterIds: [1087] }] },
-  {
-    floor: 185,
-    bosses: [
-      { name: "Eddga", monsterIds: [1023] },
-      { name: "Detardeurus", monsterIds: [1869] },
-    ],
-  },
-  { floor: 190, bosses: [{ name: "Doppelganger", monsterIds: [1671] }] },
-  { floor: 195, bosses: [{ name: "Fallen Bishop", monsterIds: [1874] }] },
-  { floor: 200, bosses: [{ name: "Naght Sieger", monsterIds: [1956] }] },
-];
+/** The boss floor the player has reached (cleared the floors before it), kept in this browser. */
+const REACHED_KEY = "roc-endless-tower-floor";
 
 const specialMVPs = [
   { name: "Naght Sieger", monsterId: 1956 },
@@ -288,31 +186,109 @@ function MonsterCard({
   );
 }
 
-function FloorRow({ data, enhanced }: { data: BossFloor; enhanced?: boolean }) {
-  const isLast = data.floor === 100 || data.floor === 200;
+/** How much a floor stands out: the one the player is on, the one after it, and the rest further up (kept small, to be
+    looked at ahead of time). */
+type FloorStage = "current" | "next" | "later";
+
+/** A floor further up, one line high: its number, its bosses' pictures and names, and the button to jump to it. */
+function LaterFloorRow({ data, onReach }: { data: BossFloor; onReach: () => void }) {
+  const bosses = data.bosses.flatMap((boss) => boss.monsterIds.map((id) => ({ id, name: monsterDbMap[id]?.name ?? boss.name })));
   return (
     <div
-      className={`flex items-stretch gap-3 px-4 py-3 rounded-lg border transition-all
+      id={`floor-${data.floor}`}
+      className="flex scroll-mt-28 items-center gap-3 rounded-lg border border-white/5 bg-white/[0.02] px-4 py-2 opacity-55 transition-opacity hover:opacity-100 focus-within:opacity-100"
+    >
+      <span className="w-16 shrink-0 rounded-md bg-white/10 py-1 text-center text-xs font-bold text-white/80">ชั้น {data.floor}</span>
+      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4 gap-y-1">
+        {bosses.map((b) => (
+          <span key={b.id} className="flex items-center gap-2 text-sm font-bold text-white/80">
+            <MonsterImage monsterId={b.id} name={b.name} size={36} />
+            {b.name}
+          </span>
+        ))}
+      </span>
+      <button
+        type="button"
+        className="btn btn-ghost btn-sm min-h-10 shrink-0 gap-1 px-2 text-white/70 hover:bg-primary hover:text-primary-content"
+        onClick={onReach}
+      >
+        <Flag aria-hidden className="h-4 w-4" /> ถึงชั้นนี้
+      </button>
+    </div>
+  );
+}
+
+function FloorRow({
+  data,
+  enhanced,
+  stage,
+  onReach,
+  onNext,
+}: {
+  data: BossFloor;
+  enhanced?: boolean;
+  stage?: FloorStage;
+  /** marks this floor as reached: the floors before it fold away */
+  onReach?: () => void;
+  /** this floor is cleared: go on to the next boss floor */
+  onNext?: () => void;
+}) {
+  const isLast = data.floor === 100 || data.floor === 200;
+  const current = stage === "current";
+  const upNext = stage === "next";
+  return (
+    <div
+      id={`floor-${data.floor}`}
+      className={`flex items-stretch gap-3 px-4 py-3 rounded-lg border transition-all scroll-mt-28
         ${
-          isLast
-            ? "border-yellow-400 bg-yellow-400/10 shadow-md shadow-yellow-400/20"
-            : enhanced
-              ? "border-red-700/40 bg-red-950/30"
-              : "border-base-content/10 bg-base-100/5 hover:bg-base-content/5"
+          current
+            ? "border-primary bg-primary/15 ring-4 ring-primary/70 shadow-[0_0_40px_-8px_var(--color-primary)] py-5"
+            : upNext
+              ? "border-dashed border-primary/60 bg-primary/5"
+            : isLast
+              ? "border-yellow-400 bg-yellow-400/10 shadow-md shadow-yellow-400/20"
+              : enhanced
+                ? "border-red-700/40 bg-red-950/30"
+                : "border-base-content/10 bg-base-100/5 hover:bg-base-content/5"
         }`}
     >
-      {/* Floor Badge */}
-      <div
-        className={`shrink-0 self-center min-w-14 text-center font-bold text-sm rounded-md py-1 px-2
-          ${
-            isLast
-              ? "bg-yellow-400 text-base-content"
-              : enhanced
-                ? "bg-red-700 text-white"
-                : "bg-primary text-primary-content"
-          }`}
-      >
-        ชั้น {data.floor}
+      {/* Floor Badge, and where the player is */}
+      <div className="flex w-28 shrink-0 flex-col items-stretch justify-center gap-2">
+        <div
+          className={`text-center font-bold text-sm rounded-md py-1 px-2
+            ${
+              isLast
+                ? "bg-yellow-400 text-base-content"
+                : enhanced
+                  ? "bg-red-700 text-white"
+                  : "bg-primary text-primary-content"
+            }`}
+        >
+          ชั้น {data.floor}
+        </div>
+        {current ? (
+          <>
+            <span className="text-center text-sm font-black text-primary">● อยู่ชั้นนี้</span>
+            {onNext && (
+              <button type="button" className="btn btn-primary btn-sm h-auto min-h-10 gap-1 px-2" onClick={onNext}>
+                <SkipForward aria-hidden className="h-4 w-4 shrink-0" /> ผ่านแล้ว
+              </button>
+            )}
+          </>
+        ) : (
+          onReach && (
+            <>
+            {upNext && <span className="text-center text-xs font-bold text-primary/80">ชั้นถัดไป</span>}
+            <button
+              type="button"
+              className="btn btn-outline btn-sm h-auto min-h-10 gap-1 border-white/20 px-2 text-white/80 hover:border-primary hover:bg-primary hover:text-primary-content"
+              onClick={onReach}
+            >
+              <Flag aria-hidden className="h-4 w-4 shrink-0" /> ถึงชั้นนี้
+            </button>
+            </>
+          )
+        )}
       </div>
 
       {/* Monsters — single row, scrollable */}
@@ -334,6 +310,36 @@ function FloorRow({ data, enhanced }: { data: BossFloor; enhanced?: boolean }) {
 
 export default function EndlessTowerPage() {
   const floors = useRevealOnScroll<HTMLDivElement>(":scope > div");
+  /** the boss floor reached, or null before the first one */
+  const [reached, setReached] = useState<number | null>(null);
+  const [showPassed, setShowPassed] = useState(false);
+
+  useEffect(() => {
+    const saved = Number(localStorage.getItem(REACHED_KEY));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is read only after hydration
+    if (floorData1to100.some((f) => f.floor === saved)) setReached(saved);
+  }, []);
+
+  const reach = (floor: number | null) => {
+    setReached(floor);
+    setShowPassed(false);
+    try {
+      if (floor === null) localStorage.removeItem(REACHED_KEY);
+      else localStorage.setItem(REACHED_KEY, String(floor));
+    } catch {
+      /* private mode */
+    }
+    // the floor reached sits just under the folded ones: bring it into sight once the list has changed
+    if (floor !== null) {
+      requestAnimationFrame(() => document.getElementById(`floor-${floor}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  };
+
+  const passed = reached === null ? [] : floorData1to100.filter((f) => f.floor < reached);
+  const ahead = reached === null ? floorData1to100 : floorData1to100.filter((f) => f.floor >= reached);
+  const nextFloor = (floor: number) => floorData1to100.find((f) => f.floor > floor)?.floor;
+  const stageOf = (i: number): FloorStage =>
+    reached === null ? (i === 0 ? "next" : "later") : i === 0 ? "current" : i === 1 ? "next" : "later";
   return (
     <div
       className="min-h-screen w-full"
@@ -445,15 +451,74 @@ export default function EndlessTowerPage() {
           className="rounded-2xl border border-white/10 overflow-hidden shadow-xl"
           style={{ background: "rgba(20, 10, 40, 0.85)" }}
         >
-          <div className="px-6 py-4 border-b border-white/10">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-4 border-b border-white/10">
             <h2 className="text-base font-bold text-white tracking-widest uppercase">
               👑 List BOSS MVP — ชั้น 1–100
             </h2>
+            <p className="text-xs text-white/60">กด “ถึงชั้นนี้” ที่ชั้นที่มาถึง ชั้นก่อนหน้าจะพับเก็บให้</p>
+            {reached !== null && (
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm ml-auto min-h-10 gap-1 text-white/80"
+                onClick={() => reach(null)}
+              >
+                <RotateCcw aria-hidden className="h-4 w-4" /> เริ่มใหม่
+              </button>
+            )}
           </div>
           <div ref={floors} className="p-4 space-y-2">
-            {floorData1to100.map((row) => (
-              <FloorRow key={row.floor} data={row} enhanced={false} />
-            ))}
+            {passed.length > 0 && (
+              <div className="rounded-lg border border-white/10 bg-white/5">
+                <button
+                  type="button"
+                  aria-expanded={showPassed}
+                  onClick={() => setShowPassed((v) => !v)}
+                  className="flex min-h-12 w-full items-center gap-2 px-4 py-2 text-left text-sm font-bold text-white/80"
+                >
+                  <span className="text-success">✓</span>
+                  ผ่านมาแล้ว {passed.length} ชั้น (ชั้น {passed[0].floor}–{passed.at(-1)!.floor})
+                  <span className="font-normal text-white/50">{showPassed ? "กดเพื่อพับ" : "กดเพื่อดู"}</span>
+                  <ChevronDown
+                    aria-hidden
+                    className={`ml-auto h-4 w-4 transition-transform ${showPassed ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {showPassed && (
+                  <div className="space-y-2 px-2 pb-2 opacity-70">
+                    {passed.map((row) => (
+                      <FloorRow key={row.floor} data={row} enhanced={false} onReach={() => reach(row.floor)} />
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+            {ahead.map((row, i) => {
+              // with no floor reached yet, the first floor is the one to head for
+              const stage = stageOf(i);
+              const next = nextFloor(row.floor);
+              if (stage === "later") {
+                return (
+                  <React.Fragment key={row.floor}>
+                    {ahead[i - 1] && stageOf(i - 1) !== "later" && (
+                      <p className="px-1 pt-3 text-xs font-bold uppercase tracking-widest text-white/40">
+                        ชั้นต่อจากนั้น · เลื่อนลงดูล่วงหน้าได้
+                      </p>
+                    )}
+                    <LaterFloorRow data={row} onReach={() => reach(row.floor)} />
+                  </React.Fragment>
+                );
+              }
+              return (
+                <FloorRow
+                  key={row.floor}
+                  data={row}
+                  enhanced={false}
+                  stage={stage}
+                  onReach={() => reach(row.floor)}
+                  onNext={next === undefined ? undefined : () => reach(next)}
+                />
+              );
+            })}
           </div>
         </div>
 

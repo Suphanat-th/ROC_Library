@@ -36,6 +36,15 @@ const post = (body: Record<string, unknown>) =>
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} วิ`;
 
+/** Whether a key or a paste belongs to a field the player is typing in. A checkbox or button that merely kept the
+    focus (a ticked draft, a pressed Reset) does not count, so Ctrl+V, R and Z still work after it. */
+function isTyping(target: EventTarget | null) {
+  if (!(target instanceof Element)) return false;
+  if (target.closest("textarea, select, [contenteditable='true']")) return true;
+  const input = target.closest("input");
+  return input !== null && !["checkbox", "radio", "button", "submit", "reset", "file", "range", "color"].includes(input.type);
+}
+
 /** The part of a page that is compared: its prophecy, or the whole sentence. */
 const compared = (text: string) => prophecyOf(text) ?? text;
 
@@ -249,7 +258,7 @@ export default function WisdomQuiz({
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const target = e.target;
-      if (target instanceof Element && target.closest("input, textarea, [contenteditable='true']")) return;
+      if (isTyping(target)) return;
       const file = [...(e.clipboardData?.items ?? [])].find((i) => i.type.startsWith("image/"))?.getAsFile();
       if (!file) return;
       e.preventDefault();
@@ -300,7 +309,7 @@ export default function WisdomQuiz({
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       const target = e.target;
-      if (target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (isTyping(target)) return;
       const k = keysRef.current;
       if (k.reading) return;
       const key = e.key.toLowerCase();

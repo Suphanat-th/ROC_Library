@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
-import { ChevronDown, Clock, Flag, MapPin, RotateCcw, Route as RouteIcon, Search, Skull, StickyNote, Trash2, X } from "lucide-react";
+import { Bell, BellOff, ChevronDown, Clock, Flag, MapPin, RotateCcw, Route as RouteIcon, Search, Skull, StickyNote, Trash2, X } from "lucide-react";
 import { MonsterElementLists, Stat } from "@/components/MonsterStats";
 import MonstersDb from "@/services/mosters/mostersDb";
 import type { MapSpawn, Monster } from "@/types/monster";
@@ -22,12 +22,15 @@ import ReportModal from "./components/ReportModal";
 import RouteModal from "./components/RouteModal";
 import { useQueueMotion } from "./useQueueMotion";
 import MvpSkeleton from "./MvpSkeleton";
+import { playSpawnAlarm, prepareSpawnAlarm, spawnAlarmReady } from "./spawnAlarm";
 
 const TIMES_KEY = "roc-mvp-death-times";
 const MEMOS_KEY = "roc-mvp-memos";
 const MEMO_MAX = 100;
 const TOWN_KEY = "roc-mvp-town";
 const KIND_KEY = "roc-mvp-kind";
+/** "off" when the player turned the Spawn alarm off; on by default. */
+const ALARM_KEY = "roc-mvp-spawn-alarm";
 const DEFAULT_TOWN = "prontera";
 const TICK_MS = 1000;
 
@@ -107,6 +110,14 @@ function loadMemos(): Memos {
   return {};
 }
 
+function loadAlarm(): boolean {
+  try {
+    return localStorage.getItem(ALARM_KEY) !== "off";
+  } catch {
+    return true;
+  }
+}
+
 function loadTown(): string {
   try {
     return localStorage.getItem(TOWN_KEY) || DEFAULT_TOWN;
@@ -172,6 +183,26 @@ function MvpTracker() {
   const [links, setLinks] = useState<MapLinks>();
   const [route, setRoute] = useState<{ mvp: Mvp; spawn: MapSpawn }>();
   const [report, setReport] = useState<{ mvp: Mvp; spawn: MapSpawn }>();
+  const [alarm, setAlarm] = useState(loadAlarm);
+  /** a press has unlocked the sound (browsers keep it silent until then) */
+  const [soundReady, setSoundReady] = useState(spawnAlarmReady);
+  /** the boss that just reached its Respawn window, said beside the sound for a while */
+  const [spawned, setSpawned] = useState<string[]>([]);
+
+  // Any press on the page unlocks the sound for later
+  useEffect(() => {
+    const unlock = () => {
+      prepareSpawnAlarm();
+      // resume() settles a moment after the press
+      window.setTimeout(() => setSoundReady(spawnAlarmReady()), 200);
+    };
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => setNow(Date.now()), TICK_MS);
@@ -232,6 +263,31 @@ function MvpTracker() {
     .sort((a, b) => a.respawn.from - b.respawn.from);
 
   const queue = useQueueMotion();
+
+  // The Spawn alarm: a boss whose Respawn window has just opened (it was waiting at the last tick) rings once. Bosses
+  // already open when the page is opened do not ring.
+  const lastStatus = useRef<Record<string, RespawnStatus> | null>(null);
+  useEffect(() => {
+    const current = Object.fromEntries(tracked.map((t) => [spawnKey(t.mvp, t.spawn), t.respawn.status]));
+    const before = lastStatus.current;
+    lastStatus.current = current;
+    if (!before) return;
+    const opened = tracked.filter((t) => t.respawn.status === "open" && before[spawnKey(t.mvp, t.spawn)] === "waiting");
+    if (!opened.length) return;
+    setSpawned(opened.map((t) => t.mvp.name));
+    if (alarm) void playSpawnAlarm();
+  }, [tracked, alarm]);
+  useEffect(() => {
+    if (!spawned.length) return;
+    const timer = window.setTimeout(() => setSpawned([]), 60_000);
+    return () => window.clearTimeout(timer);
+  }, [spawned]);
+  const toggleAlarm = () => {
+    const next = !alarm;
+    setAlarm(next);
+    save(ALARM_KEY, next ? "on" : "off");
+    if (next) void playSpawnAlarm(1);
+  };
 
   const query = search.trim().toLowerCase();
   const ofKind = (id: BossKind) => mvps.filter((mvp) => (mvp.miniBoss ? "mini" : "mvp") === id);
@@ -296,12 +352,31 @@ function MvpTracker() {
             <Clock aria-hidden className="h-6 w-6 text-primary" /> กำลังจับเวลา
             {tracked.length > 0 && <span className="badge badge-primary">{tracked.length}</span>}
           </h2>
+          <button
+            type="button"
+            aria-pressed={alarm}
+            className={`btn btn-sm ml-auto min-h-10 gap-2 ${alarm ? "btn-success btn-soft" : "btn-ghost"}`}
+            onClick={toggleAlarm}
+            title={alarm ? "ปิดเสียงเตือน" : "เปิดเสียงเตือน (กดแล้วจะได้ยินเสียงตัวอย่าง)"}
+          >
+            {alarm ? <Bell aria-hidden className="h-4 w-4" /> : <BellOff aria-hidden className="h-4 w-4" />}
+            เสียงเตือนตอนถึงช่วงเกิด: {alarm ? "เปิด" : "ปิด"}
+          </button>
           {tracked.length > 0 && (
-            <button type="button" className="btn btn-ghost btn-sm ml-auto gap-2" onClick={() => updateTimes({})}>
+            <button type="button" className="btn btn-ghost btn-sm gap-2" onClick={() => updateTimes({})}>
               <Trash2 aria-hidden className="h-4 w-4" /> ล้างเวลาทั้งหมด
             </button>
           )}
         </div>
+
+        {spawned.length > 0 && (
+          <p role="alert" className="flex items-center gap-2 rounded-xl border-2 border-success bg-success/10 px-4 py-3 font-bold text-base-content">
+            <Bell aria-hidden className="h-5 w-5 shrink-0 text-success" /> ถึงช่วงเวลาเกิดแล้ว: {spawned.join(", ")}
+          </p>
+        )}
+        {alarm && !soundReady && tracked.length > 0 && (
+          <p className="text-sm text-base-content/70">แตะที่ไหนก็ได้ในหน้านี้ 1 ครั้ง เบราว์เซอร์จึงจะยอมให้เสียงเตือนดัง</p>
+        )}
 
         {tracked.length === 0 ? (
           <ol className="grid gap-px overflow-hidden rounded-xl border border-base-300 bg-base-300 sm:grid-cols-3">

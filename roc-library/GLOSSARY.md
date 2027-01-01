@@ -862,7 +862,7 @@ The game's quest chain "ปลดผนึกแห่งพลัง" (Unlockin
 _Avoid_: Awake, Awaken event, Unlocking the Seal event
 
 **Light set**:
-One of the two sets of five lights in the Glast Heim church that the Stone of Light part may give a player (set 1 or set 2, drawn at random by the game). The five lights of a set are visited in their numbered order.
+One of the two sets of five lights in the Glast Heim church that the Stone of Light part may give a player (drawn at random by the game). Players call them the red team and the blue team (ทีมแดง, ทีมน้ำเงิน), after the colour of the numbers on the lights. The five lights of a set are visited in their numbered order, and only the next one matters at any time.
 _Avoid_: Light route, จุดแสง (alone)
 
 **Wisdom quiz**:

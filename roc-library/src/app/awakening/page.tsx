@@ -1,6 +1,6 @@
-import AwakeningGate from "./AwakeningGate";
+import AwakeningGuide from "./AwakeningGuide";
 
-// Members only for now (AwakeningGate); always open on localhost.
+// Open to everyone, no sign-in.
 export default function AwakeningPage() {
-  return <AwakeningGate />;
+  return <AwakeningGuide />;
 }

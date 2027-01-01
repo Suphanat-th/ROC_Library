@@ -35,7 +35,8 @@ interface MenuItem {
 
 /* A section's colour (tokens --sec-* in globals.css, tuned for light and dark) says which section a module belongs
    to: the section's head and every module in it are drawn in it. The icons are full-colour pictures of their own
-   (Fluent Emoji, see public/assets/images/menu/LICENSE.txt), so one Tool is told from the next by its picture. */
+   (Fluent Emoji, see public/assets/images/menu/LICENSE.txt; Patch Convert, Costume and Monsters are WebP pictures made
+   with Canva's image generator in the same flat style), so one Tool is told from the next by its picture. */
 type Hue = "blue" | "violet" | "orange" | "green" | "pink";
 
 interface Section {
@@ -56,10 +57,9 @@ const menu: Section[] = [
     name: "Member",
     hue: "violet",
     items: [
-      { id: "patch-convert", name: "Patch Convert", icon: "patch-convert", href: "/patch-convert", membersOnly: true, desc: "แปลงข้อมูลแพตช์" },
-      { id: "costume", name: "Simulator Costume ROC", icon: "costume", href: "/costume", membersOnly: true, desc: "ลองแต่งตัวละคร อาชีพ ผม สี และ Costume" },
-      { id: "monsters", name: "Monsters", icon: "monsters", href: "/monsters", membersOnly: true, desc: "มอนสเตอร์ทั้งหมดของเกม พร้อมภาพ Sprite" },
-      { id: "awakening", name: "Awakening Quest", icon: "awakening", href: "/awakening", membersOnly: true, desc: "เควสปลดผนึก Awakened พร้อมตัวช่วยตอบ Wisdom quiz" },
+      { id: "patch-convert", name: "Patch Convert", icon: "patch-convert.webp", href: "/patch-convert", membersOnly: true, desc: "แปลงข้อมูลแพตช์" },
+      { id: "costume", name: "Simulator Costume ROC", icon: "costume.webp", href: "/costume", membersOnly: true, desc: "ลองแต่งตัวละคร อาชีพ ผม สี และ Costume" },
+      { id: "monsters", name: "Monsters", icon: "monsters.webp", href: "/monsters", membersOnly: true, desc: "มอนสเตอร์ทั้งหมดของเกม พร้อมภาพ Sprite" },
     ],
   },
   {
@@ -67,12 +67,12 @@ const menu: Section[] = [
     name: "Events & Tools",
     hue: "orange",
     items: [
-      { id: "5thAnvs", name: "5th Anniversary", icon: "5thAnvs", href: "/5thAnvs", desc: "อีเวนต์ครบรอบ 5 ปี" },
-      { id: "monster", name: "Monster x3", icon: "monster", href: "/monsterx3", desc: "มอนสเตอร์ EXP/JOB x3 ของรอบนี้" },
-      { id: "calcbp", name: "Battle Pass Calculator", icon: "calcbp", href: "/calc-bp", desc: "คำนวณ Battle Pass" },
-      { id: "randomscroll", name: "Random Scroll", icon: "randomscroll", href: "/random-scroll", desc: "จำลองการสุ่ม Scroll" },
-      { id: "mvp", name: "MVP Hunter", icon: "mvp", href: "/mvp", desc: "จับเวลา MVP / Mini boss พร้อมเส้นทาง" },
-      { id: "muad", name: "MUAD", icon: "muad", href: "/muad", desc: "เซ็ตอุปกรณ์ของหมากัดหมวด" },
+      { id: "5thAnvs", name: "5th Anniversary", icon: "5thAnvs.webp", href: "/5thAnvs", desc: "อีเวนต์ครบรอบ 5 ปี" },
+      { id: "monster", name: "Monster x3", icon: "monster.webp", href: "/monsterx3", desc: "มอนสเตอร์ EXP/JOB x3 ของรอบนี้" },
+      { id: "calcbp", name: "Battle Pass Calculator", icon: "calcbp.webp", href: "/calc-bp", desc: "คำนวณ Battle Pass" },
+      { id: "randomscroll", name: "Random Scroll", icon: "randomscroll.webp", href: "/random-scroll", desc: "จำลองการสุ่ม Scroll" },
+      { id: "mvp", name: "MVP Hunter", icon: "mvp.webp", href: "/mvp", desc: "จับเวลา MVP / Mini boss พร้อมเส้นทาง" },
+      { id: "awakening", name: "Awakening Quest", icon: "awakening.webp", href: "/awakening", desc: "เควสปลดผนึก Awakened พร้อมตัวช่วยตอบ Wisdom quiz" },
     ],
   },
   {
@@ -80,12 +80,12 @@ const menu: Section[] = [
     name: "Dungeon",
     hue: "green",
     items: [
-      { id: "endlesstower", name: "Endless Tower", icon: "endlesstower", href: "/endless-tower", desc: "ข้อมูล Endless Tower" },
-      { id: "facewormnest", name: "Faceworm Nest Guide", icon: "facewormnest", href: "/facewormnest-guide", desc: "คู่มือดันเจี้ยน Faceworm Nest" },
-      { id: "toyfactory", name: "Toy Factory Guide", icon: "toyfactory", href: "/toyfactory-guide", desc: "คู่มือดันเจี้ยน Toy Factory" },
-      { id: "jittlebug", name: "Jittlebug", icon: "jittlebug", href: "/jittlebug", desc: "แผนที่ดันเจี้ยน Jittlebug" },
-      { id: "lumina", name: "Project Lumina Ep.1", icon: "lumina", href: "/lumina", alsoAt: ["/lumina/shop"], desc: "เควส Episode 1, Daily, Thanatos และ Orrivane Shop" },
-      { id: "lab", name: "Central Laboratory", icon: "lab", href: "/central-lab", desc: "รหัสเข้าห้องแล็บกลางประจำวัน" },
+      { id: "endlesstower", name: "Endless Tower", icon: "endlesstower.webp", href: "/endless-tower", desc: "ข้อมูล Endless Tower" },
+      { id: "facewormnest", name: "Faceworm Nest Guide", icon: "facewormnest.webp", href: "/facewormnest-guide", desc: "คู่มือดันเจี้ยน Faceworm Nest" },
+      { id: "toyfactory", name: "Toy Factory Guide", icon: "toyfactory.webp", href: "/toyfactory-guide", desc: "คู่มือดันเจี้ยน Toy Factory" },
+      { id: "jittlebug", name: "Jittlebug", icon: "jittlebug.webp", href: "/jittlebug", desc: "แผนที่ดันเจี้ยน Jittlebug" },
+      { id: "lumina", name: "Project Lumina Ep.1", icon: "lumina.webp", href: "/lumina", alsoAt: ["/lumina/shop"], desc: "เควส Episode 1, Daily, Thanatos และ Orrivane Shop" },
+      { id: "lab", name: "Central Laboratory", icon: "lab.webp", href: "/central-lab", desc: "รหัสเข้าห้องแล็บกลางประจำวัน" },
     ],
   },
   {
@@ -93,10 +93,10 @@ const menu: Section[] = [
     name: "Simulator",
     hue: "blue",
     items: [
-      { id: "refine", name: "Refine Simulator", icon: "refine", href: "/refine", desc: "จำลองการตีบวก อุปกรณ์ทั่วไปและ BP พร้อม Options" },
-      { id: "status-sim", name: "Status & Skill", icon: "status-sim", href: "/status", alsoAt: ["/skill"], desc: "จำลองการอัพสเตตัสและสกิลของทุกอาชีพ" },
-      { id: "cast-calc", name: "Cast Calculator", icon: "cast-calc", href: "/cast-calc", desc: "คำนวณเวลาร่ายและ Delay ของสกิล" },
-      { id: "aspd", name: "The Flash Calc (ASPD)", icon: "aspd", href: "/aspd-calc", desc: "คำนวณความเร็วโจมตี (ASPD)" },
+      { id: "refine", name: "Refine Simulator", icon: "refine.webp", href: "/refine", desc: "จำลองการตีบวก อุปกรณ์ทั่วไปและ BP พร้อม Options" },
+      { id: "status-sim", name: "Status & Skill", icon: "status-sim.webp", href: "/status", alsoAt: ["/skill"], desc: "จำลองการอัพสเตตัสและสกิลของทุกอาชีพ" },
+      { id: "cast-calc", name: "Cast Calculator", icon: "cast-calc.webp", href: "/cast-calc", desc: "คำนวณเวลาร่ายและ Delay ของสกิล" },
+      { id: "aspd", name: "The Flash Calc (ASPD)", icon: "aspd.webp", href: "/aspd-calc", desc: "คำนวณความเร็วโจมตี (ASPD)" },
     ],
   },
   {
@@ -104,12 +104,12 @@ const menu: Section[] = [
     name: "Community",
     hue: "pink",
     items: [
-      { id: "donate", name: "Donate", icon: "donate", href: "/donate", desc: "สนับสนุนผู้พัฒนา" },
-      { id: "say-something", name: "บอกเรา", icon: "say-something", href: "/say-something", desc: "ส่งข้อความถึงผู้พัฒนา" },
+      { id: "donate", name: "Donate", icon: "donate.webp", href: "/donate", desc: "สนับสนุนผู้พัฒนา" },
+      { id: "say-something", name: "บอกเรา", icon: "say-something.webp", href: "/say-something", desc: "ส่งข้อความถึงผู้พัฒนา" },
       {
         id: "skin-game",
         name: "Skin UI",
-        icon: "skin-game",
+        icon: "skin-game.webp",
         href: "https://drive.google.com/drive/u/0/folders/1pbN2d8I4M2cYRcuzhxrsn21nrMiX9pPw",
         external: true,
         desc: "ไฟล์ Skin UI บน Google Drive",

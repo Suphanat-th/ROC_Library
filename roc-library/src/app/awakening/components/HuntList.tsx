@@ -1,9 +1,7 @@
 import { HUNT, HUNT_COUNT, MAPS } from "@/data/awakening";
 import MonsterPicture from "@/app/monsters/components/MonsterPicture";
+import { MONSTER_GIF_IDS } from "@/data/monsterGifIds";
 import QuestMap from "./QuestMap";
-
-/** Pictures the site has for the old monster list (the others are drawn from their sprite or left blank). */
-const GIFS = new Set([1754]);
 
 /** The Stone of Darkness Monster Hunt: what to hunt and where. The game counts the kills itself. */
 export default function HuntList() {
@@ -16,7 +14,7 @@ export default function HuntList() {
               <MonsterPicture
                 sprite={m.sprite}
                 size={null}
-                gif={GIFS.has(m.id) ? `/assets/images/monsterDb/${m.id}.gif` : null}
+                gif={MONSTER_GIF_IDS.has(m.id) ? `/assets/images/monsterDb/${m.id}.gif` : null}
                 effects={[]}
                 pose={0}
                 direction={0}

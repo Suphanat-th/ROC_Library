@@ -52,11 +52,19 @@ export const CHURCH_WARPS: { x: number; y: number }[] = [
 ];
 
 /** The two Light sets (see GLOSSARY), read off the owner's map: five lights each, visited in order. Approximate. */
-export const LIGHT_SETS: { id: 1 | 2; name: string; tone: "red" | "blue"; lights: { x: number; y: number }[] }[] = [
+export const LIGHT_SETS: {
+  id: 1 | 2;
+  name: string;
+  tone: "red" | "blue";
+  /** the team's mascot, a monster with a GIF in monsterDb/ (Thanatos Phantom for red, Valkyrie for blue) */
+  mascot: { id: number; name: string };
+  lights: { x: number; y: number }[];
+}[] = [
   {
     id: 1,
-    name: "ชุด 1 (เลขสีแดง)",
+    name: "ทีมแดง",
     tone: "red",
+    mascot: { id: 1708, name: "Thanatos Phantom" },
     lights: [
       { x: 282, y: 34 },
       { x: 29, y: 255 },
@@ -67,8 +75,9 @@ export const LIGHT_SETS: { id: 1 | 2; name: string; tone: "red" | "blue"; lights
   },
   {
     id: 2,
-    name: "ชุด 2 (เลขสีน้ำเงิน)",
+    name: "ทีมน้ำเงิน",
     tone: "blue",
+    mascot: { id: 1765, name: "Valkyrie" },
     lights: [
       { x: 109, y: 62 },
       { x: 169, y: 293 },
@@ -145,8 +154,8 @@ export const PARTS: QuestPart[] = [
     title: "ตามหาแสงที่ถูกต้อง",
     lines: [
       "รับเควส Awakening จาก The Forgotten Sage",
-      "ไปที่ Glast Heim St. Abbey (gl_church) เกมจะสุ่ม Light set ให้ 1 ชุด จาก 2 ชุด",
-      "เก็บแสงทั้ง 5 จุดของชุดนั้นตามลำดับ 1 → 5",
+      "ไปที่ Glast Heim St. Abbey (gl_church) เกมจะสุ่มให้อยู่ทีมแดงหรือทีมน้ำเงิน (ดูสีเลขบนแสง)",
+      "เก็บแสงทั้ง 5 จุดของทีมนั้นตามลำดับ 1 → 5",
       "กลับไปคุยกับ The Forgotten Sage",
     ],
     reward: "Stone of Light",
