@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Undo2 } from "lucide-react";
+import { BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Save, Undo2 } from "lucide-react";
 import { AWAKENING_WISDOM_DRAFTS_KEY, QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
 import { OCR_NAME, OCR_SIZE, prepareOcr, readPicture } from "@/utils/wisdomOcr";
 import { cleanText, closest, differences, prophecyOf, textKey, usableKey, verdictOf } from "@/utils/wisdomText";
@@ -35,18 +35,6 @@ const post = (body: Record<string, unknown>) =>
   fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} วิ`;
-
-/** What a page is told apart by: its prophecy, or the whole sentence when OCR lost the lead. */
-function Reading({ text, className = "" }: { text: string; className?: string }) {
-  const prophecy = prophecyOf(text);
-  if (prophecy === null) return <span className={className}>{text}</span>;
-  return (
-    <span className={className}>
-      <span className="text-base-content/60">คำพยากรณ์ของเจ้าคือ </span>
-      <strong className="font-black text-base-content">{prophecy || "?"}</strong>
-    </span>
-  );
-}
 
 /** The part of a page that is compared: its prophecy, or the whole sentence. */
 const compared = (text: string) => prophecyOf(text) ?? text;
@@ -101,6 +89,8 @@ export default function WisdomQuiz({
   const [saveState, setSaveState] = useState<SaveState>({ kind: "idle" });
   /** the stored list has been read: only then is it written back, or the first (empty) render would wipe it */
   const [draftsLoaded, setDraftsLoaded] = useState(false);
+  /** what the last Reset cleared, so a Reset pressed by mistake can be undone */
+  const [cleared, setCleared] = useState<{ entries: Entry[]; pending: Pending | null } | null>(null);
 
   // The collected pages outlive a reload: read once after hydration, written back on every change
   useEffect(() => {
@@ -216,10 +206,14 @@ export default function WisdomQuiz({
     const newTry = (entries.length > 0 || pending !== null) && now - lastAt.current > QUIZ_GAP_SECONDS * 1000;
     lastAt.current = now;
     if (newTry) {
+      setCleared({ entries, pending });
       setEntries([]);
       setPending(null);
-      setNotice(`เริ่มรอบใหม่ให้แล้ว (ไม่มีภาพใหม่เกิน ${QUIZ_GAP_SECONDS} วินาที)`);
-    } else setNotice("");
+      setNotice(`เริ่มรอบใหม่ให้เอง เพราะไม่มีภาพใหม่เกิน ${QUIZ_GAP_SECONDS} วินาที`);
+    } else {
+      setNotice("");
+      setCleared(null);
+    }
     setReading(true);
     if (ocr !== "ready") startOcr();
     try {
@@ -276,16 +270,46 @@ export default function WisdomQuiz({
     return () => window.removeEventListener("keydown", onKey);
   }, [pending]);
 
+  /** Reset starts the try afresh at once (no question asked, the clock is short); what it cleared can be brought back. */
   const restart = () => {
+    if (!entries.length && !pending) return;
+    setCleared({ entries, pending });
     setEntries([]);
     setPending(null);
     setProblem("");
     setNotice("");
+    lastAt.current = 0;
+  };
+  const restore = () => {
+    if (!cleared) return;
+    setEntries(cleared.entries);
+    setPending(cleared.pending);
+    setCleared(null);
   };
   const undo = () => {
     if (pending) setPending(null);
     else setEntries((list) => list.slice(0, -1));
   };
+
+  // R = Reset, Z = take back the last page (not while typing in a field, nor with Ctrl/Alt held)
+  const keysRef = useRef({ restart, undo, reading });
+  useEffect(() => {
+    keysRef.current = { restart, undo, reading };
+  });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      const target = e.target;
+      if (target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']")) return;
+      const k = keysRef.current;
+      if (k.reading) return;
+      const key = e.key.toLowerCase();
+      if (key === "r") k.restart();
+      else if (key === "z") k.undo();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // the page being read counts as the next one
   const number = entries.length + (reading || pending !== null ? 1 : 0);
@@ -325,32 +349,58 @@ export default function WisdomQuiz({
             onChoose={() => fileInput.current?.click()}
           />
         </div>
-        {notice && (
-          <p className="mt-2 flex items-center gap-2 text-sm text-base-content/80" role="status">
-            <RotateCcw aria-hidden className="h-4 w-4 shrink-0 text-(--stone-ink)" /> {notice}
-          </p>
+        {(notice || cleared) && (
+          <div
+            className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-(--stone-line) bg-(--stone-soft) px-3 py-2 text-sm text-base-content"
+            role="status"
+          >
+            <RotateCcw aria-hidden className="h-4 w-4 shrink-0 text-(--stone-ink)" />
+            <span className="mr-auto">{notice || "รีเซ็ตแล้ว เริ่มนับข้อ 1 ใหม่"}</span>
+            {cleared && (
+              <button type="button" className="btn btn-ghost btn-sm min-h-9 gap-1" onClick={restore}>
+                <Undo2 aria-hidden className="h-4 w-4" /> เรียกคืน {cleared.entries.length} ข้อ
+              </button>
+            )}
+          </div>
         )}
       </div>
 
-      {/* this try at a glance, and what can be done to it (hidden until its first page: the panel says how to start) */}
-      <div className={`flex flex-wrap items-center gap-2 ${number === 0 ? "hidden" : ""}`}>
-        <p className="mr-auto text-sm text-base-content/80" aria-live="polite">
-          รอบนี้ข้อที่ <span className="text-lg font-black tabular-nums text-base-content">{number}</span>
-          {repeats > 0 && (
-            <>
-              {" "}· ซ้ำ <span className="font-black tabular-nums text-base-content">{repeats}</span>
-            </>
-          )}
-        </p>
-        <button type="button" className="btn btn-ghost btn-sm min-h-10 gap-1" onClick={undo} disabled={reading || (!pending && !entries.length)}>
-          <Undo2 aria-hidden className="h-4 w-4" /> ลบข้อล่าสุด
+      {/* the control deck: this try's count, and what can be done to it, in buttons large enough to hit in a hurry */}
+      <div className={`grid grid-cols-[auto_1fr] items-stretch gap-2 sm:grid-cols-[auto_1fr_1fr_1fr] ${number === 0 ? "hidden" : ""}`}>
+        <div
+          className="row-span-2 flex min-w-20 flex-col items-center justify-center rounded-xl border border-base-300 bg-base-200 px-3 py-1.5 sm:row-span-1"
+          aria-live="polite"
+        >
+          <span className="text-[11px] font-bold text-base-content/60">ข้อที่</span>
+          <span className="text-3xl font-black leading-none tabular-nums text-base-content">{number || "-"}</span>
+          <span className="mt-0.5 text-[11px] font-bold text-base-content/60">ซ้ำ {repeats}</span>
+        </div>
+        <button
+          type="button"
+          className="btn btn-outline btn-error h-auto min-h-12 flex-nowrap whitespace-nowrap px-3 justify-center gap-2 text-base sm:order-3"
+          onClick={restart}
+          disabled={reading || (!pending && !entries.length)}
+        >
+          <RotateCcw aria-hidden className="h-5 w-5" /> รีเซ็ตรอบ <kbd className="kbd kbd-xs hidden sm:inline-flex">R</kbd>
         </button>
-        <button type="button" className="btn btn-ghost btn-sm min-h-10 gap-1" onClick={restart} disabled={reading || (!pending && !entries.length)}>
-          <RotateCcw aria-hidden className="h-4 w-4" /> เริ่มรอบใหม่
-        </button>
-        <button type="button" className="btn btn-sm min-h-10 gap-1" onClick={() => fileInput.current?.click()} disabled={busy}>
-          <ImagePlus aria-hidden className="h-4 w-4" /> เลือกภาพ
-        </button>
+        <div className="grid grid-cols-2 gap-2 sm:contents">
+          <button
+            type="button"
+            className="btn btn-outline h-auto min-h-12 flex-nowrap gap-1.5 whitespace-nowrap px-2 sm:gap-2 sm:px-4 border-base-300 sm:order-2"
+            onClick={undo}
+            disabled={reading || (!pending && !entries.length)}
+          >
+            <Undo2 aria-hidden className="hidden h-5 w-5 sm:block" /> <span className="sm:hidden">ย้อน 1 ข้อ</span><span className="hidden sm:inline">ย้อนข้อล่าสุด</span> <kbd className="kbd kbd-xs hidden sm:inline-flex">Z</kbd>
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline h-auto min-h-12 flex-nowrap gap-1.5 whitespace-nowrap px-2 sm:gap-2 sm:px-4 border-base-300 sm:order-1"
+            onClick={() => fileInput.current?.click()}
+            disabled={busy}
+          >
+            <ImagePlus aria-hidden className="hidden h-5 w-5 sm:block" /> เลือกภาพ
+          </button>
+        </div>
         <input
           ref={fileInput}
           type="file"
@@ -365,28 +415,66 @@ export default function WisdomQuiz({
       </div>
 
       {/* the pages of this try, so a wrong reading can be spotted and taken back */}
+      {/* the pages of this try (the prophecy only: the lead is the same on every page), newest at the top */}
       {entries.length > 0 && (
-        <ol className="divide-y divide-base-300 overflow-hidden rounded-xl border border-base-300" aria-label="ข้อในรอบนี้">
-          {entries.map((e, i) => (
-            <li key={i} className="flex items-start gap-3 bg-base-100 px-3 py-2.5">
-              <span className="mt-0.5 w-5 shrink-0 text-right text-sm font-black tabular-nums text-base-content/50">{i + 1}</span>
-              <AnswerChip repeat={e.repeat} />
-              <span className="min-w-0 flex-1 break-words text-sm text-base-content">
-                <Reading text={e.text} />
-                {e.repeat && <span className="ml-2 text-xs text-base-content/60">ซ้ำกับข้อ {e.match + 1}</span>}
-              </span>
-            </li>
-          ))}
-        </ol>
+        <section aria-labelledby="wisdom-try-title">
+          <h3 id="wisdom-try-title" className="mb-1.5 flex items-baseline gap-2 text-sm font-bold text-base-content">
+            ข้อที่ตอบไปในรอบนี้
+            <span className="hidden text-xs font-normal text-base-content/60 sm:inline">อ่านผิดข้อล่าสุด กด “ย้อนข้อล่าสุด” แล้ววางใหม่</span>
+          </h3>
+          <ol className="grid grid-cols-[minmax(0,1fr)] gap-1.5 sm:grid-cols-2" aria-label="ข้อในรอบนี้">
+            {entries
+              .map((e, i) => ({ e, i }))
+              .reverse()
+              .map(({ e, i }) => {
+                const latest = i === entries.length - 1;
+                return (
+                  <li
+                    key={i}
+                    className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2 ${
+                      latest ? "border-(--stone) bg-(--stone-soft)" : "border-base-300 bg-base-100"
+                    }`}
+                  >
+                    <span className="w-6 shrink-0 text-right text-sm font-black tabular-nums text-base-content/60">{i + 1}</span>
+                    <AnswerChip repeat={e.repeat} />
+                    <span className="line-clamp-2 min-w-0 flex-1 text-sm font-bold text-base-content" title={e.text}>
+                      {prophecyOf(e.text) || e.text}
+                    </span>
+                    {e.repeat && (
+                      <span className="shrink-0 rounded bg-warning/20 px-1.5 py-0.5 text-[11px] font-bold text-base-content">
+                        = ข้อ {e.match + 1}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+          </ol>
+        </section>
       )}
 
-      <WisdomDrafts
-        drafts={drafts}
-        knownKeys={known ? known.map((p) => textKey(p.text)) : null}
-        state={saveState}
-        onChange={setDrafts}
-        onSave={() => void saveDrafts()}
-      />
+      {/* helping the shared list is a side job: folded, so the quiz itself stays in view */}
+      {drafts.length > 0 ? (
+        <details className="group rounded-xl border border-base-300 bg-base-100">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-bold text-base-content">
+            <Save aria-hidden className="h-4 w-4 text-(--stone-ink)" />
+            ช่วยส่งคำถามเข้าคลัง
+            <span className="rounded-full bg-(--stone) px-2 py-0.5 text-xs text-(--stone-on)">{drafts.length} รอตรวจ</span>
+            <span className="hidden text-xs font-normal text-base-content/60 sm:inline">ไม่บังคับ · ทำหลังจบรอบได้</span>
+            <ChevronDown aria-hidden className="ml-auto h-4 w-4 text-base-content/60 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="px-3 pb-3">
+            <WisdomDrafts
+              drafts={drafts}
+              knownKeys={known ? known.map((p) => textKey(p.text)) : null}
+              state={saveState}
+              onChange={setDrafts}
+              onSave={() => void saveDrafts()}
+            />
+          </div>
+        </details>
+      ) : (
+        <WisdomDrafts drafts={drafts} knownKeys={null} state={saveState} onChange={setDrafts} onSave={() => void saveDrafts()} />
+      )}
 
       <details className="group rounded-xl border border-base-300 bg-base-100 px-3 py-2.5">
         <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-base-content">

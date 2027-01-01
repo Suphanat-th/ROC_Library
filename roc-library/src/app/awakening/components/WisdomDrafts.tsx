@@ -2,7 +2,21 @@
 
 import { useState } from "react";
 import { Check, Loader2, Pencil, Save, Trash2 } from "lucide-react";
-import { SAME_AT, usableKey, cleanText, closest, textKey } from "@/utils/wisdomText";
+import { SAME_AT, usableKey, cleanText, closest, prophecyOf, textKey } from "@/utils/wisdomText";
+
+/** A page's words with the lead every page shares dimmed, so the prophecy that tells it apart stands out. */
+function Reading({ text }: { text: string }) {
+  const prophecy = prophecyOf(text);
+  if (prophecy === null) return <>{text}</>;
+  const at = text.lastIndexOf(prophecy);
+  const before = at > 0 ? text.slice(0, at) : "คำพยากรณ์ของเจ้าคือ ";
+  return (
+    <>
+      <span className="opacity-60">{before}</span>
+      <strong className="font-black">{prophecy || "?"}</strong>
+    </>
+  );
+}
 
 /** A Wisdom page pasted but not saved yet: the player checks its reading, corrects it or leaves it out, then saves. */
 export interface Draft {
@@ -77,13 +91,10 @@ export default function WisdomDrafts({
   }
 
   return (
-    <section className="space-y-2 rounded-xl border border-(--stone)/50 bg-base-100 p-3" aria-labelledby="wisdom-drafts-title">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h3 id="wisdom-drafts-title" className="font-bold text-base-content">
-          คำถามที่รวบรวมไว้ ยังไม่บันทึก · {drafts.length} ประโยค
-        </h3>
-        <p className="text-xs text-base-content/70">ตรวจข้อความก่อน แก้ได้ ติ๊กออกถ้าอ่านผิด · ประโยคซ้ำถูกรวมให้แล้ว</p>
-      </div>
+    <section className="space-y-2" aria-label="คำถามที่รวบรวมไว้ ยังไม่บันทึก">
+      <p className="text-xs text-base-content/70">
+        ข้อความที่อ่านได้จะเก็บไว้ที่นี่ข้ามรอบ · ตรวจก่อน แก้ได้ ติ๊กออกถ้าอ่านผิด แล้วกดบันทึก · ประโยคซ้ำรวมให้แล้ว
+      </p>
 
       <ul className="divide-y divide-base-300 overflow-hidden rounded-lg border border-base-300">
         {drafts.map((d) => {
@@ -117,8 +128,8 @@ export default function WisdomDrafts({
                     }}
                   />
                 ) : (
-                  <p className={`break-words text-sm ${d.include ? "text-base-content" : "text-base-content/50 line-through"}`}>
-                    {d.text}
+                  <p className={`wrap-break-word text-sm ${d.include ? "text-base-content" : "text-base-content/50 line-through"}`}>
+                    <Reading text={d.text} />
                   </p>
                 )}
                 <p className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-bold">
