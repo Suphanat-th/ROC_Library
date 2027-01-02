@@ -96,6 +96,42 @@ export function prophecyOf(raw: string): string | null {
     .trim();
 }
 
+/** The words of the Rune exception (see GLOSSARY): a page about the ancient rune city, right after four pages
+    answered "อ่าน", is answered "..." whatever the usual rule says, because of a bug in the game. */
+export const RUNE_WORD = "เมืองรูนโบราณ";
+/** its words, each allowed one misread letter of its own */
+const RUNE_PARTS = ["เมือง", "รูน", "โบราณ"].map(baseKey);
+
+/** Edits (insert, delete, change one letter) that turn one key into the other. */
+function edits(a: string[], b: string) {
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+/** Whether the letters just before `end` end with the parts up to `part` (each within one edit), read backwards. */
+function partsEndAt(chars: string[], end: number, part: number): boolean {
+  if (part < 0) return true;
+  const word = RUNE_PARTS[part];
+  for (let len = Math.max(1, word.length - 1); len <= word.length + 1 && len <= end; len++) {
+    if (edits(chars.slice(end - len, end), word) <= 1 && partsEndAt(chars, end - len, part - 1)) return true;
+  }
+  return false;
+}
+
+/** Whether a page is about the ancient rune city (the Rune exception): "เมืองรูนโบราณ" in its prophecy (or the whole
+    sentence when it has no lead), each of its three words found with at most one letter misread, so "เมืองธูนโบราฌ"
+    counts while another ancient place ("เมืองโบราณ", "วิหารโบราณ") does not. */
+export function mentionsRune(raw: string) {
+  const { chars } = lettersOf(prophecyOf(raw) ?? cleanText(raw));
+  for (let end = chars.length; end > 0; end--) if (partsEndAt(chars, end, RUNE_PARTS.length - 1)) return true;
+  return false;
+}
+
 /** The key two readings of one sentence share, as near as OCR allows. A Wisdom Book page is keyed by its prophecy
     alone, since the lead is the same on every page and would make different prophecies look alike. */
 export function textKey(text: string) {

@@ -35,8 +35,8 @@ interface MenuItem {
 
 /* A section's colour (tokens --sec-* in globals.css, tuned for light and dark) says which section a module belongs
    to: the section's head and every module in it are drawn in it. The icons are full-colour pictures of their own
-   (Fluent Emoji, see public/assets/images/menu/LICENSE.txt; Patch Convert, Costume and Monsters are WebP pictures made
-   with Canva's image generator in the same flat style), so one Tool is told from the next by its picture. */
+   (WebP pictures made with Canva's image generator in one flat style), so one Tool is told from the next by its
+   picture. */
 type Hue = "blue" | "violet" | "orange" | "green" | "pink";
 
 interface Section {
@@ -47,7 +47,7 @@ interface Section {
 }
 
 /* Home has a row of its own above the sections. */
-const home: MenuItem = { id: "home", name: "Home", icon: "home", href: "/", desc: "สถานะ Server และอีเวนต์ล่าสุด" };
+const home: MenuItem = { id: "home", name: "Home", icon: "home.webp", href: "/", desc: "สถานะ Server และอีเวนต์ล่าสุด" };
 
 /* The menu, in the order it is shown. A section with nothing to list (Member, for a visitor) is left out.
    Pages that exist but are not listed: /classes-stone, /vip-search, /atk-calc, /exp-calc, /visual. */

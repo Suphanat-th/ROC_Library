@@ -877,6 +877,11 @@ _Avoid_: Round, รอบ (alone), attempt
 One sentence the Wisdom Book shows in a Quiz try. Every page reads "คำพยากรณ์ของเจ้าคือ", then its prophecy, then the question "ต้องการที่อ่านมันหรือไม่"; only the prophecy tells one page from another. The game draws them from a pool of its own whose size is not published; the site gathers the Wisdom pages players paste to learn that pool. A pasted page is only kept in the player's browser until the player checks the readings (correcting or leaving out a wrong one) and saves them; a page already gathered (92% alike or more) is only counted again, never added twice.
 _Avoid_: Question, คำถาม (alone)
 
+**Rune exception**:
+A temporary rule of the Wisdom quiz that works around a bug in the game: when a Quiz try has had four pages answered "อ่าน" and the next Wisdom page's prophecy is about the ancient rune city ("เมืองรูนโบราณ", each of its words read loosely, since a picture is often misread), the answer is always "...", whatever the usual rule says. The guide shows it in red, says it is a new requirement caused by the bug, and still says what the usual rule would have answered. A page about the ancient rune city anywhere else in the try follows the usual rule. The page still counts as new or repeated by the usual rule for the pages after it. It lasts until the game fixes the bug.
+Thai: ข้อยกเว้นรูนโบราณ
+_Avoid_: Rune rule, บัคข้อ 5
+
 **Seal**:
 The picture at the head of the Awakening quest guide that shows how far the player has come: a rune circle round a sealed orb, with the four Stones orbiting it. A Stone shines in its own colour once its part is done, the Stone being worked on glows faintly, and with every part done the seal is shown broken open. Pressing a Stone opens its part.
 _Avoid_: Hero, 3D banner, progress orb

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Save, Undo2 } from "lucide-react";
-import { AWAKENING_WISDOM_DRAFTS_KEY, QUIZ_GAP_SECONDS, QUIZ_SECONDS } from "@/data/awakening";
+import { AlertTriangle, BookOpen, ChevronDown, ClipboardPaste, ImagePlus, Loader2, RotateCcw, Save, Undo2 } from "lucide-react";
+import { AWAKENING_WISDOM_DRAFTS_KEY, QUIZ_GAP_SECONDS, QUIZ_SECONDS, RUNE_AFTER_READS } from "@/data/awakening";
 import { OCR_NAME, OCR_SIZE, prepareOcr, readPicture } from "@/utils/wisdomOcr";
-import { cleanText, closest, differences, prophecyOf, textKey, usableKey, verdictOf } from "@/utils/wisdomText";
+import { cleanText, closest, differences, mentionsRune, prophecyOf, RUNE_WORD, textKey, usableKey, verdictOf, type Verdict } from "@/utils/wisdomText";
 import WisdomDrafts, { withDraft, type Draft, type SaveState } from "./WisdomDrafts";
 
 /** One Wisdom page of the current Quiz try, as it was judged. */
@@ -16,6 +16,11 @@ interface Entry {
   match: number;
   score: number;
   ms: number;
+  /** a page about the ancient rune: "exception" when it came right after RUNE_AFTER_READS pages answered "อ่าน" (the
+      Rune exception, answered "..." whatever the usual rule says), "elsewhere" when it did not (the usual rule) */
+  rune?: "exception" | "elsewhere";
+  /** what the usual rule said of a Rune exception page, shown beside the forced "..." */
+  usual?: Verdict;
 }
 
 /** A reading too close to call: the player says which it is. */
@@ -237,8 +242,13 @@ export default function WisdomQuiz({
       const earlier = newTry ? [] : entries;
       const near = closest(key, earlier.map((e) => e.key));
       const verdict = near.index >= 0 ? verdictOf(key, earlier[near.index].key, near.score) : "new";
-      const entry: Pending = { text, key, match: near.index, score: near.score, ms: result.ms };
-      if (verdict === "unsure") setPending(entry);
+      const reads = earlier.filter((e) => !e.repeat).length;
+      const rune = mentionsRune(text) ? (reads === RUNE_AFTER_READS ? "exception" : "elsewhere") : undefined;
+      const entry: Pending = { text, key, match: near.index, score: near.score, ms: result.ms, rune };
+      // the Rune exception answers "..." at once: nothing to ask, though the page keeps its usual standing for the
+      // pages after it (a close call counts as new)
+      if (rune === "exception") setEntries([...earlier, { ...entry, usual: verdict, repeat: verdict === "repeat" }]);
+      else if (verdict === "unsure") setPending(entry);
       else setEntries([...earlier, { ...entry, repeat: verdict === "repeat" }]);
       setDrafts((list) => withDraft(list, text, key, result.confidence));
       setSaveState((st) => (st.kind === "saved" ? { kind: "idle" } : st));
@@ -445,11 +455,14 @@ export default function WisdomQuiz({
                     }`}
                   >
                     <span className="w-6 shrink-0 text-right text-sm font-black tabular-nums text-base-content/60">{i + 1}</span>
-                    <AnswerChip repeat={e.repeat} />
+                    <AnswerChip repeat={e.repeat} forced={e.rune === "exception"} />
                     <span className="line-clamp-2 min-w-0 flex-1 text-sm font-bold text-base-content" title={e.text}>
                       {prophecyOf(e.text) || e.text}
                     </span>
-                    {e.repeat && (
+                    {e.rune === "exception" && (
+                      <span className="shrink-0 rounded bg-error px-1.5 py-0.5 text-[11px] font-bold text-error-content">ตอบ ... (บัค)</span>
+                    )}
+                    {e.repeat && e.rune !== "exception" && (
                       <span className="shrink-0 rounded bg-warning/20 px-1.5 py-0.5 text-[11px] font-bold text-base-content">
                         = ข้อ {e.match + 1}
                       </span>
@@ -516,14 +529,14 @@ export default function WisdomQuiz({
 }
 
 /** "อ่าน" or "...", the two answers the Wisdom Book takes, each in one colour everywhere on the tool. */
-function AnswerChip({ repeat }: { repeat: boolean }) {
+function AnswerChip({ repeat, forced = false }: { repeat: boolean; forced?: boolean }) {
   return (
     <span
       className={`inline-flex h-6 min-w-12 shrink-0 items-center justify-center rounded-md px-2 text-sm font-black ${
-        repeat ? "bg-warning text-warning-content" : "bg-(--stone) text-(--stone-on)"
+        forced ? "bg-error text-error-content" : repeat ? "bg-warning text-warning-content" : "bg-(--stone) text-(--stone-on)"
       }`}
     >
-      {repeat ? "..." : "อ่าน"}
+      {forced || repeat ? "..." : "อ่าน"}
     </span>
   );
 }
@@ -637,6 +650,7 @@ function AnswerPanel({
   }
 
   const prophecy = prophecyOf(last.text);
+  if (last.rune === "exception") return <RunePanel last={last} prophecy={prophecy} number={entries.length} />;
   return (
     <div
       className={`${frame} ${last.repeat ? "border-warning bg-warning/15" : "border-(--stone) bg-(--stone-soft)"}`}
@@ -665,6 +679,66 @@ function AnswerPanel({
       <p className="mt-2 text-sm font-bold text-base-content">
         {last.repeat ? `ซ้ำกับข้อ ${last.match + 1}` : "ประโยคใหม่ในรอบนี้"}
       </p>
+      {last.rune === "elsewhere" && (
+        <p className="mt-1 text-xs text-base-content/70">มีคำว่า{RUNE_WORD} แต่ไม่ใช่ข้อที่ {RUNE_AFTER_READS + 1} · ใช้กฎปกติ</p>
+      )}
+      {prophecy !== null ? (
+        <p className="mt-3 max-w-2xl text-sm text-base-content/70">
+          คำพยากรณ์ <strong className="text-lg font-black text-base-content">{prophecy || "?"}</strong> · {seconds(last.ms)}
+        </p>
+      ) : (
+        <p className="mt-2 line-clamp-2 max-w-2xl text-xs text-base-content/60">
+          อ่านได้ว่า “{last.text}” · {seconds(last.ms)}
+        </p>
+      )}
+      <p className="mt-3 text-xs text-base-content/60">
+        วางข้อถัดไปได้เลย <Keys keys={["Ctrl", "V"]} />
+      </p>
+    </div>
+  );
+}
+
+/** The Rune exception's answer: "..." in red whatever the usual rule says, with why, and what the usual rule says, so
+    the player answers as the bugged game expects and still knows the real answer. */
+function RunePanel({ last, prophecy, number }: { last: Entry; prophecy: string | null; number: number }) {
+  const usual =
+    last.usual === "repeat" ? (
+      <>
+        <strong>...</strong> (ซ้ำกับข้อ {last.match + 1})
+      </>
+    ) : last.usual === "unsure" ? (
+      <>ไม่แน่ใจ (คล้ายข้อ {last.match + 1} อยู่ {Math.round(last.score * 100)}%)</>
+    ) : (
+      <>
+        <strong>อ่าน</strong> (ยังไม่เคยเห็นในรอบนี้)
+      </>
+    );
+  return (
+    <div
+      className="relative flex min-h-48 flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-error bg-error/10 p-5 text-center"
+      aria-live="assertive"
+    >
+      <span className="absolute top-3 right-3 rounded-full bg-error px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-error-content">
+        New Requirement
+      </span>
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-base-content/60">ข้อ {number} ตอบ</p>
+      <p className="mt-4 text-7xl font-black leading-none text-error sm:text-8xl">
+        <span className="flex h-[1em] items-center justify-center gap-[0.18em]" role="img" aria-label="...">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className="h-[0.24em] w-[0.24em] rounded-full bg-current" />
+          ))}
+        </span>
+      </p>
+      <div className="mt-4 w-full max-w-xl rounded-xl border border-error bg-base-100 p-3 text-left text-sm text-base-content" role="alert">
+        <p className="flex items-start gap-2 font-bold">
+          <AlertTriangle aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-error" />
+          <span>
+            ตอนนี้ระบบในเกมบัค: ข้อ{RUNE_WORD}ที่มาหลังตอบ “อ่าน” ครบ {RUNE_AFTER_READS} ข้อ ต้องตอบ{" "}
+            <span className="text-error">...</span> เสมอ
+          </span>
+        </p>
+        <p className="mt-1.5 pl-6 text-base-content/80">ตาม Rule ปกติ ข้อนี้ควรตอบ {usual}</p>
+      </div>
       {prophecy !== null ? (
         <p className="mt-3 max-w-2xl text-sm text-base-content/70">
           คำพยากรณ์ <strong className="text-lg font-black text-base-content">{prophecy || "?"}</strong> · {seconds(last.ms)}

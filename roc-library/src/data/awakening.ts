@@ -128,6 +128,9 @@ export const SPIRIT_MVPS: { id: number; name: string }[] = [
     so a page that comes more than this long after the last one starts a new Quiz try. */
 export const QUIZ_GAP_SECONDS = 60;
 export const QUIZ_SECONDS = 15;
+/** The Rune exception (see GLOSSARY): after this many pages answered "อ่าน" in a Quiz try, a page about the ancient
+    rune (RUNE_WORD) is answered "..." because of a bug in the game. Remove it when the game is fixed. */
+export const RUNE_AFTER_READS = 4;
 
 export type PartId = "light" | "darkness" | "wisdom" | "spirit" | "finish";
 
@@ -182,6 +185,7 @@ export const PARTS: QuestPart[] = [
       "คุยกับ Wisdom Book ใช้ Darkness Essence 1 ชิ้นต่อการตอบ 1 รอบ",
       `ประโยคที่ยังไม่เคยขึ้นในรอบนั้น ตอบ "อ่าน" ประโยคที่เคยขึ้นแล้วในรอบเดียวกัน ตอบ "..."`,
       `มีเวลาราว ${QUIZ_SECONDS} วินาทีต่อข้อ ถ้าคะแนนไม่ถึง หา Essence มาตอบรอบใหม่ได้`,
+      `ตอนนี้เกมบัค: ถ้าตอบ "อ่าน" ไปแล้ว ${RUNE_AFTER_READS} ข้อ แล้วข้อถัดไปเป็นประโยคเมืองรูนโบราณ ให้ตอบ "..." เสมอ (ตัวช่วยจะขึ้นเตือนสีแดง)`,
     ],
     reward: "Stone of Wisdom",
   },
